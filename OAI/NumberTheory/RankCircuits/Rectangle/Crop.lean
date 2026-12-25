@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 /- Changed for OAI.NumberTheory.EllipticRank: station refactoring. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.BarExact
@@ -15,7 +16,12 @@ namespace Obj
 
 abbrev crop (X : C.Obj) (a b : G.R) := ((X.rollIm a).obj.rollIm b).quo
 
-@[legal] theorem legal_crop : Legal (@crop G kx C _) := by unfold crop; legal
+theorem legal_crop : Legal (@crop G kx C _) := by unfold crop; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Sub.legal_quo J_2) (Plot.app (Plot.app (Sub.legal_obj J_2)
+                                                    (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.app (legal_rollIm J_2) (Plot.app
+                                                    (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app
+                                                    (legal_ieval_const r_1 J_2) (plot_id J_2)))))) (Plot.app (Plot.app (legal_rollIm J_2) (Plot.app (Plot.app (Sub.legal_obj J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app
+  (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.app (legal_rollIm J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2)
+  (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))) ‹Plot x_2›)
 
 abbrev cropProj (X : C.Obj) (a b : G.R) := ((X.rollIm a).obj.rollIm b).proj
 
@@ -38,7 +44,34 @@ abbrev onCrop (f : X ⟶ₕ Y) := f.subMap _ _ (f.carries_rollIm a)
 def crop (f : X ⟶ₕ Y) : X.crop a b ⟶ₕ Y.crop a b :=
   (f.onCrop a).quoMap _ _ ((f.onCrop a).carries_rollIm b)
 
-@[legal] theorem legal_crop : Legal (@crop G kx C _) := by unfold crop onCrop; legal
+theorem legal_crop : Legal (@crop G kx C _) := by unfold crop onCrop; exact fun (I : Probe) => plot_fun fun (J : Probe) (r : NSA.Obj.El (↑J ⟶ᵢ ↑I)) (x : NSA.Obj.El ↑J → HX.Obj C) (a : Plot x) => plot_fun fun (J_1 : Probe) (r : NSA.Obj.El
+                                                    (↑J_1 ⟶ᵢ ↑J)) (x_1 : NSA.Obj.El ↑J_1 → HX.Obj C) (a : Plot x_1) => plot_fun fun (J_2 : Probe) (r_1 : NSA.Obj.El (↑J_2 ⟶ᵢ ↑J_1)) (x_2 : NSA.Obj.El ↑J_2 → Scale.R G) (a : Plot x_2) =>
+                                                    plot_fun fun (J_3 : Probe) (r_2 : NSA.Obj.El (↑J_3 ⟶ᵢ ↑J_2)) (x_3 : NSA.Obj.El ↑J_3 → Scale.R G) (a : Plot x_3) => plot_fun fun (J_4 : Probe) (r_3 : NSA.Obj.El (↑J_4 ⟶ᵢ ↑J_3))
+                                                    (x_4 : (j : NSA.Obj.El ↑J_4) → x (ieval r (ieval r_1 (ieval r_2 (ieval r_3 j)))) ⟶ₕ x_1 (ieval r_1 (ieval r_2 (ieval r_3 j)))) (a : Plot x_4) => Plot.app (Plot.app (Plot.app (Plot.app
+                                                    (Plot.app (Plot.app (legal_quoMap J_4) (Plot.app (Plot.app (Obj.Sub.legal_obj J_4) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app
+                                                    (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.app (Obj.legal_rollIm J_4) (Plot.app
+                                                    (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4)
+                                                    (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.app
+                                                    (Obj.Sub.legal_obj J_4) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4)
+                                                    (plot_id J_4)))))) (Plot.app (Plot.app (Obj.legal_rollIm J_4) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app
+                                                    (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))))
+                                                    (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (legal_subMap J_4) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app
+                                                    (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app
+                                                    (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))) ‹Plot x_4›) (Plot.app (Plot.app (Obj.legal_rollIm J_4) (Plot.app
+                                                    (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4)
+                                                    (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (Plot.app (Plot.app
+                                                    (Obj.legal_rollIm J_4) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4)
+                                                    (plot_id J_4)))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (plot_proof fun
+                                                    (i : NSA.Obj.El ↑J_4) => carries_rollIm (x_4 i) (x_2 (ieval r_2 (ieval r_3 i)))))) (Plot.app (Plot.app (Obj.legal_rollIm J_4) (Plot.app (Plot.app (Obj.Sub.legal_obj J_4) (Plot.app
+                                                    (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4)
+                                                    (plot_id J_4))))))) (Plot.app (Plot.app (Obj.legal_rollIm J_4) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app
+                                                    (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app
+                                                    (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_3› J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))) (Plot.app (Plot.app (Obj.legal_rollIm J_4)
+                                                    (Plot.app (Plot.app (Obj.Sub.legal_obj J_4) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app
+                                                    (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (Plot.app (Plot.app (Obj.legal_rollIm J_4) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app
+                                                    (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app
+                                                    (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_3› J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))) (plot_proof fun (i : NSA.Obj.El ↑J_4) =>
+  (fun {G : Scale} {kx : Sig G} {C : HX G kx} [Rolls C] {X Y : HX.Obj C} (a b : Scale.R G) (f : X ⟶ₕ Y) => carries_rollIm (onCrop a f) b) (x_2 (ieval r_2 (ieval r_3 i))) (x_3 (ieval r_3 i)) (x_4 i))
 
 theorem crop_proj {s} (f : X ⟶ₕ Y) (x : (X.rollIm a).obj.El s) :
     f.crop a b (X.cropProj a b x) = Y.cropProj a b (f.onCrop a x) := by

@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Market
 public import OAI.NumberTheory.EllipticRank.Engine.Channels
@@ -14,13 +15,23 @@ variable {s : AlphabetH} {G : Scale} {B : Budget G s}
   {a : Target s} {M : Market B} {g h k : Guard s}
 
 /-- Substitute by socket (no time shift). -/
-@[internal] def plug (f : Socket s) := post f 0
+def plug (f : Socket s) := post f 0
 
 theorem Budget.Good.inPlug {x : Expr a} (hx : B.Good x) (f) : B.Good (plug f ⋆ₑ x) :=
-  hx.post f (by trop)
+  hx.post f (by (set_option backward.isDefEq.respectTransparency false in
+                 have q2 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                 let q3 : Tropic.Kit := { K := Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 }
+                 have q4 := @Eq.refl (Obj.El (fixed ℝ)) (Tropic.Step.zero q3)
+                 have q6 := fun (q1 : ¬Scale.Mod G 0) => Tropic.Step.cmp_z q3 (Scale.v G) (Tropic.Step.zero q3) (Tropic.Step.one q3) q1 q4
+                 exact Classical.byContradiction q6))
 
 theorem Budget.Ok.inPlug (hg : B.Ok g) (f) : B.Ok (plug f ▷ g) :=
-  hg.post f (by trop)
+  hg.post f (by (set_option backward.isDefEq.respectTransparency false in
+                 have q2 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                 let q3 : Tropic.Kit := { K := Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 }
+                 have q4 := @Eq.refl (Obj.El (fixed ℝ)) (Tropic.Step.zero q3)
+                 have q6 := fun (q1 : ¬Scale.Mod G 0) => Tropic.Step.cmp_z q3 (Scale.v G) (Tropic.Step.zero q3) (Tropic.Step.one q3) q1 q4
+                 exact Classical.byContradiction q6))
 
 @[simp] theorem post_after_plug (f i : Socket s) (d : ℝˢ) :
     post f d * plug i = post (f.comp i) d := by
@@ -49,16 +60,28 @@ variable (M)
 /-- Cost, restricted to admissible guards (thus legal). -/
 def pay (g : Guard s) (_ : B.Ok g) := M.cost g
 
-@[legal] theorem legal_pay : Legal M.pay := M.legalCost
+theorem legal_pay : Legal M.pay := M.legalCost
 
 theorem inPlug (hg : B.Ok g) (f) : M.cost (plug f ▷ g) = M.cost g := by
-  simpa [plug,Guard.move] using M.move hg f (d := 0) (by trop)
+  simpa [plug,Guard.move] using M.move hg f (d := 0) (by (set_option backward.isDefEq.respectTransparency false in
+                                                          have q2 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                                                          let q3 : Tropic.Kit := { K := Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 }
+                                                          have q4 := @Eq.refl (Obj.El (fixed ℝ)) (Tropic.Step.zero q3)
+                                                          have q6 := fun (q1 : ¬Scale.Mod G 0) => Tropic.Step.cmp_z q3 (Scale.v G) (Tropic.Step.zero q3) (Tropic.Step.one q3) q1 q4
+                                                          exact Classical.byContradiction q6))
 
 /-- Free to append any claims that are individually free on any extension. -/
 theorem receipt (hg : B.Ok g) (hh : B.Ok h)
     (free : ∀ c ∈ h, ∀ k, B.Ok k → g ≤ k → M.cost (k ⊔ {c}) ≤ M.cost k) :
     M.cost (g ⊔ h) = M.cost g := by
-  have e := sweepAny (⊤ : Obs G) h hh.1
+  have e := sweepAny (law := by exact fun I => plot_fun (α := fun i => Obj.El (HFinset (claims s))) (β := fun i x => x ≤ h → Scale.R G) fun J r x a => plot_fun (α := fun i => x i ≤ h) (β := fun i x => Scale.R G) fun J_1 r x_1 a => Plot.app
+                                  (α := fun i => Budget.Ok B (g ⊔ x (ieval r i))) (β := fun i x => Scale.R G) (Plot.app (α := fun i => Guard s) (β := fun i x => Budget.Ok B x → Scale.R G) (legal_pay M J_1) (x := fun i => g ⊔ x (ieval r i))
+                                  (Transfer.Prog.plot_read ((ρ : (ρ : (_ : PUnit.{1}) × Type 1) × Finset ρ.2) × Finset ρ.1.2) (fun ρ => Finset ρ.1.1.2) (fun ρ => Union.union (self := @Finset.instUnion _ fun a b => Classical.propDecidable
+                                  (a = b)) ρ.1.2 ρ.2) (Transfer.Prog.plot_push ((ρ : (_ : PUnit.{1}) × Type 1) × Finset ρ.2) (fun ρ => Finset ρ.1.2) (legal_auto (Transfer.Prog.push ((_ : PUnit.{1}) × Type 1) (fun ρ => Finset ρ.2) (HFinset
+                                  (claims s)) (Transfer.Prog.push PUnit.{1} (fun ρ => Type 1) (GermKit.U.standard (Type 1)) Transfer.Prog.empty (claims s)) g) J_1) (Plot.app (α := fun i => Obj.El ↑J) (β := fun i x => Obj.El (HFinset
+                                  (claims s))) (T := internalSpace Dyn) (f := fun x_2 => x) (Plot.asLegal (α := fun i => Obj.El (HFinset (claims s))) ‹Plot (α := fun i => Obj.El (HFinset (claims s))) (S := internalSpace Dyn) x› J_1)
+                                  (Plot.app (α := fun i => Obj.El ↑J_1) (β := fun i x => Obj.El ↑J) (legal_ieval_const r J_1) (plot_id J_1)))))) (x := fun i => Budget.Ok.sup hg (Budget.Ok.down hh (x_1 i))) (plot_proof (p := fun i =>
+    Budget.Ok B (g ⊔ x (ieval r i))) fun i => Budget.Ok.sup hg (Budget.Ok.down hh (x_1 i)))) (⊤ : Obs G) h hh.1
     (fun r l => M.pay (g ⊔ r) (hg.sup (hh.down l))) (by
       intro r l c m _
       unfold pay
@@ -77,7 +100,12 @@ theorem mix (hg : B.Ok g) (hh : B.Ok h) {f i : Socket s} (a : f.Apart i) :
     simp [u,((x.onPlug f).mono a).peek_zero]
   have ei : u * plug i = plug i + plug f := Op.ext _ _ fun _ x => by simp [u]
   have ok := (hg.inPlug f).sup (hh.inPlug i)
-  have e : M.cost (u ▷ _) ≤ _ := (M.shear ok a.symm (d := 0) (by trop) le_rfl).1
+  have e : M.cost (u ▷ _) ≤ _ := (M.shear ok a.symm (d := 0) (by (set_option backward.isDefEq.respectTransparency false in
+                                                                  have q2 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                                                                  let q3 : Tropic.Kit := { K := Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 }
+                                                                  have q4 := @Eq.refl (Obj.El (fixed ℝ)) (Tropic.Step.zero q3)
+                                                                  have q6 := fun (q1 : ¬Scale.Mod G 0) => Tropic.Step.cmp_z q3 (Scale.v G) (Tropic.Step.zero q3) (Tropic.Step.one q3) q1 q4
+                                                                  exact Classical.byContradiction q6)) le_rfl).1
   rw [Op.load_sup, ← Op.mul_load, ← Op.mul_load, ef,ei,
     M.separate (hg.inPlug _) (hh.inPlug _) (g.onPlug f) ((h.onPlug i).mono a.symm),
     M.inPlug hg, M.inPlug hh] at e

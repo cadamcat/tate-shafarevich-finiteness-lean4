@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Arrow.Recital
 public import OAI.NumberTheory.EllipticRank.Ambient.Rack
@@ -57,7 +58,8 @@ theorem ht_roof :
   cases r
   · exact h
   · change (z.gauge v).ht (z.tower v).num = 0
-    rw [pi_num (by legal), (z.gauge v).ht_isWeight.pi (fun _ : Chorus => (z.box v).num)]
+    rw [pi_num (by exact fun I => plot_fun fun J r x a => legal_auto (box z v) J), (z.gauge v).ht_isWeight.pi (hW := by exact fun I => plot_fun fun J r x a => legal_auto (box z v).wire J)
+      (hU := by exact fun I => plot_fun fun J r x a => legal_auto (box z v).num J) (fun _ : Chorus => (z.box v).num)]
     rw [Scale.sum_const,h,mul_zero]
 
 theorem dim_home :
@@ -68,7 +70,7 @@ theorem dim_home :
   · change (z.box v).dim = 1 * _
     rw [one_mul,h]
   · change (z.tower v).dim = v.level.res (ScaleSeq.Ej 12) * _
-    rw [HX.Obj.dim_pi (fun _ : Chorus => z.box v), Scale.sum_const, h]
+    rw [HX.Obj.dim_pi (hA := by exact fun I => plot_fun fun J r x a => legal_auto (box z v) J) (fun _ : Chorus => z.box v), Scale.sum_const, h]
     simp [Chorus,ScaleSeq.EjN_cast]
 
 theorem dim_roof :

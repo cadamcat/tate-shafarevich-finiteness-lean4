@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.TaskSpec
 
@@ -12,7 +13,7 @@ open Finset
 namespace OAI.NumberTheory.HeckeWeil.Flats.Press
 
 /-- Input chunks to a job (padded). -/
-@[oom_inline] abbrev Inbox (c : Scale) := c.Size → Bits c.q
+abbrev Inbox (c : Scale) := c.Size → Bits c.q
 
 /-- Query tree (no size bound). -/
 inductive Tree (c : Scale) (α : Type)

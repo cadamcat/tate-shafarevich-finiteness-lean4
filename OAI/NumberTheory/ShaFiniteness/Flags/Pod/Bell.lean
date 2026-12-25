@@ -69,14 +69,58 @@ lemma tail_stat (v w) (a) :
       (∫ z, callSq z a ∂bell L (v-w)) := by
   refine ⟨_,?_, fun l => Stat.tail _⟩
   simp only [raw, relay_one]
-  refine ⟨by legal, _, ?_,callSq_eq _ _⟩
-  have h := c.law (vector_mod v) (vector_mod w) (show precision.Mod (std a) by trop)
+  refine ⟨by exact fun I => plot_fun fun J r x a_1 => Plot.app (Scale.legal_pow 2 J) (Plot.app (Plot.app (Plot.app (Plot.app (HX.Obj.Flag.legal_tail J) (legal_auto V J)) (Plot.app (Plot.app (c.legal J) (legal_auto (vector v) J)) ‹Plot x›))
+               (Plot.app (Plot.app (c.legal J) (legal_auto (vector w) J)) ‹Plot x›)) (legal_auto (Scale.ofReal G a) J)), _, ?_,callSq_eq _ _⟩
+  have h := c.law (vector_mod v) (vector_mod w) (show precision.Mod (std a) by (set_option backward.isDefEq.respectTransparency false in
+                                                                                have q3 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                                                                                let q4 : Tropic.Kit := { K := Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q3 }
+                                                                                let q5 := Q 502900000
+                                                                                have q7 := fun (q2 : Tropic.Good q4 false false q5) => @Iff.mp (0 < q5) (¬Tropic.Good q4 true true q5) (Tropic.Op.ltNot q4 (Tropic.Step.zero q4) q5)
+                                                                                  (@And.left _ _ (@Q_large _)) (Tropic.Step.of_zero q4 q5 true q2)
+                                                                                have q8 := Tropic.Step.cmp_link q4 (Scale.v precision) q5 (Tropic.Step.one q4) (@And.right _ _ (@QS_cmp _)) q7
+                                                                                have q9 := Tropic.spot_intro q4 ({ base := 5, env := Tropic.fork q4 0 (fun h => Tropic.Step.one q4) fun h => std a }) 0 (Tropic.Step.one q4) 5 rfl rfl
+                                                                                have q10 := Tropic.spot_intro q4 ({ base := 5, env := Tropic.fork q4 0 (fun h => Tropic.Step.one q4) fun h => std a }) 1 (std a) 5 rfl rfl
+                                                                                have q13 := Tropic.checked q4 ({ base := 5, env := Tropic.fork q4 0 (fun h => Tropic.Step.one q4) fun h => std a }) (Tropic.Pack.plus (Tropic.Pack.plus
+                                                                                  (Tropic.Pack.spot (Nat.pow 5 1)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 5 0)))) (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 5 0)) (Tropic.Pack.swap
+                                                                                  (Tropic.Pack.spot (Nat.pow 5 1))))) 5 rfl rfl
+                                                                                have q15 := fun (q1 : ¬Scale.Mod precision (std a)) => have q11 := (Tropic.Step.cmp_z q4 (Scale.v precision) (std a) (Tropic.Step.one q4) q1 :);
+                                                                                  have q12 := (Tropic.Mag.weak _ _ _ (Tropic.Step.two q4) _ _ q10 _ _ q9 (@And.left _ _ (@trop_std a)) q11 (Tropic.Mag.twoMark q4 (Scale.v precision)) :);
+                                                                                  have q14 := (Tropic.Mag.forceOut _ _ _ _ _ _ q9 _ _ q10 q1 q8 _ q12 q13 :); (Tropic.Mag.finish _ _ q14 :)
+                                                                                exact Classical.byContradiction q15))
   rw [vector_sigma] at h
   apply HasSt.val.mp; apply (HasSt.of_std _).of_approx
   have eq (z : ℝ) : Normal.htail (std z) (std a) ^ 2 = std (Normal.tail z a ^ 2) := by
-    standardize; rfl
+    (suffices q0 : Normal.tail z a ^ 2 = Normal.tail z a ^ 2 from (by
+        set_option backward.isDefEq.respectTransparency false in
+        have q1 := @instNPowHy._proof_1 ℝ Real.instMonoid.toNPow 2 (Normal.htail (std z) (std a))
+        have q2 := @Transfer.Prog.models_empty ShelfModel.Stage.first
+        have q3 := Transfer.Prog.rep_read _ _ _ _ _ (Normal.htail._proof_1 (std z) (std a)) _ (@Transfer.Prog.models_push _ _ _ _ _ _ _ _ (@Transfer.Prog.models_push _ (PUnit.{1}) _ _ _ _ _ _ q2 (@Transfer.tr_std _ ℝ z))
+          (@Transfer.tr_std _ ℝ a))
+        have q4 := Transfer.Prog.models_push _ (fun ρ => ℝ) (fixed ℝ) _ (Normal.htail (std z) (std a)) _ (fun i => Normal.tail z a) q2 q3
+        have q5 := @Transfer.tr_std ShelfModel.Stage.first ℝ (Normal.tail z a ^ 2)
+        have q6 := Transfer.tr_eq _ _ _ _ _ _ (Transfer.Prog.rep_read _ _ _ _ _ q1 _ q4) q5
+        exact Transfer.finish _ _ q6 (fun (q7 : ShelfModel.Sample) => q0))); rfl
   rw [eq,show G.res (std a) = G.ofReal a from Scale.res_val (G.ofReal a)] at h
-  trop
+  (set_option backward.isDefEq.respectTransparency false in
+   have q2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+   have q3 := @lane_nonempty Keys lanes
+   let q4 := Scale.R.val ((ravg fun l => HX.Obj.Flag.tail (c.flag (vector v) l) (c.flag (vector w) l) (Scale.ofReal G a) ^ 2) / HX.Obj.dim V)
+   let q5 := std (Normal.tail (√(varianceBits (v - w))) a ^ 2)
+   have q7 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+   let q8 : Tropic.Kit := { K := Hy ℝ, field := instFieldHy, order := instLinearOrderHy, strict := q7 }
+   let q9 := Tropic.Step.one q8
+   let q12 := Q 502900000
+   have q14 := fun (q11 : Tropic.Good q8 false false q12) => @Iff.mp (0 < q12) (¬Tropic.Good q8 true true q12) (Tropic.Op.ltNot q8 (Tropic.Step.zero q8) q12) (@And.left _ _ (@Q_large _)) (Tropic.Step.of_zero q8 q12 true q11)
+   have q15 := Tropic.Step.cmp_link q8 (Scale.v precision) q12 q9 (@And.right _ _ (@QS_cmp _)) q14
+   have q17 := Tropic.spot_intro q8 ({ base := 5, env := Tropic.fork q8 0 (fun h => q4 - q5) fun h => q9 }) 0 (q4 - q5) 5 rfl rfl
+   have q18 := Tropic.spot_intro q8 ({ base := 5, env := Tropic.fork q8 0 (fun h => q4 - q5) fun h => q9 }) 1 q9 5 rfl rfl
+   have q19 := @Iff.mp _ (¬Tropic.Cmp q8 (Scale.v precision) q9 (q4 - q5)) (@Iff.refl _) h
+   have q21 := Tropic.checked q8 ({ base := 5, env := Tropic.fork q8 0 (fun h => q4 - q5) fun h => q9 }) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 5 1)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 5 0))))
+     (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 5 0)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 5 1))))) 5 rfl rfl
+   have q23 := fun (q1 : ¬AlmostEq 2 q4 q5) => have q10 := (fun (q6 : ¬Tropic.Cmp q8 (Tropic.Step.two q8) q9 (q4 - q5)) => q1 (@Iff.mpr _ _ (@Iff.refl _) q6) :); have q16 := (Tropic.Step.cmp_link _ _ _ _
+     (Classical.byContradiction q10) q15 :); have q20 := (Tropic.Mag.weak _ _ _ _ _ _ q18 _ _ q17 (Classical.byContradiction q10) q15 (Tropic.Mag.twoMark q8 (Scale.v precision)) :);
+     have q22 := (Tropic.Mag.forceOut _ _ _ _ _ _ q17 _ _ q18 q19 q16 _ q20 q21 :); (Tropic.Mag.finish _ _ q22 :)
+   exact Classical.byContradiction q23)
 
 def secondDiff (s t z : ℝ) :=
   (callSq z (-s) - callSq z (-((s+t)/2))) -

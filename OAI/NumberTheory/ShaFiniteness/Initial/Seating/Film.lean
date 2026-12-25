@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.ShaFiniteness.Initial.Seating.Palette
 public import OAI.NumberTheory.EllipticRank.Low.Ruby
@@ -57,9 +58,23 @@ def painted (U : Film h a) : Film h a where
   legal_still := by
     let T := P.part s U.montage
     have e (j) : P.part s (U.still j) = (Hom.eval (h.room a) j).image T := by
-      rw [show T = P.part s U.montage from rfl, ← P.part_image, montage, Hom.image_eval_pi]
+      rw [show T = P.part s U.montage from rfl, ← P.part_image, montage, Hom.image_eval_pi (hA := by exact fun I => Plot.app (Hall.legal_room h I) (legal_auto a I))
+        (hU := by exact fun I => Plot.app (Plot.app (legal_still_fn I) (legal_auto a I)) (legal_auto U I))]
     rw [funext e]
-    legal
+    exact fun I =>
+            plot_fun fun J r_1 x a_1 =>
+              Plot.app
+                (Plot.app
+                  (Plot.app
+                    (Plot.app (Hom.legal_image J) (legal_auto (Πₕ (i : NSA.Obj.El h.J), Hall.room h a i) J))
+                    (Plot.app (Plot.app (Hall.legal_room h J) (legal_auto a J)) ‹Plot x›))
+                  (Plot.app
+                    (Plot.app
+                      (Plot.app (Plot.app (Hom.legal_eval J) (legal_auto h.J J))
+                        (plot_proof fun i => h.small))
+                      (Plot.app (Hall.legal_room h J) (legal_auto a J)))
+                    ‹Plot x›))
+                (legal_auto T J)
 
 theorem still_painted (U : Film h a) (j) :
     (U.painted P s).still j = P.part s (U.still j) := rfl

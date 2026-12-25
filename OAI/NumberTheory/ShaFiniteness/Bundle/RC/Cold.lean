@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Bundle.Stage
@@ -158,7 +159,7 @@ theorem cut_image (f : X ⟶ₕ Y) (U) :
   rw [m.pin.surjective.forall]
   intro v
   rw [Stage.Obj.Hom.mem_map,l.pin.surjective.exists]
-  simp [hx_mem]
+  simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom]
 
 theorem cut_preimage (f : X ⟶ₕ Y) (V) :
     l.cut (f.preimage V) = (l.map m f).comap (m.cut V) := by
@@ -187,7 +188,32 @@ def relink {z : D.Obj} (e : x ≅ₒ z) : P.Link X z := ⟨l.finite,l.iso.trans 
 
 theorem finite_prod (hx : X.dim ≼ 1) (hy : Y.dim ≼ 1) : (X ×ₕ Y).dim ≼ 1 := by
   rw [HX.Obj.dim_prod]
-  trop
+  (set_option backward.isDefEq.respectTransparency false in
+   have q2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+   let q3 := Obj.dim X + Obj.dim Y
+   have q5 := @Scale.instIsStrictOrderedRingR G
+   let q6 : Tropic.Kit := { K := Scale.R G, field := Scale.instFieldR, order := Scale.instLinearOrderR, strict := q5 }
+   let q7 := Tropic.Step.one q6
+   have q9 := fun (q4 : Tropic.Good q6 false false q7) => Tropic.Step.pos_one _ (Tropic.Step.of_zero _ _ true q4)
+   let q11 := Tropic.Step.two q6
+   have q12 := Tropic.spot_intro q6 ({ base := 7, env := Tropic.fork q6 1 (Tropic.fork q6 0 (fun h => q7) fun h => q3) (Tropic.fork q6 2 (fun h => Obj.dim Y) fun h => Obj.dim X) }) 3 (Obj.dim X) 7 rfl rfl
+   have q13 := Tropic.spot_intro q6 ({ base := 7, env := Tropic.fork q6 1 (Tropic.fork q6 0 (fun h => q7) fun h => q3) (Tropic.fork q6 2 (fun h => Obj.dim Y) fun h => Obj.dim X) }) 2 (Obj.dim Y) 7 rfl rfl
+   have q14 := Tropic.spot_intro q6 ({ base := 7, env := Tropic.fork q6 1 (Tropic.fork q6 0 (fun h => q7) fun h => q3) (Tropic.fork q6 2 (fun h => Obj.dim Y) fun h => Obj.dim X) }) 1 q3 7 rfl rfl
+   have q15 := Tropic.Lin.radd _ _ _ _ q12 _ _ q13 _ _ q14 (@Eq.refl (Scale.R G) q3)
+   have q16 := Tropic.Lin.ofZero _ _ false q3 _ (Tropic.Lin.rzNeg _ _ _ q15)
+   have q25 := Tropic.spot_intro q6 ({ base := 7, env := Tropic.fork q6 1 (Tropic.fork q6 0 (fun h => q7) fun h => q3) (Tropic.fork q6 2 (fun h => Obj.dim Y) fun h => Obj.dim X) }) 0 q7 7 rfl rfl
+   have q28 := Tropic.checked q6 ({ base := 7, env := Tropic.fork q6 1 (Tropic.fork q6 0 (fun h => q7) fun h => q3) (Tropic.fork q6 2 (fun h => Obj.dim Y) fun h => Obj.dim X) }) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot
+     (Nat.pow 7 1)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 7 0)))) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 7 0)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 7 2)))) (Tropic.Pack.plus (Tropic.Pack.spot
+     (Nat.pow 7 2)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 7 1)))))) 7 rfl rfl
+   have q30 := fun (q1 : ¬Grow 2 q3 1) => have q20 := (fun (q17 : Tropic.Cmp q6 q11 q3 (Obj.dim X)) => have q18 := (Tropic.Mag.plus _ _ _ _ (@Tropic.Mag.weak q6 _ q11 q11 _ _ q12 q7 _ (@Tropic.spot_intro q6 _ 0 q7 7 rfl rfl) hx
+     (@Tropic.Step.cmp_link q6 q11 q3 _ q17 (@Tropic.Step.cmp_z q6 q11 q3 q7 q1)) (@Tropic.Mag.rootMark q6 q11)) _ (@Tropic.Mag.weak q6 _ q11 q11 q3 _ q14 _ _ q12 q17 (@Tropic.Step.cmp_z q6 q11 q3 q7 q1) (@Tropic.Mag.rootMark q6 q11)) :);
+     have q19 := (Tropic.Mag.forceOut _ _ _ q11 _ _ (@Tropic.spot_intro q6 _ 0 q7 7 rfl rfl) _ _ q14 q1 q9 _ q18 (@Tropic.checked q6 _ _ 7 rfl rfl) :); (Tropic.Mag.finish _ _ q19 :) :); have q23 := (fun (q10 : ¬Tropic.Cmp q6 q11 q3
+     (Obj.dim Y)) => have q21 := (Tropic.Lin.plus _ _ _ _ (Tropic.Pack.spot (Nat.pow 7 3)) (Tropic.Lin.ofSmall _ _ false _ false _ _ q12 q20) (Tropic.Pack.spot (Nat.pow 7 2)) (Tropic.Lin.ofSmall _ _ false _ false _ _ q13 q10) :);
+     (Tropic.Lin.finish _ _ _ _ false _ (@Tropic.spot_intro q6 _ 1 q3 7 rfl rfl) _ (Tropic.Lin.plus _ _ _ _ _ q16 _ q21) 0 (@Tropic.checked q6 _ _ 7 rfl rfl) (Tropic.Step.cmp_z q6 q11 q3 q7 q1) :) :);
+     have q24 := (Tropic.Step.cmp_link _ _ _ _ (Classical.byContradiction q23) (Tropic.Step.cmp_z q6 q11 q3 q7 q1) :); have q26 := (Tropic.Mag.weak _ _ _ q11 _ _ q13 _ _ q25 hy q24 (Tropic.Mag.rootMark q6 q11) :);
+     have q27 := (Tropic.Mag.plus _ _ _ _ q26 _ (@Tropic.Mag.weak q6 _ q11 q11 q3 _ q14 _ _ q13 (Classical.byContradiction q23) (Tropic.Step.cmp_z q6 q11 q3 q7 q1) (Tropic.Mag.rootMark q6 q11)) :);
+     have q29 := (Tropic.Mag.forceOut _ _ _ q11 _ _ q25 _ _ q14 q1 q9 _ q27 q28 :); (Tropic.Mag.finish _ _ q29 :)
+   exact Classical.byContradiction q30)
 
 def prod : P.Link (X ×ₕ Y) (x ×ₒ y) := by
   let o := P.root _ (finite_prod l.finite m.finite)

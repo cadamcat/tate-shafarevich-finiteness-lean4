@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.PF.BooksLimit
@@ -116,13 +117,26 @@ lemma Menu.pay_bound (m : Menu S K) (h : Valid a c) :
     ((m.pay _).tendsto _ p h.mode) ((m.tendsto _ p h.mode).add_const _) ?_⟩
 
   intro i
-  refine (m.pay d).play_le _ _ ((m.floor_le a.σ i).trans (by cash)) ?_
+  refine (m.pay d).play_le _ _ ((m.floor_le a.σ i).trans (by (set_option backward.isDefEq.respectTransparency false in
+                                                              rename_i qi1 _
+                                                              have q2 := @Cash.Rules.abs_rule ℝ ({ f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }) b
+                                                              have q6 := fun (q1 : ¬play m a.σ i ≤ play m a.σ i + |b| * δ) => have q3 : (0 : ℝ) ≤ (|b|) := ((And.left q2) :);
+                                                                have q4 : ((play m a.σ i + |b| * δ) : ℝ) < (play m a.σ i) := ((not_le.mp q1) :);
+                                                                (lt_irrefl _ (by linear_combination (mul_nonneg (sub_nonneg.mpr q3) (sub_nonneg.mpr hn)) + q4 : (0 : ℝ) < 0) :)
+                                                              exact Classical.byContradiction q6))) ?_
   intro (j : m.I)
   have hv := m.card_le a.σ i j
   have hw : (m.card j).bill ≤ b := hb (Set.mem_range_self j)
   unfold Card.play at hv
   simp only [pay,Card.pay,Card.play]
-  cash [(m.card j).nonneg]
+  (set_option backward.isDefEq.respectTransparency false in
+   rename_i qi1 _
+   have q2 := @Cash.Rules.abs_rule ℝ ({ f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }) b
+   have q7 := fun (q1 : ¬(m.card j).score i.t + d * (m.card j).bill + (m.card j).rate * Round.cost a.σ ((m.card j).round i.t) (m.card j).site i ≤ play m a.σ i + |b| * δ) => have q3 : (b : ℝ) ≤ (|b|) := ((And.left (And.right q2)) :);
+     have q4 : (0 : ℝ) ≤ ((m.card j).bill) := ((@Card.nonneg S K qi1 (m.card j)) :); have q5 : ((play m a.σ i + |b| * δ) : ℝ) < ((m.card j).score i.t + d * (m.card j).bill + (m.card j).rate * Round.cost a.σ ((m.card j).round i.t)
+                                                                                       (m.card j).site i) := ((not_le.mp q1) :);
+     (lt_irrefl _ (by linear_combination (mul_nonneg (sub_nonneg.mpr q3) (sub_nonneg.mpr hn)) + (mul_nonneg (sub_nonneg.mpr hd) (sub_nonneg.mpr q4)) + q5 + (mul_nonneg (sub_nonneg.mpr hn) (sub_nonneg.mpr hw)) + hv : (0 : ℝ) < 0) :)
+   exact Classical.byContradiction q7)
 
 lemma Air.pay_bound (h : Valid a c) :
     ∃ C, ∀ (p : a.Rep S c) (d δ : ℝ), 0 ≤ δ → d ≤ δ →
@@ -136,6 +150,12 @@ lemma Air.pay_bound (h : Valid a c) :
     rw [← Multiset.singleton_add,Bag.pay_add,show Bag.pay d {m} = {m.pay d}
       by simp [Bag.pay]]
     simp only [map_add,Air.profile_one]
-    cash [hA p d δ hn hd,hB p d δ hn hd]
+    (set_option backward.isDefEq.respectTransparency false in
+     rename_i qi1 _ _
+     have q6 := fun (q1 : ¬Menu.eval (Menu.pay d m) a.σ p + DFunLike.coe (profile a p) (Bag.pay d x) ≤ Menu.eval m a.σ p + DFunLike.coe (profile a p) x + (A + B) * δ) =>
+       have q2 : ((DFunLike.coe (profile a p) (Bag.pay d x)) : ℝ) ≤ (DFunLike.coe (profile a p) x + B * δ) := ((hB p _ _ hn hd) :);
+       have q3 : ((Menu.eval m a.σ p + DFunLike.coe (profile a p) x + (A + B) * δ) : ℝ) < (Menu.eval (Menu.pay d m) a.σ p + DFunLike.coe (profile a p) (Bag.pay d x)) := ((not_le.mp q1) :);
+       have q4 : ((Menu.eval (Menu.pay d m) a.σ p) : ℝ) ≤ (Menu.eval m a.σ p + A * δ) := ((hA p _ _ hn hd) :); (lt_irrefl _ (by linear_combination q2 + q3 + q4 : (0 : ℝ) < 0) :)
+     exact Classical.byContradiction q6)
 
 end OAI.NumberTheory.RankCircuits.PF

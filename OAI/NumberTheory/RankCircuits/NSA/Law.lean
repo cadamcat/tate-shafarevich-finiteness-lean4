@@ -42,14 +42,97 @@ theorem Space.locality (S : Space) {I : Probe} (p : IPred I)
   by_cases g : ∀ i, i ∉ p
   · simpa using no (iid I) (fun _ => g _)
   obtain ⟨ry,hy,ey⟩ : ∃ r : I ⟶ᵢ I, (∀ i, r i ∈ p) ∧ (∀ i, i ∈ p → r i = i) := by
-    standardize with g
+    (suffices q0 : ∀ (capture : Type 3) (p : capture → Prop), (¬∀ (i : capture), ¬p i) → ∃ (r : capture → capture), (∀ (i : capture), p (r i)) ∧ ∀ (i : capture), p i → r i = i from (by
+        set_option backward.isDefEq.respectTransparency false in
+        let q4 := GermKit.U.standard (Type 3)
+        let q6 := fixed Prop
+        let q18 := Arr I.obj q6
+        let q32 := Arr I.obj I.obj
+        have q85 := fun (q1 : ShelfModel.Stage) => have q83 := (fun (q2 : ShelfModel.Sample → Type 3) (q3 : Rep q1 I.obj q2) => have q5 := (Transfer.Prog.models_push _ (fun ρ => Type 3) q4 _ I.obj _ q2
+          (@Transfer.Prog.models_empty q1) q3 :); have q7 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ q6 _ (fun i => Prop) q5 (@Transfer.tr_std q1 Type Prop) :); have q8 := (Transfer.Prog.rep_readType _
+          (fun ρ => ρ.1.2 → ρ.2) _ _ q7 :); have q82 := (fun (q9 : Reidx q1) (q10 : (i : ShelfModel.Sample) → q2 (q9.run i) → Prop) (q11 : Rep q9.stage p q10) => have q24 := (fun (q12 : Obj.El I.obj) (q13 : Reidx q9.stage)
+          (q14 : (i : ShelfModel.Sample) → q2 (q9.run (q13.run i))) (q15 : Rep q13.stage q12 q14) => have q16 := (Transfer.Prog.models_push _ (fun ρ => Type 3) q4 _ I.obj _ (fun i => q2 (q9.run (q13.run i)))
+          (@Transfer.Prog.models_empty q13.stage) (Rep.reidx (Rep.reidx q3 q9) q13) :); have q17 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ q6 _ (fun i => Prop) q16 (@Transfer.tr_std q13.stage Type Prop) :);
+          have q19 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.2 → ρ.2) q18 _ p _ (fun i => q10 (q13.run i)) q17 (Rep.reidx q11 q13) :); have q20 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.1.2) I.obj _ q12 _ q14 q19 q15 :);
+          have q21 := (Transfer.Prog.rep_read _ _ _ _ _ (@ieval._proof_1 I.obj q6 p q12) _ q20 :); have q22 := (Transfer.Prog.models_push _ (fun ρ => Prop) q6 _ (ieval p q12) _ (fun i => q10 (q13.run i) (q14 i))
+          (@Transfer.Prog.models_empty q13.stage) q21 :); have q23 := (Transfer.Prog.tr_readProp _ (fun ρ => ρ.2) _ _ q22 :); (Transfer.tr_not (q12 ∈ p) _ q23 :) :); have q25 := (@Transfer.tr_all q9.stage I.obj (fun i => q2 (q9.run i))
+          (fun i => i ∉ p) (fun i i_1 => ¬q10 i i_1) (Rep.reidx q3 q9) q24 :); have q80 := (fun (q26 : Reidx q9.stage) (q27 : ∀ (i : ShelfModel.Sample), ¬∀ (i_1 : q2 (q9.run (q26.run i))), ¬q10 (q26.run i) i_1) =>
+          have q28 := (Transfer.Prog.models_push _ (fun ρ => Type 3) q4 _ I.obj _ (fun i => q2 (q9.run (q26.run i))) (@Transfer.Prog.models_empty q26.stage) (Rep.reidx (Rep.reidx q3 q9) q26) :); have q29 := (Transfer.Prog.models_push _
+          (fun ρ => Type 3) q4 _ I.obj _ (fun i => q2 (q9.run (q26.run i))) q28 (Rep.reidx (Rep.reidx q3 q9) q26) :); have q30 := (Transfer.Prog.rep_readType _ (fun ρ => ρ.1.2 → ρ.2) _ _ q29 :); have q75 := (fun (q31 : Obj.El q32)
+          (q33 : Reidx q26.stage) (q34 : (i : ShelfModel.Sample) → q2 (q9.run (q26.run (q33.run i))) → q2 (q9.run (q26.run (q33.run i)))) (q35 : Rep q33.stage q31 q34) => have q53 := (fun (q36 : Obj.El I.obj) (q37 : Reidx q33.stage)
+          (q38 : (i : ShelfModel.Sample) → q2 (q9.run (q26.run (q33.run (q37.run i))))) (q39 : Rep q37.stage q36 q38) => have q40 := (Rep.reidx (Rep.reidx (Rep.reidx (Rep.reidx q3 q9) q26) q33) q37 :);
+          have q41 := (Transfer.Prog.models_push _ (fun ρ => Type 3) q4 _ I.obj _ (fun i => q2 (q9.run (q26.run (q33.run (q37.run i))))) (@Transfer.Prog.models_empty q37.stage) q40 :); have q42 := (Transfer.Prog.models_push _ (fun ρ =>
+          Type) (GermKit.U.standard Type) _ q6 _ (fun i => Prop) q41 (@Transfer.tr_std q37.stage Type Prop) :); have q43 := (Rep.reidx (Rep.reidx (Rep.reidx q11 q26) q33) q37 :); have q44 := (Transfer.Prog.models_push _ (fun ρ =>
+          ρ.1.2 → ρ.2) q18 _ p _ (fun i => q10 (q26.run (q33.run (q37.run i)))) q42 q43 :); have q45 := (Transfer.Prog.models_push _ (fun ρ => Type 3) q4 _ I.obj _ (fun i => q2 (q9.run (q26.run (q33.run (q37.run i))))) q41 q40 :);
+          have q46 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.2 → ρ.2) q32 _ q31 _ (fun i => q34 (q37.run i)) q45 (Rep.reidx q35 q37) :); have q47 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.1.2) I.obj _ q36 _ q38 q46 q39 :);
+          have q48 := (Transfer.Prog.rep_read _ _ _ _ _ (@ieval._proof_1 I.obj I.obj q31 q36) _ q47 :); have q49 := (@Transfer.Prog.models_push q37.stage ((ρ : (_ : (_ : PUnit.{1}) × Type 3) × Type) × (ρ.1.2 → ρ.2)) (fun ρ => ρ.1.1.2) I.obj
+          (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type 3) × Type) (fun ρ => ρ.1.2 → ρ.2) q18 (Transfer.Prog.push ((_ : PUnit.{1}) × Type 3) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ =>
+          Type 3) q4 Transfer.Prog.empty I.obj) q6) p) (ieval q31 q36) (fun i => ⟨⟨⟨PUnit.unit, q2 (q9.run (q26.run (q33.run (q37.run i))))⟩, Prop⟩, q10 (q26.run (q33.run (q37.run i)))⟩) (fun i => q34 (q37.run i) (q38 i)) q44 q48 :);
+          have q50 := (Transfer.Prog.rep_read _ _ _ _ _ (@ieval._proof_1 I.obj q6 p (ieval q31 q36)) _ q49 :); have q51 := (Transfer.Prog.models_push _ (fun ρ => Prop) q6 _ (ieval p (ieval q31 q36)) _ (fun i => q10 (q26.run (q33.run
+          (q37.run i))) (q34 (q37.run i) (q38 i))) (@Transfer.Prog.models_empty q37.stage) q50 :); (Transfer.Prog.tr_readProp _ (fun ρ => ρ.2) _ _ q51 :) :); have q54 := (@Transfer.tr_all q33.stage I.obj (fun i => q2 (q9.run (q26.run
+          (q33.run i)))) (fun i => ieval q31 i ∈ p) (fun i i_1 => q10 (q26.run (q33.run i)) (q34 i i_1)) (Rep.reidx (Rep.reidx (Rep.reidx q3 q9) q26) q33) q53 :); have q73 := (fun (q55 : Obj.El I.obj) (q56 : Reidx q33.stage)
+          (q57 : (i : ShelfModel.Sample) → q2 (q9.run (q26.run (q33.run (q56.run i))))) (q58 : Rep q56.stage q55 q57) => have q59 := (Rep.reidx (Rep.reidx (Rep.reidx (Rep.reidx q3 q9) q26) q33) q56 :);
+          have q60 := (Transfer.Prog.models_push _ (fun ρ => Type 3) q4 _ I.obj _ (fun i => q2 (q9.run (q26.run (q33.run (q56.run i))))) (@Transfer.Prog.models_empty q56.stage) q59 :); have q61 := (Transfer.Prog.models_push _ (fun ρ =>
+          Type) (GermKit.U.standard Type) _ q6 _ (fun i => Prop) q60 (@Transfer.tr_std q56.stage Type Prop) :); have q62 := (Rep.reidx (Rep.reidx (Rep.reidx q11 q26) q33) q56 :); have q63 := (Transfer.Prog.models_push _ (fun ρ =>
+          ρ.1.2 → ρ.2) q18 _ p _ (fun i => q10 (q26.run (q33.run (q56.run i)))) q61 q62 :); have q64 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.1.2) I.obj _ q55 _ q57 q63 q58 :); have q65 := (Transfer.Prog.rep_read _ _ _ _ _
+          (@ieval._proof_1 I.obj q6 p q55) _ q64 :); have q66 := (Transfer.Prog.models_push _ (fun ρ => Prop) q6 _ (ieval p q55) _ (fun i => q10 (q26.run (q33.run (q56.run i))) (q57 i)) (@Transfer.Prog.models_empty q56.stage) q65 :);
+          have q67 := (Transfer.Prog.tr_readProp _ (fun ρ => ρ.2) _ _ q66 :); have q68 := (Transfer.Prog.models_push _ (fun ρ => Type 3) q4 _ I.obj _ (fun i => q2 (q9.run (q26.run (q33.run (q56.run i))))) q60 q59 :);
+          have q69 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.2 → ρ.2) q32 _ q31 _ (fun i => q34 (q56.run i)) q68 (Rep.reidx q35 q56) :); have q70 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.1.2) I.obj _ q55 _ q57 q69 q58 :);
+          have q71 := (Transfer.Prog.rep_read _ _ _ _ _ (@ieval._proof_1 I.obj I.obj q31 q55) _ q70 :); (Transfer.tr_arrow (q55 ∈ p) _ _ _ q67 (Transfer.tr_eq _ _ (ieval q31 q55) _ _ _ q71 q58) :) :); have q74 := (Transfer.tr_all _ _
+          (fun i => i ∈ p → ieval q31 i = i) (fun i i_1 => q10 (q26.run (q33.run i)) i_1 → q34 i i_1 = i_1) (Rep.reidx (Rep.reidx (Rep.reidx q3 q9) q26) q33) q73 :); (Transfer.tr_and _ _ _ _ q54 q74 :) :);
+          have q76 := (@Transfer.tr_ex q26.stage q32 (fun i => q2 (q9.run (q26.run i)) → q2 (q9.run (q26.run i))) (fun r => (∀ (i : Obj.El I.obj), ieval r i ∈ p) ∧ ∀ i ∈ p, ieval r i = i) (fun i r => (∀ (i_1 : q2 (q9.run (q26.run i))), q10
+          (q26.run i) (r i_1)) ∧ ∀ (i_1 : q2 (q9.run (q26.run i))), q10 (q26.run i) i_1 → r i_1 = i_1) q30 q75 :); have q78 := (fun (q77 : ShelfModel.Sample) => q0 _ _ (q27 q77) :); (Transfer.doneBase q26.stage _
+          (Transfer.finish _ _ q76 q78) :) :); (Transfer.dischargeProof _ _ _ g _ (Transfer.tr_not _ _ q25) q80 :) :); (Transfer.discharge _ _ (IPred I.obj) _ _ q8 q82 :) :);
+          (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 4) (Type 3)) q83 :)
+        exact Transfer.doneClose _ _ q85); clear p yes no h g; intro capture p g)
     classical
     push Not at g
     obtain ⟨j,hj⟩ := g
     exact ⟨fun i => if p i then i else j,
       fun i => by dsimp; split <;> assumption, fun _ h => if_pos h⟩
   obtain ⟨rn,hn,en⟩ : ∃ r : I ⟶ᵢ I, (∀ i, r i ∉ p) ∧ (∀ i, i ∉ p → r i = i) := by
-    standardize with h
+    (suffices q0 : ∀ (capture : Type 3) (p : capture → Prop), (¬∀ (i : capture), p i) → ∃ (r : capture → capture), (∀ (i : capture), ¬p (r i)) ∧ ∀ (i : capture), ¬p i → r i = i from (by
+        set_option backward.isDefEq.respectTransparency false in
+        let q4 := GermKit.U.standard (Type 3)
+        let q6 := fixed Prop
+        let q18 := Arr I.obj q6
+        let q32 := Arr I.obj I.obj
+        have q85 := fun (q1 : ShelfModel.Stage) => have q83 := (fun (q2 : ShelfModel.Sample → Type 3) (q3 : Rep q1 I.obj q2) => have q5 := (Transfer.Prog.models_push _ (fun ρ => Type 3) q4 _ I.obj _ q2
+          (@Transfer.Prog.models_empty q1) q3 :); have q7 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ q6 _ (fun i => Prop) q5 (@Transfer.tr_std q1 Type Prop) :); have q8 := (Transfer.Prog.rep_readType _
+          (fun ρ => ρ.1.2 → ρ.2) _ _ q7 :); have q82 := (fun (q9 : Reidx q1) (q10 : (i : ShelfModel.Sample) → q2 (q9.run i) → Prop) (q11 : Rep q9.stage p q10) => have q24 := (fun (q12 : Obj.El I.obj) (q13 : Reidx q9.stage)
+          (q14 : (i : ShelfModel.Sample) → q2 (q9.run (q13.run i))) (q15 : Rep q13.stage q12 q14) => have q16 := (Transfer.Prog.models_push _ (fun ρ => Type 3) q4 _ I.obj _ (fun i => q2 (q9.run (q13.run i)))
+          (@Transfer.Prog.models_empty q13.stage) (Rep.reidx (Rep.reidx q3 q9) q13) :); have q17 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ q6 _ (fun i => Prop) q16 (@Transfer.tr_std q13.stage Type Prop) :);
+          have q19 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.2 → ρ.2) q18 _ p _ (fun i => q10 (q13.run i)) q17 (Rep.reidx q11 q13) :); have q20 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.1.2) I.obj _ q12 _ q14 q19 q15 :);
+          have q21 := (Transfer.Prog.rep_read _ _ _ _ _ (@ieval._proof_1 I.obj q6 p q12) _ q20 :); have q22 := (Transfer.Prog.models_push _ (fun ρ => Prop) q6 _ (ieval p q12) _ (fun i => q10 (q13.run i) (q14 i))
+          (@Transfer.Prog.models_empty q13.stage) q21 :); (Transfer.Prog.tr_readProp _ (fun ρ => ρ.2) _ _ q22 :) :); have q25 := (Transfer.tr_all _ _ (fun i => i ∈ p) _ (Rep.reidx q3 q9) q24 :); have q80 := (fun (q26 : Reidx q9.stage)
+          (q27 : ∀ (i : ShelfModel.Sample), ¬∀ (i_1 : q2 (q9.run (q26.run i))), q10 (q26.run i) i_1) => have q28 := (Transfer.Prog.models_push _ (fun ρ => Type 3) q4 _ I.obj _ (fun i => q2 (q9.run (q26.run i)))
+          (@Transfer.Prog.models_empty q26.stage) (Rep.reidx (Rep.reidx q3 q9) q26) :); have q29 := (Transfer.Prog.models_push _ (fun ρ => Type 3) q4 _ I.obj _ (fun i => q2 (q9.run (q26.run i))) q28 (Rep.reidx (Rep.reidx q3 q9) q26) :);
+          have q30 := (Transfer.Prog.rep_readType _ (fun ρ => ρ.1.2 → ρ.2) _ _ q29 :); have q75 := (fun (q31 : Obj.El q32) (q33 : Reidx q26.stage) (q34 : (i : ShelfModel.Sample) → q2 (q9.run (q26.run (q33.run i))) → q2 (q9.run (q26.run
+          (q33.run i)))) (q35 : Rep q33.stage q31 q34) => have q53 := (fun (q36 : Obj.El I.obj) (q37 : Reidx q33.stage) (q38 : (i : ShelfModel.Sample) → q2 (q9.run (q26.run (q33.run (q37.run i))))) (q39 : Rep q37.stage q36 q38) =>
+          have q40 := (Rep.reidx (Rep.reidx (Rep.reidx (Rep.reidx q3 q9) q26) q33) q37 :); have q41 := (Transfer.Prog.models_push _ (fun ρ => Type 3) q4 _ I.obj _ (fun i => q2 (q9.run (q26.run (q33.run (q37.run i)))))
+          (@Transfer.Prog.models_empty q37.stage) q40 :); have q42 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ q6 _ (fun i => Prop) q41 (@Transfer.tr_std q37.stage Type Prop) :); have q43 := (Rep.reidx
+          (Rep.reidx (Rep.reidx q11 q26) q33) q37 :); have q44 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.2 → ρ.2) q18 _ p _ (fun i => q10 (q26.run (q33.run (q37.run i)))) q42 q43 :); have q45 := (Transfer.Prog.models_push _ (fun ρ =>
+          Type 3) q4 _ I.obj _ (fun i => q2 (q9.run (q26.run (q33.run (q37.run i))))) q41 q40 :); have q46 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.2 → ρ.2) q32 _ q31 _ (fun i => q34 (q37.run i)) q45 (Rep.reidx q35 q37) :);
+          have q47 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.1.2) I.obj _ q36 _ q38 q46 q39 :); have q48 := (Transfer.Prog.rep_read _ _ _ _ _ (@ieval._proof_1 I.obj I.obj q31 q36) _ q47 :);
+          have q49 := (@Transfer.Prog.models_push q37.stage ((ρ : (_ : (_ : PUnit.{1}) × Type 3) × Type) × (ρ.1.2 → ρ.2)) (fun ρ => ρ.1.1.2) I.obj (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type 3) × Type) (fun ρ => ρ.1.2 → ρ.2) q18
+          (Transfer.Prog.push ((_ : PUnit.{1}) × Type 3) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type 3) q4 Transfer.Prog.empty I.obj) q6) p) (ieval q31 q36) (fun i => ⟨⟨⟨PUnit.unit, q2 (q9.run
+          (q26.run (q33.run (q37.run i))))⟩, Prop⟩, q10 (q26.run (q33.run (q37.run i)))⟩) (fun i => q34 (q37.run i) (q38 i)) q44 q48 :); have q50 := (Transfer.Prog.rep_read _ _ _ _ _ (@ieval._proof_1 I.obj q6 p (ieval q31 q36)) _ q49 :);
+          have q51 := (Transfer.Prog.models_push _ (fun ρ => Prop) q6 _ (ieval p (ieval q31 q36)) _ (fun i => q10 (q26.run (q33.run (q37.run i))) (q34 (q37.run i) (q38 i))) (@Transfer.Prog.models_empty q37.stage) q50 :);
+          have q52 := (Transfer.Prog.tr_readProp _ (fun ρ => ρ.2) _ _ q51 :); (Transfer.tr_not (ieval q31 q36 ∈ p) _ q52 :) :); have q54 := (@Transfer.tr_all q33.stage I.obj (fun i => q2 (q9.run (q26.run (q33.run i)))) (fun i =>
+          ieval q31 i ∉ p) (fun i i_1 => ¬q10 (q26.run (q33.run i)) (q34 i i_1)) (Rep.reidx (Rep.reidx (Rep.reidx q3 q9) q26) q33) q53 :); have q73 := (fun (q55 : Obj.El I.obj) (q56 : Reidx q33.stage) (q57 : (i : ShelfModel.Sample) → q2
+          (q9.run (q26.run (q33.run (q56.run i))))) (q58 : Rep q56.stage q55 q57) => have q59 := (Rep.reidx (Rep.reidx (Rep.reidx (Rep.reidx q3 q9) q26) q33) q56 :); have q60 := (Transfer.Prog.models_push _ (fun ρ => Type 3) q4 _ I.obj _
+          (fun i => q2 (q9.run (q26.run (q33.run (q56.run i))))) (@Transfer.Prog.models_empty q56.stage) q59 :); have q61 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ q6 _ (fun i => Prop) q60
+          (@Transfer.tr_std q56.stage Type Prop) :); have q62 := (Rep.reidx (Rep.reidx (Rep.reidx q11 q26) q33) q56 :); have q63 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.2 → ρ.2) q18 _ p _ (fun i => q10 (q26.run (q33.run
+          (q56.run i)))) q61 q62 :); have q64 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.1.2) I.obj _ q55 _ q57 q63 q58 :); have q65 := (Transfer.Prog.rep_read _ _ _ _ _ (@ieval._proof_1 I.obj q6 p q55) _ q64 :);
+          have q66 := (Transfer.Prog.models_push _ (fun ρ => Prop) q6 _ (ieval p q55) _ (fun i => q10 (q26.run (q33.run (q56.run i))) (q57 i)) (@Transfer.Prog.models_empty q56.stage) q65 :); have q67 := (Transfer.Prog.tr_readProp _
+          (fun ρ => ρ.2) _ _ q66 :); have q68 := (Transfer.Prog.models_push _ (fun ρ => Type 3) q4 _ I.obj _ (fun i => q2 (q9.run (q26.run (q33.run (q56.run i))))) q60 q59 :); have q69 := (Transfer.Prog.models_push _ (fun ρ =>
+          ρ.1.2 → ρ.2) q32 _ q31 _ (fun i => q34 (q56.run i)) q68 (Rep.reidx q35 q56) :); have q70 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.1.2) I.obj _ q55 _ q57 q69 q58 :); have q71 := (Transfer.Prog.rep_read _ _ _ _ _
+          (@ieval._proof_1 I.obj I.obj q31 q55) _ q70 :); (Transfer.tr_arrow _ _ _ _ (Transfer.tr_not (q55 ∈ p) _ q67) (Transfer.tr_eq _ _ (ieval q31 q55) _ _ _ q71 q58) :) :); have q74 := (Transfer.tr_all _ _ (fun i =>
+          i ∉ p → ieval q31 i = i) (fun i i_1 => ¬q10 (q26.run (q33.run i)) i_1 → q34 i i_1 = i_1) (Rep.reidx (Rep.reidx (Rep.reidx q3 q9) q26) q33) q73 :); (Transfer.tr_and _ _ _ _ q54 q74 :) :); have q76 := (@Transfer.tr_ex q26.stage q32
+          (fun i => q2 (q9.run (q26.run i)) → q2 (q9.run (q26.run i))) (fun r => (∀ (i : Obj.El I.obj), ieval r i ∉ p) ∧ ∀ i ∉ p, ieval r i = i) (fun i r => (∀ (i_1 : q2 (q9.run (q26.run i))), ¬q10 (q26.run i) (r i_1)) ∧ ∀ (i_1 : q2 (q9.run
+          (q26.run i))), ¬q10 (q26.run i) i_1 → r i_1 = i_1) q30 q75 :); have q78 := (fun (q77 : ShelfModel.Sample) => q0 _ _ (q27 q77) :); (Transfer.doneBase q26.stage _ (Transfer.finish _ _ q76 q78) :) :);
+          (Transfer.dischargeProof _ _ _ h _ (Transfer.tr_not _ _ q25) q80 :) :); (Transfer.discharge _ _ (IPred I.obj) _ _ q8 q82 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 4) (Type 3)) q83 :)
+        exact Transfer.doneClose _ _ q85); clear p yes no h g hy ey; intro capture p h)
     classical
     push Not at h
     obtain ⟨j,hj⟩ := h

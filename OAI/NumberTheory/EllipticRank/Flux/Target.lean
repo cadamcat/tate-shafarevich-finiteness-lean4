@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Request
 public import OAI.NumberTheory.EllipticRank.Flux.Template
@@ -20,14 +21,42 @@ variable {m : Mill z} (a : Request m)
 
 /-- Housing data: veto and action with compatibility and approximate activation. -/
 structure Setup where
-  e : ★(Env)
-  S : ★(Stock e.d)
+  e : (fixed Env)
+  S : (Transfer.Prog.readType ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e))
   tolInv : ℝˢ
   veto : Geo.Veto tolInv e S
   action : Action e S a.V
-  good_scalar : ∀ s : ★(S.Scalar), ★(Scalar S s) → a.Good (action.scalar s)
-  good_gate : ∀ g : ★(S.Table), ★(Gate S g) → a.Good (action.gate g)
-  activate : ∀ g : ★(S.Table), ★(Gate S g) → ★(Ready e S tolInv⁻¹ g) →
+  good_scalar : ∀ s : (Transfer.Prog.readType ((ρ : (_ : PUnit.{1}) × Env) × Stock (delta% ρ.2).d) (fun ρ => Stock.Scalar (delta% ρ.2)) (Transfer.Prog.push ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.readType
+    ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e)) (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e) S)), 
+                                   (Transfer.Prog.readProp ((ρ : (ρ : (_ : PUnit.{1}) × Env) × Stock (delta% ρ.2).d) × Stock.Scalar (delta% ρ.2)) (fun ρ => Scalar (delta% (delta% ρ.1).2) (delta% ρ.2)) (Transfer.Prog.push
+                                     ((ρ : (_ : PUnit.{1}) × Env) × Stock (delta% ρ.2).d) (fun ρ => Stock.Scalar (delta% ρ.2)) (Transfer.Prog.readType ((ρ : (_ : PUnit.{1}) × Env) × Stock (delta% ρ.2).d) (fun ρ => Stock.Scalar (delta% ρ.2))
+                                     (Transfer.Prog.push ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.readType ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.push PUnit.{1} (fun ρ => Env)
+                                     (fixed Env) Transfer.Prog.empty e)) (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e) S)) (Transfer.Prog.push ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d)
+                                     (Transfer.Prog.readType ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e)) (Transfer.Prog.push PUnit.{1} (fun ρ =>
+                                     Env) (fixed Env) Transfer.Prog.empty e) S) s)) → a.Good (action.scalar s)
+  good_gate : ∀ g : (Transfer.Prog.readType ((ρ : (_ : PUnit.{1}) × Env) × Stock (delta% ρ.2).d) (fun ρ => Stock.Table (delta% ρ.2)) (Transfer.Prog.push ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.readType
+    ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e)) (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e) S)), 
+                                (Transfer.Prog.readProp ((ρ : (ρ : (_ : PUnit.{1}) × Env) × Stock (delta% ρ.2).d) × Stock.Table (delta% ρ.2)) (fun ρ => Gate (delta% (delta% ρ.1).2) (delta% ρ.2)) (Transfer.Prog.push
+                                  ((ρ : (_ : PUnit.{1}) × Env) × Stock (delta% ρ.2).d) (fun ρ => Stock.Table (delta% ρ.2)) (Transfer.Prog.readType ((ρ : (_ : PUnit.{1}) × Env) × Stock (delta% ρ.2).d) (fun ρ => Stock.Table (delta% ρ.2))
+                                  (Transfer.Prog.push ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.readType ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.push PUnit.{1} (fun ρ => Env)
+                                  (fixed Env) Transfer.Prog.empty e)) (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e) S)) (Transfer.Prog.push ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d)
+                                  (Transfer.Prog.readType ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e)) (Transfer.Prog.push PUnit.{1} (fun ρ => Env)
+                                  (fixed Env) Transfer.Prog.empty e) S) g)) → a.Good (action.gate g)
+  activate : ∀ g : (Transfer.Prog.readType ((ρ : (_ : PUnit.{1}) × Env) × Stock (delta% ρ.2).d) (fun ρ => Stock.Table (delta% ρ.2)) (Transfer.Prog.push ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.readType
+    ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e)) (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e) S)), 
+                               (Transfer.Prog.readProp ((ρ : (ρ : (_ : PUnit.{1}) × Env) × Stock (delta% ρ.2).d) × Stock.Table (delta% ρ.2)) (fun ρ => Gate (delta% (delta% ρ.1).2) (delta% ρ.2)) (Transfer.Prog.push
+                                 ((ρ : (_ : PUnit.{1}) × Env) × Stock (delta% ρ.2).d) (fun ρ => Stock.Table (delta% ρ.2)) (Transfer.Prog.readType ((ρ : (_ : PUnit.{1}) × Env) × Stock (delta% ρ.2).d) (fun ρ => Stock.Table (delta% ρ.2))
+                                 (Transfer.Prog.push ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.readType ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.push PUnit.{1} (fun ρ => Env)
+                                 (fixed Env) Transfer.Prog.empty e)) (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e) S)) (Transfer.Prog.push ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d)
+                                 (Transfer.Prog.readType ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e)) (Transfer.Prog.push PUnit.{1} (fun ρ => Env)
+                                 (fixed Env) Transfer.Prog.empty e) S) g)) → 
+                                             (Transfer.Prog.readProp ((ρ : (_ : (ρ : (_ : PUnit.{1}) × Env) × Stock (delta% ρ.2).d) × ℝ) × Stock.Table (delta% (delta% ρ.1).2)) (fun ρ => Ready (delta% (delta% (delta% (delta% ρ.1).1).1).2)
+                                                (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)⁻¹ (delta% ρ.2)) (Transfer.Prog.push ((_ : (ρ : (_ : PUnit.{1}) × Env) × Stock (delta% ρ.2).d) × ℝ) (fun ρ => Stock.Table
+                                               (delta% (delta% ρ.1).2)) (Transfer.Prog.readType ((ρ : (_ : PUnit.{1}) × Env) × Stock (delta% ρ.2).d) (fun ρ => Stock.Table (delta% ρ.2)) (Transfer.Prog.push ((_ : PUnit.{1}) × Env) (fun ρ =>
+                                               Stock (delta% ρ.2).d) (Transfer.Prog.readType ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e))
+                                               (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e) S)) (Transfer.Prog.push ((ρ : (_ : PUnit.{1}) × Env) × Stock (delta% ρ.2).d) (fun ρ => ℝ) (fixed ℝ)
+                                               (Transfer.Prog.push ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.readType ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d)
+                                               (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e)) (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e) S) tolInv) g)) →
     activateScale.Tiny (action.gate g).ker.dim.val
   /-- Doubling map on the stock has no kernel. -/
   double : (Hom.id a.V + Hom.id a.V).Injective

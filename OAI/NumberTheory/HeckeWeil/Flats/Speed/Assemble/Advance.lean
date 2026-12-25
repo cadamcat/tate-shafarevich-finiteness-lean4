@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Representation
 
@@ -51,8 +52,8 @@ lemma Saving.sum {I : Type} [Fintype I] {d : I → Tape c → ℚ}
   rw [mul_one, sub_add_eq_add_sub, ← sub_sub_eq_add_sub, sub_le_sub_iff_left, le_sub_iff_add_le]
   exact_mod_cast gap
 
-@[oom_hint] def savingBits (c : Scale) := c.E * c.s ^ ⌜320⌝
-@[oom_hint] def savingGap (c : Scale) := c.E / c.r ^ ⌜80⌝
+def savingBits (c : Scale) := c.E * c.s ^ ⌜320⌝
+def savingGap (c : Scale) := c.E / c.r ^ ⌜80⌝
 
 /-- Advancing a representation. Preserves evaluation up to an additive
 cheap contribution (and `Near` error). -/

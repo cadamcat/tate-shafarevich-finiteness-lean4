@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Low.FilmPi
 public import OAI.NumberTheory.EllipticRank.Low.Score
@@ -42,10 +43,13 @@ theorem fits_dim (U : Film h a) : t.Fits U.montage.dim :=
 
 theorem span_dim (U : Film h a) : t.Span U.montage.dim (U.len t) := U.fits_dim.span
 
-@[legal] theorem legal_len : Legal (fun a (U : Film h a) => U.len t) := by
-  legal_intro P a ha U hU
+theorem legal_len : Legal (fun a (U : Film h a) => U.len t) := by
+  suffices p4h : ∀ (I : Probe) (x : NSA.Obj.El ↑I → (Reel.sig r).Wire), Plot x → ∀ (x_1 : (i : NSA.Obj.El ↑I) → Film h (x i)), Plot x_1 → Plot fun i => len (x_1 i) t from fun I => plot_fun fun J r_1 x a => plot_fun fun J_1 r_2 x_1 a =>
+    p4h J_1 (fun j => x (ieval r_2 j)) (Plot.reindex ‹Plot x› r_2) x_1 ‹Plot x_1›
+  refine fun P a ha U hU => (?_ : Plot fun i => len (U i) t)
   apply plot_iff_legal.mpr
-  exact Tune.legal_score (by legal) (fun i => (U i).fits_dim)
+  exact Tune.legal_score (by exact fun I => plot_fun fun J r_1 x a_1 => Plot.app (Plot.app (Sub.legal_dim J) (Plot.app (Hall.legal_box h J) (Plot.app (Plot.asLegal ha J) ‹Plot x›))) (Plot.app (Plot.app (legal_montage J) (Plot.app
+    (Plot.asLegal ha J) ‹Plot x›)) (Plot.app (Plot.asLegal hU J) ‹Plot x›))) (fun i => (U i).fits_dim)
 
 theorem span_leak (U V : Film h a) :
     t.Span (U.montage.leak V.montage) (U.len t - (U ⊓ V).len t) := by
@@ -78,7 +82,15 @@ theorem detect (e : U.montage ⊆[t.zoom ⊤] V.montage) (s : Obs r.L) :
 theorem specialize (e : U.montage ⊆[t.zoom ⊤] V.montage) (s : Obs r.L) :
     U.montage ⊆[t.zoom s] V.montage := by
   rw [incl_iff, incl_top.mp e, sub_self]
-  rtrop
+  (set_option backward.isDefEq.respectTransparency false in
+   have q3 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+   let q4 : Tropic.Kit := { K := Hy ℝ, field := instFieldHy, order := instLinearOrderHy, strict := q3 }
+   let q5 := Scale.R.val s.unit
+   let q6 := Tropic.Step.zero q4
+   have q10 := fun (q8 : Tropic.Good q4 false false q5) => @Iff.mp (@LT.lt (NSA.Obj.El (fixed ℝ)) _ (@Scale.R.val r.L 0) q5) (¬Tropic.Good q4 true true q5) (Tropic.Op.ltNot q4 q6 q5) (Iff.mp (@RTrop.lt r.L 0 s.unit) (@Obs.pos r.L s))
+     (Tropic.Step.of_zero q4 q5 true q8)
+   have q12 := fun (q1 : ¬Obs.Vanish s 0) => have q7 := (fun (q2 : ¬Tropic.Cmp q4 (Scale.v s.q) q5 q6) => q1 (@Iff.mpr _ _ (@Iff.refl _) q2) :); (Tropic.Step.cmp_link _ _ _ _ (Classical.byContradiction q7) q10 rfl :)
+   exact Classical.byContradiction q12)
 
 theorem Same.mem (e : U.Same t V) {s : Obs r.L} (x : (h.box a).El (t.zoom s)) :
     x ∈ₕ U.montage ↔ x ∈ₕ V.montage :=

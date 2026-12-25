@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Diag.Clauses
@@ -57,7 +58,6 @@ class Slides (D : Deck (σ × c.Lane)) : Prop where
   moves : slideMoves σ c.Lane ⊆ D.moves
   pid_cost : Cost D pid 0
 
-attribute [wire_rule] Slides.pid_cost
 
 variable [Bus α] {D : Deck (σ × c.Lane)} [Slides D]
 
@@ -69,7 +69,6 @@ instance (x : σ × c.Lane → α) : Slides (D.add x) where
 def slide (d : c.Lane) (x : σ × c.Lane → α) (s : σ × c.Lane) : α :=
   x (s.1, s.2 + d)
 
-@[wire_rule]
 lemma slide_cost [Finite (Pin α)] (d : c.Lane) {x : σ × c.Lane → α} {k : ℕ}
     (h : Cost D x k) : Cost D (slide d x) (k + width α) := by
   exact h.shift (Slides.moves (D := D) ⟨d, rfl⟩)

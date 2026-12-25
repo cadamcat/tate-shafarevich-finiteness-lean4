@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaAV.SF.Base
@@ -22,14 +23,14 @@ def cap : ℕ := pow2Aux ((100 * A) * u.big.t)
 
 lemma cap_dyadic : u.cap = 2 ^ ((100 * A) * u.big.t) := (pow2Aux _).2
 
-@[money_add cap] lemma cap_real : (u.cap : ℝ) = u.P ^ A := by
+lemma cap_real : (u.cap : ℝ) = u.P ^ A := by
   rw [cap_dyadic, P, Param.P, ← pow_mul, Param.X, Param.r_eq, Nat.cast_pow, Nat.cast_pow, ← pow_mul, Nat.mul_comm]
 
 /-- Index of terms in a switch; `none` is the Fekete term. -/
 abbrev Index := Option (Fin u.cap)
 
 /-- Fekete grid level. -/
-@[money_unfold] def dF : ℕ := u.r ^ 5
+def dF : ℕ := u.r ^ 5
 
 lemma dF_dyadic : u.dF = 2 ^ (u.t * 5) := by rw [dF, r_eq, ← pow_mul]
 
@@ -49,7 +50,63 @@ def allowance : u.Index → ℝ
 
 lemma dF_dvd : u.dF ∣ u.D := by
   rw [dF, u.D_eq]
-  exact pow_dvd_pow _ (by unfold stride; money)
+  exact pow_dvd_pow _ (by unfold stride; (set_option backward.isDefEq.respectTransparency false in
+                                          let q2 := 1 + u.dim
+                                          let q3 := 100 * q2
+                                          have q4 := HeckeWeil.Money.payLeft _ _ _ (HeckeWeil.Money.scale 1 (HeckeWeil.Money.NormLemma.qp 4 0)) _ (HeckeWeil.Money.payLeaf 1 20000000000 1)
+                                          let q5 : ℝ := Nat.cast u.dim
+                                          let q6 := HeckeWeil.Money.scale 0 q5
+                                          let q7 := 1 + q5
+                                          let q8 := HeckeWeil.Money.scale 20000000000 q7
+                                          let q9 := HeckeWeil.Money.NormLemma.qp 19999999999 0 * q7
+                                          let q10 := HeckeWeil.Money.scale 1 q9
+                                          let q11 := q8 + q10
+                                          let q12 := q6 + q11
+                                          have q13 := HeckeWeil.Money.payLeft _ _ _ q11 _ (HeckeWeil.Money.payLeaf 0 20000000000 q5)
+                                          have q14 := HeckeWeil.Money.payRight 20000000000 q12 (HeckeWeil.Money.scale 20000000000 q5 + q11) (HeckeWeil.Money.scale 20000000001 1 + HeckeWeil.Money.scale 1
+                                            (HeckeWeil.Money.NormLemma.qp 4 0)) q5 q13
+                                          have q15 := HeckeWeil.Money.payPlus _ _ _ _ _ _ (HeckeWeil.Money.payLeft _ _ _ q12 _ q4) q14
+                                          have q16 := HeckeWeil.Money.payLeaf 20000000000 20000000000 q7
+                                          have q17 := HeckeWeil.Money.payRight _ _ _ q6 _ (HeckeWeil.Money.payLeft _ _ _ q10 _ q16)
+                                          have q18 := HeckeWeil.Money.payRight _ _ _ (HeckeWeil.Money.scale 1 1 + HeckeWeil.Money.scale 1 (HeckeWeil.Money.NormLemma.qp 4 0)) _ q17
+                                          have q19 := HeckeWeil.Money.flipEq _ _ (HeckeWeil.Money.NormLemma.rr q7)
+                                          have q20 := HeckeWeil.Money.payRight _ _ _ q6 _ (@HeckeWeil.Money.payRight 1 q10 _ q8 q9 (@HeckeWeil.Money.payLeaf 1 1 q9))
+                                          have q21 := HeckeWeil.Money.payRight _ _ _ (HeckeWeil.Money.scale 1 1 + HeckeWeil.Money.scale 1 (HeckeWeil.Money.NormLemma.qp 4 0)) _ q20
+                                          let q22 := q6 + (q8 + HeckeWeil.Money.scale 2 q9)
+                                          let q23 := HeckeWeil.Money.scale 1 1 + HeckeWeil.Money.scale 1 (HeckeWeil.Money.NormLemma.qp 4 0) + q22
+                                          have q24 := HeckeWeil.Money.payScale 1 1 (HeckeWeil.Money.scale 1 1 + HeckeWeil.Money.scale 1 (HeckeWeil.Money.NormLemma.qp 4 0) + q12) q23 q9 q21
+                                          have q25 := HeckeWeil.Money.flipEq _ _ (HeckeWeil.Money.DB.mulScale 19999999999 0 q7)
+                                          have q26 := HeckeWeil.Money.payLe _ _ _ _ _ _ (@HeckeWeil.Money.payScale 1 20000000000 _ _ q7 q18) q24 q25
+                                          let q27 := HeckeWeil.Money.scale 1 1 + HeckeWeil.Money.scale 0 (HeckeWeil.Money.NormLemma.qp 4 0) + q22
+                                          have q28 := HeckeWeil.Money.payScale 1 1 q27 q23 (HeckeWeil.Money.NormLemma.qp 4 0) (@HeckeWeil.Money.payLeft 1 _ _ q22 _ (@HeckeWeil.Money.payRight 1 _ _ _ _ (@HeckeWeil.Money.payLeaf 0 1 _)))
+                                          let q29 := HeckeWeil.Money.scale 6 1 + HeckeWeil.Money.scale 0 (HeckeWeil.Money.NormLemma.qp 4 0) + q22
+                                          have q30 := HeckeWeil.Money.payScale 1 5 q27 q29 1 (@HeckeWeil.Money.payLeft 5 _ _ q22 _ (@HeckeWeil.Money.payLeft 5 _ _ _ _ (@HeckeWeil.Money.payLeaf 1 5 _)))
+                                          have q31 := HeckeWeil.Money.weakenEq _ _ (HeckeWeil.Money.DB.qVal 4 0)
+                                          have q32 := HeckeWeil.Money.stepLL _ _ _ q26 (HeckeWeil.Money.payLe _ _ _ _ _ _ q28 q30 q31)
+                                          have q33 := HeckeWeil.Money.stepLL _ _ _ (HeckeWeil.Money.payLe _ _ _ _ _ _ q15 q18 q19) q32
+                                          have q34 := HeckeWeil.Money.payLeft _ _ _ (HeckeWeil.Money.scale 0 (HeckeWeil.Money.NormLemma.qp 4 0)) _ (HeckeWeil.Money.payLeaf 6 19999999996 1)
+                                          have q35 := HeckeWeil.Money.payLt _ _ _ _ _ _ (HeckeWeil.Money.payZero 19999999996 q29) (HeckeWeil.Money.payLeft _ _ _ q22 _ q34) HeckeWeil.Money.DB.onePos
+                                          have q36 := HeckeWeil.Money.payRight _ _ _ (HeckeWeil.Money.scale 20000000000 q5) _ (@HeckeWeil.Money.payRight 1 q10 _ q8 q9 (@HeckeWeil.Money.payLeaf 1 1 q9))
+                                          have q37 := HeckeWeil.Money.payRight _ _ _ (HeckeWeil.Money.scale 20000000001 1 + HeckeWeil.Money.scale 0 (HeckeWeil.Money.NormLemma.qp 4 0)) _ q36
+                                          have q38 := HeckeWeil.Money.payPlus _ _ _ _ _ _ q37 (@HeckeWeil.Money.payLeft 1 _ _ _ _ (@HeckeWeil.Money.payLeft 1 _ _ _ _ (@HeckeWeil.Money.payLeaf 20000000001 1 _)))
+                                          have q39 := HeckeWeil.Money.NormLemma.co₂ HAdd.hAdd _ 1 _ _ (HeckeWeil.Money.NormLemma.qp_nat 0) (HeckeWeil.Money.NormLemma.rr q5)
+                                          have q40 := HeckeWeil.Money.NormLemma.tr _ _ _ (HeckeWeil.Money.Translate.nadd 1 u.dim) q39
+                                          have q41 := HeckeWeil.Money.NormLemma.co₂ HMul.hMul _ _ _ _ (HeckeWeil.Money.NormLemma.qp_nat 99) q40
+                                          have q42 := HeckeWeil.Money.NormLemma.tr _ _ _ (HeckeWeil.Money.Translate.nmul 100 q2) q41
+                                          have q43 := HeckeWeil.Money.NormLemma.co₂ HMul.hMul _ _ _ _ q42 (HeckeWeil.Money.NormLemma.qp_nat 199999999)
+                                          have q44 := HeckeWeil.Money.NormLemma.tiass (HeckeWeil.Money.NormLemma.qp 99 0) q7 (HeckeWeil.Money.NormLemma.qp 199999999 0)
+                                          have q45 := HeckeWeil.Money.NormLemma.tr _ _ _ (@HeckeWeil.Money.NormLemma.co₂ _ _ _ _ _ (@HeckeWeil.Money.NormLemma.rr _) (@HeckeWeil.Money.NormLemma.ticomm q7 _))
+                                            (@HeckeWeil.Money.NormLemma.tr _ _ q9 (@HeckeWeil.Money.NormLemma.tiass' _ _ q7) (@HeckeWeil.Money.NormLemma.co₂ _ _ _ q7 q7 (@HeckeWeil.Money.NormLemma.qp_mul 99 0 199999999 0 19999999999 0 rfl)
+                                            (HeckeWeil.Money.NormLemma.rr q7)))
+                                          have q46 := HeckeWeil.Money.NormLemma.tr _ _ _ q43 (HeckeWeil.Money.NormLemma.tr _ _ _ q44 q45)
+                                          have q47 := HeckeWeil.Money.NormLemma.tr (Nat.cast (q3 * B)) (Nat.cast q3 * Nat.cast 200000000) q9 (HeckeWeil.Money.Translate.nmul q3 B) q46
+                                          have q53 := fun (q1 : ¬5 ≤ q3 * B) => have q48 := (HeckeWeil.Money.refuteLe _ _ (@HeckeWeil.Money.Translate.no _ _ (@HeckeWeil.Money.Translate.n_le _ _ _ q9
+                                            (HeckeWeil.Money.NormLemma.qp_nat 4) q47) q1) :); have q49 := (HeckeWeil.Money.Translate.n_gap _ _ _ _ q47 (HeckeWeil.Money.NormLemma.qp_nat 4) q48 :);
+                                            have q50 := (HeckeWeil.Money.payLe _ _ _ _ _ _ q38 (@HeckeWeil.Money.payLeft 1 _ _ _ _ (@HeckeWeil.Money.payRight 1 _ _ _ _ (@HeckeWeil.Money.payLeaf 0 1 _))) q49 :);
+                                            have q51 := (HeckeWeil.Money.stepLL _ _ _ (@HeckeWeil.Money.payLe 20000000000 _ _ _ _ q5 (@HeckeWeil.Money.payZero 20000000000 _) (@HeckeWeil.Money.payRight 20000000000 q22 _ _ q5
+                                            (@HeckeWeil.Money.payLeft 20000000000 q6 _ _ q5 (HeckeWeil.Money.payLeaf 0 20000000000 q5))) (@HeckeWeil.Money.Translate.nn _ q5 (@HeckeWeil.Money.NormLemma.rr q5))) q50 :);
+                                            have q52 := (HeckeWeil.Money.stepLT _ _ _ q33 (HeckeWeil.Money.stepTL _ _ _ q35 q51) :); (HeckeWeil.Money.crash _ q52 :)
+                                          exact Classical.byContradiction q53))
 
 lemma lvl_dvd (i : u.Index) : u.lvl i ∣ u.D := by
   cases i

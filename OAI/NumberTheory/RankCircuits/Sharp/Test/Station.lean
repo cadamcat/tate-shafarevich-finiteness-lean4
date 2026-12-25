@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Encoder
@@ -102,7 +103,11 @@ lemma trans {f : γ → β} (h : Step K T x y prev a) (g : Step K T y z f b) :
   liquid t := by
     simp only [← Test.pull_pull]
     exact (g.liquid (fun σ => (t σ).pull prev)).trans (h.liquid t)
-  loss := by cash [g.loss,h.loss]
+  loss := by (set_option backward.isDefEq.respectTransparency false in
+              rename_i qi1 qi2 qi3 qi4 qi5
+              have q6 := fun (q1 : ¬Desk.e x - Desk.e z ≤ a + b) => have q2 : ((Desk.e x - Desk.e y) : ℝ) ≤ a := ((@loss _ _ qi2 _ _ _ _ _ _ qi4 qi5 _ _ _ _ _ h) :); have q3 : ((a + b) : ℝ) < (Desk.e x - Desk.e z) := ((not_le.mp q1) :);
+                have q4 : ((Desk.e y - Desk.e z) : ℝ) ≤ b := ((@loss _ _ qi2 _ _ _ _ _ _ qi4 qi5 _ _ _ _ _ g) :); (lt_irrefl _ (by linear_combination q2 + q3 + q4 : (0 : ℝ) < 0) :)
+              exact Classical.byContradiction q6)
   clear v s hue e :=
     g.clear v s hue (h.clear v (s.post g.carry) hue e)
 

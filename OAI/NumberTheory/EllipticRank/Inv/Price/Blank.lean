@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Price.Bounds
@@ -81,7 +82,85 @@ theorem step_range (c : Ctx P.W.Sym) (h : w.Has c.toSlotList) (a : ℝ) :
   rw [show Tape.step (P := P.K.ports none) c 0 = 0 from rfl,j.fare_zero] at t
   have lo := hw.step_upper c h (-a)
   rw [abs_neg] at lo
-  cash only [t,lo,hw.step_upper c h a]
+  (set_option backward.isDefEq.respectTransparency false in
+   let q2 := Db.fare w.q none (Tape.step c a)
+   let q3 := SlotList.total c.toSlotList wrate
+   let q4 := q2 - a * q3
+   let q5 := |q4|
+   let q6 := SlotList.total c.toSlotList werr
+   let q8 : (RankCircuits.Cash.Proof.Setup ℝ) := { f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }
+   let q9 := |q4|
+   have q10 := @RankCircuits.Cash.Proof.epsL ℝ q8 (RankCircuits.Cash.Proof.pre q3 1 RankCircuits.Cash.Proof.eps)
+   have q11 := RankCircuits.Cash.Proof.mLeaf _ _ _ (⟨1, 0, 0⟩) (⟨1, 0, 0⟩) (⟨1, 0, 0⟩) (RankCircuits.Cash.Proof.preL a _ _ _ 1 q10) (@Eq.refl Bool true)
+   have q12 := RankCircuits.Cash.Proof.normMul _ _ _ _ _ (@RankCircuits.Cash.Proof.normAtom ℝ q8 a) (@RankCircuits.Cash.Proof.normAtom ℝ q8 q3) q11
+   let q13 := RankCircuits.Cash.Proof.pre a 1 (RankCircuits.Cash.Proof.pre q3 1 RankCircuits.Cash.Proof.eps)
+   have q14 := @RankCircuits.Cash.Proof.cLeaf ℝ q8 q13 (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+   have q15 := RankCircuits.Cash.Proof.normSub _ _ _ _ _ (@RankCircuits.Cash.Proof.normAtom ℝ q8 q2) (RankCircuits.Cash.Proof.normNeg _ _ _ q12 q14) (@RankCircuits.Cash.Proof.ajs ℝ _ _ _)
+   let q16 := RankCircuits.Cash.Proof.pre q5 1 RankCircuits.Cash.Proof.eps
+   have q17 := @RankCircuits.Cash.Proof.cLeaf ℝ q8 q16 (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+   have q18 := RankCircuits.Cash.Proof.normNeg _ _ _ (@RankCircuits.Cash.Proof.normAtom ℝ q8 q5) q17
+   let q19 := RankCircuits.Cash.Proof.leaf ⟨0, 1, 0⟩ q13
+   let q20 := RankCircuits.Cash.Proof.pre q2 1 RankCircuits.Cash.Proof.eps
+   let q21 := RankCircuits.Cash.Proof.leaf ⟨1, 0, 0⟩ q20
+   let q22 := RankCircuits.Cash.Proof.node q19 q21
+   let q23 := RankCircuits.Cash.Proof.leaf ⟨0, 1, 0⟩ q16
+   have q24 := RankCircuits.Cash.Proof.normSub _ _ _ _ _ q15 q18 (@RankCircuits.Cash.Proof.ajs ℝ q8 q22 q23)
+   have q26 := fun (q7 : q9 = q4) => RankCircuits.Cash.Proof.certify RankCircuits.Cash.Proof.Kind.eq _ _ _ q24 q7
+   have q28 := @RankCircuits.Cash.Proof.cLeaf ℝ q8 q13 (⟨0, 1, 0⟩) (⟨1, 0, 0⟩) rfl
+   have q29 := @RankCircuits.Cash.Proof.cLeaf ℝ q8 q20 (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+   have q30 := @RankCircuits.Cash.Proof.azl ℝ q8 RankCircuits.Cash.Proof.z
+   let q31 := RankCircuits.Cash.Proof.leaf ⟨1, 0, 0⟩ q13
+   let q32 := RankCircuits.Cash.Proof.leaf ⟨0, 1, 0⟩ q20
+   have q33 := @RankCircuits.Cash.Proof.both ℝ _ q19 q21 q31 q32 RankCircuits.Cash.Proof.z RankCircuits.Cash.Proof.z RankCircuits.Cash.Proof.z q28 q29 q30
+   let q34 := RankCircuits.Cash.Proof.node q31 q32
+   have q35 := RankCircuits.Cash.Proof.normSub _ _ _ _ _ (RankCircuits.Cash.Proof.normNeg _ _ _ q15 q33) q18 (@RankCircuits.Cash.Proof.ajs ℝ q8 q34 q23)
+   have q37 := fun (q27 : q9 = -q4) => RankCircuits.Cash.Proof.certify RankCircuits.Cash.Proof.Kind.eq _ _ _ q35 q27
+   have q38 := And.right (@RankCircuits.Cash.Rules.abs_rule ℝ q8 q4)
+   have q40 := @RankCircuits.Cash.Proof.epsL ℝ q8 (RankCircuits.Cash.Proof.pre q6 1 RankCircuits.Cash.Proof.eps)
+   have q41 := RankCircuits.Cash.Proof.mLeaf _ _ _ (⟨1, 0, 0⟩) (⟨1, 0, 0⟩) (⟨1, 0, 0⟩) (RankCircuits.Cash.Proof.preL (|a|) _ _ _ 1 q40) (@Eq.refl Bool true)
+   have q42 := RankCircuits.Cash.Proof.normMul _ _ _ _ _ (@RankCircuits.Cash.Proof.normAtom ℝ q8 (|a|)) (@RankCircuits.Cash.Proof.normAtom ℝ q8 q6) q41
+   have q43 := RankCircuits.Cash.Proof.normAdd _ _ _ _ _ q12 q42 (@RankCircuits.Cash.Proof.aj ℝ _ q31 _)
+   have q44 := RankCircuits.Cash.Proof.normNeg _ _ _ (@RankCircuits.Cash.Proof.normAtom ℝ q8 q2) q29
+   have q45 := RankCircuits.Cash.Proof.normSub _ _ _ _ _ q43 q44 (@RankCircuits.Cash.Proof.aj ℝ _ _ q32)
+   have q46 := RankCircuits.Cash.Proof.certify RankCircuits.Cash.Proof.Kind.ge _ _ _ q45 (step_upper hw _ h a)
+   let q47 := RankCircuits.Cash.Proof.pre |a| 1 (RankCircuits.Cash.Proof.pre q6 1 RankCircuits.Cash.Proof.eps)
+   have q48 := @RankCircuits.Cash.Proof.cLeaf ℝ q8 q47 (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+   let q49 := RankCircuits.Cash.Proof.leaf ⟨1, 0, 0⟩ q16
+   have q50 := @RankCircuits.Cash.Proof.aj ℝ q8 q49 (RankCircuits.Cash.Proof.leaf ⟨0, 1, 0⟩ q47)
+   have q51 := RankCircuits.Cash.Proof.normSub _ _ _ _ _ (@RankCircuits.Cash.Proof.normAtom ℝ q8 q5) (RankCircuits.Cash.Proof.normNeg _ _ _ q42 q48) q50
+   let q53 := RankCircuits.Cash.Proof.leaf ⟨1, 0, 0⟩ q47
+   have q54 := @RankCircuits.Cash.Proof.left1 ℝ _ q31 q53 (RankCircuits.Cash.Proof.leaf ⟨0, 1, 0⟩ q47) RankCircuits.Cash.Proof.z q31 q48 (@RankCircuits.Cash.Proof.azr ℝ q8 q31)
+   have q55 := RankCircuits.Cash.Proof.left0 _ _ _ _ _ q54 (@RankCircuits.Cash.Proof.aj ℝ q8 q31 q32)
+   have q56 := RankCircuits.Cash.Proof.right1 _ _ _ _ _ q55 (@RankCircuits.Cash.Proof.aj ℝ q8 q49 q34)
+   have q58 := @RankCircuits.Cash.Proof.cLeaf ℝ q8 q16 (⟨0, 1, 0⟩) (⟨1, 0, 0⟩) rfl
+   have q59 := RankCircuits.Cash.Proof.both _ _ _ _ _ _ _ q58 q33 q30
+   have q63 := RankCircuits.Cash.Proof.certify RankCircuits.Cash.Proof.Kind.ge _ _ _ (@RankCircuits.Cash.Proof.normSub ℝ _ _ _ _ _ _ (@RankCircuits.Cash.Proof.normAdd ℝ _ q2 _ q21 _ _ (@RankCircuits.Cash.Proof.normAtom ℝ q8 q2)
+     (@RankCircuits.Cash.Proof.normAtom ℝ _ _) (@RankCircuits.Cash.Proof.aj ℝ _ q21 _)) (@RankCircuits.Cash.Proof.normNeg ℝ _ _ _ _ (@RankCircuits.Cash.Proof.normZero ℝ _) q30) (@RankCircuits.Cash.Proof.azr ℝ _ _)) t
+   have q64 := @RankCircuits.Cash.Proof.cLeaf ℝ q8 (RankCircuits.Cash.Proof.pre a 1 RankCircuits.Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+   have q65 := RankCircuits.Cash.Proof.normNeg _ _ _ (@RankCircuits.Cash.Proof.normAtom ℝ q8 a) q64
+   have q66 := RankCircuits.Cash.Proof.mLeaf _ _ _ (⟨0, 1, 0⟩) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) (RankCircuits.Cash.Proof.preL a _ _ _ 1 q10) rfl
+   have q67 := RankCircuits.Cash.Proof.normMul _ _ _ _ _ q65 (@RankCircuits.Cash.Proof.normAtom ℝ q8 q3) q66
+   have q68 := RankCircuits.Cash.Proof.normAdd _ _ _ _ _ q67 q42 (@RankCircuits.Cash.Proof.aj ℝ q8 q19 q53)
+   have q69 := @RankCircuits.Cash.Proof.normAtom ℝ q8 (Db.fare w.q none (Tape.step c (-a)))
+   let q70 := RankCircuits.Cash.Proof.pre (Db.fare w.q none (Tape.step c (-a))) 1 RankCircuits.Cash.Proof.eps
+   have q71 := @RankCircuits.Cash.Proof.cLeaf ℝ q8 q70 (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+   have q72 := @RankCircuits.Cash.Proof.aj ℝ q8 (RankCircuits.Cash.Proof.node q19 q53) (RankCircuits.Cash.Proof.leaf ⟨0, 1, 0⟩ q70)
+   have q73 := RankCircuits.Cash.Proof.normSub _ _ _ _ _ q68 (RankCircuits.Cash.Proof.normNeg _ _ _ q69 q71) q72
+   have q74 := RankCircuits.Cash.Proof.certify RankCircuits.Cash.Proof.Kind.ge _ _ _ q73 lo
+   have q75 := RankCircuits.Cash.Proof.hadd _ _ _ _ _ q63 q74 (@RankCircuits.Cash.Proof.right1 ℝ _ _ _ _ q21 _ (@RankCircuits.Cash.Proof.left1 ℝ _ q21 _ _ _ q21 q71 (@RankCircuits.Cash.Proof.azr ℝ _ q21))
+     (@RankCircuits.Cash.Proof.aj ℝ _ _ q21))
+   have q76 := @RankCircuits.Cash.Proof.cLeaf ℝ q8 q47 (⟨0, 1, 0⟩) (⟨1, 0, 0⟩) rfl
+   have q77 := @RankCircuits.Cash.Proof.right1 ℝ _ q19 q53 (RankCircuits.Cash.Proof.leaf ⟨0, 1, 0⟩ q47) RankCircuits.Cash.Proof.z q19 q76 (@RankCircuits.Cash.Proof.azr ℝ q8 q19)
+   have q78 := RankCircuits.Cash.Proof.right0 _ _ _ _ _ q77 (@RankCircuits.Cash.Proof.aj ℝ q8 q19 q21)
+   have q79 := RankCircuits.Cash.Proof.left1 _ _ _ _ _ q78 (@RankCircuits.Cash.Proof.aj ℝ q8 q49 q22)
+   have q81 := @RankCircuits.Cash.Proof.cLeaf ℝ q8 q20 (⟨0, 1, 0⟩) (⟨1, 0, 0⟩) rfl
+   have q82 := RankCircuits.Cash.Proof.both _ _ _ _ _ _ _ q14 q81 q30
+   have q83 := RankCircuits.Cash.Proof.both _ _ _ _ _ _ _ q58 q82 q30
+   have q85 := fun (q1 : ¬q5 ≤ |a| * q6) => have q52 := (RankCircuits.Cash.Proof.certify RankCircuits.Cash.Proof.Kind.gt _ _ _ q51 (RankCircuits.Cash.Proof.negLE _ _ _ q1) :);
+     have q57 := (RankCircuits.Cash.Proof.hadd _ _ _ _ _ q46 q52 q56 :); have q61 := (fun (q39 : RankCircuits.Cash.Proof.Holds RankCircuits.Cash.Proof.Kind.eq (RankCircuits.Cash.Proof.node q23 q22)) =>
+     have q60 := (RankCircuits.Cash.Proof.hadd _ RankCircuits.Cash.Proof.Kind.gt _ _ _ q39 q57 q59 :); (RankCircuits.Cash.Proof.hfalse q60 :) :); have q62 := (Or.resolve_left (Or.imp q26 q37 (And.right (And.right q38))) q61 :);
+     have q80 := (RankCircuits.Cash.Proof.hadd _ RankCircuits.Cash.Proof.Kind.ge _ _ _ q52 q75 q79 :); have q84 := (RankCircuits.Cash.Proof.hadd _ RankCircuits.Cash.Proof.Kind.gt _ _ _ q62 q80 q83 :); (RankCircuits.Cash.Proof.hfalse q84 :)
+   exact Classical.byContradiction q85)
 
 theorem tap_nn (c : Ctx P.W.Sym) (h : w.Has c.toSlotList) (v)
     {X : Type} (f : c.Ω → X) (a : ℝ) :

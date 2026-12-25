@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Entail
 
@@ -125,9 +126,19 @@ theorem load_add (p : M.Knows o g (u ▷ h)) (q : M.Knows o g (v ▷ h))
 theorem close (p : M.Knows o g {see r d x}) (hd : G.Tiny d) :
     M.Knows o g {see r 0 x} := by
   rcases le_total 0 d with l|l
-  · exact p.earlier (by trop) l
+  · exact p.earlier (by (set_option backward.isDefEq.respectTransparency false in
+                         have q2 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                         let q3 : Tropic.Kit := { K := Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 }
+                         have q4 := @Eq.refl (Obj.El (fixed ℝ)) (Tropic.Step.zero q3)
+                         have q6 := fun (q1 : ¬Scale.Mod G 0) => Tropic.Step.cmp_z q3 (Scale.v G) (Tropic.Step.zero q3) (Tropic.Step.one q3) q1 q4
+                         exact Classical.byContradiction q6)) l
   apply p.trans
-  have ok := Budget.see_ok p.sense (d := 0) (by trop) p.good
+  have ok := Budget.see_ok p.sense (d := 0) (by (set_option backward.isDefEq.respectTransparency false in
+                                                 have q2 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                                                 let q3 : Tropic.Kit := { K := Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 }
+                                                 have q4 := @Eq.refl (Obj.El (fixed ℝ)) (Tropic.Step.zero q3)
+                                                 have q6 := fun (q1 : ¬Scale.Mod G 0) => Tropic.Step.cmp_z q3 (Scale.v G) (Tropic.Step.zero q3) (Tropic.Step.one q3) q1 q4
+                                                 exact Classical.byContradiction q6)) p.good
   refine free p.right ok ?_
   rw [sup_comm,((refl (M := M) ok).earlier p.offset l).exactTop]
   exact M.close p.sense hd p.good

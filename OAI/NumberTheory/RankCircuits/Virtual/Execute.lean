@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.Virtual.Multiply
@@ -146,7 +147,40 @@ lemma transport_bound (hx : W.Eval x z) (hy : W.Eval y z) (hU : IsCell U)
   rw [p.eq]
   intro k hk
   rw [real_inner_smul_left,Frame.inner_H]
-  cash [hb k hk]
+  (set_option backward.isDefEq.respectTransparency false in
+   let q2 : (Cash.Proof.Setup ℝ) := { f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }
+   have q3 := @Cash.Proof.epsL ℝ q2 (Cash.Proof.pre (WithLp.fst k) 1 Cash.Proof.eps)
+   have q4 := Cash.Proof.mLeaf _ _ _ (⟨0, 1, 0⟩) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) (Cash.Proof.preL x _ _ _ 1 q3) rfl
+   have q5 := @Cash.Proof.epsR ℝ q2 (Cash.Proof.pre y 1 Cash.Proof.eps)
+   have q6 := Cash.Proof.mLeaf _ _ _ (⟨1, 0, 0⟩) (⟨1, 0, 0⟩) (⟨1, 0, 0⟩) (Cash.Proof.preR (WithLp.fst k) _ _ _ 1 q5) rfl
+   have q7 := Cash.Proof.mulL _ _ _ _ _ _ q4 q6 (@Cash.Proof.aj ℝ _ _ _)
+   have q8 := Cash.Proof.normMul _ _ _ _ _ (@Cash.Proof.normSub ℝ _ y x _ _ _ (@Cash.Proof.normAtom ℝ _ y) (@Cash.Proof.normNeg ℝ _ x _ _ (@Cash.Proof.normAtom ℝ _ x) (@Cash.Proof.cLeaf ℝ _ _ _ _ rfl)) (@Cash.Proof.ajs ℝ _ _ _))
+     (@Cash.Proof.normAtom ℝ q2 (WithLp.fst k)) q7
+   have q9 := Cash.Proof.normAdd _ _ _ _ _ (@Cash.Proof.normAtom ℝ q2 b) q8 (@Cash.Proof.right1 ℝ _ _ _ _ _ _ (@Cash.Proof.ajs ℝ _ _ _) (@Cash.Proof.aj ℝ _ _ _))
+   have q10 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre x 1 (Cash.Proof.pre (WithLp.fst k) 1 Cash.Proof.eps)) (⟨0, 1, 0⟩) (⟨1, 0, 0⟩) rfl
+   have q11 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre (WithLp.fst k) 1 (Cash.Proof.pre y 1 Cash.Proof.eps)) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+   have q12 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre b 1 Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+   have q13 := Cash.Proof.both _ _ _ _ _ _ _ q11 q12 (@Cash.Proof.azl ℝ q2 Cash.Proof.z)
+   have q14 := Cash.Proof.both _ _ _ _ _ _ _ q10 q13 (@Cash.Proof.azl ℝ q2 Cash.Proof.z)
+   have q15 := Cash.Proof.normSub _ _ _ _ _ (@Cash.Proof.normAtom ℝ q2 a) (Cash.Proof.normNeg _ _ _ q9 q14) (@Cash.Proof.right1 ℝ _ _ _ _ _ _ (@Cash.Proof.right1 ℝ _ _ _ _ _ _ (@Cash.Proof.aj ℝ _ _ _) (@Cash.Proof.aj ℝ _ _ _))
+     (@Cash.Proof.aj ℝ _ _ _))
+   have q16 := Cash.Proof.certify Cash.Proof.Kind.ge _ _ _ q15 (hb _ hk)
+   have q17 := Cash.Proof.mLeaf _ _ _ (⟨1, 0, 0⟩) (⟨1, 0, 0⟩) (⟨1, 0, 0⟩) (Cash.Proof.preL x _ _ _ 1 q3) rfl
+   have q18 := Cash.Proof.normMul _ _ _ _ _ (@Cash.Proof.normAtom ℝ q2 x) (@Cash.Proof.normAtom ℝ q2 (WithLp.fst k)) q17
+   have q19 := @Cash.Proof.ajs ℝ q2 (Cash.Proof.leaf ⟨1, 0, 0⟩ (Cash.Proof.pre a 1 Cash.Proof.eps)) (Cash.Proof.leaf ⟨1, 0, 0⟩ (Cash.Proof.pre x 1 (Cash.Proof.pre (WithLp.fst k) 1 Cash.Proof.eps)))
+   have q20 := Cash.Proof.normAdd _ _ _ _ _ (@Cash.Proof.normAtom ℝ q2 a) q18 q19
+   have q21 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre x 1 (Cash.Proof.pre (WithLp.fst k) 1 Cash.Proof.eps)) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+   have q22 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre a 1 Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+   have q23 := Cash.Proof.both _ _ _ _ _ _ _ q21 q22 (@Cash.Proof.azl ℝ q2 Cash.Proof.z)
+   have q24 := Cash.Proof.normSub _ _ _ _ _ (@Cash.Proof.normAdd ℝ _ b _ _ _ _ (@Cash.Proof.normAtom ℝ q2 b) (@Cash.Proof.normMul ℝ _ y _ _ _ _ (@Cash.Proof.normAtom ℝ _ y) (@Cash.Proof.normAtom ℝ q2 (WithLp.fst k)) q6)
+     (@Cash.Proof.ajs ℝ _ _ _)) (Cash.Proof.normNeg _ _ _ q20 q23) (@Cash.Proof.right1 ℝ _ _ _ _ _ _ (@Cash.Proof.left1 ℝ _ _ _ _ _ _ (@Cash.Proof.ajs ℝ _ _ _) (@Cash.Proof.aj ℝ _ _ _)) (@Cash.Proof.aj ℝ _ _ _))
+   have q26 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre (WithLp.fst k) 1 (Cash.Proof.pre y 1 Cash.Proof.eps)) (⟨0, 1, 0⟩) (⟨1, 0, 0⟩) rfl
+   have q27 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre b 1 Cash.Proof.eps) (⟨0, 1, 0⟩) (⟨1, 0, 0⟩) rfl
+   have q28 := Cash.Proof.both _ _ _ _ _ _ _ q22 q27 (@Cash.Proof.azl ℝ q2 Cash.Proof.z)
+   have q29 := Cash.Proof.both _ _ _ _ _ _ _ q26 q28 (@Cash.Proof.azl ℝ q2 Cash.Proof.z)
+   have q30 := Cash.Proof.both _ _ _ _ _ _ _ q21 q29 (@Cash.Proof.azl ℝ q2 Cash.Proof.z)
+   have q32 := fun (q1 : ¬b + y * WithLp.fst k ≤ a + x * WithLp.fst k) => have q25 := (Cash.Proof.certify Cash.Proof.Kind.gt _ _ _ q24 (Cash.Proof.negLE _ _ _ q1) :); (Cash.Proof.hfalse (Cash.Proof.hadd _ _ _ _ _ q16 q25 q30) :)
+   exact Classical.byContradiction q32)
 
 lemma transport (hx : W.Eval x z) (hy : W.Eval y z) (hU : IsCell U)
     {d} (hd : ∀ k ∈ U, (y-x)*k.fst ≤ d) :
@@ -154,7 +188,39 @@ lemma transport (hx : W.Eval x z) (hy : W.Eval y z) (hU : IsCell U)
   refine exp_close (P := fun r => _ ≤ exp d * r) (norm_nonneg _)
     (isClosed_le continuous_const (continuous_const.mul continuous_id')) fun a ha => ?_
   rw [← Real.exp_add,show d + -a = -(a-d) by ring]
-  exact transport_bound hx hy hU ha.le (fun k hk => by cash [hd k hk])
+  exact transport_bound hx hy hU ha.le (fun k hk => by (set_option backward.isDefEq.respectTransparency false in
+                                                        let q2 : (Cash.Proof.Setup ℝ) := { f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }
+                                                        have q3 := @Cash.Proof.epsL ℝ q2 (Cash.Proof.pre (WithLp.fst k) 1 Cash.Proof.eps)
+                                                        have q4 := Cash.Proof.mLeaf _ _ _ (⟨1, 0, 0⟩) (⟨1, 0, 0⟩) (⟨1, 0, 0⟩) (Cash.Proof.preL y _ _ _ 1 q3) rfl
+                                                        have q5 := Cash.Proof.mLeaf _ _ _ (⟨0, 1, 0⟩) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) (Cash.Proof.preL x _ _ _ 1 q3) rfl
+                                                        have q6 := Cash.Proof.mulL _ _ _ _ _ _ q4 q5 (@Cash.Proof.ajs ℝ _ _ _)
+                                                        have q7 := Cash.Proof.normMul _ _ _ _ _ (@Cash.Proof.normSub ℝ _ y x _ _ _ (@Cash.Proof.normAtom ℝ _ y) (@Cash.Proof.normNeg ℝ _ x _ _ (@Cash.Proof.normAtom ℝ _ x)
+                                                          (@Cash.Proof.cLeaf ℝ _ _ _ _ rfl)) (@Cash.Proof.aj ℝ _ _ _)) (@Cash.Proof.normAtom ℝ q2 (WithLp.fst k)) q6
+                                                        have q8 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre x 1 (Cash.Proof.pre (WithLp.fst k) 1 Cash.Proof.eps)) (⟨0, 1, 0⟩) (⟨1, 0, 0⟩) rfl
+                                                        have q9 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre y 1 (Cash.Proof.pre (WithLp.fst k) 1 Cash.Proof.eps)) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+                                                        have q10 := Cash.Proof.both _ _ _ _ _ _ _ q8 q9 (@Cash.Proof.azl ℝ q2 Cash.Proof.z)
+                                                        have q11 := Cash.Proof.normSub _ _ _ _ _ (@Cash.Proof.normAtom ℝ q2 d) (Cash.Proof.normNeg _ _ _ q7 q10) (@Cash.Proof.right0 ℝ _ _ _ _ _ _ (@Cash.Proof.aj ℝ _ _ _)
+                                                          (@Cash.Proof.aj ℝ _ _ _))
+                                                        have q12 := Cash.Proof.certify Cash.Proof.Kind.ge _ _ _ q11 (hd _ hk)
+                                                        have q13 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre d 1 Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+                                                        have q14 := Cash.Proof.normNeg _ _ _ (@Cash.Proof.normAtom ℝ q2 d) q13
+                                                        have q15 := @Cash.Proof.ajs ℝ q2 (Cash.Proof.leaf ⟨1, 0, 0⟩ (Cash.Proof.pre a 1 Cash.Proof.eps)) (Cash.Proof.leaf ⟨0, 1, 0⟩ (Cash.Proof.pre d 1 Cash.Proof.eps))
+                                                        have q16 := Cash.Proof.normSub _ _ _ _ _ (@Cash.Proof.normAtom ℝ q2 a) q14 q15
+                                                        have q17 := @Cash.Proof.aj ℝ q2 (Cash.Proof.leaf ⟨0, 1, 0⟩ (Cash.Proof.pre d 1 Cash.Proof.eps)) (Cash.Proof.leaf ⟨0, 1, 0⟩ (Cash.Proof.pre x 1 (Cash.Proof.pre
+                                                          (WithLp.fst k) 1 Cash.Proof.eps)))
+                                                        have q18 := @Cash.Proof.ajs ℝ q2 (Cash.Proof.leaf ⟨1, 0, 0⟩ (Cash.Proof.pre a 1 Cash.Proof.eps)) (Cash.Proof.leaf ⟨1, 0, 0⟩ (Cash.Proof.pre y 1 (Cash.Proof.pre
+                                                          (WithLp.fst k) 1 Cash.Proof.eps)))
+                                                        have q19 := @Cash.Proof.aj ℝ q2 (Cash.Proof.node (Cash.Proof.leaf ⟨0, 1, 0⟩ (Cash.Proof.pre d 1 Cash.Proof.eps)) (Cash.Proof.leaf ⟨0, 1, 0⟩ (Cash.Proof.pre x 1 (Cash.Proof.pre
+                                                          (WithLp.fst k) 1 Cash.Proof.eps)))) (Cash.Proof.node (Cash.Proof.leaf ⟨1, 0, 0⟩ (Cash.Proof.pre y 1 (Cash.Proof.pre (WithLp.fst k) 1 Cash.Proof.eps))) (Cash.Proof.leaf ⟨1, 0, 0⟩
+                                                          (Cash.Proof.pre a 1 Cash.Proof.eps)))
+                                                        have q20 := Cash.Proof.normAdd _ _ _ _ _ q16 q7 (Cash.Proof.both _ _ _ _ _ _ _ q17 q18 q19)
+                                                        have q21 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre a 1 Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+                                                        have q22 := Cash.Proof.normNeg _ _ _ (@Cash.Proof.normAtom ℝ q2 a) q21
+                                                        have q23 := Cash.Proof.normSub _ _ _ _ _ q20 q22 (@Cash.Proof.left1 ℝ _ _ _ _ _ _ (@Cash.Proof.left1 ℝ _ _ _ _ _ _ q21 (@Cash.Proof.azr ℝ _ _)) (@Cash.Proof.aj ℝ _ _ _))
+                                                        have q26 := fun (q1 : ¬a - d + (y - x) * WithLp.fst k ≤ a) => have q24 := (Cash.Proof.certify Cash.Proof.Kind.gt _ _ _ q23 (@Cash.Proof.negLE ℝ _ _ a q1) :);
+                                                          have q25 := (Cash.Proof.hadd _ _ _ _ _ q12 q24 (@Cash.Proof.both ℝ _ _ _ _ _ _ _ _ (@Cash.Proof.both ℝ _ _ _ _ _ _ _ _ q13 (@Cash.Proof.cLeaf ℝ _ _ _ _ rfl)
+                                                          (@Cash.Proof.azl ℝ q2 Cash.Proof.z)) (@Cash.Proof.cLeaf ℝ _ _ _ _ rfl) (@Cash.Proof.azl ℝ q2 Cash.Proof.z)) :); (Cash.Proof.hfalse q25 :)
+                                                        exact Classical.byContradiction q26))
 
 end World
 end OAI.NumberTheory.RankCircuits.Virtual

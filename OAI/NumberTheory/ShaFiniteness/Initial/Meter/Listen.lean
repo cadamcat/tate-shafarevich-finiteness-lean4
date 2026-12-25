@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Desk.Album
 public import OAI.NumberTheory.ShaFiniteness.Initial.Meter.Receive
@@ -31,7 +32,18 @@ variable {p : Concert} (L : Album u.z p)
 
 def stream (x : (u.pod p).Input) : u.Channel where
   band i := L.side (ifst (x i)) (ifst (isnd (x i))) (isnd (isnd (x i)))
-  legal_band := by legal
+  legal_band := by exact fun I => plot_fun fun J r x_1 a => Plot.app (Plot.app (Plot.app (L.legal_side J) (Transfer.Prog.plot_read ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2 × ρ.2) (fun ρ => ρ.1.1.2) (fun ρ => ρ.2.1)
+                     (Transfer.Prog.plot_push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 × ρ.2) (legal_auto (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type)
+                     (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty (Temp p.I)) (Lane (pod u p).p.I XTR.lanes ×ᵢ fixed ℝ)) J) (Plot.app (legal_ieval_const x J) ‹Plot x_1›))))
+                     (Transfer.Prog.plot_read ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2 × ρ.2) (fun ρ => ρ.1.1.2) (fun ρ => ρ.2.1) (Transfer.Prog.plot_push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 × ρ.2) (legal_auto
+                     (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty (Lane p.I XTR.lanes)) (fixed ℝ)) J)
+                     (Transfer.Prog.plot_read ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2 × ρ.2) (fun ρ => ρ.1.2) (fun ρ => ρ.2.2) (Transfer.Prog.plot_push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 × ρ.2) (legal_auto
+                     (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty (Temp (pod u p).p.I))
+                     (Lane p.I XTR.lanes ×ᵢ fixed ℝ)) J) (Plot.app (legal_ieval_const x J) ‹Plot x_1›)))))) (Transfer.Prog.plot_read ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2 × ρ.2) (fun ρ => ρ.1.2) (fun ρ => ρ.2.2)
+    (Transfer.Prog.plot_push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 × ρ.2) (legal_auto (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type)
+    (GermKit.U.standard Type) Transfer.Prog.empty (Lane (pod u p).p.I XTR.lanes)) (fixed ℝ)) J) (Transfer.Prog.plot_read ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2 × ρ.2) (fun ρ => ρ.1.2) (fun ρ => ρ.2.2) (Transfer.Prog.plot_push
+    ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 × ρ.2) (legal_auto (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type)
+    (GermKit.U.standard Type) Transfer.Prog.empty (Temp (pod u p).p.I)) (Lane (pod u p).p.I XTR.lanes ×ᵢ fixed ℝ)) J) (Plot.app (legal_ieval_const x J) ‹Plot x_1›)))))
   good i := L.good ..
 
 theorem unit_stream (x : (u.pod p).Input) (i) :
@@ -42,7 +54,7 @@ theorem wave_stream (g : Gate) (x y : (u.pod p).Input)
     (u.stream L x).Wave (u.stream L y) (Op.gate g) := by
   apply Play.Channel.wave_gate
   intro i
-  change ∀ i, y (u.h.move ★(g) i) = x i at e
+  change ∀ i, y (u.h.move (std g) i) = x i at e
   dsimp only [stream]
   rw [e]
 

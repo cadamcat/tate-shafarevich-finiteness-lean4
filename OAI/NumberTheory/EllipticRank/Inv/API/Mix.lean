@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.API.Tap
@@ -54,11 +55,11 @@ def turnView (x : Bundle C α) (e : α.Iso β) :
 @[implicit_reducible] def minusI (i : Bundle C I) (b : Bundle C (K.prod I)) : Block C.Sym P :=
   (i.prod b).read 1 (fun u r => (u r).1 - (u r).2.2)
 
-@[slot_simp] theorem slots_diff :
+theorem slots_diff :
     (diff (P := P) x y).slots = x.slots.prod y.slots := slots_prod ..
-@[slot_simp] theorem slots_minusK :
+theorem slots_minusK :
     (minusK (P := P) b k).slots = b.slots.prod k.slots := slots_prod ..
-@[slot_simp] theorem slots_minusI :
+theorem slots_minusI :
     (minusI (P := P) i b).slots = i.slots.prod b.slots := slots_prod ..
 
 def Delta (α : Shape g) (v : α.Label × α.Label) : α.Label :=

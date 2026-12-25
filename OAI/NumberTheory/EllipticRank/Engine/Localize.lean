@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Claim
 
@@ -10,11 +11,11 @@ set_option synthInstance.maxSize 4096
 variable {s : AlphabetH} {a b : Target s}
 
 /-- Uses variables in the given region only. -/
-@[internal] def Expr.On (x : Expr a) (U : Region s) :=
+def Expr.On (x : Expr a) (U : Region s) :=
   ∀ (k : Tag s) (t : ℝˢ) (i : Store s), i ∉ U → x.row k t i = 0
 
 /-- Uses variables in the given region only. -/
-@[internal] def Guard.On (g : Guard s) (U : Region s) :=
+def Guard.On (g : Guard s) (U : Region s) :=
   ∀ c : Claim s, c ∈ g → c.expr.On U
 
 variable {U V : Region s} {x y : Expr a} {g h : Guard s}

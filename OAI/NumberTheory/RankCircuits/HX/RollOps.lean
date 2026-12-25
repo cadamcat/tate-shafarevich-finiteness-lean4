@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Roll
@@ -23,7 +24,7 @@ namespace Obj.Sub
 variable {U V : X.Sub}
 
 theorem roll_leAt : U.roll t ⊆[s] V ↔ U ⊆[s] V.back t := by
-  simp [leAt_iff,hx_mem]
+  simp [leAt_iff,_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom]
 
 theorem roll_le : U.roll t ≤ V ↔ U ≤ V.back t := by
   rw [← leAt_top,roll_leAt,leAt_top]
@@ -54,7 +55,7 @@ theorem back_inf (t : G.R) : (U ⊓ V).back t = U.back t ⊓ V.back t :=
 
 
 theorem roll_inf_back (t : G.R) : (U ⊓ V.back t).roll t = U.roll t ⊓ V := by
-  ext; simp [hx_mem]
+  ext; simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom]
   exact ⟨by rintro ⟨_,⟨h,k⟩,rfl⟩; exact ⟨⟨_,h,rfl⟩,k⟩,
     by rintro ⟨⟨_,h,rfl⟩,k⟩; exact ⟨_,⟨h,k⟩,rfl⟩⟩
 
@@ -67,7 +68,7 @@ theorem back_sup_roll (t : G.R) : (U ⊔ V.roll t).back t = U.back t ⊔ V := by
     exact ⟨_,hy,_,⟨z,hz,rfl⟩,by simp⟩
 
 theorem roll_nonpos (h : t ≤ 0) : U.roll t = U := by
-  ext; simp [hx_mem,El.roll_nonpos _ h]
+  ext; simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom,El.roll_nonpos _ h]
 theorem back_nonpos (h : t ≤ 0) : U.back t = U := by
   ext; simp [El.roll_nonpos _ h]
 @[simp] theorem roll_zero : U.roll 0 = U := U.roll_nonpos le_rfl
@@ -75,7 +76,7 @@ theorem back_nonpos (h : t ≤ 0) : U.back t = U := by
 
 theorem roll_roll (ht : 0 ≤ t) (hu : 0 ≤ u) :
     (U.roll t).roll u = U.roll (t+u) := by
-  ext; simp [hx_mem,El.roll_roll _ ht hu]
+  ext; simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom,El.roll_roll _ ht hu]
 
 
 theorem back_back (ht : 0 ≤ t) (hu : 0 ≤ u) :
@@ -107,13 +108,15 @@ namespace Obj
 def rollKer (X : C.Obj) (t : G.R) : X.Sub := (⊥ : X.Sub).back t
 def rollIm (X : C.Obj) (t : G.R) : X.Sub := (⊤ : X.Sub).roll t
 
-@[legal] theorem legal_rollKer : Legal (@rollKer G kx C _) := by unfold rollKer; legal
-@[legal] theorem legal_rollIm : Legal (@rollIm G kx C _) := by unfold rollIm; legal
+theorem legal_rollKer : Legal (@rollKer G kx C _) := by unfold rollKer; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (Plot.app (Sub.legal_back J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app
+                                                          (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Sub.legal_bot J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))) ‹Plot x_1›
+theorem legal_rollIm : Legal (@rollIm G kx C _) := by unfold rollIm; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (Plot.app (Sub.legal_roll J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app
+                                                        (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Sub.legal_top J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))) ‹Plot x_1›
 
 @[simp] theorem mem_rollKer {x : X.El s} :
     x ∈ₕ X.rollKer t ↔ x.roll t = 0 := by simp [rollKer]
-@[hx_mem] theorem mem_rollIm {x : X.El s} :
-    x ∈ₕ X.rollIm t ↔ ∃ y : X.El s, y.roll t = x := by simp [rollIm,hx_mem]
+theorem mem_rollIm {x : X.El s} :
+    x ∈ₕ X.rollIm t ↔ ∃ y : X.El s, y.roll t = x := by simp [rollIm,_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom]
 theorem roll_mem_rollIm (x : X.El s) (t : G.R) : x.roll t ∈ₕ X.rollIm t :=
   mem_rollIm.mpr ⟨_,rfl⟩
 
@@ -188,7 +191,7 @@ open Obj
 
 theorem image_roll (f : X ⟶ₕ Y) (U : X.Sub) (t : G.R) :
     f.image (U.roll t) = (f.image U).roll t := by
-  ext; simp [hx_mem]
+  ext; simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_rollIm, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom]
 
 
 theorem preimage_back (f : X ⟶ₕ Y) (V : Y.Sub) (t : G.R) :

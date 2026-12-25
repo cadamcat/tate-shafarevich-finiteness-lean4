@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Low.Cast
 
@@ -21,10 +22,9 @@ theorem fresh_menu (i) : a.frosty (a.menu i) :=
 def card (i : a.S) : a.kit.out.C.Zone a.tinwire :=
   a.b.ice _ (a.fresh_menu i)
 
-attribute [local legal] legal_menu
 
 theorem legal_card : Legal a.card := by
-  unfold card; legal
+  unfold card; exact fun I => plot_fun fun J r_1 x a_1 => Plot.app (Plot.app (Plot.app (Booth.legal_ice (b a) J) (legal_auto (tinwire a) J)) (Plot.app (a.legal_menu J) ‹Plot x›)) (plot_proof fun i => fresh_menu a (x i))
 
 theorem hit_card (i) : a.b.pale.Hit (a.menu i) (a.card i) :=
   a.b.hit_ice _

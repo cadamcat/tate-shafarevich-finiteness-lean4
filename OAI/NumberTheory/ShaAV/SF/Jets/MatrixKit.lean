@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaAV.SF.Jets.Pool
@@ -35,7 +36,7 @@ def permV (D : ActDataV u) (l : LayoutV u M) (σ : D.script.Br) : Gate :=
   if σ ∈ D.arena.active then l.perm (D.arena.action σ).toEquiv else l.dummyGate
 
 /-- Rank tolerance. -/
-@[money_unfold] def tinyV (u : ParamV) : ℝ :=
+def tinyV (u : ParamV) : ℝ :=
   1 / u.P ^ (20 * ParamV.A)
 
 variable {D : ActDataV u} {s : ℝ} (W : WorkshopV D s)

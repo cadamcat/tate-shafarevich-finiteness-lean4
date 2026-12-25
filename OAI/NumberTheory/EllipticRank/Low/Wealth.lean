@@ -67,22 +67,22 @@ theorem Spool.wealth (s : Spool h) (t : Tune r.G r.L) [Sized h t] [Ready s t]
   length {I P a} g _ hg ha hu := by
     obtain ⟨_,hU,e⟩ := Screens.rplot.mp hu
     simp only [(e _).size]
-    exact hU.twoWay g a low hg
+    exact hU.twoWay (hA := by exact fun I => ha I) g a low hg
   prod {I P a b} g _ _ hg ha hb hu hv :=
     let ⟨_,hU,e⟩ := Screens.rplot.mp hu
     let ⟨_,hV,k⟩ := Screens.rplot.mp hv
-    Screens.rplot.mpr ⟨_,lag_prod g a b hU hV hg,
+    Screens.rplot.mpr ⟨_,lag_prod (hA := by exact fun I => ha I) (hB := by exact fun I => hb I) g a b hU hV hg,
       fun i => ((e i).prod (k i)).lag (s.prod (hU.script _) (hV.script _))⟩
 
   imageKer {I P a b} g f _ hg ha hb hf hu :=
     let ⟨_,hU,e⟩ := Screens.rplot.mp hu
-    let ⟨img,k⟩ := lag_io g a b f hU hg
+    let ⟨img,k⟩ := lag_io (hA := by exact fun I => ha I) (hB := by exact fun I => hb I) (hf := by exact fun I => hf I) g a b f hU hg
     ⟨Screens.rplot.mpr ⟨_,img,fun i => ((e i).image _).lag (s.image _ (hU.script _))⟩,
      Screens.rplot.mpr ⟨_,k,fun i => ((e i).ker _).lag (s.ker _ (hU.script _))⟩⟩
   pi {I P D} _ {a} g u hg hD ha hu := by
     have d := hD.internal.comp hg
     obtain ⟨U,hU,e⟩ := round_choose d (fun i k U => Screens U (u i k))
       (Screens.rplot.mp (hu _ d.index_internal _ d.boxed_slot))
-    have l (i) : Legal (a (g i)) := by legal
+    have l (i) : Legal (a (g i)) := by exact fun I => Plot.app (ha I) (legal_auto (g i) I)
     exact Screens.rplot.mpr ⟨_,lag_pi g hg a hD ha hU,fun i =>
       (Screens.piZone (e i) (l i) (hU.legal i (l i))).lag (hU.script_pi i (l i))⟩

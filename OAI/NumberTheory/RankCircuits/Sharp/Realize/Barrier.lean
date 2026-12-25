@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Test.Station
@@ -21,7 +22,11 @@ lemma wall_slice {K : Type} [Field K] {R : Stage K}
     {r : ℝ} {i : R.I} (hi : R.At i r) :
     Ceiling n R.p 0 (R.slice i x) := by
   let d := |r| + 1
-  have d0 : d ≠ 0 := by unfold d; cash
+  have d0 : d ≠ 0 := by unfold d; (set_option backward.isDefEq.respectTransparency false in
+                                   have q2 := @Cash.Rules.abs_rule ℝ ({ f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }) r
+                                   have q6 := fun (q1 : ¬|r| + 1 ≠ 0) => have q3 : (0 : ℝ) ≤ (|r|) := ((And.left q2) :); have q4 : ((|r| + 1) : ℝ) = 0 := ((Classical.byContradiction q1) :);
+                                     (lt_irrefl _ (by linear_combination q3 + q4 : (0 : ℝ) < 0) :)
+                                   exact Classical.byContradiction q6)
   let V := half n.f.H d ∩ half (-n.f.H) d
   have plus := isCell_half n.f.H d0
   have minus := isCell_half (-n.f.H) d0
@@ -33,8 +38,16 @@ lemma wall_slice {K : Type} [Field K] {R : Stage K}
     exact ⟨by simpa using neg_lt_neg h₂,h₁⟩
   have keep : R.p.e n.f V (R.slice i x) = R.slice i x := by
     have dir : (hdir R.S).Same (.horiz n.f) := Normal.horiz_same ..
-    have hi₁ := (hi.le x (show r < d by unfold d; cash) d0).cross dir.1
-    have hi₂ := (hi.ge x (show -r < d by unfold d; cash) d0).cross dir.2
+    have hi₁ := (hi.le x (show r < d by unfold d; (set_option backward.isDefEq.respectTransparency false in
+                                                   have q2 := @Cash.Rules.abs_rule ℝ ({ f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }) r
+                                                   have q6 := fun (q1 : ¬r < |r| + 1) => have q3 : (r : ℝ) ≤ (|r|) := ((And.left (And.right q2)) :); have q4 : ((|r| + 1) : ℝ) ≤ r := ((not_lt.mp q1) :);
+                                                     (lt_irrefl _ (by linear_combination q3 + q4 : (0 : ℝ) < 0) :)
+                                                   exact Classical.byContradiction q6)) d0).cross dir.1
+    have hi₂ := (hi.ge x (show -r < d by unfold d; (set_option backward.isDefEq.respectTransparency false in
+                                                    have q2 := @Cash.Rules.abs_rule ℝ ({ f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }) r
+                                                    have q6 := fun (q1 : ¬-r < |r| + 1) => have q3 : ((-r) : ℝ) ≤ (|r|) := ((And.left (And.right (And.right q2))) :); have q4 : ((|r| + 1) : ℝ) ≤ (-r) := ((not_lt.mp q1) :);
+                                                      (lt_irrefl _ (by linear_combination q3 + q4 : (0 : ℝ) < 0) :)
+                                                    exact Classical.byContradiction q6)) d0).cross dir.2
 
     rw [← R.p.inter n.f plus minus]
     exact (congrArg _ hi₂.eq).trans hi₁.eq

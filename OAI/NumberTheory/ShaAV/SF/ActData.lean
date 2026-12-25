@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaFiniteness.ActData
@@ -33,13 +34,13 @@ abbrev ActDataV.script {u : ParamV} (a : ActDataV u) : Script where
 namespace ParamV
 variable {n : ℕˢ}
 
-@[internal] def k (u : ParamV) (n : ℕˢ) (s : ℝ) := dyLen n (s * u.L ^ 2)
+def k (u : ParamV) (n : ℕˢ) (s : ℝ) := dyLen n (s * u.L ^ 2)
 
 def jScale (u : ParamV) (s : ℝ) : u.Index → ℝ
   | none => s * u.L ^ 5
   | some _ => s * u.P ^ C / (u.D : ℝ) ^ 2
 
-@[internal] def j (u : ParamV) (n : ℕˢ) (s : ℝ) (i : u.Index) := dyLen n (u.jScale s i)
+def j (u : ParamV) (n : ℕˢ) (s : ℝ) (i : u.Index) := dyLen n (u.jScale s i)
 
 variable (u : ParamV) {s : ℝ}
 

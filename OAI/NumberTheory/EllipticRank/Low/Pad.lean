@@ -23,7 +23,8 @@ abbrev tune := b.s.tune
 
 abbrev lane (a : b.W) (p) := b.oven p (bay a)
 
-@[legal] theorem legal_lane : Legal b.lane := by unfold lane; legal
+theorem legal_lane : Legal b.lane := by unfold lane; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (legal_oven b J_1) ‹Plot x_1›) (Plot.app (legal_bay J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1)
+  (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))
 
 /-- Arrows on a lane. -/
 theorem descLane (f : b.reel.sig.Arr a c) (p) :
@@ -41,7 +42,20 @@ open Classical
 def flash (a : b.W) (p l) : b.lane a p ⟶ₕ b.lane a l :=
   if h : p = l then Hom.ofEq (by rw [h]) else 0
 
-@[legal] theorem legal_flash : Legal b.flash := by unfold flash; legal
+theorem legal_flash : Legal b.flash := by unfold flash; exact fun (I : Probe) => plot_fun fun (J : Probe) (r : NSA.Obj.El (↑J ⟶ᵢ ↑I)) (x : NSA.Obj.El ↑J → W b) (a : Plot x) => plot_fun fun (J_1 : Probe) (r : NSA.Obj.El (↑J_1 ⟶ᵢ ↑J))
+                                            (x_1 : NSA.Obj.El ↑J_1 → NSA.Obj.El b.P) (a : Plot x_1) => plot_fun fun (J_2 : Probe) (r_1 : NSA.Obj.El (↑J_2 ⟶ᵢ ↑J_1)) (x_2 : NSA.Obj.El ↑J_2 → NSA.Obj.El b.P) (a : Plot x_2) => plot_dite
+                                            (Plot.app (Plot.app (Plot.app (legal_internal_eq J_2) (legal_auto b.P J_2)) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) ‹Plot x_2›) (plot_fun fun
+                                            (J_3 : Probe) (r_2 : NSA.Obj.El (↑J_3 ⟶ᵢ ↑J_2)) (x_3 : ∀ (j : NSA.Obj.El ↑J_3), x_1 (ieval r_1 (ieval r_2 j)) = x_2 (ieval r_2 j)) (a : Plot x_3) => Plot.app (Plot.app (Plot.app
+                                            (Hom.legal_ofEq J_3) (Plot.app (Plot.app (legal_lane b J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app
+                                            (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app
+                                            (Plot.app (legal_lane b J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3)
+                                            (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))) (plot_proof fun (i : NSA.Obj.El ↑J_3) => (fun (b : Booth) (a : W b)
+                                            (p l : NSA.Obj.El b.P) (h : p = l) => Eq.mpr (_root_.id (congrArg (fun (_a : NSA.Obj.El b.P) => lane b a _a = lane b a l) h)) (Eq.refl (lane b a l))) b (x (ieval r (ieval r_1 (ieval r_2 i)))) (x_1
+                                            (ieval r_1 (ieval r_2 i))) (x_2 (ieval r_2 i)) (x_3 i))) (plot_fun fun (J_3 : Probe) (r_2 : NSA.Obj.El (↑J_3 ⟶ᵢ ↑J_2)) (x_3 : ∀ (j : NSA.Obj.El ↑J_3), ¬x_1 (ieval r_1 (ieval r_2 j)) = x_2
+  (ieval r_2 j)) (a : Plot x_3) => Plot.app (Plot.app (Hom.legal_zero J_3) (Plot.app (Plot.app (legal_lane b J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app
+  (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.app (legal_lane b J_3) (Plot.app
+  (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_3) (Plot.app (legal_ieval_const r_2 J_3)
+  (plot_id J_3)))))
 
 @[simp] theorem flash_self (p) : b.flash a p p = Hom.id _ := by rw [flash,dif_pos rfl]; rfl
 
@@ -56,7 +70,12 @@ def pad (a : b.W) (p) : b.tune.film (b.lane a p) ⟶ₕ b.hot.box a :=
 
 theorem get_pad {p o} (x : (b.tune.film (b.lane a p)).El o) (k) :
     (b.pad a p x).eval k = b.flash a p (b.label k) (x.eval (isnd k)) := by
-  rw [pad,Hom.eval_pi,Hom.comp_apply]; simp
+  rw [pad,Hom.eval_pi (hA := by exact fun I => Plot.app (Hall.legal_room (hot b) I) (legal_auto a I))
+    (hf := by exact fun I => plot_fun fun J r x a_1 => Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_comp J) (legal_auto (Tune.film (tune b) (lane b a p)) J)) (legal_auto (lane b a p) J)) (Plot.app (Plot.app (legal_lane b J)
+                (legal_auto a J)) (Plot.app (legal_label b J) ‹Plot x›))) (Plot.app (Plot.app (Plot.app (legal_flash b J) (legal_auto a J)) (legal_auto p J)) (Plot.app (legal_label b J) ‹Plot x›))) (Plot.app (Plot.app (Plot.app (Plot.app
+    (Hom.legal_eval J) (legal_auto (Booth.J b) J)) (plot_proof fun i => (fun b => (tune b).small) b)) (plot_fun fun J_1 r x a_2 => legal_auto (lane b a p) J_1)) (Transfer.Prog.plot_read
+    ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2 × ρ.2) (fun ρ => ρ.1.2) (fun ρ => ρ.2.2) (Transfer.Prog.plot_push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 × ρ.2) (legal_auto (Transfer.Prog.push ((_ : PUnit.{1}) × Type)
+    (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty (Booth.I b)) (Booth.J b)) J) ‹Plot x›)))),Hom.comp_apply]; simp
 
 attribute [local instance] topSmall
 

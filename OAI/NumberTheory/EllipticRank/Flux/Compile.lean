@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Fork
 
@@ -36,7 +37,8 @@ abbrev right := Little.snd cell cell
 /-- Pointer reading identity on left and `f` on right. -/
 def plot (f : p.V ⟶ₕ p.V) := fork (eye p) ((eye p).comp f)
 
-@[legal] theorem legal_plot : Legal (plot (p:=p)) := by unfold plot; legal
+theorem legal_plot : Legal (plot (p:=p)) := by unfold plot; exact fun I => plot_fun fun J r x a => Plot.app (Plot.app (legal_fork J) (legal_auto (eye p) J)) (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_comp J)
+  (legal_auto p.V J)) (legal_auto p.V J)) (legal_auto (pow p.V cell.ix) J)) (legal_auto (eye p) J)) ‹Plot x›)
 
 theorem carries (h : Mobile f) : Passable (plot f) :=
   fork_passable sight (sight.comp h)
@@ -45,7 +47,8 @@ theorem carries (h : Mobile f) : Passable (plot f) :=
 def graph (f : p.V ⟶ₕ p.V) (h : Mobile f) :=
   w.trace pair _ (carries h)
 
-@[legal] theorem legal_graph : Legal w.graph := by unfold graph; legal
+theorem legal_graph : Legal w.graph := by unfold graph; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (legal_trace w pair J_1) (Plot.app (legal_plot J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1)
+                                            (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))) (plot_proof fun i => carries (x_1 i))
 
 variable (h : Mobile f)
 
@@ -68,7 +71,33 @@ theorem chart : ((w.act left).comp (w.graph f h).inc).Bijective := by
     have k : (Hom.id p.V).Injective := Hom.injective_iff.mpr (by simp)
     change activateScale.Tiny (Hom.id p.V).ker.dim.val
     rw [k.ker, Sub.dim_bot]
-    xrtrop
+    (set_option backward.isDefEq.respectTransparency false in
+     have q3 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+     let q4 : Tropic.Kit := { K := Hy ℝ, field := instFieldHy, order := instLinearOrderHy, strict := q3 }
+     let q5 := Tropic.Step.one q4
+     let q6 := Tropic.Step.zero q4
+     have q7 := Ej_gap (@Nat.le_of_ble_eq_true (Nat.succ 0) 8 rfl)
+     have q8 := @Iff.mp _ (¬Tropic.Cmp q4 (Ej 0) (Ej 8) q5) (@Iff.refl _) q7
+     have q9 := Tropic.Step.cmp_link q4 (Scale.v activateScale) (Ej 8) q5 (@And.right _ _ (@EjS_cmp _)) (Tropic.Step.cmp_z _ _ _ _ q8)
+     have q10 := Tropic.Op.subRow q4 (Scale.v activateScale) (Scale.v activateScale)
+     have q11 := @Cash.Proof.azl (Hy ℝ) (Tropic.X.NF.setup q4) (@Cash.Proof.leaf (Hy ℝ) (Tropic.X.NF.setup q4) (⟨1, 0, 0⟩) (@Cash.Proof.pre (Hy ℝ) (Tropic.X.NF.setup q4) (Scale.v activateScale) (nat_lit 1) (@Cash.Proof.eps (Hy ℝ)
+       (Tropic.X.NF.setup q4))))
+     have q12 := Tropic.X.NF.sub _ _ _ _ _ _ _ q10 (Tropic.X.NF.atom q4 (Scale.v activateScale)) (Tropic.X.NF.atom q4 (Scale.v activateScale)) q11
+     have q13 := Tropic.Op.eqSub q4 (Scale.v activateScale) (Scale.v activateScale)
+     have q14 := @Iff.mp _ (Tropic.Good q4 false false (Tropic.Op.sub q4 (Scale.v activateScale) (Scale.v activateScale))) q13 rfl
+     have q15 := Tropic.X.D.good _ _ q6 _ _ _ q12 (Tropic.Step.of_zero _ _ false q14)
+     have q16 := @Cash.Proof.azl (Hy ℝ) (Tropic.X.NF.setup q4) (@Cash.Proof.leaf (Hy ℝ) (Tropic.X.NF.setup q4) (⟨1, 0, 0⟩) (@Cash.Proof.pre (Hy ℝ) (Tropic.X.NF.setup q4) (Ej 0) (nat_lit 1) (@Cash.Proof.eps (Hy ℝ) (Tropic.X.NF.setup q4))))
+     have q17 := Tropic.X.NF.sub _ _ _ _ _ _ _ (Tropic.Op.subRow q4 (Ej 0) (Ej 0)) (Tropic.X.NF.atom q4 (Ej 0)) (Tropic.X.NF.atom q4 (Ej 0)) q16
+     have q18 := @Iff.mp _ (Tropic.Good q4 true true (Tropic.Op.sub q4 (Ej 0) (Ej 0))) (Tropic.Op.leSub q4 (Ej 0) (Ej 0)) (@And.left _ _ (@Ej_trigger _))
+     have q19 := @Cash.Proof.azl (Hy ℝ) (Tropic.X.NF.setup q4) (@Cash.Proof.z (Hy ℝ) (Tropic.X.NF.setup q4))
+     have q20 := Tropic.X.D.negate _ _ _ _ _ (Tropic.X.D.good _ _ q6 _ _ _ q17 q18) q19
+     have q21 := Tropic.X.D.doneNeg _ _ _ _ (@Cash.Proof.z (Hy ℝ) (Tropic.X.NF.setup q4)) q20 rfl q19
+     have q22 := Tropic.Step.sign_zero _ _ (Tropic.X.D.donePos _ _ _ _ q15 rfl) q21
+     have q23 := fun (q2 : Tropic.Cmp q4 (Scale.v activateScale) q5 q6) => Tropic.Step.cmp_link _ _ _ _ q2 q9 q22
+     have q24 := Iff.refl (@Not (@Grow (NSA.Obj.El (fixed ℝ)) _ _ (Scale.v activateScale) 1 (@Scale.R.val z.G 0)))
+     have q25 := @Iff.mpr _ (¬Tropic.Cmp q4 (Scale.v activateScale) q5 q6) q24 q23
+     have q26 := fun (q1 : @Not (@Scale.Tiny activateScale (@Scale.R.val z.G 0))) => q1 q25
+     exact Classical.byContradiction q26)
   · rw [← Hom.range_eq_top_iff, Hom.range, Hom.image_comp]
     change (w.act left).image (w.graph f h).inc.range = ⊤
     rw [Sub.inc_range]
@@ -79,7 +108,17 @@ theorem chart : ((w.act left).comp (w.graph f h).inc).Bijective := by
 def compile (f : p.V ⟶ₕ p.V) (h : Mobile f) : w.stone ⟶ₕ w.stone :=
   ((w.act right).comp (w.graph f h).inc).comp (Hom.inv _ (w.chart h))
 
-@[legal] theorem legal_compile : Legal w.compile := by unfold compile; legal
+theorem legal_compile : Legal w.compile := by unfold compile; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_comp J_1) (legal_auto (stone w) J_1)) (Plot.app
+                                                (Plot.app (Sub.legal_obj J_1) (legal_auto (room w pair) J_1)) (Plot.app (Plot.app (legal_graph w J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))
+                                                (plot_proof fun i => x_1 i)))) (legal_auto (room w cell) J_1)) (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_comp J_1) (Plot.app (Plot.app (Sub.legal_obj J_1) (legal_auto
+                                                (room w pair) J_1)) (Plot.app (Plot.app (legal_graph w J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i => x_1 i))))
+                                                (legal_auto (room w (Little.prod cell cell)) J_1)) (legal_auto (room w cell) J_1)) (legal_auto (act w right) J_1)) (Plot.app (Plot.app (Sub.legal_inc J_1) (legal_auto (room w pair) J_1))
+                                                (Plot.app (Plot.app (legal_graph w J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i => x_1 i))))) (Plot.app (Plot.app (Plot.app
+  (Plot.app (Hom.legal_inv J_1) (Plot.app (Plot.app (Sub.legal_obj J_1) (legal_auto (room w pair) J_1)) (Plot.app (Plot.app (legal_graph w J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))
+  (plot_proof fun i => x_1 i)))) (legal_auto (stone w) J_1)) (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_comp J_1) (Plot.app (Plot.app (Sub.legal_obj J_1) (legal_auto (room w pair) J_1)) (Plot.app (Plot.app
+  (legal_graph w J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i => x_1 i)))) (legal_auto (room w (Little.prod cell cell)) J_1)) (legal_auto (room w cell) J_1)) (legal_auto
+  (act w left) J_1)) (Plot.app (Plot.app (Sub.legal_inc J_1) (legal_auto (room w pair) J_1)) (Plot.app (Plot.app (legal_graph w J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof
+  fun i => x_1 i))))) (plot_proof fun i => chart w (x_1 i)))
 
 /-- Tiny kernel of `f` gives injectivity of right projection by `faithful`. -/
 theorem compile_inj (t : activateScale.Tiny f.ker.dim.val) : (w.compile f h).Injective :=

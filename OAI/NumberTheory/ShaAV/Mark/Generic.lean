@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaAV.Mark.Columns
@@ -35,7 +36,11 @@ private lemma residue_grid (e : Pad p) :
   · simp [s, Finset.card_image_of_injective _ Nat.cast_injective]
   · simp only [s, Finset.mem_image, Finset.mem_range]
     rintro _ ⟨n,-,rfl⟩
-    mist
+    (set_option backward.isDefEq.respectTransparency false in
+     let q2 := DFunLike.coe (World.v (World.fin e)) (Nat.cast n)
+     have q3 := Tropic.Op.leSub Mist.kit q2 (Tropic.Step.one Mist.kit)
+     have q4 := @Iff.mpr (q2 ≤ 1) (Tropic.Good Mist.kit true true (Tropic.Op.sub Mist.kit q2 (Tropic.Step.one Mist.kit))) q3 (@Iff.mp _ _ q3 (@Mist.Ultra.nat _ _ _ (@World.instUltraComplexVFin p e) n))
+     exact Classical.byContradiction (fun (q1 : ¬q2 ≤ 1) => q1 q4))
   · have aux (m n : ℕ) (hm : m < p.val) (h : n < m) :
         (World.fin e).v ((m : ℂ) - n) = 1 := by
       rw [← Nat.cast_sub h.le, World.v_nat_unit]

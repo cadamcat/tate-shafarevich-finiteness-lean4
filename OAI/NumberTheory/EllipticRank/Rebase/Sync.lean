@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Raw
 public import OAI.NumberTheory.EllipticRank.Dense.Grid
@@ -17,7 +18,8 @@ variable {plain : Bool} (z : Sheets plain)
 def restrict (U : z.C.Zone z.w) (x : ℝˢ) : (z.V x).Sub :=
   (z.V x).hull U
 
-@[legal] theorem legal_restrict : Legal z.restrict := by unfold restrict; legal
+theorem legal_restrict : Legal z.restrict := by unfold restrict; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (Obj.legal_hull J_1) (Plot.app (legal_V z J_1) ‹Plot x_1›)) (Plot.app
+  (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))
 
 /-- Mass on width one. -/
 abbrev mass (U : z.C.Zone z.w) := (z.restrict U 1).dim

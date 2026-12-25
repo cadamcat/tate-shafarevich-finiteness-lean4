@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Transfer
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Pack
@@ -11,10 +12,10 @@ namespace OAI.NumberTheory.HeckeWeil.Flats.Press
 variable {g : Shape} {D D' B J A : Type} {k n h l : ℕ}
 
 /-- One line of exterior input (or none), aligned along whole low stripe. -/
-@[oom_inline] abbrev Line (A : Type) (l : ℕ) := Option (A × Vec l)
+abbrev Line (A : Type) (l : ℕ) := Option (A × Vec l)
 
 /-- Assignment of lines. -/
-@[oom_inline] abbrev Lines (A B J : Type) (n l : ℕ) := B → Vec n → J → Line A l
+abbrev Lines (A B J : Type) (n l : ℕ) := B → Vec n → J → Line A l
 
 namespace Lines
 

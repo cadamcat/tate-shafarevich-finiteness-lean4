@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Box.Pins
 
@@ -113,12 +114,12 @@ lemma balance :
 end Layer
 
 /-- Phase 1 (book summed last). -/
-@[oom_inline] abbrev outer : g.Layer f (Demand₁ c.k) (book₁ f) where
+abbrev outer : g.Layer f (Demand₁ c.k) (book₁ f) where
   r _ := g.order₁ f
   F _ := g.stamp₁ f
 
 /-- Phase 2 (dependent on Phase 1 colors; bridges here trivial). -/
-@[oom_inline] abbrev inner (K : g.Book₁ f) : g.Layer f g.Demand₂ (book₂ f) where
+abbrev inner (K : g.Book₁ f) : g.Layer f g.Demand₂ (book₂ f) where
   r i := g.order₂ f (g.color f (K i))
   F i := g.stamp₂ f (g.color f (K i))
 

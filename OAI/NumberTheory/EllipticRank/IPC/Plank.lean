@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.EllipticRank.IPC.Split
@@ -70,7 +71,60 @@ lemma Sound.bundle_diag (R : D.Ready) (g : T.Sound) (v : α.vol ≤ P.s.M)
   refine (j.H_frame g.good
     (Live.map₂ (x.live_beam a mx) (y.live_beam a my) (· - ·))
     (.le (z.reset a mz))).trans ?_
-  refine (R.triangle (by pay [v])
+  refine (R.triangle (by (set_option backward.isDefEq.respectTransparency false in
+                          let q2 : (Cash.Proof.Setup ℝ) := { f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }
+                          let q3 := Cash.Proof.pre (Scale.H P.s) 1 Cash.Proof.eps
+                          have q4 := @Cash.Proof.cLeaf ℝ q2 q3 (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+                          have q5 := Cash.Proof.normNeg _ _ _ (@Cash.Proof.normAtom ℝ q2 (Scale.H P.s)) q4
+                          have q6 := @Cash.Proof.aj ℝ q2 (Cash.Proof.leaf ⟨1, 0, 0⟩ (Cash.Proof.pre (Shape.vol α) 1 Cash.Proof.eps)) (Cash.Proof.leaf ⟨0, 1, 0⟩ q3)
+                          have q7 := Cash.Proof.normSub _ _ _ _ _ (@Cash.Proof.normAtom ℝ q2 (Shape.vol α)) q5 q6
+                          have q9 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre (Shape.vol α) 1 Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+                          have q10 := Cash.Proof.normNeg _ _ _ (@Cash.Proof.normAtom ℝ q2 (Shape.vol α)) q9
+                          have q11 := Cash.Proof.normSub _ _ _ _ _ (@Cash.Proof.normAtom ℝ q2 (Nat.cast P.s.M)) q10 (@Cash.Proof.ajs ℝ _ _ _)
+                          have q12 := Cash.Proof.certify Cash.Proof.Kind.ge _ _ _ q11 v
+                          have q14 := Grains.Proof.head _ _ _ _ (Grains.Proof.unpack _ _ (Scale.grain P.s))
+                          have q15 := Grains.Proof.lower _ _ _ (Grains.Proof.b_one 1000000 rfl) q14
+                          have q16 := Grains.Proof.lower _ _ _ q15 (@Grains.Proof.head _ _ 1 _ (@Grains.Proof.tail _ _ 1 _ (Grains.Proof.unpack _ _ (Scale.grain P.s))))
+                          have q17 := Grains.Proof.lower _ _ _ q16 (@Grains.Proof.head _ _ 32 _ (@Grains.Proof.tail _ _ 1 _ (@Grains.Proof.tail _ _ 1 _ (Grains.Proof.unpack _ _ (Scale.grain P.s)))))
+                          have q18 := Grains.Proof.head _ _ _ _ (@Grains.Proof.tail _ _ 32 _ (@Grains.Proof.tail _ _ 1 _ (@Grains.Proof.tail _ _ 1 _ (Grains.Proof.unpack _ _ (Scale.grain P.s)))))
+                          have q19 := Grains.Proof.tail _ _ _ _ (@Grains.Proof.tail _ _ 32 _ (@Grains.Proof.tail _ _ 1 _ (@Grains.Proof.tail _ _ 1 _ (Grains.Proof.unpack _ _ (Scale.grain P.s)))))
+                          have q20 := Grains.Proof.lower _ _ _ (Grains.Proof.lower _ _ _ q17 q18) (Grains.Proof.head _ _ _ _ q19)
+                          have q21 := Grains.Proof.lower _ _ _ q20 (@Grains.Proof.head _ _ 1000000 _ (@Grains.Proof.tail _ _ 64 _ q19))
+                          have q22 := Grains.Proof.lower _ _ _ q21 (@Grains.Proof.head _ _ 1000000 _ (@Grains.Proof.tail _ _ 1000000 _ (@Grains.Proof.tail _ _ 64 _ q19)))
+                          have q23 := Grains.Proof.head _ _ _ _ (@Grains.Proof.tail _ _ 1000000 _ (@Grains.Proof.tail _ _ 1000000 _ (@Grains.Proof.tail _ _ 64 _ q19)))
+                          have q24 := Grains.Proof.tail _ _ _ _ (@Grains.Proof.tail _ _ 1000000 _ (@Grains.Proof.tail _ _ 1000000 _ (@Grains.Proof.tail _ _ 64 _ q19)))
+                          have q25 := Grains.Proof.step _ _ _ (Grains.Proof.lower _ _ _ q22 q23) (Grains.Proof.head _ _ _ _ q24) 0 1 _ 1 _ _ (Grains.Proof.nil (Scale.H P.s)) rfl
+                          have q26 := Grains.Proof.step _ _ _ q22 q23 0 0 _ 1000000 Cash.Proof.eps q3 q25 rfl
+                          have q27 := Grains.Proof.step _ _ _ q21 (@Grains.Proof.head _ _ 1000000 _ (@Grains.Proof.tail _ _ 1000000 _ (@Grains.Proof.tail _ _ 64 _ q19))) 0 0 _ 1000000000000 Cash.Proof.eps q3 q26 rfl
+                          have q28 := Grains.Proof.step _ _ _ q20 (@Grains.Proof.head _ _ 1000000 _ (@Grains.Proof.tail _ _ 64 _ q19)) 0 0 _ 1000000000000000000 Cash.Proof.eps q3 q27 rfl
+                          have q29 := Grains.Proof.step _ _ _ (Grains.Proof.lower _ _ _ q17 q18) (Grains.Proof.head _ _ _ _ q19) 1 0 _ 999999999999999999999999 Cash.Proof.eps q3 q28 rfl
+                          let q30 : ℝ := Cash.Proof.pre (Nat.cast P.s.M) 1 Cash.Proof.eps
+                          have q31 := Grains.Proof.step _ _ _ q17 q18 0 0 _ 63999999999999999999999936 q30 q3 q29 rfl
+                          have q32 := Grains.Proof.step _ _ _ q16 (@Grains.Proof.head _ _ 32 _ (@Grains.Proof.tail _ _ 1 _ (@Grains.Proof.tail _ _ 1 _ (Grains.Proof.unpack _ _
+                            (Scale.grain P.s))))) 0 0 _ 2047999999999999999999997952 q30 q3 q31 rfl
+                          have q33 := Grains.Proof.step _ _ _ q15 (@Grains.Proof.head _ _ 1 _ (@Grains.Proof.tail _ _ 1 _ (Grains.Proof.unpack _ _ (Scale.grain P.s)))) 0 0 _ 65535999999999999999999934464 q30 q3 q32 rfl
+                          have q34 := Grains.Proof.step _ _ _ (Grains.Proof.b_one 1000000 rfl) (@Grains.Proof.head _ _ 1 _ (@Grains.Proof.unpack 1000000 _ (@Scale.grain _))) 0 0 _ 65535999999999999999999934464 q30 q3 q33 rfl
+                          have q35 := Grains.Proof.repay 1000000 65535999999999999999999934464 13 q30 q3 (Cash.Proof.node (Cash.Proof.leaf ⟨1, 0, 0⟩ q3) (Cash.Proof.leaf
+                            ⟨0, 1000000000000000000000000000000000000000000000000000000000000000000000000000000, 0⟩ q30)) (Grains.Proof.b_one 1000000 rfl) q34 rfl (@Cash.Proof.ajs ℝ _ _ _)
+                          have q36 := @Cash.Proof.hpos ℝ q2 (⟨1, 0, 999999999999999999999999999999999999999999999999999999999999999999999999999999⟩) rfl
+                          have q37 := Cash.Proof.mLeaf _ _ _ (⟨1, 0, 0⟩) (⟨1, 0, 999999999999999999999999999999999999999999999999999999999999999999999999999999⟩)
+                            (⟨1, 0, 999999999999999999999999999999999999999999999999999999999999999999999999999999⟩) (@Cash.Proof.epsR ℝ q2 q3) rfl
+                          have q38 := Cash.Proof.mLeaf _ _ _ (⟨0, 1000000000000000000000000000000000000000000000000000000000000000000000000000000, 0⟩) (⟨1, 0, 999999999999999999999999999999999999999999999999999999999999999999999999999999⟩)
+                            (⟨0, 1, 0⟩) (@Cash.Proof.epsR ℝ q2 q30) rfl
+                          let q39 := Cash.Proof.leaf ⟨0, 1, 0⟩ q30
+                          have q40 := @Cash.Proof.aj ℝ q2 (Cash.Proof.leaf ⟨1, 0, 999999999999999999999999999999999999999999999999999999999999999999999999999999⟩ q3) q39
+                          have q41 := Cash.Proof.hmul _ _ _ _ _ q35 q36 (Cash.Proof.mulL _ _ _ _ _ _ q37 q38 q40)
+                          have q42 := Grains.Proof.lower _ _ _ (Grains.Proof.lower _ _ _ q22 q23) (Grains.Proof.head _ _ _ _ q24)
+                          have q43 := Grains.Proof.pre_pos _ 1 _ q42 Grains.Proof.eps_pos
+                          have q44 := Grains.Proof.pos (⟨999999999999999999999999999999999999999999999999999999999999999999999999999999, 0, 999999999999999999999999999999999999999999999999999999999999999999999999999999⟩) _ q43 rfl
+                          have q45 := @Cash.Proof.aLeaf ℝ q2 q3 (⟨1, 0, 999999999999999999999999999999999999999999999999999999999999999999999999999999⟩)
+                            (⟨999999999999999999999999999999999999999999999999999999999999999999999999999999, 0, 999999999999999999999999999999999999999999999999999999999999999999999999999999⟩) (⟨1, 0, 0⟩) rfl
+                          have q46 := @Cash.Proof.aj ℝ q2 (Cash.Proof.leaf ⟨1, 0, 0⟩ q3) q39
+                          have q47 := Cash.Proof.hadd Cash.Proof.Kind.ge _ _ _ _ q41 q44 (Cash.Proof.left0 _ _ _ _ _ q45 q46)
+                          have q49 := fun (q1 : ¬Shape.vol α ≤ Scale.H P.s) => have q8 := (@Cash.Proof.certify _ q2 Cash.Proof.Kind.gt _ _ _ q7 (Cash.Proof.negLE _ _ _ q1) :); have q13 := (Cash.Proof.hadd _ _ _ _ _ q8 q12
+                            (@Cash.Proof.both ℝ _ _ _ _ _ _ _ _ q9 (@Cash.Proof.aj ℝ _ _ _) (@Cash.Proof.azl ℝ _ _)) :); have q48 := (Cash.Proof.hadd Cash.Proof.Kind.gt Cash.Proof.Kind.gt _ _ _ q13 q47 (@Cash.Proof.both ℝ _ _ _ _ q39 _ _ _
+                            (@Cash.Proof.cLeaf ℝ _ q3 _ _ rfl) (@Cash.Proof.cLeaf ℝ _ q30 _ _ rfl) (@Cash.Proof.azl ℝ _ _)) :); (Cash.Proof.hfalse q48 :)
+                          exact Classical.byContradiction q49))
     (x.typed_beam a R g.toSafe mx) (y.typed_beam a R g.toSafe my) j
     (T.base_stamp _) rfl (.le (x.at_side a mx dx)) (.le (y.at_side a my dy)) T.fuel_fresh).trans ?_
   have B (u : D.Draw a.slots) (mu : u.box ⊆ T.box) (d : Disjoint u.box z.box) :

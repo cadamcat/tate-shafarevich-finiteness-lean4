@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Model
 public import OAI.NumberTheory.RankCircuits.HX.ZoneDim
@@ -18,7 +19,7 @@ variable (H)
 /-- Zone of a ticket. -/
 def zone (E : H.Ticket A) : H.model.Zone A := H.band E
 
-@[legal] theorem legal_zone : Legal (@zone _ _ _ _ H) := Band.legal_band
+theorem legal_zone : Legal (@zone _ _ _ _ H) := Band.legal_band
 
 theorem rep_zone (U : H.model.Zone A) : ∃ E : H.Ticket A, U = H.zone E := Band.rep U
 
@@ -69,7 +70,7 @@ theorem present_pin {I : NSA.Obj} [Testable I] {W : I → K.Wire}
   rep_point h
 
 theorem legal_pin {I : NSA.Obj} {W : I → K.Wire} {x : ∀ i, H.Signal (W i)}
-    (h : ∀ i, H.Live o (x i)) (l : Legal x := by legal) :
+    (h : ∀ i, H.Live o (x i)) (l : Legal x) :
     Legal (fun i => H.pin o (x i)) :=
   legal_snap h l
 

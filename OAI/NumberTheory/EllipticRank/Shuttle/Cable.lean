@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Chute
 public import OAI.NumberTheory.EllipticRank.HX.ZoneImage
@@ -32,7 +33,8 @@ variable {A B : r.high.sig.Wire} {a b : z.sig.Wire} (p : Cable c A a) (q : Cable
 joins; lengths and heights compare. -/
 def zip (U : M.C.Zone A) := c.drop (U.image p.out)
 
-@[legal] theorem legal_zip : Legal p.zip := by unfold zip; legal
+theorem legal_zip : Legal p.zip := by unfold zip; exact fun I => plot_fun fun J r_1 x a_1 => Plot.app (Plot.app (c.legal_drop J) (legal_auto a J)) (Plot.app (Plot.app (Plot.app (Plot.app (Zone.legal_image J) (legal_auto A J)) (legal_auto
+  (Zoom.up r a) J)) a_1) (legal_auto p.out J))
 
 @[simp] theorem zip_bot : p.zip ⊥ = ⊥ := by simp [zip,c.drop_bot]
 
@@ -40,7 +42,7 @@ def zip (U : M.C.Zone A) := c.drop (U.image p.out)
     p.zip (U ⊔ V) = p.zip U ⊔ p.zip V := by
   unfold zip; rw [← c.drop_sup]; congr 1
   ext
-  simp only [hx_mem]
+  simp only [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_rollIm, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_join, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom]
   constructor
   · rintro ⟨_,⟨x,hx,y,hy,rfl⟩,rfl⟩
     exact ⟨_,⟨x,hx,rfl⟩,_,⟨y,hy,rfl⟩,by simp⟩
@@ -51,7 +53,7 @@ def zip (U : M.C.Zone A) := c.drop (U.image p.out)
     p.zip (U ⊓ V) = p.zip U ⊓ p.zip V := by
   unfold zip; rw [← c.drop_inf]; congr 1
   ext
-  simp only [hx_mem, Zone.mem_inf]
+  simp only [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_rollIm, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_join, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom, Zone.mem_inf]
   constructor
   · rintro ⟨x,⟨hx,hy⟩,rfl⟩
     exact ⟨⟨x,hx,rfl⟩,x,hy,rfl⟩
@@ -65,7 +67,7 @@ theorem mono : Monotone p.zip := fun _ _ h => inf_eq_left.mp (by rw [←zip_inf,
 theorem equal_weight {w : ∀ {B}, M.C.Zone B → r.high.G.R} (hw : IsWeight (@w)) (U : M.C.Zone A) :
     w (U.image p.out) = w U := by
   have h : (U.image p.out).image p.back = U := by
-    ext; simp [←Zone.image_comp,hx_mem,p.clean]
+    ext; simp [←Zone.image_comp,_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_rollIm, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_join, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom,p.clean]
   apply le_antisymm (hw.image_le ..)
   simpa only [h] using hw.image_le (U.image p.out) p.back
 
@@ -106,17 +108,25 @@ def pow (I : NSA.Obj.{0}) [z.G.Small I] :
   back := (Knobs.block (fun _ => p.back)).comp (r.spread (fun _ => a))
   clean x := by
     simp only [act_comp]
-    rw [←M.C.act_comp (g := r.spread (fun _ : I => a)),r.spread_fold,act_id]
+    rw [←M.C.act_comp (g := r.spread (fun _ : I => a)),r.spread_fold (ha := by exact fun I_1 => plot_fun fun J r x a_1 => legal_auto a J),act_id]
     have : r.high.G.Small I := show r.scale.Small I from (‹z.G.Small I›).mono r.le
-    exact Pin.pi_ext fun i => by simp (disch := licit) [p.clean]
+    exact Pin.pi_ext (hW := by exact fun I_1 => plot_fun fun J r_1 x a => legal_auto A J) fun i => by exact of_eq_true (Eq.trans (congrFun' (f := Eq (Pin.eval (W := fun x => A) (M.C.act (A := Knobs.pi (I := I) fun x => Zoom.up r a)
+      (Knobs.block fun x => p.back) (M.C.act (Knobs.block fun x => p.out) x)) i)) (g := Eq (Pin.eval x i)) (congrArg Eq (Eq.trans (Pin.eval_act_block (id fun I_1 => plot_fun (α := fun i => NSA.Obj.El I) (β := fun i x => Input.Reg
+      (Zoom.high r)) fun J r_1 x a_1 => legal_auto (Zoom.up r a) J) (id fun I_1 => plot_fun (α := fun i => NSA.Obj.El I) (β := fun i x => (Sig.toKnobs (G := (Zoom.high r).G) (Input.sig (Zoom.high r))).Wire) fun J r_1 x a => legal_auto A J)
+      (id fun I_1 => plot_fun (α := fun i => NSA.Obj.El I) (β := fun i x => (Sig.toKnobs (G := (Zoom.high r).G) (Input.sig (Zoom.high r))).Arr (Zoom.up r a) A) fun J r_1 x a_1 => legal_auto p.back J)) (Eq.trans (b := M.C.act p.back
+      (M.C.act p.out (Pin.eval x i))) (congrArg (M.C.act p.back) (Pin.eval_act_block (id fun I_1 => plot_fun (α := fun i => NSA.Obj.El I) (β := fun i x => (Sig.toKnobs (G := (Zoom.high r).G) (Input.sig (Zoom.high r))).Wire) fun J r_1 x a =>
+      legal_auto A J) (id fun I_1 => plot_fun (α := fun i => NSA.Obj.El I) (β := fun i x => Input.Reg (Zoom.high r)) fun J r_1 x a_1 => legal_auto (Zoom.up r a) J) (id fun I_1 => plot_fun (α := fun i => NSA.Obj.El I) (β := fun i x =>
+      (Sig.toKnobs (G := (Zoom.high r).G) (Input.sig (Zoom.high r))).Arr A (Zoom.up r a)) fun J r_1 x a_1 => legal_auto p.out J))) ((fun (p_1 : M.C.Pin ⊤ A) => p.clean p_1) (Pin.eval x i))))) (Pin.eval x i)) (eq_self (Pin.eval x i)))
 
-@[simp] theorem zip_pow {U : I → M.C.Zone A} (hU : Legal U := by legal) :
+@[simp] theorem zip_pow {U : I → M.C.Zone A} (hU : Legal U) :
     letI : r.high.G.Small I := show r.scale.Small I from (‹z.G.Small I›).mono r.le
     (p.pow I).zip (Zone.pi U) = Zone.pi (fun i => p.zip (U i)) := by
   have : r.high.G.Small I := show r.scale.Small I from (‹z.G.Small I›).mono r.le
-  have ha : Legal (r.up a) := r.legal_up.app (by legal)
+  have ha : Legal (r.up a) := r.legal_up.app (by exact fun I => legal_auto a I)
   simp only [zip,pow, Zone.image_comp]
-  rw [Zone.image_block _ _, c.drop_pi (by legal) (by legal)]
+  rw [Zone.image_block (hW := by exact fun I_1 => plot_fun fun J r_1 x a => legal_auto A J) (hZ := by exact fun I_1 => plot_fun fun J r x a => ha J) (hU := by exact fun I => hU I)
+    (hf := by exact fun I_1 => plot_fun fun J r_1 x a_1 => legal_auto p.out J) _ _, c.drop_pi (by exact fun I_1 => plot_fun fun J r x a_1 => legal_auto a J)
+    (by exact fun I_1 => plot_fun fun J r_1 x a_1 => Plot.app (Plot.app (Plot.app (Plot.app (Zone.legal_image J) (legal_auto A J)) (plot_subtype_mk (plot_val (legal_auto a J)))) (Plot.app (hU J) a_1)) (legal_auto p.out J))]
 
 end Cable
 end OAI.NumberTheory.EllipticRank.FQ

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaAV.Seed.Sec
@@ -100,7 +101,109 @@ variable [MetricKit] [X.Standard] [X.Algebraic]
 lemma fee_add_le (n l : ℕ) {p : Nat.Primes} (e : Pad p) (f g : X → ℂ) (x : X) :
     X.fee n l (.fin e) (f + g) x ≤ max (X.fee n l (.fin e) f x) (X.fee n l (.fin e) g x) := by
   simp only [fee, Pi.add_apply]
-  mist only [X.meter_pos n l (.fin e) x]
+  (set_option backward.isDefEq.respectTransparency false in
+   rename_i qi1 qi2 qi3
+   let q2 := World.v (World.fin e)
+   let q3 := DFunLike.coe q2 (f x + g x)
+   let q4 := meter X n l (World.fin e) x
+   let q5 := DFunLike.coe q2 (f x)
+   let q6 := DFunLike.coe q2 (g x)
+   let q7 := log q4
+   let q8 : ℝ := Tropic.Op.mul Mist.kit q3 q4
+   let q9 := log q8
+   let q10 : ℝ := Tropic.Op.mul Mist.kit q5 q4
+   let q11 : ℝ := Tropic.Op.mul Mist.kit q6 q4
+   let q12 : ℝ := Tropic.Op.sup Mist.kit q10 q11
+   let q13 : ℝ := Tropic.Op.sub Mist.kit q9 (log q12)
+   let q14 : (Tropic.Basis Mist.kit) := { base := 27, env := Tropic.fork Mist.kit 8 (Tropic.fork Mist.kit 3 (Tropic.fork Mist.kit 1 (Tropic.fork Mist.kit 0 (fun h => log q3) fun h => q7) (Tropic.fork Mist.kit 2 (fun h =>
+                                            Tropic.Op.add Mist.kit (log q3) q7) fun h => Tropic.Op.sub Mist.kit (Tropic.Op.add Mist.kit (log q3) q7) q9)) (Tropic.fork Mist.kit 5 (Tropic.fork Mist.kit 4 (fun h => q9) fun h => log q5)
+                                            (Tropic.fork Mist.kit 6 (fun h => Tropic.Op.add Mist.kit (log q5) q7) (Tropic.fork Mist.kit 7 (fun h => Tropic.Op.sub Mist.kit (Tropic.Op.add Mist.kit (log q5) q7) (log q10)) fun h => log q10))))
+                                            (Tropic.fork Mist.kit 13 (Tropic.fork Mist.kit 10 (Tropic.fork Mist.kit 9 (fun h => Tropic.Op.sub Mist.kit (log q12) (log q10)) fun h => log q12) (Tropic.fork Mist.kit 11 (fun h => q13)
+     (Tropic.fork Mist.kit 12 (fun h => Tropic.Op.sub Mist.kit (log q3) (log q5)) fun h => log q6))) (Tropic.fork Mist.kit 15 (Tropic.fork Mist.kit 14 (fun h => Tropic.Op.add Mist.kit (log q6) q7) fun h => Tropic.Op.sub Mist.kit
+     (Tropic.Op.add Mist.kit (log q6) q7) (log q11)) (Tropic.fork Mist.kit 16 (fun h => log q11) (Tropic.fork Mist.kit 17 (fun h => Tropic.Op.sub Mist.kit (log q12) (log q11)) fun h => Tropic.Op.sub Mist.kit (log q6) (log q3))))) }
+   have q15 := Tropic.spot_intro Mist.kit q14 3 (Tropic.Op.sub Mist.kit (Tropic.Op.add Mist.kit (log q3) q7) q9) 27 rfl rfl
+   have q16 := Tropic.spot_intro Mist.kit q14 2 (Tropic.Op.add Mist.kit (log q3) q7) 27 rfl rfl
+   have q17 := Tropic.Op.subRow Mist.kit (Tropic.Op.add Mist.kit (log q3) q7) q9
+   have q18 := Tropic.Lin.radd _ _ _ _ q15 _ _ (Tropic.spot_intro Mist.kit q14 4 q9 27 rfl rfl) _ _ q16 q17
+   have q19 := Tropic.Lin.rzNeg _ _ _ (@Tropic.Lin.radd _ q14 _ _ (@Tropic.spot_intro _ q14 5 _ 27 rfl rfl) q7 _ (@Tropic.spot_intro _ q14 1 q7 27 rfl rfl) _ _ (@Tropic.spot_intro _ q14 6 _ 27 rfl rfl) rfl)
+   have q20 := Tropic.Lin.rzPlus _ _ _ (Tropic.Lin.rzNeg _ _ _ q18) _ q19
+   have q21 := Tropic.Lin.rzPlus _ _ _ (@Tropic.Lin.radd _ _ _ _ (@Tropic.spot_intro _ _ 0 _ 27 rfl rfl) _ _ (@Tropic.spot_intro _ _ 1 _ 27 rfl rfl) _ _ (@Tropic.spot_intro _ _ 2 _ 27 rfl rfl) rfl) _ q20
+   have q22 := Tropic.Lin.radd _ _ _ _ (@Tropic.spot_intro _ q14 7 _ 27 rfl rfl) _ _ (@Tropic.spot_intro _ q14 8 _ 27 rfl rfl) _ _ (@Tropic.spot_intro _ q14 6 _ 27 rfl rfl) (@Tropic.Op.subRow _ _ _)
+   have q23 := Tropic.spot_intro Mist.kit q14 9 (Tropic.Op.sub Mist.kit (log q12) (log q10)) 27 rfl rfl
+   have q24 := Tropic.spot_intro Mist.kit q14 8 (log q10) 27 rfl rfl
+   have q25 := Tropic.spot_intro Mist.kit q14 10 (log q12) 27 rfl rfl
+   have q26 := Tropic.Lin.radd _ _ _ _ q23 _ _ q24 _ _ q25 (Tropic.Op.subRow Mist.kit (log q12) (log q10))
+   have q27 := Tropic.Lin.rzPlus _ _ _ q22 _ (Tropic.Lin.rzNeg _ _ _ q26)
+   have q28 := Tropic.Lin.radd _ _ _ _ (Tropic.spot_intro Mist.kit q14 11 q13 27 rfl rfl) _ _ q25 _ _ (Tropic.spot_intro Mist.kit q14 4 q9 27 rfl rfl) (Tropic.Op.subRow Mist.kit q9 (log q12))
+   have q29 := Tropic.spot_intro Mist.kit q14 5 (log q5) 27 rfl rfl
+   have q30 := Tropic.spot_intro Mist.kit q14 12 (Tropic.Op.sub Mist.kit (log q3) (log q5)) 27 rfl rfl
+   have q31 := Tropic.spot_intro Mist.kit q14 0 (log q3) 27 rfl rfl
+   have q32 := Tropic.Lin.radd _ _ _ _ q30 _ _ q29 _ _ q31 (Tropic.Op.subRow Mist.kit (log q3) (log q5))
+   have q33 := Tropic.Lin.rzPlus _ _ _ (Tropic.Lin.rzNeg _ _ _ q28) _ q32
+   have q34 := Tropic.Lin.rzPlus _ _ _ q21 _ (Tropic.Lin.rzPlus _ _ _ q27 _ q33)
+   have q40 := Tropic.Op.ltNot Mist.kit (Tropic.Step.zero Mist.kit) q4
+   have q42 := fun (q39 : ¬Tropic.Good Mist.kit true false q4) => @Iff.mp (0 < q4) (¬Tropic.Good Mist.kit true true q4) q40 (@meter_pos _ qi2 qi1 qi3 n l (World.fin e) x) (Tropic.Step.sign_cover _ _ q39)
+   have q43 := Tropic.Step.prod_sign _ q6 _ q11 rfl false _ (@And.left _ _ (@Mist.Abs.basic _ _ q2 _)) (Classical.byContradiction q42)
+   have q44 := Mist.Rule.bridge_nn q12 q11 false (Tropic.Op.maxY Mist.kit q10 q11) q43
+   have q49 := fun (q47 : Tropic.Good Mist.kit false false q4) => @Iff.mp (0 < q4) (¬Tropic.Good Mist.kit true true q4) q40 (@meter_pos _ qi2 qi1 qi3 n l (World.fin e) x) (Tropic.Step.of_zero Mist.kit q4 true q47)
+   have q55 := Tropic.Lin.rzPlus _ _ _ (Tropic.Lin.rzNeg _ _ _ q18) _ (@Tropic.Lin.rzNeg _ q14 _ (@Tropic.Lin.radd _ q14 _ _ (@Tropic.spot_intro _ q14 13 _ 27 rfl rfl) q7 _ (@Tropic.spot_intro _ q14 1 q7 27 rfl rfl) _ _
+     (@Tropic.spot_intro _ q14 14 _ 27 rfl rfl) rfl))
+   have q56 := Tropic.Lin.rzPlus _ _ _ (@Tropic.Lin.radd _ q14 _ _ q31 q7 _ (@Tropic.spot_intro _ q14 1 q7 27 rfl rfl) _ _ q16 rfl) _ q55
+   have q57 := Tropic.Lin.radd _ _ _ _ (@Tropic.spot_intro _ q14 15 _ 27 rfl rfl) _ _ (@Tropic.spot_intro _ q14 16 _ 27 rfl rfl) _ _ (@Tropic.spot_intro _ q14 14 _ 27 rfl rfl) (@Tropic.Op.subRow _ _ _)
+   have q58 := Tropic.spot_intro Mist.kit q14 17 (Tropic.Op.sub Mist.kit (log q12) (log q11)) 27 rfl rfl
+   have q59 := Tropic.spot_intro Mist.kit q14 16 (log q11) 27 rfl rfl
+   have q60 := Tropic.Lin.radd _ _ _ _ q58 _ _ q59 _ _ q25 (Tropic.Op.subRow Mist.kit (log q12) (log q11))
+   have q61 := Tropic.Lin.rzPlus _ _ _ q57 _ (Tropic.Lin.rzNeg _ _ _ q60)
+   have q62 := Tropic.spot_intro Mist.kit q14 13 (log q6) 27 rfl rfl
+   have q63 := Tropic.spot_intro Mist.kit q14 18 (Tropic.Op.sub Mist.kit (log q6) (log q3)) 27 rfl rfl
+   have q64 := Tropic.Lin.radd _ _ _ _ q63 _ _ q31 _ _ q62 (Tropic.Op.subRow Mist.kit (log q6) (log q3))
+   have q65 := Tropic.Lin.rzPlus _ _ _ (Tropic.Lin.rzNeg _ _ _ q28) _ (Tropic.Lin.rzNeg _ _ _ q64)
+   have q66 := Tropic.Lin.rzPlus _ _ _ q56 _ (Tropic.Lin.rzPlus _ _ _ q61 _ q65)
+   have q97 := Tropic.Step.prod_sign _ q5 _ q10 rfl false _ (@And.left _ _ (@Mist.Abs.basic _ _ q2 _)) (Classical.byContradiction q42)
+   have q107 := fun (q1 : ¬q3 * q4 ≤ max (q5 * q4) (q6 * q4)) => have q38 := (fun (q36 : Tropic.Good Mist.kit true true (Tropic.Op.sub Mist.kit q8 q12)) => have q37 := (@Iff.mpr _ (Tropic.Good Mist.kit true true
+     (Tropic.Op.sub Mist.kit q8 q12)) (Tropic.Op.leSub Mist.kit q8 q12) q36 :); (q1 q37 :) :); have q46 := (fun (q35 : Tropic.Good Mist.kit false false q3) => have q45 := (Tropic.Step.prod_sign _ _ _ q8 rfl _ _
+     (Tropic.Step.of_zero Mist.kit q3 true q35) (Classical.byContradiction q42) :); (Mist.Rule.bridge_pn q8 q12 false q38 q44 q45 :) :); have q50 := (Tropic.Step.prod_nz Mist.kit q3 q4 q8 rfl q46 q49 :);
+     have q51 := (Tropic.Step.of_zero Mist.kit (Tropic.Op.sub Mist.kit (Tropic.Op.add Mist.kit (log q3) q7) q9) false (Mist.Rule.log_mul _ _ _ rfl q50) :); have q52 := (Tropic.Lin.plus _ _ _ _ _ (Tropic.Lin.ofZero _ _ true q13 _ q34)
+     (Tropic.Pack.spot (Nat.pow 27 3)) (Tropic.Lin.ofGood _ _ _ q13 _ _ _ q15 q51) :); have q67 := (Tropic.Lin.plus _ _ _ _ _ (Tropic.Lin.ofZero _ _ true q13 _ q66) (Tropic.Pack.spot (Nat.pow 27 3))
+     (Tropic.Lin.ofGood _ _ _ q13 _ _ _ q15 q51) :); have q73 := (fun (q71 : Tropic.Good Mist.kit true true q3) => have q72 := (Tropic.Step.prod_sign _ _ _ q8 rfl _ _ q71 (Classical.byContradiction q42) :);
+     (Mist.Rule.bridge_pn q8 q12 false q38 q44 q72 :) :); have q88 := (fun (q54 : ¬DFunLike.coe q2 (f x + g x) ≤ DFunLike.coe q2 (f x)) => have q69 := (Tropic.Op.orElim _ _ (@And.left _ _ (@Mist.Ultra.add _ _ q2 _ _
+     (@World.instUltraComplexVFin p e))) q54 :); have q70 := (@Iff.mp _ (Tropic.Good Mist.kit false false (Tropic.Op.sub Mist.kit q6 q3)) (Tropic.Op.eqSub Mist.kit q6 q3) q69 :); have q75 := (fun
+     (q68 : Tropic.Good Mist.kit false false q6) => Mist.Rule.bridge_np q6 q3 false (Tropic.Step.of_zero _ _ false q70) q73 (Tropic.Step.of_zero Mist.kit q6 true q68) :); have q76 := (Tropic.Step.prod_nz Mist.kit q6 q4 q11 rfl q75 q49 :);
+     have q77 := (Tropic.Step.of_zero Mist.kit (Tropic.Op.sub Mist.kit (Tropic.Op.add Mist.kit (log q6) q7) (log q11)) true (Mist.Rule.log_mul _ _ _ rfl q76) :); have q78 := (Tropic.Lin.ofGood _ _ _ q13 _ _ _
+     (@Tropic.spot_intro _ q14 15 _ 27 rfl rfl) q77 :); have q81 := (fun (q79 : Tropic.Good Mist.kit true true q11) => Tropic.Step.prod_nz Mist.kit q6 q4 q11 rfl q75 q49 (Tropic.Step.sign_zero _ _ q43 q79) :);
+     have q82 := (Mist.Rule.bridge_l q12 q11 false (Tropic.Op.maxY Mist.kit q10 q11) q81 :); have q83 := (Tropic.Step.of_zero Mist.kit (Tropic.Op.sub Mist.kit (log q6) (log q3)) false (Mist.Rule.bridge_eq _ _ q70) :);
+     have q84 := (Tropic.Lin.plus _ _ _ _ (Tropic.Pack.spot (Nat.pow 27 17)) (Tropic.Lin.ofGood _ _ true q13 false _ _ q58 q82) (Tropic.Pack.spot (Nat.pow 27 18)) (Tropic.Lin.ofGood _ _ _ q13 _ _ _ q63 q83) :);
+     have q85 := (Tropic.Lin.plus _ _ _ _ (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 27 15))) q78 _ q84 :); have q86 := (Mist.Rule.bridge_np q12 q11 false (Tropic.Op.maxY Mist.kit q10 q11) q81 :);
+     (Tropic.Lin.finish Mist.kit q14 true q13 true (Tropic.Pack.spot (Nat.pow 27 11)) (Tropic.spot_intro Mist.kit q14 11 q13 27 rfl rfl) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus
+     (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 27 0)) (Tropic.Pack.spot (Nat.pow 27 1))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 27 2)))) (Tropic.Pack.plus (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot
+     (Nat.pow 27 3)) (Tropic.Pack.spot (Nat.pow 27 4))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 27 2))))) (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 27 13)) (Tropic.Pack.spot (Nat.pow 27 1)))
+     (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 27 14))))))) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 27 15)) (Tropic.Pack.spot (Nat.pow 27 16))) (Tropic.Pack.swap
+     (Tropic.Pack.spot (Nat.pow 27 14)))) (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 27 17)) (Tropic.Pack.spot (Nat.pow 27 16))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 27 10))))))
+     (Tropic.Pack.plus (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 27 11)) (Tropic.Pack.spot (Nat.pow 27 10))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 27 4))))) (Tropic.Pack.swap (Tropic.Pack.plus
+     (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 27 18)) (Tropic.Pack.spot (Nat.pow 27 0))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 27 13)))))))) (Tropic.Pack.spot (Nat.pow 27 3))) (Tropic.Pack.plus (Tropic.Pack.swap (Tropic.Pack.spot
+     (Nat.pow 27 15))) (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 27 17)) (Tropic.Pack.spot (Nat.pow 27 18))))) (Tropic.Lin.plus _ _ _ _ _ q67 _ q85) 0 (@Tropic.checked _ q14 _ 27 rfl rfl) (Mist.Rule.bridge_s q8 q12 false q38 q86) :) :);
+     have q89 := (@Iff.mp _ (Tropic.Good Mist.kit true true (Tropic.Op.sub Mist.kit q3 q5)) (Tropic.Op.leSub Mist.kit q3 q5) (Classical.byContradiction q88) :); have q92 := (fun (q53 : Tropic.Good Mist.kit false false q5) =>
+     have q90 := (Mist.Rule.bridge_nn q3 q5 true q89 (Tropic.Step.of_zero Mist.kit q5 true q53) :); have q91 := (Tropic.Step.prod_sign Mist.kit q3 q4 q8 (@Eq.refl ℝ q8) true false q90 (Classical.byContradiction q42) :);
+     (Mist.Rule.bridge_pn q8 q12 false q38 q44 q91 :) :); have q93 := (Tropic.Step.prod_nz Mist.kit q5 q4 q10 rfl q92 q49 :); have q94 := (Tropic.Step.of_zero Mist.kit (Tropic.Op.sub Mist.kit (Tropic.Op.add Mist.kit (log q5) q7)
+     (log q10)) true (Mist.Rule.log_mul _ _ _ rfl q93) :); have q95 := (Tropic.Lin.ofGood _ _ _ q13 _ _ _ (@Tropic.spot_intro _ q14 7 _ 27 rfl rfl) q94 :); have q99 := (fun (q96 : Tropic.Good Mist.kit true true q10) =>
+     Tropic.Step.prod_nz Mist.kit q5 q4 q10 rfl q92 q49 (Tropic.Step.sign_zero _ _ q97 q96) :); have q100 := (Mist.Rule.bridge_l q12 q10 false (Tropic.Op.maxX Mist.kit q10 q11) q99 :);
+     have q101 := (Tropic.Lin.ofGood _ _ true q13 false _ _ q23 q100 :); have q102 := (Tropic.Lin.ofGood _ _ true q13 true _ _ q30 (Mist.Rule.bridge_lr q3 q5 false q89 q73) :); have q103 := (Tropic.Lin.plus _ _ _ _ (Tropic.Pack.spot
+     (Nat.pow 27 9)) q101 (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 27 12))) q102 :); have q104 := (Tropic.Lin.plus _ _ _ _ (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 27 7))) q95 _ q103 :);
+     have q105 := (Mist.Rule.bridge_np q12 q10 false (Tropic.Op.maxX Mist.kit q10 q11) q99 :); (Tropic.Lin.finish Mist.kit q14 true q13 true (Tropic.Pack.spot (Nat.pow 27 11)) (@Tropic.spot_intro _ _ 11 _ 27 rfl rfl) (Tropic.Pack.plus
+                                                                                                  (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 27 0)) (Tropic.Pack.spot
+                                                                                                  (Nat.pow 27 1))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 27 2)))) (Tropic.Pack.plus (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus
+                                                                                                  (Tropic.Pack.spot (Nat.pow 27 3)) (Tropic.Pack.spot (Nat.pow 27 4))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 27 2))))) (Tropic.Pack.swap
+                                                                                                  (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 27 5)) (Tropic.Pack.spot (Nat.pow 27 1))) (Tropic.Pack.swap (Tropic.Pack.spot
+                                                                                                  (Nat.pow 27 6))))))) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 27 7))
+                                                                                                  (Tropic.Pack.spot (Nat.pow 27 8))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 27 6)))) (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus
+                                                                                                  (Tropic.Pack.spot (Nat.pow 27 9)) (Tropic.Pack.spot (Nat.pow 27 8))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 27 10))))))
+                                                                                                  (Tropic.Pack.plus (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 27 11)) (Tropic.Pack.spot (Nat.pow 27 10)))
+                                                                                                  (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 27 4))))) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 27 12))
+                                                                                                  (Tropic.Pack.spot (Nat.pow 27 5))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 27 0))))))) (Tropic.Pack.spot (Nat.pow 27 3)))
+                                                                                                  (Tropic.Pack.plus (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 27 7))) (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 27 9)) (Tropic.Pack.swap
+                                                                                                  (Tropic.Pack.spot (Nat.pow 27 12)))))) (Tropic.Lin.plus _ _ _ _ _ q52 _ q104) 0 (@Tropic.checked _ q14 _ 27 rfl rfl)
+                                                                                                  (Mist.Rule.bridge_s q8 q12 false q38 q105) :)
+   exact Classical.byContradiction q107)
 
 lemma fee_sum_le {ι : Type*} {s : Finset ι} {n l : ℕ} {p : Nat.Primes} {e : Pad p}
     {f : ι → X → ℂ} {x : X} {b : ℝ} (hb : 0 ≤ b)

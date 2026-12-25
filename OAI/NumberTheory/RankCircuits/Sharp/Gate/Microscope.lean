@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import Mathlib.Order.Filter.Germ.Basic
@@ -310,7 +311,23 @@ lemma offset_small (l) {d : ℝ} (hd : 0 < d) :
   intro i hi
   unfold offset; split
   · exact hi.2
-  · cash [eps_pos i]
+  · (set_option backward.isDefEq.respectTransparency false in
+     let q2 : (Cash.Proof.Setup ℝ) := { f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }
+     have q3 := Cash.Proof.normNeg _ _ _ (@Cash.Proof.normZero ℝ q2) (@Cash.Proof.azl ℝ q2 Cash.Proof.z)
+     have q4 := @Cash.Proof.azr ℝ q2 (Cash.Proof.leaf ⟨1, 0, 0⟩ (Cash.Proof.pre d 1 Cash.Proof.eps))
+     have q5 := Cash.Proof.normSub _ _ _ _ _ (@Cash.Proof.normAtom ℝ q2 d) q3 q4
+     have q6 := Cash.Proof.certify Cash.Proof.Kind.gt _ _ _ q5 hd
+     have q7 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre d 1 Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+     have q8 := Cash.Proof.normNeg _ _ _ (@Cash.Proof.normAtom ℝ q2 d) q7
+     have q9 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre (eps i) 1 Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+     have q10 := Cash.Proof.normNeg _ _ _ (@Cash.Proof.normAtom ℝ q2 (eps i)) q9
+     have q11 := @Cash.Proof.aj ℝ q2 (Cash.Proof.leaf ⟨0, 1, 0⟩ (Cash.Proof.pre (eps i) 1 Cash.Proof.eps)) (Cash.Proof.leaf ⟨0, 1, 0⟩ (Cash.Proof.pre d 1 Cash.Proof.eps))
+     have q13 := Cash.Proof.certify Cash.Proof.Kind.gt _ _ _ (@Cash.Proof.normSub ℝ _ _ _ _ _ _ (@Cash.Proof.normAtom ℝ q2 (eps i)) q3 (@Cash.Proof.azr ℝ _ _)) (eps_pos i)
+     have q14 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre (eps i) 1 Cash.Proof.eps) (⟨0, 1, 0⟩) (⟨1, 0, 0⟩) rfl
+     have q15 := @Cash.Proof.azl ℝ q2 (Cash.Proof.leaf ⟨0, 1, 0⟩ (Cash.Proof.pre d 1 Cash.Proof.eps))
+     have q18 := fun (q1 : ¬-eps i ≤ d) => have q12 := (Cash.Proof.certify Cash.Proof.Kind.gt _ _ _ (Cash.Proof.normSub _ _ _ _ _ q10 q8 q11) (Cash.Proof.negLE _ _ _ q1) :); have q16 := (Cash.Proof.hadd _ _ _ _ _ q12 q13
+       (Cash.Proof.left0 _ _ _ _ _ q14 q15) :); have q17 := (Cash.Proof.hadd _ Cash.Proof.Kind.gt _ _ _ q6 q16 q7 :); (Cash.Proof.hfalse q17 :)
+     exact Classical.byContradiction q18)
 
 variable (T : Tripods S)
 

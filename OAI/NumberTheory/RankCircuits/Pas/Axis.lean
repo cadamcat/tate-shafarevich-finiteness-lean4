@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.RankCircuits.Pas.Axis.Matrix
 public import OAI.NumberTheory.RankCircuits.HPerm
@@ -8,55 +9,665 @@ noncomputable section
 namespace OAI.NumberTheory.RankCircuits.Pas
 open NSA
 
-@[internal] def HP (S A : Obj.{0}) : Obj := ★(Port S A)
+def HP (S A : Obj.{0}) : Obj := Transfer.Prog.readType ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port (delta% (delta% ρ.1).2) (delta% ρ.2)) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type)
+  (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty S) A)
 
 variable {S A B : Obj.{0}}
 
-@[internal] def hpGet (x : HP S A) : S ⟶ᵢ A := ★(x.get)
+def hpGet (x : HP S A) : S ⟶ᵢ A := Transfer.Prog.read ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port (delta% (delta% ρ.1).2) (delta% ρ.2)) (fun ρ => (delta% (delta% (delta% ρ.1).1).2) → (delta% (delta% ρ.1).2)) (fun ρ =>
+  (delta% ρ.2).get) (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port (delta% (delta% ρ.1).2) (delta% ρ.2)) (HP S A) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type)
+  (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty S) A) x) (Arr S A) (by
+                                       (set_option backward.isDefEq.respectTransparency false in
+                                        have q22 := fun (q1 : ShelfModel.Stage) => have q20 := (fun (q2 : ShelfModel.Sample → Type) (q3 : Rep q1 S q2) => have q6 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                          (GermKit.U.standard Type) _ S _ q2 (@Transfer.Prog.models_empty q1) q3 :); have q18 := (fun (q4 : ShelfModel.Sample → Type) (q5 : Rep q1 A q4) => have q7 := (Transfer.Prog.models_push _ (fun ρ =>
+                                          Type) (GermKit.U.standard Type) _ A _ q4 q6 q5 :); have q8 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q7 :); have q17 := (fun (q9 : Reidx q1)
+                                          (q10 : (i : ShelfModel.Sample) → Port (q2 (q9.run i)) (q4 (q9.run i))) (q11 : Rep q9.stage x q10) => have q12 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ S _
+                                          (fun i => q2 (q9.run i)) (@Transfer.Prog.models_empty q9.stage) (Rep.reidx q3 q9) :); have q13 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ A _ (fun i => q4
+                                          (q9.run i)) q12 (Rep.reidx q5 q9) :); have q14 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.2 ρ.2) (HP S A) _ x _ q10 q13 q11 :); have q15 := (Transfer.Prog.rep_readType _ (fun ρ =>
+                                          ρ.1.2 → ρ.2) _ _ q13 :); have q16 := (@Transfer.Prog.fits q9.stage ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port ρ.1.2 ρ.2) (fun ρ => ρ.1.1.2 → ρ.1.2) (fun ρ => ρ.2.get) (Transfer.Prog.push
+                                          ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port ρ.1.2 ρ.2) (HP S A) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type)
+                                          (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty S) A) x) (Arr S A) (fun i => ⟨⟨⟨PUnit.unit, q2 (q9.run i)⟩, q4 (q9.run i)⟩, q10 i⟩) q14 q15 :);
+                                          (Transfer.doneBase q9.stage _ q16 :) :); (Transfer.discharge _ _ (HP S A) _ _ q8 q17 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q18 :) :);
+                                          (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q20 :)
+                                        exact Transfer.doneClose _ _ q22))
 
 instance : CoeFun (HP S A) (fun _ => S → A) :=
   ⟨fun x s => hpGet x s⟩
 
-@[internal] def hpPut (x : HP S A) (s : S) (a : A) : S := ★(x.put s a)
+def hpPut (x : HP S A) (s : S) (a : A) : S := Transfer.Prog.read ((ρ : (ρ : (ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port (delta% (delta% ρ.1).2) (delta% ρ.2)) × (delta% (delta% (delta% ρ.1).1).2)) × (delta% (delta% (delta% ρ.1).1).2))
+  (fun ρ => (delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).2)) (fun ρ => (delta% (delta% (delta% ρ.1).1).2).put (delta% (delta% ρ.1).2) (delta% ρ.2)) (Transfer.Prog.push ((ρ : (ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port
+  (delta% (delta% ρ.1).2) (delta% ρ.2)) × (delta% (delta% (delta% ρ.1).1).2)) (fun ρ => (delta% (delta% (delta% ρ.1).1).2)) A (Transfer.Prog.push ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port (delta% (delta% ρ.1).2) (delta% ρ.2))
+  (fun ρ => (delta% (delta% (delta% ρ.1).1).2)) S (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port (delta% (delta% ρ.1).2) (delta% ρ.2)) (HP S A) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type)
+  (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty S) A) x) s) a) S (by
+                                                  (set_option backward.isDefEq.respectTransparency false in
+                                                   have q33 := fun (q1 : ShelfModel.Stage) => have q31 := (fun (q2 : ShelfModel.Sample → Type) (q3 : Rep q1 S q2) => have q6 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                                     (GermKit.U.standard Type) _ S _ q2 (@Transfer.Prog.models_empty q1) q3 :); have q29 := (fun (q4 : ShelfModel.Sample → Type) (q5 : Rep q1 A q4) => have q7 := (Transfer.Prog.models_push _
+                                                     (fun ρ => Type) (GermKit.U.standard Type) _ A _ q4 q6 q5 :); have q8 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q7 :); have q28 := (fun (q9 : Reidx q1)
+                                                     (q10 : (i : ShelfModel.Sample) → Port (q2 (q9.run i)) (q4 (q9.run i))) (q11 : Rep q9.stage x q10) => have q26 := (fun (q12 : Reidx q9.stage) (q13 : (i : ShelfModel.Sample) → q2 (q9.run
+                                                     (q12.run i))) (q14 : Rep q12.stage s q13) => have q24 := (fun (q15 : Reidx q12.stage) (q16 : (i : ShelfModel.Sample) → q4 (q9.run (q12.run (q15.run i)))) (q17 : Rep q15.stage a q16) =>
+                                                     have q18 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ S _ (fun i => q2 (q9.run (q12.run (q15.run i)))) (@Transfer.Prog.models_empty q15.stage) (Rep.reidx
+                                                     (Rep.reidx (Rep.reidx q3 q9) q12) q15) :); have q19 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ A _ (fun i => q4 (q9.run (q12.run (q15.run i)))) q18
+                                                     (Rep.reidx (Rep.reidx (Rep.reidx q5 q9) q12) q15) :); have q20 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.2 ρ.2) (HP S A) _ x _ (fun i => q10 (q12.run (q15.run i))) q19
+                                                     (@Rep.reidx _ _ _ x _ (@Rep.reidx _ _ _ x q10 q11 q12) q15) :); have q21 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.1.2) S _ s _ (fun i => q13 (q15.run i)) q20 (Rep.reidx q14 q15) :);
+                                                     have q22 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.1.2) A _ a _ q16 q21 q17 :); have q23 := (Transfer.Prog.fits _ (fun ρ => ρ.1.1.1.1.2) (fun ρ => ρ.1.1.2.put ρ.1.2 ρ.2) _ S _ q22
+                                                     (Rep.reidx (Rep.reidx (Rep.reidx q3 q9) q12) q15) :); (Transfer.doneBase q15.stage _ q23 :) :); (Transfer.discharge _ _ _ _ _ (Rep.reidx (Rep.reidx q5 q9) q12) q24 :) :);
+                                                     (Transfer.discharge _ _ _ _ _ (Rep.reidx q3 q9) q26 :) :); (Transfer.discharge _ _ (HP S A) _ _ q8 q28 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1
+                                                     (Type 1) Type) q29 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q31 :)
+                                                   exact Transfer.doneClose _ _ q33))
 
-@[internal] def hpFree (x : HP S A) {T : Obj} (f : S ⟶ᵢ T) : Prop := ★(x.Free f)
+def hpFree (x : HP S A) {T : Obj} (f : S ⟶ᵢ T) : Prop := Transfer.Prog.readProp ((ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type _) × Port (delta% (delta% (delta% ρ.1).1).2)
+  (delta% (delta% ρ.1).2)) × ((delta% (delta% (delta% (delta% ρ.1).1).1).2) → (delta% (delta% ρ.1).2))) (fun ρ => Port.Free (delta% (delta% ρ.1).2) (delta% ρ.2)) (Transfer.Prog.push
+  ((ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type _) × Port (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)) (fun ρ => (delta% (delta% (delta% (delta% ρ.1).1).1).2) → (delta% (delta% ρ.1).2)) (Arr S T) (Transfer.Prog.push
+  ((_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type _) (fun ρ => Port (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)) (HP S A) (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Type _) (GermKit.U.standard
+  (Type _)) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty S) A) T) x) f)
 
-@[internal] def hpOrth (x : HP S A) (y : HP S B) : Prop := ★(x.Orth y)
+def hpOrth (x : HP S A) (y : HP S B) : Prop := Transfer.Prog.readProp ((ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)) × Port
+  (delta% (delta% (delta% (delta% ρ.1).1).1).2) (delta% (delta% ρ.1).2)) (fun ρ => Port.Orth (delta% (delta% ρ.1).2) (delta% ρ.2)) (Transfer.Prog.push ((ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port
+  (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)) (fun ρ => Port (delta% (delta% (delta% (delta% ρ.1).1).1).2) (delta% (delta% ρ.1).2)) (HP S B) (Transfer.Prog.push ((_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) (fun ρ =>
+  Port (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)) (HP S A) (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type)
+  (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty S) A) B) x) y)
 
-@[internal] def hpSub (x : HP S A) (y : HP A B) : HP S B := ★(x.sub y)
+def hpSub (x : HP S A) (y : HP A B) : HP S B := Transfer.Prog.read ((ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)) × Port (delta% (delta% (delta% ρ.1).1).2)
+  (delta% (delta% ρ.1).2)) (fun ρ => Port (delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).2) (delta% (delta% (delta% ρ.1).1).2)) (fun ρ => Port.sub (delta% (delta% ρ.1).2) (delta% ρ.2)) (Transfer.Prog.push
+  ((ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)) (fun ρ => Port (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)) (HP A B) (Transfer.Prog.push
+  ((_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) (fun ρ => Port (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)) (HP S A) (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Type) (GermKit.U.standard Type)
+  (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty S) A) B) x) y) (HP S B) (by
+                                                    (set_option backward.isDefEq.respectTransparency false in
+                                                     have q36 := fun (q1 : ShelfModel.Stage) => have q34 := (fun (q2 : ShelfModel.Sample → Type) (q3 : Rep q1 S q2) => have q6 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                                       (GermKit.U.standard Type) _ S _ q2 (@Transfer.Prog.models_empty q1) q3 :); have q32 := (fun (q4 : ShelfModel.Sample → Type) (q5 : Rep q1 A q4) => have q7 := (Transfer.Prog.models_push _
+                                                       (fun ρ => Type) (GermKit.U.standard Type) _ A _ q4 q6 q5 :); have q8 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q7 :); have q31 := (fun (q9 : Reidx q1)
+                                                       (q10 : (i : ShelfModel.Sample) → Port (q2 (q9.run i)) (q4 (q9.run i))) (q11 : Rep q9.stage x q10) => have q14 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                                       (GermKit.U.standard Type) _ A _ (fun i => q4 (q9.run i)) (@Transfer.Prog.models_empty q9.stage) (Rep.reidx q5 q9) :); have q29 := (fun (q12 : ShelfModel.Sample → Type)
+                                                       (q13 : Rep q9.stage B q12) => have q15 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ B _ q12 q14 q13 :); have q16 := (Transfer.Prog.rep_readType _
+                                                       (fun ρ => Port ρ.1.2 ρ.2) _ _ q15 :); have q28 := (fun (q17 : Reidx q9.stage) (q18 : (i : ShelfModel.Sample) → Port (q4 (q9.run (q17.run i))) (q12 (q17.run i)))
+                                                       (q19 : Rep q17.stage y q18) => have q20 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ S _ (fun i => q2 (q9.run (q17.run i)))
+                                                       (@Transfer.Prog.models_empty q17.stage) (Rep.reidx (Rep.reidx q3 q9) q17) :); have q21 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ A _ (fun i => q4
+                                                       (q9.run (q17.run i))) q20 (Rep.reidx (Rep.reidx q5 q9) q17) :); have q22 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ B _ (fun i => q12 (q17.run i)) q21
+                                                       (Rep.reidx q13 q17) :); have q23 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.2 ρ.1.2) (HP S A) _ x _ (fun i => q10 (q17.run i)) q22 (@Rep.reidx _ _ _ x q10 q11 q17) :);
+                                                       have q24 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.2 ρ.1.2) (HP A B) _ y _ q18 q23 q19 :); have q25 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                                       (GermKit.U.standard Type) _ B _ (fun i => q12 (q17.run i)) q20 (Rep.reidx q13 q17) :); have q26 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q25 :);
+                                                       have q27 := (@Transfer.Prog.fits q17.stage ((ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port ρ.1.1.2 ρ.1.2) × Port ρ.1.1.2 ρ.1.2) (fun ρ => Port ρ.1.1.1.1.2 ρ.1.1.2)
+                                                       (fun ρ => Port.sub ρ.1.2 ρ.2) (Transfer.Prog.push ((ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port ρ.1.1.2 ρ.1.2) (fun ρ => Port ρ.1.1.2 ρ.1.2) (HP A B)
+                                                       (Transfer.Prog.push ((_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) (fun ρ => Port ρ.1.1.2 ρ.1.2) (HP S A) (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Type)
+                                                       (GermKit.U.standard Type) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type)
+                                                       (GermKit.U.standard Type) Transfer.Prog.empty S) A) B) x) y) (HP S B) (fun i => ⟨⟨⟨⟨⟨PUnit.unit, q2 (q9.run (q17.run i))⟩, q4 (q9.run (q17.run i))⟩, q12 (q17.run i)⟩, q10
+                                                       (q17.run i)⟩, q18 i⟩) q24 q26 :); (Transfer.doneBase q17.stage _ q27 :) :); (Transfer.discharge _ _ (HP A B) _ _ q16 q28 :) :); (Transfer.dischargeFixed _ _ _ _ _
+                                                       (@Transfer.tr_std q9.stage (Type 1) Type) q29 :) :); (Transfer.discharge _ _ (HP S A) _ _ q8 q31 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q32 :) :);
+                                                       (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q34 :)
+                                                     exact Transfer.doneClose _ _ q36))
 
 
-@[internal] def hpPair (x : HP S A) (y : HP S B) (h : hpOrth x y) :
-    HP S (A ×ᵢ B) := ★(x.pair y h)
+def hpPair (x : HP S A) (y : HP S B) (h : hpOrth x y) :
+    HP S (A ×ᵢ B) := Transfer.Prog.read { ρ : (ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)) × Port (delta% (delta% (delta% (delta% ρ.1).1).1).2)
+                                            (delta% (delta% ρ.1).2) // Port.Orth (delta% (delta% ρ.1).2) (delta% ρ.2) } (fun
+      (ρ : { ρ : (ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)) × Port (delta% (delta% (delta% (delta% ρ.1).1).1).2) (delta% (delta% ρ.1).2) // Port.Orth
+               (delta% (delta% ρ.1).2) (delta% ρ.2) }) => Port (delta% (delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).1).2) ((delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).2) × (delta% (delta% (delta% (delta% ρ.1).1).1).2)))
+      (fun (ρ : { ρ : (ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)) × Port (delta% (delta% (delta% (delta% ρ.1).1).1).2) (delta% (delta% ρ.1).2) // Port.Orth
+                    (delta% (delta% ρ.1).2) (delta% ρ.2) }) => Port.pair (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2) (((fun hpb0 => (by
+                         (set_option backward.isDefEq.respectTransparency false in
+                          exact @Subtype.property ((ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port ρ.1.1.2 ρ.1.2) × Port ρ.1.1.1.2 ρ.1.2) (fun ρ =>
+                            Port.Orth ρ.1.2 ρ.2) hpb0))) : ∀ (ρ : { ρ : (ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)) × Port (delta% (delta% (delta% (delta% ρ.1).1).1).2) (delta% (delta% ρ.1).2) // Port.Orth (delta% (delta% ρ.1).2) (delta% ρ.2) }), Port.Orth (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)) ρ)) (Transfer.Prog.assumeProof ((ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)) × Port (delta% (delta% (delta% (delta% ρ.1).1).1).2) (delta% (delta% ρ.1).2)) (fun (ρ : (ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)) × Port (delta% (delta% (delta% (delta% ρ.1).1).1).2) (delta% (delta% ρ.1).2)) => Port.Orth (delta% (delta% ρ.1).2) (delta% ρ.2)) (hpOrth x y) (Transfer.Prog.push ((ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)) (fun (ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)) => Port (delta% (delta% (delta% (delta% ρ.1).1).1).2) (delta% (delta% ρ.1).2)) (HP S B) (Transfer.Prog.push ((_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) (fun (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) => Port (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)) (HP S A) (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun (ρ : (_ : (_ : PUnit.{1}) × Type) × Type) => Type) (GermKit.U.standard Type) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun (ρ : (_ : PUnit.{1}) × Type) => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun (ρ : PUnit.{1}) => Type) (GermKit.U.standard Type) Transfer.Prog.empty S) A) B) x) y) h) (HP S (ProdObj A B)) (by
+                         (set_option backward.isDefEq.respectTransparency false in
+                          let q4 := GermKit.U.standard Type
+                          have q47 := fun (q1 : ShelfModel.Stage) => have q45 := (fun (q2 : ShelfModel.Sample → Type) (q3 : Rep q1 S q2) => have q7 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ q2
+                            (@Transfer.Prog.models_empty q1) q3 :); have q43 := (fun (q5 : ShelfModel.Sample → Type) (q6 : Rep q1 A q5) => have q8 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ A _ q5 q7 q6 :);
+                            have q9 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q8 :); have q42 := (fun (q10 : Reidx q1) (q11 : (i : ShelfModel.Sample) → Port (q2 (q10.run i)) (q5 (q10.run i)))
+                            (q12 : Rep q10.stage x q11) => have q15 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ (fun i => q2 (q10.run i)) (@Transfer.Prog.models_empty q10.stage) (Rep.reidx q3 q10) :); have q40 := (fun
+                            (q13 : ShelfModel.Sample → Type) (q14 : Rep q10.stage B q13) => have q16 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _ q13 q15 q14 :); have q17 := (Transfer.Prog.rep_readType _ (fun ρ =>
+                            Port ρ.1.2 ρ.2) _ _ q16 :); have q39 := (fun (q18 : Reidx q10.stage) (q19 : (i : ShelfModel.Sample) → Port (q2 (q10.run (q18.run i))) (q13 (q18.run i))) (q20 : Rep q18.stage y q19) =>
+                            have q21 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ (fun i => q2 (q10.run (q18.run i))) (@Transfer.Prog.models_empty q18.stage) (Rep.reidx (Rep.reidx q3 q10) q18) :);
+                            have q22 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ A _ (fun i => q5 (q10.run (q18.run i))) q21 (Rep.reidx (Rep.reidx q6 q10) q18) :); have q23 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _
+                            (fun i => q13 (q18.run i)) q22 (Rep.reidx q14 q18) :); have q24 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.2 ρ.1.2) (HP S A) _ x _ (fun i => q11 (q18.run i)) q23 (@Rep.reidx _ _ _ x q11 q12 q18) :);
+                            have q25 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.1.2 ρ.1.2) (HP S B) _ y _ q19 q24 q20 :); have q26 := (Transfer.Prog.tr_readProp _ (fun ρ => Port.Orth ρ.1.2 ρ.2) _ _ q25 :); have q38 := (fun
+                            (q27 : Reidx q18.stage) (q28 : ∀ (i : ShelfModel.Sample), Port.Orth (q11 (q18.run (q27.run i))) (q19 (q27.run i))) => have q29 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ (fun i => q2 (q10.run
+                            (q18.run (q27.run i)))) (@Transfer.Prog.models_empty q27.stage) (Rep.reidx (Rep.reidx (Rep.reidx q3 q10) q18) q27) :); have q30 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ A _ (fun i => q5 (q10.run
+                            (q18.run (q27.run i)))) q29 (Rep.reidx (Rep.reidx (Rep.reidx q6 q10) q18) q27) :); have q31 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _ (fun i => q13 (q18.run (q27.run i))) q30 (Rep.reidx
+                            (Rep.reidx q14 q18) q27) :); have q32 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.2 ρ.1.2) (HP S A) _ x _ (fun i => q11 (q18.run (q27.run i))) q31 (@Rep.reidx _ _ _ x _
+                            (@Rep.reidx _ _ _ x q11 q12 q18) q27) :); have q33 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.1.2 ρ.1.2) (HP S B) _ y _ (fun i => q19 (q27.run i)) q32 (@Rep.reidx _ _ _ y q19 q20 q27) :);
+                            have q34 := (@Transfer.Prog.models_assumeProof q27.stage ((ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port ρ.1.1.2 ρ.1.2) × Port ρ.1.1.1.2 ρ.1.2) (fun ρ => Port.Orth ρ.1.2 ρ.2) (hpOrth x y)
+                            (Transfer.Prog.push ((ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port ρ.1.1.2 ρ.1.2) (fun ρ => Port ρ.1.1.1.2 ρ.1.2) (HP S B) (Transfer.Prog.push ((_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type)
+                            (fun ρ => Port ρ.1.1.2 ρ.1.2) (HP S A) (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Type) q4 (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) q4
+                            (Transfer.Prog.push PUnit.{1} (fun ρ => Type) q4 Transfer.Prog.empty S) A) B) x) y) h (fun i => ⟨⟨⟨⟨⟨PUnit.unit, q2 (q10.run (q18.run (q27.run i)))⟩, q5 (q10.run (q18.run (q27.run i)))⟩, q13 (q18.run
+                            (q27.run i))⟩, q11 (q18.run (q27.run i))⟩, q19 (q27.run i)⟩) q28 q33 :); have q35 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ (ProdObj A B) _ (fun i => q5 (q10.run (q18.run (q27.run i))) × q13 (q18.run
+                            (q27.run i))) q29 (@Transfer.Prog.rep_readType _ _ _ _ _ (@Transfer.Prog.models_push _ _ _ q4 _ B _ _ (@Transfer.Prog.models_push _ (PUnit.{1}) _ q4 _ A _ _ (@Transfer.Prog.models_empty q27.stage) (Rep.reidx
+                            (Rep.reidx (Rep.reidx q6 q10) q18) q27)) (Rep.reidx (Rep.reidx q14 q18) q27))) :); have q36 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q35 :); have q37 := (@Transfer.Prog.fits q27.stage
+                            ({ ρ : (ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port ρ.1.1.2 ρ.1.2) × Port ρ.1.1.1.2 ρ.1.2 // Port.Orth ρ.1.2 ρ.2 }) (fun ρ => Port ρ.1.1.1.1.1.2 (ρ.1.1.1.1.2 × ρ.1.1.1.2)) (fun ρ =>
+                            Port.pair ρ.1.1.2 ρ.1.2 ρ.2) (Transfer.Prog.assumeProof ((ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port ρ.1.1.2 ρ.1.2) × Port ρ.1.1.1.2 ρ.1.2) (fun ρ => Port.Orth ρ.1.2 ρ.2) (hpOrth x y)
+                            (Transfer.Prog.push ((ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port ρ.1.1.2 ρ.1.2) (fun ρ => Port ρ.1.1.1.2 ρ.1.2) (HP S B) (Transfer.Prog.push ((_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type)
+                            (fun ρ => Port ρ.1.1.2 ρ.1.2) (HP S A) (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Type) q4 (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) q4
+                            (Transfer.Prog.push PUnit.{1} (fun ρ => Type) q4 Transfer.Prog.empty S) A) B) x) y) h) (HP S (ProdObj A B)) (fun i => ⟨⟨⟨⟨⟨⟨PUnit.unit, q2 (q10.run (q18.run (q27.run i)))⟩, q5 (q10.run (q18.run
+                            (q27.run i)))⟩, q13 (q18.run (q27.run i))⟩, q11 (q18.run (q27.run i))⟩, q19 (q27.run i)⟩, q28 i⟩) q34 q36 :); (Transfer.doneBase q27.stage _ q37 :) :); (Transfer.dischargeProof _ _ _ h _ q26 q38 :) :);
+                            (Transfer.discharge _ _ (HP S B) _ _ q17 q39 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q10.stage (Type 1) Type) q40 :) :); (Transfer.discharge _ _ (HP S A) _ _ q9 q42 :) :);
+                            (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q43 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q45 :)
+                          exact Transfer.doneClose _ _ q47))
 
-@[internal] def hpFull (e : HEquiv S A) : HP S A := ★(Port.full e)
+def hpFull (e : HEquiv S A) : HP S A := Transfer.Prog.read ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ((delta% (delta% ρ.1).2) ≃ (delta% ρ.2))) (fun ρ => Port (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2)) (fun ρ => Port.full
+  (delta% ρ.2)) (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => (delta% (delta% ρ.1).2) ≃ (delta% ρ.2)) (HEquiv S A) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type)
+  (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty S) A) e) (HP S A) (by
+                                            (set_option backward.isDefEq.respectTransparency false in
+                                             have q22 := fun (q1 : ShelfModel.Stage) => have q20 := (fun (q2 : ShelfModel.Sample → Type) (q3 : Rep q1 S q2) => have q6 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                               (GermKit.U.standard Type) _ S _ q2 (@Transfer.Prog.models_empty q1) q3 :); have q18 := (fun (q4 : ShelfModel.Sample → Type) (q5 : Rep q1 A q4) => have q7 := (Transfer.Prog.models_push _
+                                               (fun ρ => Type) (GermKit.U.standard Type) _ A _ q4 q6 q5 :); have q8 := (Transfer.Prog.rep_readType _ (fun ρ => ρ.1.2 ≃ ρ.2) _ _ q7 :); have q17 := (fun (q9 : Reidx q1)
+                                               (q10 : (i : ShelfModel.Sample) → q2 (q9.run i) ≃ q4 (q9.run i)) (q11 : Rep q9.stage e q10) => have q12 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ S _ (fun i =>
+                                               q2 (q9.run i)) (@Transfer.Prog.models_empty q9.stage) (Rep.reidx q3 q9) :); have q13 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ A _ (fun i => q4 (q9.run i)) q12
+                                               (Rep.reidx q5 q9) :); have q14 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.2 ≃ ρ.2) (HEquiv S A) _ e _ q10 q13 q11 :); have q15 := (Transfer.Prog.rep_readType _ (fun ρ =>
+                                               Port ρ.1.2 ρ.2) _ _ q13 :); have q16 := (@Transfer.Prog.fits q9.stage ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × (ρ.1.2 ≃ ρ.2)) (fun ρ => Port ρ.1.1.2 ρ.1.2) (fun ρ => Port.full ρ.2)
+                                               (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 ≃ ρ.2) (HEquiv S A) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type)
+                                               (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty S) A) e) (HP S A) (fun i => ⟨⟨⟨PUnit.unit, q2 (q9.run i)⟩, q4 (q9.run i)⟩, q10 i⟩) q14 q15 :);
+                                               (Transfer.doneBase q9.stage _ q16 :) :); (Transfer.discharge _ _ (HEquiv S A) _ _ q8 q17 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q18 :) :);
+                                               (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q20 :)
+                                             exact Transfer.doneClose _ _ q22))
 
-@[internal] def hpFst : HP (A ×ᵢ B) A := ★(Port.fst)
+def hpFst : HP (A ×ᵢ B) A := Transfer.Prog.read ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port ((delta% (delta% ρ.1).2) × (delta% ρ.2)) (delta% (delta% ρ.1).2)) (fun ρ => Port.fst) (Transfer.Prog.push ((_ : PUnit.{1}) × Type)
+  (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty A) B) (HP (ProdObj A B) A) (by
+                                 (set_option backward.isDefEq.respectTransparency false in
+                                  have q17 := fun (q1 : ShelfModel.Stage) => have q15 := (fun (q2 : ShelfModel.Sample → Type) (q3 : Rep q1 A q2) => have q6 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ A _ q2
+                                    (@Transfer.Prog.models_empty q1) q3 :); have q13 := (fun (q4 : ShelfModel.Sample → Type) (q5 : Rep q1 B q4) => have q7 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                    (GermKit.U.standard Type) _ B _ q4 q6 q5 :); have q8 := (Transfer.Prog.rep_readType _ (fun ρ => ρ.1.2 × ρ.2) _ _ q7 :); have q9 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _
+                                    (ProdObj A B) _ (fun i => q2 i × q4 i) (@Transfer.Prog.models_empty q1) q8 :); have q10 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ A _ q2 q9 q3 :);
+                                    have q11 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q10 :); have q12 := (@Transfer.Prog.fits q1 ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port (ρ.1.2 × ρ.2) ρ.1.2) (fun ρ =>
+                                    Port.fst) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty A) B) (HP
+                                    (ProdObj A B) A) (fun i => ⟨⟨PUnit.unit, q2 i⟩, q4 i⟩) q7 q11 :); (Transfer.doneBase q1 _ q12 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q13 :) :);
+                                    (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q15 :)
+                                  exact Transfer.doneClose _ _ q17))
 
-@[internal] def hpSnd : HP (A ×ᵢ B) B := ★(Port.snd)
+def hpSnd : HP (A ×ᵢ B) B := Transfer.Prog.read ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port ((delta% (delta% ρ.1).2) × (delta% ρ.2)) (delta% ρ.2)) (fun ρ => Port.snd) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type)
+  (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty A) B) (HP (ProdObj A B) B) (by
+                                 (set_option backward.isDefEq.respectTransparency false in
+                                  have q17 := fun (q1 : ShelfModel.Stage) => have q15 := (fun (q2 : ShelfModel.Sample → Type) (q3 : Rep q1 A q2) => have q6 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ A _ q2
+                                    (@Transfer.Prog.models_empty q1) q3 :); have q13 := (fun (q4 : ShelfModel.Sample → Type) (q5 : Rep q1 B q4) => have q7 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                    (GermKit.U.standard Type) _ B _ q4 q6 q5 :); have q8 := (Transfer.Prog.rep_readType _ (fun ρ => ρ.1.2 × ρ.2) _ _ q7 :); have q9 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _
+                                    (ProdObj A B) _ (fun i => q2 i × q4 i) (@Transfer.Prog.models_empty q1) q8 :); have q10 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ B _ q4 q9 q5 :);
+                                    have q11 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q10 :); have q12 := (@Transfer.Prog.fits q1 ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port (ρ.1.2 × ρ.2) ρ.2) (fun ρ =>
+                                    Port.snd) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty A) B) (HP
+                                    (ProdObj A B) B) (fun i => ⟨⟨PUnit.unit, q2 i⟩, q4 i⟩) q7 q11 :); (Transfer.doneBase q1 _ q12 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q13 :) :);
+                                    (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q15 :)
+                                  exact Transfer.doneClose _ _ q17))
 
 abbrev zMat (S : Obj.{0}) : Obj := HMatrix S S ℤ
 
-@[internal] def hpVary (x : HP S A) (M : S ⟶ᵢ zMat A) : zMat S :=
-  ★(x.vary M)
+def hpVary (x : HP S A) (M : S ⟶ᵢ zMat A) : zMat S :=
+  Transfer.Prog.read ((ρ : (ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port (delta% (delta% ρ.1).2) (delta% ρ.2)) × ((delta% (delta% (delta% ρ.1).1).2) → Matrix (delta% (delta% ρ.1).2) (delta% (delta% ρ.1).2) ℤ)) (fun ρ => Matrix
+    (delta% (delta% (delta% (delta% ρ.1).1).1).2) (delta% (delta% (delta% (delta% ρ.1).1).1).2) ℤ) (fun ρ => Port.vary (delta% (delta% ρ.1).2) (delta% ρ.2)) (Transfer.Prog.push ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port
+    (delta% (delta% ρ.1).2) (delta% ρ.2)) (fun ρ => (delta% (delta% (delta% ρ.1).1).2) → Matrix (delta% (delta% ρ.1).2) (delta% (delta% ρ.1).2) ℤ) (Arr S (zMat A)) (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port
+    (delta% (delta% ρ.1).2) (delta% ρ.2)) (HP S A) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type)
+    (GermKit.U.standard Type) Transfer.Prog.empty S) A) x) M) (zMat S) (by
+      (set_option backward.isDefEq.respectTransparency false in
+       have q35 := fun (q1 : ShelfModel.Stage) => have q33 := (fun (q2 : ShelfModel.Sample → Type) (q3 : Rep q1 S q2) => have q6 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ S _ q2
+         (@Transfer.Prog.models_empty q1) q3 :); have q31 := (fun (q4 : ShelfModel.Sample → Type) (q5 : Rep q1 A q4) => have q7 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ A _ q4 q6 q5 :);
+         have q8 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q7 :); have q30 := (fun (q9 : Reidx q1) (q10 : (i : ShelfModel.Sample) → Port (q2 (q9.run i)) (q4 (q9.run i))) (q11 : Rep q9.stage x q10) =>
+         have q12 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ S _ (fun i => q2 (q9.run i)) (@Transfer.Prog.models_empty q9.stage) (Rep.reidx q3 q9) :); have q13 := (Transfer.Prog.models_push _ (fun ρ => Type)
+         (GermKit.U.standard Type) _ A _ (fun i => q4 (q9.run i)) (@Transfer.Prog.models_empty q9.stage) (Rep.reidx q5 q9) :); have q14 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ A _ (fun i => q4
+         (q9.run i)) q13 (Rep.reidx q5 q9) :); have q15 := (Transfer.Prog.rep_readType _ (fun ρ => Matrix ρ.1.2 ρ.2 ℤ) _ _ q14 :); have q16 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ (zMat A) _ (fun i =>
+         Matrix (q4 (q9.run i)) (q4 (q9.run i)) ℤ) q12 q15 :); have q17 := (Transfer.Prog.rep_readType _ (fun ρ => ρ.1.2 → ρ.2) _ _ q16 :); have q28 := (fun (q18 : Reidx q9.stage) (q19 : (i : ShelfModel.Sample) → q2 (q9.run
+         (q18.run i)) → Matrix (q4 (q9.run (q18.run i))) (q4 (q9.run (q18.run i))) ℤ) (q20 : Rep q18.stage M q19) => have q21 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ S _ (fun i => q2 (q9.run (q18.run i)))
+         (@Transfer.Prog.models_empty q18.stage) (Rep.reidx (Rep.reidx q3 q9) q18) :); have q22 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ A _ (fun i => q4 (q9.run (q18.run i))) q21 (Rep.reidx
+         (Rep.reidx q5 q9) q18) :); have q23 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.2 ρ.2) (HP S A) _ x _ (fun i => q10 (q18.run i)) q22 (Rep.reidx q11 q18) :); have q24 := (Transfer.Prog.models_push _ (fun ρ =>
+         ρ.1.1.2 → Matrix ρ.1.2 ρ.1.2 ℤ) (Arr S (zMat A)) _ M _ q19 q23 q20 :); have q25 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ S _ (fun i => q2 (q9.run (q18.run i))) q21 (Rep.reidx
+         (Rep.reidx q3 q9) q18) :); have q26 := (Transfer.Prog.rep_readType _ (fun ρ => Matrix ρ.1.2 ρ.2 ℤ) _ _ q25 :); have q27 := (@Transfer.Prog.fits q18.stage
+         ((ρ : (ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port ρ.1.2 ρ.2) × (ρ.1.1.2 → Matrix ρ.1.2 ρ.1.2 ℤ)) (fun ρ => Matrix ρ.1.1.1.2 ρ.1.1.1.2 ℤ) (fun ρ => Port.vary ρ.1.2 ρ.2) (Transfer.Prog.push
+         ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port ρ.1.2 ρ.2) (fun ρ => ρ.1.1.2 → Matrix ρ.1.2 ρ.1.2 ℤ) (Arr S (zMat A)) (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port ρ.1.2 ρ.2) (HP S A)
+         (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty S) A) x) M) (zMat S) (fun i => ⟨⟨⟨⟨PUnit.unit, q2
+         (q9.run (q18.run i))⟩, q4 (q9.run (q18.run i))⟩, q10 (q18.run i)⟩, q19 i⟩) q24 q26 :); (Transfer.doneBase q18.stage _ q27 :) :); (Transfer.discharge _ _ (Arr S (zMat A)) _ _ q17 q28 :) :); (Transfer.discharge _ _
+         (HP S A) _ _ q8 q30 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q31 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q33 :)
+       exact Transfer.doneClose _ _ q35))
 
-@[internal] def hpInf (x : HP S A) (M : zMat A) : zMat S :=
-  ★(x.infM M)
+def hpInf (x : HP S A) (M : zMat A) : zMat S :=
+  Transfer.Prog.read ((ρ : (ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port (delta% (delta% ρ.1).2) (delta% ρ.2)) × Matrix (delta% (delta% ρ.1).2) (delta% (delta% ρ.1).2) ℤ) (fun ρ => Matrix (delta% (delta% (delta% (delta% ρ.1).1).1).2)
+    (delta% (delta% (delta% (delta% ρ.1).1).1).2) ℤ) (fun ρ => Port.infM (delta% (delta% ρ.1).2) (delta% ρ.2)) (Transfer.Prog.push ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port (delta% (delta% ρ.1).2) (delta% ρ.2)) (fun ρ => Matrix
+    (delta% (delta% ρ.1).2) (delta% (delta% ρ.1).2) ℤ) (zMat A) (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port (delta% (delta% ρ.1).2) (delta% ρ.2)) (HP S A) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ =>
+    Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty S) A) x) M) (zMat S) (by
+      (set_option backward.isDefEq.respectTransparency false in
+       have q31 := fun (q1 : ShelfModel.Stage) => have q29 := (fun (q2 : ShelfModel.Sample → Type) (q3 : Rep q1 S q2) => have q6 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ S _ q2
+         (@Transfer.Prog.models_empty q1) q3 :); have q27 := (fun (q4 : ShelfModel.Sample → Type) (q5 : Rep q1 A q4) => have q7 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ A _ q4 q6 q5 :);
+         have q8 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q7 :); have q26 := (fun (q9 : Reidx q1) (q10 : (i : ShelfModel.Sample) → Port (q2 (q9.run i)) (q4 (q9.run i))) (q11 : Rep q9.stage x q10) =>
+         have q12 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ A _ (fun i => q4 (q9.run i)) (@Transfer.Prog.models_empty q9.stage) (Rep.reidx q5 q9) :); have q13 := (Transfer.Prog.models_push _ (fun ρ => Type)
+         (GermKit.U.standard Type) _ A _ (fun i => q4 (q9.run i)) q12 (Rep.reidx q5 q9) :); have q14 := (Transfer.Prog.rep_readType _ (fun ρ => Matrix ρ.1.2 ρ.2 ℤ) _ _ q13 :); have q25 := (fun (q15 : Reidx q9.stage)
+         (q16 : (i : ShelfModel.Sample) → Matrix (q4 (q9.run (q15.run i))) (q4 (q9.run (q15.run i))) ℤ) (q17 : Rep q15.stage M q16) => have q18 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ S _ (fun i => q2
+         (q9.run (q15.run i))) (@Transfer.Prog.models_empty q15.stage) (Rep.reidx (Rep.reidx q3 q9) q15) :); have q19 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ A _ (fun i => q4 (q9.run (q15.run i))) q18
+         (Rep.reidx (Rep.reidx q5 q9) q15) :); have q20 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.2 ρ.2) (HP S A) _ x _ (fun i => q10 (q15.run i)) q19 (@Rep.reidx _ _ _ x q10 q11 q15) :); have q21 := (Transfer.Prog.models_push _
+         (fun ρ => Matrix ρ.1.2 ρ.1.2 ℤ) (zMat A) _ M _ q16 q20 q17 :); have q22 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ S _ (fun i => q2 (q9.run (q15.run i))) q18 (Rep.reidx (Rep.reidx q3 q9) q15) :);
+         have q23 := (Transfer.Prog.rep_readType _ (fun ρ => Matrix ρ.1.2 ρ.2 ℤ) _ _ q22 :); have q24 := (@Transfer.Prog.fits q15.stage ((ρ : (ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port ρ.1.2 ρ.2) × Matrix ρ.1.2 ρ.1.2 ℤ) (fun ρ =>
+         Matrix ρ.1.1.1.2 ρ.1.1.1.2 ℤ) (fun ρ => Port.infM ρ.1.2 ρ.2) (Transfer.Prog.push ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port ρ.1.2 ρ.2) (fun ρ => Matrix ρ.1.2 ρ.1.2 ℤ) (zMat A) (Transfer.Prog.push
+         ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port ρ.1.2 ρ.2) (HP S A) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type)
+         (GermKit.U.standard Type) Transfer.Prog.empty S) A) x) M) (zMat S) (fun i => ⟨⟨⟨⟨PUnit.unit, q2 (q9.run (q15.run i))⟩, q4 (q9.run (q15.run i))⟩, q10 (q15.run i)⟩, q16 i⟩) q21 q23 :); (Transfer.doneBase q15.stage _ q24 :) :);
+         (Transfer.discharge _ _ (zMat A) _ _ q14 q25 :) :); (Transfer.discharge _ _ (HP S A) _ _ q8 q26 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q27 :) :);
+         (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q29 :)
+       exact Transfer.doneClose _ _ q31))
 
 lemma hpOrth.symm {x : HP S A} {y : HP S B} : hpOrth x y → hpOrth y x := by
-  standardize
+  (suffices q0 : ∀ {S A B : Type} {x : Port S A} {y : Port S B}, Port.Orth x y → Port.Orth y x from (by
+      set_option backward.isDefEq.respectTransparency false in
+      have q44 := fun (q1 : ShelfModel.Stage) => have q42 := (fun (q2 : ShelfModel.Sample → Type) (q3 : Rep q1 S q2) => have q8 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ S _ q2
+        (@Transfer.Prog.models_empty q1) q3 :); have q40 := (fun (q4 : ShelfModel.Sample → Type) (q5 : Rep q1 A q4) => have q9 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ A _ q4 q8 q5 :);
+        have q10 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q9 :); have q38 := (fun (q6 : ShelfModel.Sample → Type) (q7 : Rep q1 B q6) => have q37 := (fun (q11 : Reidx q1) (q12 : (i : ShelfModel.Sample) → Port (q2
+        (q11.run i)) (q4 (q11.run i))) (q13 : Rep q11.stage x q12) => have q14 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ S _ (fun i => q2 (q11.run i)) (@Transfer.Prog.models_empty q11.stage)
+        (Rep.reidx q3 q11) :); have q15 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ B _ (fun i => q6 (q11.run i)) q14 (Rep.reidx q7 q11) :); have q16 := (Transfer.Prog.rep_readType _ (fun ρ =>
+        Port ρ.1.2 ρ.2) _ _ q15 :); have q36 := (fun (q17 : Reidx q11.stage) (q18 : (i : ShelfModel.Sample) → Port (q2 (q11.run (q17.run i))) (q6 (q11.run (q17.run i)))) (q19 : Rep q17.stage y q18) =>
+        have q20 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ S _ (fun i => q2 (q11.run (q17.run i))) (@Transfer.Prog.models_empty q17.stage) (Rep.reidx (Rep.reidx q3 q11) q17) :);
+        have q21 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ A _ (fun i => q4 (q11.run (q17.run i))) q20 (Rep.reidx (Rep.reidx q5 q11) q17) :); have q22 := (Transfer.Prog.models_push _ (fun ρ => Type)
+        (GermKit.U.standard Type) _ B _ (fun i => q6 (q11.run (q17.run i))) q21 (Rep.reidx (Rep.reidx q7 q11) q17) :); have q23 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.2 ρ.1.2) (HP S A) _ x _ (fun i => q12 (q17.run i)) q22
+        (@Rep.reidx _ _ _ x q12 q13 q17) :); have q24 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.1.2 ρ.1.2) (HP S B) _ y _ q18 q23 q19 :); have q25 := (Transfer.Prog.tr_readProp _ (fun ρ => Port.Orth ρ.1.2 ρ.2) _ _ q24 :);
+        have q26 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ B _ (fun i => q6 (q11.run (q17.run i))) q20 (Rep.reidx (Rep.reidx q7 q11) q17) :); have q27 := (Transfer.Prog.models_push _ (fun ρ => Type)
+        (GermKit.U.standard Type) _ A _ (fun i => q4 (q11.run (q17.run i))) q26 (Rep.reidx (Rep.reidx q5 q11) q17) :); have q28 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.2 ρ.1.2) (HP S B) _ y _ q18 q27 q19 :);
+        have q29 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.1.2 ρ.1.2) (HP S A) _ x _ (fun i => q12 (q17.run i)) q28 (Rep.reidx q13 q17) :); have q30 := (Transfer.Prog.tr_readProp _ (fun ρ => Port.Orth ρ.1.2 ρ.2) _ _ q29 :);
+        have q31 := (Transfer.tr_arrow (hpOrth x y) (hpOrth y x) _ _ q25 q30 :); have q34 := (fun (q32 : ShelfModel.Sample) => @q0 (q2 (q11.run (q17.run q32))) (q4 (q11.run (q17.run q32))) (q6 (q11.run (q17.run q32))) (q12 (q17.run q32))
+        (q18 q32) :); (Transfer.doneBase q17.stage _ (Transfer.finish _ _ q31 q34) :) :); (Transfer.discharge _ _ (HP S B) _ _ q16 q36 :) :); (Transfer.discharge _ _ (HP S A) _ _ q10 q37 :) :); (Transfer.dischargeFixed _ _ _ _ _
+        (@Transfer.tr_std q1 (Type 1) Type) q38 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q40 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q42 :)
+      exact Transfer.doneClose _ _ q44); clear S A B symm x y; intro S A B x y)
   exact Port.Orth.symm
 
 lemma hpSub_apply (x : HP S A) (y : HP A B) (s : S) :
-    hpSub x y s = y (x s) := by standardize; rfl
+    hpSub x y s = y (x s) := by (suffices q0 : ∀ {B S A : Type} (x : Port S A) (y : Port A B) (s : S), (Port.sub x y).get s = y.get (x.get s) from (by
+                                    set_option backward.isDefEq.respectTransparency false in
+                                    let q23 := hpSub x y
+                                    have q45 := fun (q24 : ShelfModel.Stage) => have q43 := (fun (q25 : ShelfModel.Sample → Type) (q26 : Rep q24 S q25) => have q29 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                      (GermKit.U.standard Type) _ S _ q25 (@Transfer.Prog.models_empty q24) q26 :); have q41 := (fun (q27 : ShelfModel.Sample → Type) (q28 : Rep q24 B q27) => have q30 := (Transfer.Prog.models_push _
+                                      (fun ρ => Type) (GermKit.U.standard Type) _ B _ q27 q29 q28 :); have q31 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q30 :); have q40 := (fun (q32 : Reidx q24)
+                                      (q33 : (i : ShelfModel.Sample) → Port (q25 (q32.run i)) (q27 (q32.run i))) (q34 : Rep q32.stage q23 q33) => have q35 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ S _
+                                      (fun i => q25 (q32.run i)) (@Transfer.Prog.models_empty q32.stage) (Rep.reidx q26 q32) :); have q36 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ B _ (fun i => q27
+                                      (q32.run i)) q35 (Rep.reidx q28 q32) :); have q37 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.2 ρ.2) (HP S B) _ q23 _ q33 q36 q34 :); have q38 := (Transfer.Prog.rep_readType _ (fun ρ =>
+                                      ρ.1.2 → ρ.2) _ _ q36 :); have q39 := (@Transfer.Prog.fits q32.stage ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port ρ.1.2 ρ.2) (fun ρ => ρ.1.1.2 → ρ.1.2) (fun ρ => ρ.2.get) (Transfer.Prog.push
+                                      ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port ρ.1.2 ρ.2) (HP S B) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ =>
+                                      Type) (GermKit.U.standard Type) Transfer.Prog.empty S) B) q23) (Arr S B) (fun i => ⟨⟨⟨PUnit.unit, q25 (q32.run i)⟩, q27 (q32.run i)⟩, q33 i⟩) q37 q38 :); (Transfer.doneBase q32.stage _ q39 :) :);
+                                      (Transfer.discharge _ _ (HP S B) _ _ q31 q40 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q24 (Type 1) Type) q41 :) :);
+                                      (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q24 (Type 1) Type) q43 :)
+                                    have q81 := fun (q46 : ShelfModel.Stage) => have q79 := (fun (q47 : ShelfModel.Sample → Type) (q48 : Rep q46 S q47) => have q51 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                      (GermKit.U.standard Type) _ S _ q47 (@Transfer.Prog.models_empty q46) q48 :); have q77 := (fun (q49 : ShelfModel.Sample → Type) (q50 : Rep q46 A q49) => have q52 := (Transfer.Prog.models_push _
+                                      (fun ρ => Type) (GermKit.U.standard Type) _ A _ q49 q51 q50 :); have q53 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q52 :); have q76 := (fun (q54 : Reidx q46)
+                                      (q55 : (i : ShelfModel.Sample) → Port (q47 (q54.run i)) (q49 (q54.run i))) (q56 : Rep q54.stage x q55) => have q59 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ A _
+                                      (fun i => q49 (q54.run i)) (@Transfer.Prog.models_empty q54.stage) (Rep.reidx q50 q54) :); have q74 := (fun (q57 : ShelfModel.Sample → Type) (q58 : Rep q54.stage B q57) =>
+                                      have q60 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ B _ q57 q59 q58 :); have q61 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q60 :); have q73 := (fun
+                                      (q62 : Reidx q54.stage) (q63 : (i : ShelfModel.Sample) → Port (q49 (q54.run (q62.run i))) (q57 (q62.run i))) (q64 : Rep q62.stage y q63) => have q65 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                      (GermKit.U.standard Type) _ S _ (fun i => q47 (q54.run (q62.run i))) (@Transfer.Prog.models_empty q62.stage) (Rep.reidx (Rep.reidx q48 q54) q62) :); have q66 := (Transfer.Prog.models_push _ (fun ρ =>
+                                      Type) (GermKit.U.standard Type) _ A _ (fun i => q49 (q54.run (q62.run i))) q65 (Rep.reidx (Rep.reidx q50 q54) q62) :); have q67 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                      (GermKit.U.standard Type) _ B _ (fun i => q57 (q62.run i)) q66 (Rep.reidx q58 q62) :); have q68 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.2 ρ.1.2) (HP S A) _ x _ (fun i => q55
+                                      (q62.run i)) q67 (@Rep.reidx _ _ _ x q55 q56 q62) :); have q69 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.2 ρ.1.2) (HP A B) _ y _ q63 q68 q64 :); have q70 := (Transfer.Prog.models_push _
+                                      (fun ρ => Type) (GermKit.U.standard Type) _ B _ (fun i => q57 (q62.run i)) q65 (Rep.reidx q58 q62) :); have q71 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q70 :);
+                                      have q72 := (@Transfer.Prog.fits q62.stage ((ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port ρ.1.1.2 ρ.1.2) × Port ρ.1.1.2 ρ.1.2) (fun ρ => Port ρ.1.1.1.1.2 ρ.1.1.2) (fun ρ =>
+                                      Port.sub ρ.1.2 ρ.2) (Transfer.Prog.push ((ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port ρ.1.1.2 ρ.1.2) (fun ρ => Port ρ.1.1.2 ρ.1.2) (HP A B) (Transfer.Prog.push
+                                      ((_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) (fun ρ => Port ρ.1.1.2 ρ.1.2) (HP S A) (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Type) (GermKit.U.standard Type)
+                                      (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty S) A) B) x) y) (HP S B)
+                                      (fun i => ⟨⟨⟨⟨⟨PUnit.unit, q47 (q54.run (q62.run i))⟩, q49 (q54.run (q62.run i))⟩, q57 (q62.run i)⟩, q55 (q62.run i)⟩, q63 i⟩) q69 q71 :); (Transfer.doneBase q62.stage _ q72 :) :);
+                                      (Transfer.discharge _ _ (HP A B) _ _ q61 q73 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q54.stage (Type 1) Type) q74 :) :); (Transfer.discharge _ _ (HP S A) _ _ q53 q76 :) :);
+                                      (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q46 (Type 1) Type) q77 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q46 (Type 1) Type) q79 :)
+                                    have q94 := @ieval._proof_1 A B (hpGet y) (ieval (hpGet x) s)
+                                    have q116 := fun (q95 : ShelfModel.Stage) => have q114 := (fun (q96 : ShelfModel.Sample → Type) (q97 : Rep q95 A q96) => have q100 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                      (GermKit.U.standard Type) _ A _ q96 (@Transfer.Prog.models_empty q95) q97 :); have q112 := (fun (q98 : ShelfModel.Sample → Type) (q99 : Rep q95 B q98) => have q101 := (Transfer.Prog.models_push _
+                                      (fun ρ => Type) (GermKit.U.standard Type) _ B _ q98 q100 q99 :); have q102 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q101 :); have q111 := (fun (q103 : Reidx q95)
+                                      (q104 : (i : ShelfModel.Sample) → Port (q96 (q103.run i)) (q98 (q103.run i))) (q105 : Rep q103.stage y q104) => have q106 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ A _
+                                      (fun i => q96 (q103.run i)) (@Transfer.Prog.models_empty q103.stage) (Rep.reidx q97 q103) :); have q107 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ B _ (fun i => q98
+                                      (q103.run i)) q106 (Rep.reidx q99 q103) :); have q108 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.2 ρ.2) (HP A B) _ y _ q104 q107 q105 :); have q109 := (Transfer.Prog.rep_readType _ (fun ρ =>
+                                      ρ.1.2 → ρ.2) _ _ q107 :); have q110 := (@Transfer.Prog.fits q103.stage ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port ρ.1.2 ρ.2) (fun ρ => ρ.1.1.2 → ρ.1.2) (fun ρ => ρ.2.get) (Transfer.Prog.push
+                                      ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port ρ.1.2 ρ.2) (HP A B) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ =>
+                                      Type) (GermKit.U.standard Type) Transfer.Prog.empty A) B) y) (Arr A B) (fun i => ⟨⟨⟨PUnit.unit, q96 (q103.run i)⟩, q98 (q103.run i)⟩, q104 i⟩) q108 q109 :); (Transfer.doneBase q103.stage _ q110 :) :);
+                                      (Transfer.discharge _ _ (HP A B) _ _ q102 q111 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q95 (Type 1) Type) q112 :) :);
+                                      (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q95 (Type 1) Type) q114 :)
+                                    have q142 := fun (q121 : ShelfModel.Stage) => have q140 := (fun (q122 : ShelfModel.Sample → Type) (q123 : Rep q121 S q122) => have q126 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                      (GermKit.U.standard Type) _ S _ q122 (@Transfer.Prog.models_empty q121) q123 :); have q138 := (fun (q124 : ShelfModel.Sample → Type) (q125 : Rep q121 A q124) => have q127 := (Transfer.Prog.models_push _
+                                      (fun ρ => Type) (GermKit.U.standard Type) _ A _ q124 q126 q125 :); have q128 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q127 :); have q137 := (fun (q129 : Reidx q121)
+                                      (q130 : (i : ShelfModel.Sample) → Port (q122 (q129.run i)) (q124 (q129.run i))) (q131 : Rep q129.stage x q130) => have q132 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                      (GermKit.U.standard Type) _ S _ (fun i => q122 (q129.run i)) (@Transfer.Prog.models_empty q129.stage) (Rep.reidx q123 q129) :); have q133 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                      (GermKit.U.standard Type) _ A _ (fun i => q124 (q129.run i)) q132 (Rep.reidx q125 q129) :); have q134 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.2 ρ.2) (HP S A) _ x _ q130 q133 q131 :);
+                                      have q135 := (Transfer.Prog.rep_readType _ (fun ρ => ρ.1.2 → ρ.2) _ _ q133 :); have q136 := (@Transfer.Prog.fits q129.stage ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port ρ.1.2 ρ.2) (fun ρ =>
+                                      ρ.1.1.2 → ρ.1.2) (fun ρ => ρ.2.get) (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port ρ.1.2 ρ.2) (HP S A) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type)
+                                      (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty S) A) x) (Arr S A) (fun i => ⟨⟨⟨PUnit.unit, q122 (q129.run i)⟩, q124
+                                      (q129.run i)⟩, q130 i⟩) q134 q135 :); (Transfer.doneBase q129.stage _ q136 :) :); (Transfer.discharge _ _ (HP S A) _ _ q128 q137 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q121
+                                      (Type 1) Type) q138 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q121 (Type 1) Type) q140 :)
+                                    have q164 := fun (q1 : ShelfModel.Stage) => have q162 := (fun (q2 : ShelfModel.Sample → Type) (q3 : Rep q1 B q2) => have q160 := (fun (q4 : ShelfModel.Sample → Type) (q5 : Rep q1 S q4) =>
+                                      have q8 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ S _ q4 (@Transfer.Prog.models_empty q1) q5 :); have q158 := (fun (q6 : ShelfModel.Sample → Type) (q7 : Rep q1 A q6) =>
+                                      have q9 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ A _ q6 q8 q7 :); have q10 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q9 :); have q157 := (fun
+                                      (q11 : Reidx q1) (q12 : (i : ShelfModel.Sample) → Port (q4 (q11.run i)) (q6 (q11.run i))) (q13 : Rep q11.stage x q12) => have q14 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                      (GermKit.U.standard Type) _ A _ (fun i => q6 (q11.run i)) (@Transfer.Prog.models_empty q11.stage) (Rep.reidx q7 q11) :); have q15 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                      (GermKit.U.standard Type) _ B _ (fun i => q2 (q11.run i)) q14 (Rep.reidx q3 q11) :); have q16 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q15 :); have q156 := (fun
+                                      (q17 : Reidx q11.stage) (q18 : (i : ShelfModel.Sample) → Port (q6 (q11.run (q17.run i))) (q2 (q11.run (q17.run i)))) (q19 : Rep q17.stage y q18) => have q154 := (fun (q20 : Reidx q17.stage)
+                                      (q21 : (i : ShelfModel.Sample) → q4 (q11.run (q17.run (q20.run i)))) (q22 : Rep q20.stage s q21) => have q82 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ S _ (fun i => q4
+                                      (q11.run (q17.run (q20.run i)))) (@Transfer.Prog.models_empty q20.stage) (Rep.reidx (Rep.reidx (Rep.reidx q5 q11) q17) q20) :); have q83 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                      (GermKit.U.standard Type) _ A _ (fun i => q6 (q11.run (q17.run (q20.run i)))) q82 (Rep.reidx (Rep.reidx (Rep.reidx q7 q11) q17) q20) :); have q84 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                      (GermKit.U.standard Type) _ B _ (fun i => q2 (q11.run (q17.run (q20.run i)))) q83 (Rep.reidx (Rep.reidx (Rep.reidx q3 q11) q17) q20) :); have q85 := (Transfer.Prog.models_push _ (fun ρ =>
+                                      Port ρ.1.1.2 ρ.1.2) (HP S A) _ x _ (fun i => q12 (q17.run (q20.run i))) q84 (@Rep.reidx _ _ _ x _ (@Rep.reidx _ _ _ x q12 q13 q17) q20) :); have q86 := (Transfer.Prog.models_push _ (fun ρ =>
+                                      Port ρ.1.1.2 ρ.1.2) (HP A B) _ y _ (fun i => q18 (q20.run i)) q85 (@Rep.reidx _ _ _ y q18 q19 q20) :); have q87 := (Transfer.Prog.rep_read _ _ _ _ _ (Transfer.doneClose _ _ q81) _ q86 :);
+                                      have q88 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ B _ (fun i => q2 (q11.run (q17.run (q20.run i)))) q82 (Rep.reidx (Rep.reidx (Rep.reidx q3 q11) q17) q20) :);
+                                      have q89 := (@Transfer.Prog.models_push q20.stage ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port ρ.1.2 ρ.2) (HP S B) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type)
+                                      (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty S) B) q23 (fun i => ⟨⟨PUnit.unit, q4 (q11.run (q17.run (q20.run i)))⟩, q2 (q11.run
+                                      (q17.run (q20.run i)))⟩) (fun i => Port.sub (q12 (q17.run (q20.run i))) (q18 (q20.run i))) q88 q87 :); have q90 := (Transfer.Prog.rep_read _ _ _ _ _ (Transfer.doneClose _ _ q45) _ q89 :);
+                                      have q91 := (@Transfer.Prog.models_push q20.stage ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 → ρ.2) (Arr S B) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type)
+                                      (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty S) B) (hpGet q23) (fun i => ⟨⟨PUnit.unit, q4 (q11.run (q17.run (q20.run i)))⟩, q2
+                                      (q11.run (q17.run (q20.run i)))⟩) (fun i => (Port.sub (q12 (q17.run (q20.run i))) (q18 (q20.run i))).get) q88 q90 :); have q92 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.1.2) S _ s _ q21 q91 q22 :);
+                                      have q93 := (Transfer.Prog.rep_read _ _ _ _ _ (@ieval._proof_1 S B (hpGet q23) s) _ q92 :); have q117 := (Transfer.Prog.rep_read _ _ _ _ _ (Transfer.doneClose _ _ q116) _
+                                      (@Transfer.Prog.models_push _ _ _ _ _ y _ _ (@Transfer.Prog.models_push _ _ _ _ _ B _ _ (@Transfer.Prog.models_push _ (PUnit.{1}) _ _ _ A _ _ (@Transfer.Prog.models_empty q20.stage) (Rep.reidx
+                                      (Rep.reidx (Rep.reidx q7 q11) q17) q20)) (Rep.reidx (Rep.reidx (Rep.reidx q3 q11) q17) q20)) (@Rep.reidx _ _ _ y q18 q19 q20)) :); have q118 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                      (GermKit.U.standard Type) _ A _ (fun i => q6 (q11.run (q17.run (q20.run i)))) (@Transfer.Prog.models_empty q20.stage) (Rep.reidx (Rep.reidx (Rep.reidx q7 q11) q17) q20) :);
+                                      have q119 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ B _ (fun i => q2 (q11.run (q17.run (q20.run i)))) q118 (Rep.reidx (Rep.reidx (Rep.reidx q3 q11) q17) q20) :);
+                                      have q120 := (@Transfer.Prog.models_push q20.stage ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 → ρ.2) (Arr A B) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type)
+                                      (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty A) B) (hpGet y) (fun i => ⟨⟨PUnit.unit, q6 (q11.run (q17.run (q20.run i)))⟩, q2
+                                      (q11.run (q17.run (q20.run i)))⟩) (fun i => (q18 (q20.run i)).get) q119 q117 :); have q143 := (Transfer.Prog.rep_read _ _ _ _ _ (Transfer.doneClose _ _ q142) _
+                                      (@Transfer.Prog.models_push _ _ _ _ _ x _ _ q83 (@Rep.reidx _ _ _ x _ (@Rep.reidx _ _ _ x q12 q13 q17) q20)) :); have q144 := (@Transfer.Prog.models_push q20.stage ((_ : (_ : PUnit.{1}) × Type) × Type)
+                                      (fun ρ => ρ.1.2 → ρ.2) (Arr S A) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type)
+                                      (GermKit.U.standard Type) Transfer.Prog.empty S) A) (hpGet x) (fun i => ⟨⟨PUnit.unit, q4 (q11.run (q17.run (q20.run i)))⟩, q6 (q11.run (q17.run (q20.run i)))⟩) (fun i => (q12 (q17.run
+                                      (q20.run i))).get) q83 q143 :); have q145 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.1.2) S _ s _ q21 q144 q22 :); have q146 := (Transfer.Prog.rep_read _ _ _ _ _ (@ieval._proof_1 S A
+                                      (hpGet x) s) _ q145 :); have q147 := (@Transfer.Prog.models_push q20.stage ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × (ρ.1.2 → ρ.2)) (fun ρ => ρ.1.1.2) A (Transfer.Prog.push
+                                      ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 → ρ.2) (Arr A B) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ =>
+                                      Type) (GermKit.U.standard Type) Transfer.Prog.empty A) B) (hpGet y)) (ieval (hpGet x) s) (fun i => ⟨⟨⟨PUnit.unit, q6 (q11.run (q17.run (q20.run i)))⟩, q2 (q11.run (q17.run (q20.run i)))⟩, (q18
+                                      (q20.run i)).get⟩) (fun i => (q12 (q17.run (q20.run i))).get (q21 i)) q120 q146 :); have q148 := (Transfer.tr_eq _ _ (ieval (hpGet q23) s) (ieval (hpGet y) (ieval (hpGet x) s)) _ _ q93
+                                      (Transfer.Prog.rep_read _ _ _ _ _ q94 _ q147) :); have q152 : (∀ (q149 : ShelfModel.Sample), (Port.sub (q12 (q17.run (q20.run q149))) (q18 (q20.run q149))).get (q21 q149) = (q18 (q20.run q149)).get
+                                                                                          ((q12 (q17.run (q20.run q149))).get (q21 q149))) := (fun (q149 : ShelfModel.Sample) => let q150 := (q11.run (q17.run (q20.run q149)) :); (@q0
+                                      (q2 q150) (q4 q150) (q6 q150) (q12 (q17.run (q20.run q149))) (q18 (q20.run q149)) (q21 q149) :) :); (Transfer.doneBase q20.stage _ (Transfer.finish _ _ q148 q152) :) :); (Transfer.discharge _ _ _ _ _
+                                      (Rep.reidx (Rep.reidx q5 q11) q17) q154 :) :); (Transfer.discharge _ _ (HP A B) _ _ q16 q156 :) :); (Transfer.discharge _ _ (HP S A) _ _ q10 q157 :) :); (Transfer.dischargeFixed _ _ _ _ _
+                                      (@Transfer.tr_std q1 (Type 1) Type) q158 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q160 :) :);
+                                      (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q162 :)
+                                    exact Transfer.doneClose _ _ q164); clear S A B hpSub_apply x y s; intro B S A x y s); rfl
 
 lemma hpPair_apply (x : HP S A) (y : HP S B) (h : hpOrth x y) (s : S) :
-    hpPair x y h s = ipair (x s) (y s) := by standardize; rfl
+    hpPair x y h s = ipair (x s) (y s) := by (suffices q0 : ∀ {A B S : Type} (x : Port S A) (y : Port S B) (h : Port.Orth x y) (s : S), (Port.pair x y (hpPair._proof_1
+                                                ⟨⟨⟨⟨⟨⟨PUnit.unit, S⟩, A⟩, B⟩, x⟩, y⟩, h⟩)).get s = (x.get s, y.get s) from (by
+                                                 set_option backward.isDefEq.respectTransparency false in
+                                                 let q4 := GermKit.U.standard Type
+                                                 let q15 := HP S A
+                                                 let q22 := HP S B
+                                                 let q34 := ProdObj A B
+                                                 let q35 := hpPair x y h
+                                                 let q55 := HP S q34
+                                                 have q66 := fun (q44 : ShelfModel.Stage) => have q64 := (fun (q45 : ShelfModel.Sample → Type) (q46 : Rep q44 S q45) => have q49 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ q45
+                                                   (@Transfer.Prog.models_empty q44) q46 :); have q62 := (fun (q47 : ShelfModel.Sample → Type) (q48 : Rep q44 q34 q47) => have q50 := (Transfer.Prog.models_push _ (fun ρ =>
+                                                   Type) q4 _ q34 _ q47 q49 q48 :); have q51 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q50 :); have q61 := (fun (q52 : Reidx q44) (q53 : (i : ShelfModel.Sample) → Port
+                                                   (q45 (q52.run i)) (q47 (q52.run i))) (q54 : Rep q52.stage q35 q53) => have q56 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ (fun i => q45 (q52.run i))
+                                                   (@Transfer.Prog.models_empty q52.stage) (Rep.reidx q46 q52) :); have q57 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ q34 _ (fun i => q47 (q52.run i)) q56 (Rep.reidx q48 q52) :);
+                                                   have q58 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.2 ρ.2) q55 _ q35 _ q53 q57 q54 :); have q59 := (Transfer.Prog.rep_readType _ (fun ρ => ρ.1.2 → ρ.2) _ _ q57 :);
+                                                   have q60 := (@Transfer.Prog.fits q52.stage ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port ρ.1.2 ρ.2) (fun ρ => ρ.1.1.2 → ρ.1.2) (fun ρ => ρ.2.get) (Transfer.Prog.push
+                                                   ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port ρ.1.2 ρ.2) q55 (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) q4 (Transfer.Prog.push PUnit.{1} (fun ρ =>
+                                                   Type) q4 Transfer.Prog.empty S) q34) q35) (Arr S q34) (fun i => ⟨⟨⟨PUnit.unit, q45 (q52.run i)⟩, q47 (q52.run i)⟩, q53 i⟩) q58 q59 :); (Transfer.doneBase q52.stage _ q60 :) :);
+                                                   (Transfer.discharge _ _ q55 _ _ q51 q61 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q44 (Type 1) Type) q62 :) :);
+                                                   (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q44 (Type 1) Type) q64 :)
+                                                 let q101 := Transfer.Prog.push ((ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port ρ.1.1.2 ρ.1.2) (fun ρ => Port ρ.1.1.1.2 ρ.1.2) q22 (Transfer.Prog.push
+                                                   ((_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) (fun ρ => Port ρ.1.1.2 ρ.1.2) q15 (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Type) q4 (Transfer.Prog.push
+                                                   ((_ : PUnit.{1}) × Type) (fun ρ => Type) q4 (Transfer.Prog.push PUnit.{1} (fun ρ => Type) q4 Transfer.Prog.empty S) A) B) x) y
+                                                 have q115 := fun (q67 : ShelfModel.Stage) => have q113 := (fun (q68 : ShelfModel.Sample → Type) (q69 : Rep q67 S q68) => have q72 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ q68
+                                                   (@Transfer.Prog.models_empty q67) q69 :); have q111 := (fun (q70 : ShelfModel.Sample → Type) (q71 : Rep q67 A q70) => have q73 := (Transfer.Prog.models_push _ (fun ρ =>
+                                                   Type) q4 _ A _ q70 q72 q71 :); have q74 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q73 :); have q110 := (fun (q75 : Reidx q67) (q76 : (i : ShelfModel.Sample) → Port (q68
+                                                   (q75.run i)) (q70 (q75.run i))) (q77 : Rep q75.stage x q76) => have q80 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ (fun i => q68 (q75.run i))
+                                                   (@Transfer.Prog.models_empty q75.stage) (Rep.reidx q69 q75) :); have q108 := (fun (q78 : ShelfModel.Sample → Type) (q79 : Rep q75.stage B q78) => have q81 := (Transfer.Prog.models_push _
+                                                   (fun ρ => Type) q4 _ B _ q78 q80 q79 :); have q82 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q81 :); have q107 := (fun (q83 : Reidx q75.stage)
+                                                   (q84 : (i : ShelfModel.Sample) → Port (q68 (q75.run (q83.run i))) (q78 (q83.run i))) (q85 : Rep q83.stage y q84) => have q86 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _
+                                                   (fun i => q68 (q75.run (q83.run i))) (@Transfer.Prog.models_empty q83.stage) (Rep.reidx (Rep.reidx q69 q75) q83) :); have q87 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ A _
+                                                   (fun i => q70 (q75.run (q83.run i))) q86 (Rep.reidx (Rep.reidx q71 q75) q83) :); have q88 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _ (fun i => q78 (q83.run i)) q87
+                                                   (Rep.reidx q79 q83) :); have q89 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.2 ρ.1.2) q15 _ x _ (fun i => q76 (q83.run i)) q88 (@Rep.reidx _ q15 _ x q76 q77 q83) :);
+                                                   have q90 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.1.2 ρ.1.2) q22 _ y _ q84 q89 q85 :); have q91 := (Transfer.Prog.tr_readProp _ (fun ρ => Port.Orth ρ.1.2 ρ.2) _ _ q90 :);
+                                                   have q106 := (fun (q92 : Reidx q83.stage) (q93 : ∀ (i : ShelfModel.Sample), Port.Orth (q76 (q83.run (q92.run i))) (q84 (q92.run i))) => have q94 := (Rep.reidx (Rep.reidx
+                                                   (Rep.reidx q69 q75) q83) q92 :); have q95 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ (fun i => q68 (q75.run (q83.run (q92.run i))))
+                                                   (@Transfer.Prog.models_empty q92.stage) q94 :); have q96 := (Rep.reidx (Rep.reidx (Rep.reidx q71 q75) q83) q92 :); have q97 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ A _
+                                                   (fun i => q70 (q75.run (q83.run (q92.run i)))) q95 q96 :); have q98 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _ (fun i => q78 (q83.run (q92.run i))) q97 (Rep.reidx
+                                                   (Rep.reidx q79 q83) q92) :); have q99 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.2 ρ.1.2) q15 _ x _ (fun i => q76 (q83.run (q92.run i))) q98 (@Rep.reidx _ q15 _ x _
+                                                   (@Rep.reidx _ q15 _ x q76 q77 q83) q92) :); have q100 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.1.2 ρ.1.2) q22 _ y _ (fun i => q84 (q92.run i)) q99
+                                                   (@Rep.reidx _ q22 _ y q84 q85 q92) :); have q102 := (@Transfer.Prog.models_assumeProof q92.stage
+                                                   ((ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port ρ.1.1.2 ρ.1.2) × Port ρ.1.1.1.2 ρ.1.2) (fun ρ => Port.Orth ρ.1.2 ρ.2) (hpOrth x y) q101 h (fun i => ⟨⟨⟨⟨⟨PUnit.unit, q68
+                                                   (q75.run (q83.run (q92.run i)))⟩, q70 (q75.run (q83.run (q92.run i)))⟩, q78 (q83.run (q92.run i))⟩, q76 (q83.run (q92.run i))⟩, q84 (q92.run i)⟩) q93 q100 :);
+                                                   have q103 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ q34 _ (fun i => q70 (q75.run (q83.run (q92.run i))) × q78 (q83.run (q92.run i))) q95 (@Transfer.Prog.rep_readType _ _ _ _ _
+                                                   (@Transfer.Prog.models_push _ _ _ q4 _ B _ _ (@Transfer.Prog.models_push _ (PUnit.{1}) _ q4 _ A _ _ (@Transfer.Prog.models_empty q92.stage) q96) (Rep.reidx (Rep.reidx q79 q83) q92))) :);
+                                                   have q104 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q103 :); have q105 := (@Transfer.Prog.fits q92.stage
+                                                   ({ ρ : (ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port ρ.1.1.2 ρ.1.2) × Port ρ.1.1.1.2 ρ.1.2 // Port.Orth ρ.1.2 ρ.2 }) (fun ρ => Port ρ.1.1.1.1.1.2
+                                                   (ρ.1.1.1.1.2 × ρ.1.1.1.2)) (fun ρ => Port.pair ρ.1.1.2 ρ.1.2 ρ.2) (Transfer.Prog.assumeProof
+                                                   ((ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port ρ.1.1.2 ρ.1.2) × Port ρ.1.1.1.2 ρ.1.2) (fun ρ => Port.Orth ρ.1.2 ρ.2) (hpOrth x y) q101 h) q55 (fun i =>
+                                                   ⟨⟨⟨⟨⟨⟨PUnit.unit, q68 (q75.run (q83.run (q92.run i)))⟩, q70 (q75.run (q83.run (q92.run i)))⟩, q78 (q83.run (q92.run i))⟩, q76 (q83.run (q92.run i))⟩, q84 (q92.run i)⟩, q93 i⟩) q102 q104 :);
+                                                   (Transfer.doneBase q92.stage _ q105 :) :); (Transfer.dischargeProof _ _ _ h _ q91 q106 :) :); (Transfer.discharge _ _ q22 _ _ q82 q107 :) :); (Transfer.dischargeFixed _ _ _ _ _
+                                                   (@Transfer.tr_std q75.stage (Type 1) Type) q108 :) :); (Transfer.discharge _ _ q15 _ _ q74 q110 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q67 (Type 1) Type) q111 :) :);
+                                                   (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q67 (Type 1) Type) q113 :)
+                                                 have q130 := @ipair._proof_1 A B (ieval (hpGet x) s) (ieval (hpGet y) s)
+                                                 have q152 := fun (q131 : ShelfModel.Stage) => have q150 := (fun (q132 : ShelfModel.Sample → Type) (q133 : Rep q131 S q132) => have q136 := (Transfer.Prog.models_push _ (fun ρ =>
+                                                   Type) q4 _ S _ q132 (@Transfer.Prog.models_empty q131) q133 :); have q148 := (fun (q134 : ShelfModel.Sample → Type) (q135 : Rep q131 A q134) => have q137 := (Transfer.Prog.models_push _
+                                                   (fun ρ => Type) q4 _ A _ q134 q136 q135 :); have q138 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q137 :); have q147 := (fun (q139 : Reidx q131)
+                                                   (q140 : (i : ShelfModel.Sample) → Port (q132 (q139.run i)) (q134 (q139.run i))) (q141 : Rep q139.stage x q140) => have q142 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _
+                                                   (fun i => q132 (q139.run i)) (@Transfer.Prog.models_empty q139.stage) (Rep.reidx q133 q139) :); have q143 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ A _ (fun i => q134
+                                                   (q139.run i)) q142 (Rep.reidx q135 q139) :); have q144 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.2 ρ.2) q15 _ x _ q140 q143 q141 :); have q145 := (Transfer.Prog.rep_readType _
+                                                   (fun ρ => ρ.1.2 → ρ.2) _ _ q143 :); have q146 := (@Transfer.Prog.fits q139.stage ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port ρ.1.2 ρ.2) (fun ρ => ρ.1.1.2 → ρ.1.2) (fun ρ => ρ.2.get)
+                                                   (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port ρ.1.2 ρ.2) q15 (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) q4
+                                                   (Transfer.Prog.push PUnit.{1} (fun ρ => Type) q4 Transfer.Prog.empty S) A) x) (Arr S A) (fun i => ⟨⟨⟨PUnit.unit, q132 (q139.run i)⟩, q134 (q139.run i)⟩, q140 i⟩) q144 q145 :);
+                                                   (Transfer.doneBase q139.stage _ q146 :) :); (Transfer.discharge _ _ q15 _ _ q138 q147 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q131 (Type 1) Type) q148 :) :);
+                                                   (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q131 (Type 1) Type) q150 :)
+                                                 have q179 := fun (q158 : ShelfModel.Stage) => have q177 := (fun (q159 : ShelfModel.Sample → Type) (q160 : Rep q158 S q159) => have q163 := (Transfer.Prog.models_push _ (fun ρ =>
+                                                   Type) q4 _ S _ q159 (@Transfer.Prog.models_empty q158) q160 :); have q175 := (fun (q161 : ShelfModel.Sample → Type) (q162 : Rep q158 B q161) => have q164 := (Transfer.Prog.models_push _
+                                                   (fun ρ => Type) q4 _ B _ q161 q163 q162 :); have q165 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q164 :); have q174 := (fun (q166 : Reidx q158)
+                                                   (q167 : (i : ShelfModel.Sample) → Port (q159 (q166.run i)) (q161 (q166.run i))) (q168 : Rep q166.stage y q167) => have q169 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _
+                                                   (fun i => q159 (q166.run i)) (@Transfer.Prog.models_empty q166.stage) (Rep.reidx q160 q166) :); have q170 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _ (fun i => q161
+                                                   (q166.run i)) q169 (Rep.reidx q162 q166) :); have q171 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.2 ρ.2) q22 _ y _ q167 q170 q168 :); have q172 := (Transfer.Prog.rep_readType _
+                                                   (fun ρ => ρ.1.2 → ρ.2) _ _ q170 :); have q173 := (@Transfer.Prog.fits q166.stage ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port ρ.1.2 ρ.2) (fun ρ => ρ.1.1.2 → ρ.1.2) (fun ρ => ρ.2.get)
+                                                   (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port ρ.1.2 ρ.2) q22 (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) q4
+                                                   (Transfer.Prog.push PUnit.{1} (fun ρ => Type) q4 Transfer.Prog.empty S) B) y) (Arr S B) (fun i => ⟨⟨⟨PUnit.unit, q159 (q166.run i)⟩, q161 (q166.run i)⟩, q167 i⟩) q171 q172 :);
+                                                   (Transfer.doneBase q166.stage _ q173 :) :); (Transfer.discharge _ _ q22 _ _ q165 q174 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q158 (Type 1) Type) q175 :) :);
+                                                   (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q158 (Type 1) Type) q177 :)
+                                                 have q201 := fun (q1 : ShelfModel.Stage) => have q199 := (fun (q2 : ShelfModel.Sample → Type) (q3 : Rep q1 A q2) => have q197 := (fun (q5 : ShelfModel.Sample → Type) (q6 : Rep q1 B q5) =>
+                                                   have q195 := (fun (q7 : ShelfModel.Sample → Type) (q8 : Rep q1 S q7) => have q9 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ q7 (@Transfer.Prog.models_empty q1) q8 :);
+                                                   have q10 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ A _ q2 q9 q3 :); have q11 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q10 :); have q194 := (fun
+                                                   (q12 : Reidx q1) (q13 : (i : ShelfModel.Sample) → Port (q7 (q12.run i)) (q2 (q12.run i))) (q14 : Rep q12.stage x q13) => have q16 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _
+                                                   (fun i => q7 (q12.run i)) (@Transfer.Prog.models_empty q12.stage) (Rep.reidx q8 q12) :); have q17 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _ (fun i => q5 (q12.run i)) q16
+                                                   (Rep.reidx q6 q12) :); have q18 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q17 :); have q193 := (fun (q19 : Reidx q12.stage) (q20 : (i : ShelfModel.Sample) → Port (q7
+                                                   (q12.run (q19.run i))) (q5 (q12.run (q19.run i)))) (q21 : Rep q19.stage y q20) => have q23 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ (fun i => q7 (q12.run (q19.run i)))
+                                                   (@Transfer.Prog.models_empty q19.stage) (Rep.reidx (Rep.reidx q8 q12) q19) :); have q24 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ A _ (fun i => q2 (q12.run (q19.run i))) q23
+                                                   (Rep.reidx (Rep.reidx q3 q12) q19) :); have q25 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _ (fun i => q5 (q12.run (q19.run i))) q24 (Rep.reidx (Rep.reidx q6 q12) q19) :);
+                                                   have q26 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.2 ρ.1.2) q15 _ x _ (fun i => q13 (q19.run i)) q25 (@Rep.reidx _ q15 _ x q13 q14 q19) :);
+                                                   have q27 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.1.2 ρ.1.2) q22 _ y _ q20 q26 q21 :); have q28 := (Transfer.Prog.tr_readProp _ (fun ρ => Port.Orth ρ.1.2 ρ.2) _ _ q27 :);
+                                                   have q192 := (fun (q29 : Reidx q19.stage) (q30 : ∀ (i : ShelfModel.Sample), Port.Orth (q13 (q19.run (q29.run i))) (q20 (q29.run i))) => have q190 := (fun (q31 : Reidx q29.stage)
+                                                   (q32 : (i : ShelfModel.Sample) → q7 (q12.run (q19.run (q29.run (q31.run i))))) (q33 : Rep q31.stage s q32) => have q36 := (Rep.reidx (Rep.reidx (Rep.reidx
+                                                   (Rep.reidx q6 q12) q19) q29) q31 :); have q37 := (Rep.reidx (Rep.reidx (Rep.reidx (Rep.reidx q3 q12) q19) q29) q31 :); have q38 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ A _
+                                                   (fun i => q2 (q12.run (q19.run (q29.run (q31.run i))))) (@Transfer.Prog.models_empty q31.stage) q37 :); have q39 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _ (fun i => q5
+                                                   (q12.run (q19.run (q29.run (q31.run i))))) q38 q36 :); have q40 := (Transfer.Prog.rep_readType _ (fun ρ => ρ.1.2 × ρ.2) _ _ q39 :); have q41 := (Rep.reidx (Rep.reidx (Rep.reidx
+                                                   (Rep.reidx q8 q12) q19) q29) q31 :); have q42 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ (fun i => q7 (q12.run (q19.run (q29.run (q31.run i)))))
+                                                   (@Transfer.Prog.models_empty q31.stage) q41 :); have q43 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ q34 _ (fun i => q2 (q12.run (q19.run (q29.run (q31.run i)))) × q5 (q12.run
+                                                   (q19.run (q29.run (q31.run i))))) q42 q40 :); have q117 := (fun (q116 : ShelfModel.Sample) => q30 (q31.run q116) :); have q118 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ A _
+                                                   (fun i => q2 (q12.run (q19.run (q29.run (q31.run i))))) q42 q37 :); have q119 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _ (fun i => q5 (q12.run (q19.run (q29.run
+                                                   (q31.run i))))) q118 q36 :); have q120 := (Rep.reidx (@Rep.reidx _ q15 _ x _ (@Rep.reidx _ q15 _ x q13 q14 q19) q29) q31 :); have q121 := (Transfer.Prog.models_push _ (fun ρ =>
+                                                   Port ρ.1.1.2 ρ.1.2) q15 _ x _ (fun i => q13 (q19.run (q29.run (q31.run i)))) q119 q120 :); have q122 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.1.2 ρ.1.2) q22 _ y _ (fun i => q20
+                                                   (q29.run (q31.run i))) q121 (@Rep.reidx _ q22 _ y _ (@Rep.reidx _ q22 _ y q20 q21 q29) q31) :); have q123 := (@Transfer.Prog.models_assumeProof q31.stage
+                                                   ((ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Port ρ.1.1.2 ρ.1.2) × Port ρ.1.1.1.2 ρ.1.2) (fun ρ => Port.Orth ρ.1.2 ρ.2) (hpOrth x y) q101 h (fun i => ⟨⟨⟨⟨⟨PUnit.unit, q7
+                                                   (q12.run (q19.run (q29.run (q31.run i))))⟩, q2 (q12.run (q19.run (q29.run (q31.run i))))⟩, q5 (q12.run (q19.run (q29.run (q31.run i))))⟩, q13 (q19.run (q29.run (q31.run i)))⟩, q20 (q29.run
+                                                   (q31.run i))⟩) q117 q122 :); have q124 := (Transfer.Prog.rep_read _ _ _ _ _ (Transfer.doneClose _ _ q115) _ q123 :); have q125 := (@Transfer.Prog.models_push q31.stage
+                                                   ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port ρ.1.2 ρ.2) q55 (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) q4 (Transfer.Prog.push PUnit.{1} (fun ρ =>
+                                                   Type) q4 Transfer.Prog.empty S) q34) q35 (fun i => ⟨⟨PUnit.unit, q7 (q12.run (q19.run (q29.run (q31.run i))))⟩, q2 (q12.run (q19.run (q29.run (q31.run i)))) × q5 (q12.run (q19.run (q29.run
+                                                   (q31.run i))))⟩) (fun (i : ShelfModel.Sample) => @Port.pair (q7 (q12.run (q19.run (q29.run (q31.run i))))) (q2 (q12.run (q19.run (q29.run (q31.run i))))) (q5 (q12.run (q19.run (q29.run
+                                                   (q31.run i))))) (q13 (q19.run (q29.run (q31.run i)))) (q20 (q29.run (q31.run i))) ((@Subtype.mk (@Sigma (@Sigma (@Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun
+                                                   (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) =>
+                                                   Type) fun (ρ : @Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun
+                                                   (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) => Type) => Port ρ.1.1.2 ρ.1.2) fun (ρ : @Sigma (@Sigma (@Sigma (@Sigma PUnit.{1} fun
+                                                   (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun
+                                                   (ρ : PUnit.{1}) => Type) => Type) => Type) fun (ρ : @Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun
+                                                   (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) => Type) => Port ρ.1.1.2 ρ.1.2) => Port ρ.1.1.1.2 ρ.1.2) (fun
+                                                   (ρ : @Sigma (@Sigma (@Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun
+                                                   (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) => Type) fun (ρ : @Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun
+                                                   (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) =>
+                                                   Type) => Port ρ.1.1.2 ρ.1.2) fun (ρ : @Sigma (@Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma
+                                                   (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) => Type) fun (ρ : @Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) =>
+                                                   Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) =>
+                                                   Type) => Type) => Type) => Port ρ.1.1.2 ρ.1.2) => Port ρ.1.1.1.2 ρ.1.2) => @Port.Orth ρ.1.1.1.1.2 ρ.1.1.1.2 ρ.1.1.2 ρ.1.2 ρ.2) (@Sigma.mk (@Sigma (@Sigma (@Sigma (@Sigma PUnit.{1} fun
+                                                   (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun
+                                                   (ρ : PUnit.{1}) => Type) => Type) => Type) fun (ρ : @Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun
+                                                   (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) => Type) => Port ρ.1.1.2 ρ.1.2) (fun (ρ : @Sigma (@Sigma (@Sigma
+                                                   (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun
+                                                   (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) => Type) fun (ρ : @Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) =>
+                                                   Type) => Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) => Type) => Port ρ.1.1.2 ρ.1.2) =>
+                                                   Port ρ.1.1.1.2 ρ.1.2) (@Sigma.mk (@Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma
+                                                   (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) => Type) (fun (ρ : @Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) =>
+                                                   Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) =>
+                                                   Type) => Type) => Type) => Port ρ.1.1.2 ρ.1.2) (@Sigma.mk (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) (fun
+                                                   (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) => Type) (@Sigma.mk (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type)
+                                                   (fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) (@Sigma.mk PUnit.{1} (fun (ρ : PUnit.{1}) => Type) PUnit.unit (q7 (@Reidx.run q1 q12 (@Reidx.run (@Reidx.stage q1 q12) q19
+                                                   (@Reidx.run (@Reidx.stage (@Reidx.stage q1 q12) q19) q29 (@Reidx.run (@Reidx.stage (@Reidx.stage (@Reidx.stage q1 q12) q19) q29) q31 i)))))) (q2 (@Reidx.run q1 q12 (@Reidx.run
+                                                   (@Reidx.stage q1 q12) q19 (@Reidx.run (@Reidx.stage (@Reidx.stage q1 q12) q19) q29 (@Reidx.run (@Reidx.stage (@Reidx.stage (@Reidx.stage q1 q12) q19) q29) q31 i)))))) (q5 (@Reidx.run q1 q12
+                                                   (@Reidx.run (@Reidx.stage q1 q12) q19 (@Reidx.run (@Reidx.stage (@Reidx.stage q1 q12) q19) q29 (@Reidx.run (@Reidx.stage (@Reidx.stage (@Reidx.stage q1 q12) q19) q29) q31 i)))))) (q13
+                                                   (@Reidx.run (@Reidx.stage q1 q12) q19 (@Reidx.run (@Reidx.stage (@Reidx.stage q1 q12) q19) q29 (@Reidx.run (@Reidx.stage (@Reidx.stage (@Reidx.stage q1 q12) q19) q29) q31 i))))) (q20
+                                                   (@Reidx.run (@Reidx.stage (@Reidx.stage q1 q12) q19) q29 (@Reidx.run (@Reidx.stage (@Reidx.stage (@Reidx.stage q1 q12) q19) q29) q31 i)))) (q30 (@Reidx.run (@Reidx.stage (@Reidx.stage
+                                                   (@Reidx.stage q1 q12) q19) q29) q31 i))).2)) q43 q124 :); have q126 := (Transfer.Prog.rep_read _ _ _ _ _ (Transfer.doneClose _ _ q66) _ q125 :);
+                                                   have q127 := (@Transfer.Prog.models_push q31.stage ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 → ρ.2) (Arr S q34) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) q4
+                                                   (Transfer.Prog.push PUnit.{1} (fun ρ => Type) q4 Transfer.Prog.empty S) q34) (hpGet q35) (fun i => ⟨⟨PUnit.unit, q7 (q12.run (q19.run (q29.run (q31.run i))))⟩, q2 (q12.run (q19.run (q29.run
+                                                   (q31.run i)))) × q5 (q12.run (q19.run (q29.run (q31.run i))))⟩) (fun (i : ShelfModel.Sample) => @Port.get (q7 (q12.run (q19.run (q29.run (q31.run i))))) (q2 (q12.run (q19.run (q29.run
+                                                   (q31.run i)))) × q5 (q12.run (q19.run (q29.run (q31.run i))))) (@Port.pair (q7 (q12.run (q19.run (q29.run (q31.run i))))) (q2 (q12.run (q19.run (q29.run (q31.run i))))) (q5 (q12.run
+                                                   (q19.run (q29.run (q31.run i))))) (q13 (q19.run (q29.run (q31.run i)))) (q20 (q29.run (q31.run i))) ((@Subtype.mk (@Sigma (@Sigma (@Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) =>
+                                                   Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) =>
+                                                   Type) => Type) => Type) fun (ρ : @Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma
+                                                   (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) => Type) => Port ρ.1.1.2 ρ.1.2) fun (ρ : @Sigma (@Sigma (@Sigma
+                                                   (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun
+                                                   (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) => Type) fun (ρ : @Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) =>
+                                                   Type) => Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) => Type) => Port ρ.1.1.2 ρ.1.2) =>
+                                                   Port ρ.1.1.1.2 ρ.1.2) (fun (ρ : @Sigma (@Sigma (@Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma
+                                                   (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) => Type) fun (ρ : @Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) =>
+                                                   Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) =>
+                                                   Type) => Type) => Type) => Port ρ.1.1.2 ρ.1.2) fun (ρ : @Sigma (@Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type)
+                                                   fun (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) => Type) fun (ρ : @Sigma (@Sigma (@Sigma PUnit.{1} fun
+                                                   (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun
+                                                   (ρ : PUnit.{1}) => Type) => Type) => Type) => Port ρ.1.1.2 ρ.1.2) => Port ρ.1.1.1.2 ρ.1.2) => @Port.Orth ρ.1.1.1.1.2 ρ.1.1.1.2 ρ.1.1.2 ρ.1.2 ρ.2) (@Sigma.mk (@Sigma (@Sigma (@Sigma
+                                                   (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun
+                                                   (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) => Type) fun (ρ : @Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) =>
+                                                   Type) => Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) => Type) => Port ρ.1.1.2 ρ.1.2) (fun
+                                                   (ρ : @Sigma (@Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun
+                                                   (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) => Type) fun (ρ : @Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun
+                                                   (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) =>
+                                                   Type) => Port ρ.1.1.2 ρ.1.2) => Port ρ.1.1.1.2 ρ.1.2) (@Sigma.mk (@Sigma (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) =>
+                                                   Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) => Type) (fun (ρ : @Sigma (@Sigma (@Sigma PUnit.{1} fun
+                                                   (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) fun (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun
+                                                   (ρ : PUnit.{1}) => Type) => Type) => Type) => Port ρ.1.1.2 ρ.1.2) (@Sigma.mk (@Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) =>
+                                                   Type) (fun (ρ : @Sigma (@Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) => Type) (@Sigma.mk (@Sigma PUnit.{1} fun
+                                                   (ρ : PUnit.{1}) => Type) (fun (ρ : @Sigma PUnit.{1} fun (ρ : PUnit.{1}) => Type) => Type) (@Sigma.mk PUnit.{1} (fun (ρ : PUnit.{1}) => Type) PUnit.unit (q7 (@Reidx.run q1 q12 (@Reidx.run
+                                                   (@Reidx.stage q1 q12) q19 (@Reidx.run (@Reidx.stage (@Reidx.stage q1 q12) q19) q29 (@Reidx.run (@Reidx.stage (@Reidx.stage (@Reidx.stage q1 q12) q19) q29) q31 i)))))) (q2 (@Reidx.run q1 q12
+                                                   (@Reidx.run (@Reidx.stage q1 q12) q19 (@Reidx.run (@Reidx.stage (@Reidx.stage q1 q12) q19) q29 (@Reidx.run (@Reidx.stage (@Reidx.stage (@Reidx.stage q1 q12) q19) q29) q31 i)))))) (q5
+                                                   (@Reidx.run q1 q12 (@Reidx.run (@Reidx.stage q1 q12) q19 (@Reidx.run (@Reidx.stage (@Reidx.stage q1 q12) q19) q29 (@Reidx.run (@Reidx.stage (@Reidx.stage
+                                                   (@Reidx.stage q1 q12) q19) q29) q31 i)))))) (q13 (@Reidx.run (@Reidx.stage q1 q12) q19 (@Reidx.run (@Reidx.stage (@Reidx.stage q1 q12) q19) q29 (@Reidx.run (@Reidx.stage (@Reidx.stage
+                                                   (@Reidx.stage q1 q12) q19) q29) q31 i))))) (q20 (@Reidx.run (@Reidx.stage (@Reidx.stage q1 q12) q19) q29 (@Reidx.run (@Reidx.stage (@Reidx.stage (@Reidx.stage q1 q12) q19) q29) q31 i))))
+                                                   (q30 (@Reidx.run (@Reidx.stage (@Reidx.stage (@Reidx.stage q1 q12) q19) q29) q31 i))).2))) q43 q126 :); have q128 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.1.2) S _ s _ q32 q127 q33 :);
+                                                   have q129 := (Transfer.Prog.rep_read _ _ _ _ _ (@ieval._proof_1 S q34 (hpGet q35) s) _ q128 :); have q153 := (Transfer.Prog.rep_read _ _ _ _ _ (Transfer.doneClose _ _ q152) _
+                                                   (@Transfer.Prog.models_push _ _ _ q15 _ x _ _ q118 q120) :); have q154 := (@Transfer.Prog.models_push q31.stage ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 → ρ.2) (Arr S A)
+                                                   (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) q4 (Transfer.Prog.push PUnit.{1} (fun ρ => Type) q4 Transfer.Prog.empty S) A) (hpGet x) (fun i => ⟨⟨PUnit.unit, q7 (q12.run
+                                                   (q19.run (q29.run (q31.run i))))⟩, q2 (q12.run (q19.run (q29.run (q31.run i))))⟩) (fun i => (q13 (q19.run (q29.run (q31.run i)))).get) q118 q153 :);
+                                                   have q155 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.1.2) S _ s _ q32 q154 q33 :); have q156 := (Transfer.Prog.rep_read _ _ _ _ _ (@ieval._proof_1 S A (hpGet x) s) _ q155 :);
+                                                   have q157 := (@Transfer.Prog.models_push q31.stage ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2) A (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) q4
+                                                   (Transfer.Prog.push PUnit.{1} (fun ρ => Type) q4 Transfer.Prog.empty A) B) (ieval (hpGet x) s) (fun i => ⟨⟨PUnit.unit, q2 (q12.run (q19.run (q29.run (q31.run i))))⟩, q5 (q12.run (q19.run
+                                                   (q29.run (q31.run i))))⟩) (fun i => (q13 (q19.run (q29.run (q31.run i)))).get (q32 i)) q39 q156 :); have q180 := (Transfer.Prog.rep_read _ _ _ _ _ (Transfer.doneClose _ _ q179) _
+                                                   (@Transfer.Prog.models_push _ _ _ q22 _ y _ _ (@Transfer.Prog.models_push _ _ _ q4 _ B _ _ q42 q36) (@Rep.reidx _ q22 _ y _ (@Rep.reidx _ q22 _ y q20 q21 q29) q31)) :);
+                                                   have q181 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _ (fun i => q5 (q12.run (q19.run (q29.run (q31.run i))))) q42 q36 :); have q182 := (@Transfer.Prog.models_push q31.stage
+                                                   ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 → ρ.2) (Arr S B) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) q4 (Transfer.Prog.push PUnit.{1} (fun ρ =>
+                                                   Type) q4 Transfer.Prog.empty S) B) (hpGet y) (fun i => ⟨⟨PUnit.unit, q7 (q12.run (q19.run (q29.run (q31.run i))))⟩, q5 (q12.run (q19.run (q29.run (q31.run i))))⟩) (fun i => (q20 (q29.run
+                                                   (q31.run i))).get) q181 q180 :); have q183 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.1.2) S _ s _ q32 q182 q33 :); have q184 := (Transfer.Prog.rep_read _ _ _ _ _ (@ieval._proof_1 S B
+                                                   (hpGet y) s) _ q183 :); have q185 := (@Transfer.Prog.models_push q31.stage ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2) (fun ρ => ρ.1.2) B (Transfer.Prog.push
+                                                   ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2) A (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) q4 (Transfer.Prog.push PUnit.{1} (fun ρ =>
+                                                   Type) q4 Transfer.Prog.empty A) B) (ieval (hpGet x) s)) (ieval (hpGet y) s) (fun i => ⟨⟨⟨PUnit.unit, q2 (q12.run (q19.run (q29.run (q31.run i))))⟩, q5 (q12.run (q19.run (q29.run
+                                                   (q31.run i))))⟩, (q13 (q19.run (q29.run (q31.run i)))).get (q32 i)⟩) (fun i => (q20 (q29.run (q31.run i))).get (q32 i)) q157 q184 :); have q186 := (Transfer.tr_eq _ _ (ieval (hpGet q35) s)
+                                                   (ipair (ieval (hpGet x) s) (ieval (hpGet y) s)) _ _ q129 (Transfer.Prog.rep_read _ _ _ _ _ q130 _ q185) :); have q188 := (fun (q187 : ShelfModel.Sample) => q0 _ _ (q30 (q31.run q187))
+                                                   (q32 q187) :); (Transfer.doneBase q31.stage _ (Transfer.finish _ _ q186 q188) :) :); (Transfer.discharge _ _ _ _ _ (Rep.reidx (Rep.reidx (Rep.reidx q8 q12) q19) q29) q190 :) :);
+                                                   (Transfer.dischargeProof _ _ _ h _ q28 q192 :) :); (Transfer.discharge _ _ q22 _ _ q18 q193 :) :); (Transfer.discharge _ _ q15 _ _ q11 q194 :) :); (Transfer.dischargeFixed _ _ _ _ _
+                                                   (@Transfer.tr_std q1 (Type 1) Type) q195 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q197 :) :);
+                                                   (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q199 :)
+                                                 exact Transfer.doneClose _ _ q201); clear S A B hpPair_apply x y h s; intro A B S x y h s); rfl
 
 example [HIdx S] [ha : HFinite A] [hb : HFinite B] (x : HP S A) (y : HP S B) (h : hpOrth x y)
     (P : zMat A) (M : S ⟶ᵢ zMat B) (hM : hpFree x M) :
     hpInf x P * hpVary y M = hpVary y M * hpInf x P := by
-  standardize with h hM ha hb
+  (suffices q0 : ∀ {x13 : Type}, ∀ {x14 : Type}, ∀ {x15 : Type}, ∀ (x16 : Port x13 x14), ∀ (x17 : Port x13 x15), (Port.Orth x16 x17) → ∀ (x19 : x13 → Matrix x15 x15 ℤ), (Port.Free x16 x19) → ∀ [x21 : Finite x14], ∀ [x22 : Finite x15], ∀ (capture : Fintype x13), ∀ (x24 : Matrix x14 x14 ℤ), @Eq
+     (Matrix x13 x13 ℤ) (@HMul.hMul (Matrix x13 x13 ℤ) (Matrix x13 x13 ℤ) (Matrix x13 x13 ℤ) (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid x13 x13 x13 ℤ _ instDistribOfSemiring.toMul Int.instSemiring.toAddCommMonoid) (Port.infM x16 x24)
+     (Port.vary x17 x19)) (@HMul.hMul (Matrix x13 x13 ℤ) (Matrix x13 x13 ℤ) (Matrix x13 x13 ℤ) (@Matrix.instHMulOfFintypeOfMulOfAddCommMonoid x13 x13 x13 ℤ _ instDistribOfSemiring.toMul Int.instSemiring.toAddCommMonoid) (Port.vary x17 x19)
+     (Port.infM x16 x24)) from (by
+      set_option backward.isDefEq.respectTransparency false in
+      rename_i qi1
+      let q4 := GermKit.U.standard Type
+      let q38 := Arr S (zMat B)
+      have q72 := @HMatrix.mul._proof_1 S S S ℤ Int.instSemiring qi1 (hpInf x P) (hpVary y M)
+      have q108 := fun (q78 : ShelfModel.Stage) => have q106 := (fun (q79 : ShelfModel.Sample → Type) (q80 : Rep q78 S q79) => have q83 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ q79 (@Transfer.Prog.models_empty q78) q80 :);
+        have q104 := (fun (q81 : ShelfModel.Sample → Type) (q82 : Rep q78 A q81) => have q84 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ A _ q81 q83 q82 :); have q85 := (Transfer.Prog.rep_readType _ (fun ρ =>
+        Port ρ.1.2 ρ.2) _ _ q84 :); have q103 := (fun (q86 : Reidx q78) (q87 : (i : ShelfModel.Sample) → Port (q79 (q86.run i)) (q81 (q86.run i))) (q88 : Rep q86.stage x q87) => have q89 := (Transfer.Prog.models_push _ (fun ρ =>
+        Type) q4 _ A _ (fun i => q81 (q86.run i)) (@Transfer.Prog.models_empty q86.stage) (Rep.reidx q82 q86) :); have q90 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ A _ (fun i => q81 (q86.run i)) q89 (Rep.reidx q82 q86) :);
+        have q91 := (Transfer.Prog.rep_readType _ (fun ρ => Matrix ρ.1.2 ρ.2 ℤ) _ _ q90 :); have q102 := (fun (q92 : Reidx q86.stage) (q93 : (i : ShelfModel.Sample) → Matrix (q81 (q86.run (q92.run i))) (q81 (q86.run (q92.run i))) ℤ)
+        (q94 : Rep q92.stage P q93) => have q95 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ (fun i => q79 (q86.run (q92.run i))) (@Transfer.Prog.models_empty q92.stage) (Rep.reidx (Rep.reidx q80 q86) q92) :);
+        have q96 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ A _ (fun i => q81 (q86.run (q92.run i))) q95 (Rep.reidx (Rep.reidx q82 q86) q92) :); have q97 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.2 ρ.2) (HP S A) _ x _
+        (fun i => q87 (q92.run i)) q96 (@Rep.reidx _ _ _ x q87 q88 q92) :); have q98 := (Transfer.Prog.models_push _ (fun ρ => Matrix ρ.1.2 ρ.1.2 ℤ) (zMat A) _ P _ q93 q97 q94 :); have q99 := (Transfer.Prog.models_push _ (fun ρ =>
+        Type) q4 _ S _ (fun i => q79 (q86.run (q92.run i))) q95 (Rep.reidx (Rep.reidx q80 q86) q92) :); have q100 := (Transfer.Prog.rep_readType _ (fun ρ => Matrix ρ.1.2 ρ.2 ℤ) _ _ q99 :); have q101 := (@Transfer.Prog.fits q92.stage
+        ((ρ : (ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port ρ.1.2 ρ.2) × Matrix ρ.1.2 ρ.1.2 ℤ) (fun ρ => Matrix ρ.1.1.1.2 ρ.1.1.1.2 ℤ) (fun ρ => Port.infM ρ.1.2 ρ.2) (Transfer.Prog.push
+        ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port ρ.1.2 ρ.2) (fun ρ => Matrix ρ.1.2 ρ.1.2 ℤ) (zMat A) (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port ρ.1.2 ρ.2) (HP S A) (Transfer.Prog.push
+        ((_ : PUnit.{1}) × Type) (fun ρ => Type) q4 (Transfer.Prog.push PUnit.{1} (fun ρ => Type) q4 Transfer.Prog.empty S) A) x) P) (zMat S) (fun i => ⟨⟨⟨⟨PUnit.unit, q79 (q86.run (q92.run i))⟩, q81 (q86.run (q92.run i))⟩, q87
+        (q92.run i)⟩, q93 i⟩) q98 q100 :); (Transfer.doneBase q92.stage _ q101 :) :); (Transfer.discharge _ _ (zMat A) _ _ q91 q102 :) :); (Transfer.discharge _ _ (HP S A) _ _ q85 q103 :) :); (Transfer.dischargeFixed _ _ _ _ _
+        (@Transfer.tr_std q78 (Type 1) Type) q104 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q78 (Type 1) Type) q106 :)
+      have q149 := fun (q116 : ShelfModel.Stage) => have q147 := (fun (q117 : ShelfModel.Sample → Type) (q118 : Rep q116 S q117) => have q121 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ q117
+        (@Transfer.Prog.models_empty q116) q118 :); have q145 := (fun (q119 : ShelfModel.Sample → Type) (q120 : Rep q116 B q119) => have q122 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _ q119 q121 q120 :);
+        have q123 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q122 :); have q144 := (fun (q124 : Reidx q116) (q125 : (i : ShelfModel.Sample) → Port (q117 (q124.run i)) (q119 (q124.run i)))
+        (q126 : Rep q124.stage y q125) => have q127 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ (fun i => q117 (q124.run i)) (@Transfer.Prog.models_empty q124.stage) (Rep.reidx q118 q124) :);
+        have q128 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _ (fun i => q119 (q124.run i)) (@Transfer.Prog.models_empty q124.stage) (Rep.reidx q120 q124) :); have q129 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _
+        (fun i => q119 (q124.run i)) q128 (Rep.reidx q120 q124) :); have q130 := (Transfer.Prog.rep_readType _ (fun ρ => Matrix ρ.1.2 ρ.2 ℤ) _ _ q129 :); have q131 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ (zMat B) _ (fun i =>
+        Matrix (q119 (q124.run i)) (q119 (q124.run i)) ℤ) q127 q130 :); have q132 := (Transfer.Prog.rep_readType _ (fun ρ => ρ.1.2 → ρ.2) _ _ q131 :); have q143 := (fun (q133 : Reidx q124.stage) (q134 : (i : ShelfModel.Sample) → q117
+        (q124.run (q133.run i)) → Matrix (q119 (q124.run (q133.run i))) (q119 (q124.run (q133.run i))) ℤ) (q135 : Rep q133.stage M q134) => have q136 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ (fun i => q117 (q124.run
+        (q133.run i))) (@Transfer.Prog.models_empty q133.stage) (Rep.reidx (Rep.reidx q118 q124) q133) :); have q137 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _ (fun i => q119 (q124.run (q133.run i))) q136 (Rep.reidx
+        (Rep.reidx q120 q124) q133) :); have q138 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.2 ρ.2) (HP S B) _ y _ (fun i => q125 (q133.run i)) q137 (Rep.reidx q126 q133) :); have q139 := (Transfer.Prog.models_push _ (fun ρ =>
+        ρ.1.1.2 → Matrix ρ.1.2 ρ.1.2 ℤ) q38 _ M _ q134 q138 q135 :); have q140 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ (fun i => q117 (q124.run (q133.run i))) q136 (Rep.reidx (Rep.reidx q118 q124) q133) :);
+        have q141 := (Transfer.Prog.rep_readType _ (fun ρ => Matrix ρ.1.2 ρ.2 ℤ) _ _ q140 :); have q142 := (@Transfer.Prog.fits q133.stage ((ρ : (ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port ρ.1.2 ρ.2) × (ρ.1.1.2 → Matrix ρ.1.2 ρ.1.2 ℤ))
+        (fun ρ => Matrix ρ.1.1.1.2 ρ.1.1.1.2 ℤ) (fun ρ => Port.vary ρ.1.2 ρ.2) (Transfer.Prog.push ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × Port ρ.1.2 ρ.2) (fun ρ => ρ.1.1.2 → Matrix ρ.1.2 ρ.1.2 ℤ) q38 (Transfer.Prog.push
+        ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Port ρ.1.2 ρ.2) (HP S B) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) q4 (Transfer.Prog.push PUnit.{1} (fun ρ => Type) q4 Transfer.Prog.empty S) B) y) M) (zMat S)
+        (fun i => ⟨⟨⟨⟨PUnit.unit, q117 (q124.run (q133.run i))⟩, q119 (q124.run (q133.run i))⟩, q125 (q133.run i)⟩, q134 i⟩) q139 q141 :); (Transfer.doneBase q133.stage _ q142 :) :); (Transfer.discharge _ _ q38 _ _ q132 q143 :) :);
+        (Transfer.discharge _ _ (HP S B) _ _ q123 q144 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q116 (Type 1) Type) q145 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q116 (Type 1) Type) q147 :)
+      have q159 := @HMatrix.mul._proof_1 S S S ℤ Int.instSemiring qi1 (hpVary y M) (hpInf x P)
+      have q183 := fun (q1 : ShelfModel.Stage) => have q181 := (fun (q2 : ShelfModel.Sample → Type) (q3 : Rep q1 S q2) => have q9 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ q2 (@Transfer.Prog.models_empty q1) q3 :);
+        have q179 := (fun (q5 : ShelfModel.Sample → Type) (q6 : Rep q1 A q5) => have q10 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ A _ q5 q9 q6 :); have q11 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q10 :);
+        have q177 := (fun (q7 : ShelfModel.Sample → Type) (q8 : Rep q1 B q7) => have q176 := (fun (q12 : Reidx q1) (q13 : (i : ShelfModel.Sample) → Port (q2 (q12.run i)) (q5 (q12.run i))) (q14 : Rep q12.stage x q13) =>
+        have q15 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ (fun i => q2 (q12.run i)) (@Transfer.Prog.models_empty q12.stage) (Rep.reidx q3 q12) :); have q16 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _ (fun i =>
+        q7 (q12.run i)) q15 (Rep.reidx q8 q12) :); have q17 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q16 :); have q175 := (fun (q18 : Reidx q12.stage) (q19 : (i : ShelfModel.Sample) → Port (q2 (q12.run (q18.run i)))
+        (q7 (q12.run (q18.run i)))) (q20 : Rep q18.stage y q19) => have q21 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ (fun i => q2 (q12.run (q18.run i))) (@Transfer.Prog.models_empty q18.stage) (Rep.reidx
+        (Rep.reidx q3 q12) q18) :); have q22 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ A _ (fun i => q5 (q12.run (q18.run i))) q21 (Rep.reidx (Rep.reidx q6 q12) q18) :); have q23 := (Transfer.Prog.models_push _ (fun ρ =>
+        Type) q4 _ B _ (fun i => q7 (q12.run (q18.run i))) q22 (Rep.reidx (Rep.reidx q8 q12) q18) :); have q24 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.2 ρ.1.2) (HP S A) _ x _ (fun i => q13 (q18.run i)) q23
+        (@Rep.reidx _ _ _ x q13 q14 q18) :); have q25 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.1.2 ρ.1.2) (HP S B) _ y _ q19 q24 q20 :); have q26 := (Transfer.Prog.tr_readProp _ (fun ρ => Port.Orth ρ.1.2 ρ.2) _ _ q25 :);
+        have q174 := (fun (q27 : Reidx q18.stage) (q28 : ∀ (i : ShelfModel.Sample), Port.Orth (q13 (q18.run (q27.run i))) (q19 (q27.run i))) => have q29 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ (fun i => q2 (q12.run (q18.run
+        (q27.run i)))) (@Transfer.Prog.models_empty q27.stage) (Rep.reidx (Rep.reidx (Rep.reidx q3 q12) q18) q27) :); have q30 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _ (fun i => q7 (q12.run (q18.run (q27.run i))))
+        (@Transfer.Prog.models_empty q27.stage) (Rep.reidx (Rep.reidx (Rep.reidx q8 q12) q18) q27) :); have q31 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _ (fun i => q7 (q12.run (q18.run (q27.run i)))) q30 (Rep.reidx (Rep.reidx
+        (Rep.reidx q8 q12) q18) q27) :); have q32 := (Transfer.Prog.rep_readType _ (fun ρ => Matrix ρ.1.2 ρ.2 ℤ) _ _ q31 :); have q33 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ (zMat B) _ (fun i => Matrix (q7 (q12.run (q18.run
+        (q27.run i)))) (q7 (q12.run (q18.run (q27.run i)))) ℤ) q29 q32 :); have q34 := (Transfer.Prog.rep_readType _ (fun ρ => ρ.1.2 → ρ.2) _ _ q33 :); have q173 := (fun (q35 : Reidx q27.stage) (q36 : (i : ShelfModel.Sample) → q2 (q12.run
+        (q18.run (q27.run (q35.run i)))) → Matrix (q7 (q12.run (q18.run (q27.run (q35.run i))))) (q7 (q12.run (q18.run (q27.run (q35.run i))))) ℤ) (q37 : Rep q35.stage M q36) => have q39 := (Rep.reidx (Rep.reidx (Rep.reidx
+        (Rep.reidx q8 q12) q18) q27) q35 :); have q40 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _ (fun i => q7 (q12.run (q18.run (q27.run (q35.run i))))) (@Transfer.Prog.models_empty q35.stage) q39 :);
+        have q41 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _ (fun i => q7 (q12.run (q18.run (q27.run (q35.run i))))) q40 q39 :); have q42 := (Transfer.Prog.rep_readType _ (fun ρ => Matrix ρ.1.2 ρ.2 ℤ) _ _ q41 :);
+        have q43 := (Rep.reidx (Rep.reidx (Rep.reidx (Rep.reidx q6 q12) q18) q27) q35 :); have q44 := (Rep.reidx (Rep.reidx (Rep.reidx (Rep.reidx q3 q12) q18) q27) q35 :); have q45 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _
+        (fun i => q2 (q12.run (q18.run (q27.run (q35.run i))))) (@Transfer.Prog.models_empty q35.stage) q44 :); have q46 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ A _ (fun i => q5 (q12.run (q18.run (q27.run
+        (q35.run i))))) q45 q43 :); have q47 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ (zMat B) _ (fun i => Matrix (q7 (q12.run (q18.run (q27.run (q35.run i))))) (q7 (q12.run (q18.run (q27.run (q35.run i))))) ℤ) q46 q42 :);
+        have q48 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.2 ρ.1.2) (HP S A) _ x _ (fun i => q13 (q18.run (q27.run (q35.run i)))) q47 (@Rep.reidx _ _ _ x _ (@Rep.reidx _ _ _ x _ (@Rep.reidx _ _ _ x q13 q14 q18) q27) q35) :);
+        have q49 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.1.1.2 → ρ.1.2) q38 _ M _ q36 q48 q37 :); have q50 := (Transfer.Prog.tr_readProp _ (fun ρ => Port.Free ρ.1.2 ρ.2) _ _ q49 :); have q172 := (fun (q51 : Reidx q35.stage)
+        (q52 : ∀ (i : ShelfModel.Sample), Port.Free (q13 (q18.run (q27.run (q35.run (q51.run i))))) (q36 (q51.run i))) => have q53 := (Transfer.tr_fact (IsHFinite A) _ (@Transfer.Prog.tr_readProp _ _ _ _ _ (@Transfer.Prog.models_push _
+        (PUnit.{1}) _ q4 _ A _ _ (@Transfer.Prog.models_empty _) (@Rep.reidx _ q4 _ A _ q43 q51))) :); have q109 := (Rep.reidx (@Rep.reidx _ _ _ x _ (@Rep.reidx _ _ _ x _ (@Rep.reidx _ _ _ x q13 q14 q18) q27) q35) q51 :); have q171 := (fun
+        (q54 : Reidx q51.stage) (q55 : ∀ (i : ShelfModel.Sample), Finite (q5 (q12.run (q18.run (q27.run (q35.run (q51.run (q54.run i)))))))) => have q56 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _ (fun i => q7 (q12.run (q18.run
+        (q27.run (q35.run (q51.run (q54.run i))))))) (@Transfer.Prog.models_empty q54.stage) (@Rep.reidx _ q4 _ B _ (@Rep.reidx _ q4 _ B _ q39 q51) q54) :); have q57 := (Transfer.Prog.tr_readProp _ (fun ρ => Finite ρ.2) _ _ q56 :);
+        have q152 := (Rep.reidx (@Rep.reidx _ _ _ y _ (@Rep.reidx _ _ _ y _ (@Rep.reidx _ _ _ y q19 q20 q27) q35) q51) q54 :); have q169 := (fun (q58 : Reidx q54.stage) (q59 : ∀ (i : ShelfModel.Sample), Finite (q7 (q12.run (q18.run (q27.run
+        (q35.run (q51.run (q54.run (q58.run i))))))))) => have q60 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ (fun i => q2 (q12.run (q18.run (q27.run (q35.run (q51.run (q54.run (q58.run i))))))))
+        (@Transfer.Prog.models_empty q58.stage) (@Rep.reidx _ q4 _ S _ (@Rep.reidx _ q4 _ S _ (@Rep.reidx _ q4 _ S _ q44 q51) q54) q58) :); have q61 := (Transfer.Prog.rep_readType _ (fun ρ => Fintype ρ.2) _ _ q60 :); have q168 := (fun
+        (q62 : Reidx q58.stage) (q63 : (i : ShelfModel.Sample) → Fintype (q2 (q12.run (q18.run (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run i)))))))))) (q64 : Rep q62.stage (I := FintObj S) (α := fun (i : ShelfModel.Sample) =>
+        Fintype (q2 (q12.run (q18.run (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run i)))))))))) idxFin q63) => have q65 := (Rep.reidx (@Rep.reidx _ q4 _ A _ (@Rep.reidx _ q4 _ A _ (@Rep.reidx _ q4 _ A _ q43 q51) q54) q58) q62 :);
+        have q66 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ A _ (fun i => q5 (q12.run (q18.run (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run i))))))))) (@Transfer.Prog.models_empty q62.stage) q65 :);
+        have q67 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ A _ (fun i => q5 (q12.run (q18.run (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run i))))))))) q66 q65 :); have q68 := (Transfer.Prog.rep_readType _ (fun ρ =>
+        Matrix ρ.1.2 ρ.2 ℤ) _ _ q67 :); have q73 := (Rep.reidx (@Rep.reidx _ q4 _ S _ (@Rep.reidx _ q4 _ S _ (@Rep.reidx _ q4 _ S _ q44 q51) q54) q58) q62 :); have q110 := (Rep.reidx (Rep.reidx (Rep.reidx q109 q54) q58) q62 :);
+        have q150 := (Rep.reidx (@Rep.reidx _ q4 _ B _ (@Rep.reidx _ q4 _ B _ (@Rep.reidx _ q4 _ B _ q39 q51) q54) q58) q62 :); have q155 := (Rep.reidx (@Rep.reidx _ q38 _ M _ (@Rep.reidx _ q38 _ M _
+        (@Rep.reidx _ q38 _ M q36 q37 q51) q54) q58) q62 :); have q167 := (fun (q69 : Reidx q62.stage) (q70 : (i : ShelfModel.Sample) → Matrix (q5 (q12.run (q18.run (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run (q69.run i))))))))))
+        (q5 (q12.run (q18.run (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run (q69.run i)))))))))) ℤ) (q71 : Rep q69.stage P q70) => have q74 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ (fun i => q2 (q12.run (q18.run
+        (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run (q69.run i)))))))))) (@Transfer.Prog.models_empty q69.stage) (Rep.reidx q73 q69) :); have q75 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ (fun i => q2 (q12.run
+        (q18.run (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run (q69.run i)))))))))) q74 (Rep.reidx q73 q69) :); have q76 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ S _ (fun i => q2 (q12.run (q18.run (q27.run (q35.run
+        (q51.run (q54.run (q58.run (q62.run (q69.run i)))))))))) q75 (Rep.reidx q73 q69) :); have q77 := (Transfer.Prog.models_push _ (fun ρ => Fintype ρ.1.2) (FintObj S) _ idxFin _ (fun i => q63 (q69.run i)) q76
+        (@Rep.reidx _ _ _ _ q63 q64 q69) :); have q111 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ A _ (fun i => q5 (q12.run (q18.run (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run (q69.run i)))))))))) q74
+        (@Rep.reidx _ q4 _ A _ q65 q69) :); have q112 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.2 ρ.2) (HP S A) _ x _ (fun i => q13 (q18.run (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run (q69.run i))))))))) q111
+        (Rep.reidx q110 q69) :); have q113 := (Transfer.Prog.models_push _ (fun ρ => Matrix ρ.1.2 ρ.1.2 ℤ) (zMat A) _ P _ q70 q112 q71 :); have q114 := (Transfer.Prog.rep_read _ _ _ _ _ (Transfer.doneClose _ _ q108) _ q113 :);
+        have q115 := (@Transfer.Prog.models_push q69.stage ((ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Fintype ρ.1.2) (fun ρ => Matrix ρ.1.1.1.2 ρ.1.1.2 ℤ) (HMatrix S S ℤ) (Transfer.Prog.push
+        ((_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) (fun ρ => Fintype ρ.1.2) (FintObj S) (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Type) q4 (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) q4
+        (Transfer.Prog.push PUnit.{1} (fun ρ => Type) q4 Transfer.Prog.empty S) S) S) idxFin) (hpInf x P) (fun i => ⟨⟨⟨⟨PUnit.unit, q2 (q12.run (q18.run (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run (q69.run i)))))))))⟩, q2 (q12.run
+        (q18.run (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run (q69.run i)))))))))⟩, q2 (q12.run (q18.run (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run (q69.run i)))))))))⟩, q63 (q69.run i)⟩) (fun i => Port.infM (q13
+        (q18.run (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run (q69.run i))))))))) (q70 i)) q77 q114 :); have q151 := (Transfer.Prog.models_push _ (fun ρ => Type) q4 _ B _ (fun i => q7 (q12.run (q18.run (q27.run (q35.run (q51.run
+        (q54.run (q58.run (q62.run (q69.run i)))))))))) q74 (Rep.reidx q150 q69) :); have q153 := (Rep.reidx (Rep.reidx (Rep.reidx q152 q58) q62) q69 :); have q154 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.2 ρ.2) (HP S B) _ y _
+        (fun i => q19 (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run (q69.run i)))))))) q151 q153 :); have q156 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.1.2 → Matrix ρ.1.2 ρ.1.2 ℤ) q38 _ M _ (fun i => q36 (q51.run (q54.run
+        (q58.run (q62.run (q69.run i)))))) q154 (Rep.reidx q155 q69) :); have q157 := (Transfer.Prog.rep_read _ _ _ _ _ (Transfer.doneClose _ _ q149) _ q156 :); have q158 := (@Transfer.Prog.models_push q69.stage
+        ((ρ : (ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Fintype ρ.1.2) × Matrix ρ.1.1.1.2 ρ.1.1.2 ℤ) (fun ρ => Matrix ρ.1.1.1.2 ρ.1.1.2 ℤ) (HMatrix S S ℤ) (Transfer.Prog.push
+        ((ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) × Fintype ρ.1.2) (fun ρ => Matrix ρ.1.1.1.2 ρ.1.1.2 ℤ) (HMatrix S S ℤ) (Transfer.Prog.push ((_ : (_ : (_ : PUnit.{1}) × Type) × Type) × Type) (fun ρ => Fintype ρ.1.2)
+        (FintObj S) (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => Type) q4 (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) q4 (Transfer.Prog.push PUnit.{1} (fun ρ =>
+        Type) q4 Transfer.Prog.empty S) S) S) idxFin) (hpInf x P)) (hpVary y M) (fun i => ⟨⟨⟨⟨⟨PUnit.unit, q2 (q12.run (q18.run (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run (q69.run i)))))))))⟩, q2 (q12.run (q18.run (q27.run
+        (q35.run (q51.run (q54.run (q58.run (q62.run (q69.run i)))))))))⟩, q2 (q12.run (q18.run (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run (q69.run i)))))))))⟩, q63 (q69.run i)⟩, Port.infM (q13 (q18.run (q27.run (q35.run (q51.run
+        (q54.run (q58.run (q62.run (q69.run i))))))))) (q70 i)⟩) (fun i => Port.vary (q19 (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run (q69.run i)))))))) (q36 (q51.run (q54.run (q58.run (q62.run (q69.run i))))))) q115 q157 :);
+        have q160 := (Transfer.Prog.rep_read _ _ _ _ _ q159 _ (@Transfer.Prog.models_push _ _ _ _ _ _ _ _ (@Transfer.Prog.models_push _ _ _ _ _ _ _ _ q77 q157) q114) :); have q161 := (Transfer.tr_eq _ _ (hpInf x P * hpVary y M)
+        (hpVary y M * hpInf x P) _ _ (Transfer.Prog.rep_read _ _ _ _ _ q72 _ q158) q160 :); have q165 : (∀ (q162 : ShelfModel.Sample), Port.infM (q13 (q18.run (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run (q69.run q162)))))))))
+                                                                                              (q70 q162) * Port.vary (q19 (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run (q69.run q162)))))))) (q36 (q51.run (q54.run (q58.run (q62.run
+                                                                                              (q69.run q162)))))) = Port.vary (q19 (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run (q69.run q162)))))))) (q36 (q51.run (q54.run (q58.run
+                                                                                              (q62.run (q69.run q162)))))) * Port.infM (q13 (q18.run (q27.run (q35.run (q51.run (q54.run (q58.run (q62.run (q69.run q162)))))))))
+                                                                                              (q70 q162)) := (fun (q162 : ShelfModel.Sample) => let q163 := (q58.run (q62.run (q69.run q162)) :); (@q0 _ _ _ _ _ (q28 (q35.run (q51.run
+        (q54.run q163)))) _ (q52 (q54.run q163)) (q55 q163) (q59 (q62.run (q69.run q162))) (q63 (q69.run q162)) (q70 q162) :) :); (Transfer.doneBase q69.stage _ (Transfer.finish _ _ q161 q165) :) :); (Transfer.discharge _ _
+        (zMat A) _ _ q68 q167 :) :); (Transfer.discharge _ _ (FintObj S) _ _ q61 q168 :) :); (Transfer.dischargeProof _ _ _ hb _ (Transfer.tr_fact (IsHFinite B) _ q57) q169 :) :); (Transfer.dischargeProof _ _ _ ha _ q53 q171 :) :);
+        (Transfer.dischargeProof _ _ _ hM _ q50 q172 :) :); (Transfer.discharge _ _ q38 _ _ q34 q173 :) :); (Transfer.dischargeProof _ _ _ h _ q26 q174 :) :); (Transfer.discharge _ _ (HP S B) _ _ q17 q175 :) :); (Transfer.discharge _ _
+        (HP S A) _ _ q11 q176 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q177 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q179 :) :);
+        (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q181 :)
+      exact Transfer.doneClose _ _ q183); rename_i qc0; clear S A B _example qc0 ha hb x y h P M hM; intro S A B x y h M hM ha hb capture P)
   let := Fintype.ofFinite A
   let := Fintype.ofFinite B
   exact h.vary_comm (Port.free_const P) hM

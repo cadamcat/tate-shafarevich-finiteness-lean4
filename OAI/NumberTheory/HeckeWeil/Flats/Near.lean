@@ -165,7 +165,65 @@ theorem trans {z : ℚ} {r : ℕ} (h : Near m x y) (g : Near n y z)
   let f : Bool → ℚ := fun | true => x | false => y
   let p : Bool → ℚ := fun | true => y | false => z
   have hs : Near r (∑ b, f b) (∑ b, p b) :=
-    sum (m := min m n) (fun | true => h.mono (by omega) | false => g.mono (by omega)) (by oom)
+    sum (m := min m n) (fun | true => h.mono (by omega) | false => g.mono (by omega)) (by (set_option backward.isDefEq.respectTransparency false in
+                                                                                           let q3 := Oom.V (r + Nat.clog 2 (Nat.card Bool))
+                                                                                           have q5 := fun (q2 : Oom.Miss false (Oom.dot (Int.ofNat 0) Oom.dotU (Oom.dot (Int.negSucc 0) q3 (Oom.dot (Int.ofNat 1) (Oom.V (Nat.clog 2
+                                                                                             (Nat.card Bool))) (Oom.dot (Int.ofNat 1) (Oom.V r) Oom.dotZ))))) => Oom.Laws.V_add_up _ _ _ rfl (@Oom.Order.restore _ _ _ _
+                                                                                             (@Oom.Order.ins _ q3 _ _ _ (@Oom.Order.step _ _ _ _ _ _ rfl) rfl) q2)
+                                                                                           have q6 := Oom.fuse_nil (Int.ofNat 1) (Int.negSucc 0) (Int.ofNat 1)
+                                                                                           have q7 := Oom.fuse_cancel _ _ _ _ _ _ q6 (Oom.V r) (Int.ofNat 1) (Int.ofNat 1) rfl
+                                                                                           have q8 := Oom.fuse_left _ _ _ _ _ _ q7 (Oom.V (Nat.clog 2 (Nat.card Bool))) (Int.ofNat 1) (Int.ofNat 1) rfl
+                                                                                           have q9 := Oom.fuse_cancel _ _ _ _ _ _ q8 q3 (Int.negSucc 0) (Int.negSucc 0) rfl
+                                                                                           have q10 := Oom.fuse_both _ _ _ _ _ _ q9 Oom.dotU (Int.ofNat 0) (Int.ofNat 2) (Int.negSucc 1) rfl
+                                                                                           have q11 := Oom.Laws.V_clog_up _ _ (@Eq.refl ℕ (Nat.clog 2 (Nat.card Bool)))
+                                                                                           have q12 := Oom.fuse_nil (Int.ofNat 1) (Int.ofNat 1) (Int.ofNat 1)
+                                                                                           have q13 := Oom.fuse_cancel _ _ _ _ _ _ q12 (Oom.L (Nat.card Bool)) (Int.ofNat 1) (Int.negSucc 0) rfl
+                                                                                           have q14 := Oom.fuse_both _ _ _ _ _ _ q13 Oom.dotU (Int.negSucc 0) (Int.ofNat 1) (Int.ofNat 0) rfl
+                                                                                           have q15 := Oom.Laws.L_leRow _ _ (Oom.eq_le _ _ Oom.card_bool)
+                                                                                           have q16 := Oom.fuse_left _ _ _ _ _ _ q6 (Oom.L 2) (Int.ofNat 1) (Int.ofNat 1) rfl
+                                                                                           have q17 := Oom.fuse_cancel _ _ _ _ _ _ q16 (Oom.L (Nat.card Bool)) (Int.negSucc 0) (Int.negSucc 0) rfl
+                                                                                           have q18 := Oom.fuse_both _ _ _ _ _ _ q17 Oom.dotU (Int.ofNat 0) (Int.ofNat 1) (Int.negSucc 0) rfl
+                                                                                           have q19 := Oom.fuse_cancel _ _ _ _ _ _ q12 (Oom.L 2) (Int.ofNat 1) (Int.negSucc 0) rfl
+                                                                                           have q20 := Oom.fuse_both _ _ _ _ _ _ q19 Oom.dotU (Int.negSucc 0) (Int.ofNat 1) (Int.ofNat 0) rfl
+                                                                                           have q21 := Oom.fuse_pos _ _ _ _ _ _ q20 rfl rfl rfl true _ Oom.miss_zero (@Oom.FM.Forward.toHolds _ _ (@Oom.Laws.L_num_up _ 2 rfl 1
+                                                                                             (@Eq.refl Bool true)))
+                                                                                           have q22 := Oom.fuse_neg _ _ _ _ _ _ q18 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) false false q21
+                                                                                           have q23 := Oom.FM.Forward.lift1 (Oom.Miss false (Oom.dot (Int.ofNat 0) Oom.dotU (Oom.dot (Int.negSucc 0) (Oom.L (Nat.card Bool)) (Oom.dot
+                                                                                             (Int.ofNat 1) (Oom.L 2) Oom.dotZ)))) _ q15 q22
+                                                                                           have q24 := Oom.fuse_pos _ _ _ _ _ _ q14 rfl rfl rfl true _ Oom.miss_zero (Oom.FM.Forward.toHolds _ _ q23)
+                                                                                           have q25 := Oom.fuse_left _ _ _ _ _ _ q6 (Oom.L (Nat.card Bool)) (Int.ofNat 1) (Int.ofNat 1) rfl
+                                                                                           have q26 := Oom.fuse_cancel _ _ _ _ _ _ q25 (Oom.V (Nat.clog 2 (Nat.card Bool))) (Int.negSucc 0) (Int.negSucc 0) rfl
+                                                                                           have q27 := Oom.fuse_both _ _ _ _ _ _ q26 Oom.dotU (Int.ofNat 1) (Int.ofNat 2) (Int.negSucc 0) rfl
+                                                                                           have q28 := Oom.fuse_neg _ _ _ _ _ _ q27 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) true true q24
+                                                                                           have q29 := Oom.fuse_nil (Int.ofNat 1) (Int.negSucc 0) (Int.ofNat 2)
+                                                                                           have q30 := Oom.fuse_cancel _ _ _ _ _ _ q29 (Oom.V (Nat.clog 2 (Nat.card Bool))) (Int.negSucc 0) (Int.negSucc 0) rfl
+                                                                                           have q31 := Oom.fuse_both _ _ _ _ _ _ q30 Oom.dotU (Int.ofNat 0) (Int.ofNat 2) (Int.negSucc 0) rfl
+                                                                                           have q32 := Oom.fuse_neg _ _ _ _ _ _ q31 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) false true (Oom.miss_neg false
+                                                                                             (Int.negSucc 0) rfl)
+                                                                                           have q33 := Oom.FM.Forward.lift2 (Oom.Miss true (Oom.dot (Int.ofNat 1) Oom.dotU (Oom.dot (Int.negSucc 0) (Oom.V (Nat.clog 2 (Nat.card Bool)))
+                                                                                             (Oom.dot (Int.ofNat 1) (Oom.L (Nat.card Bool)) Oom.dotZ)))) (Oom.Miss false (Oom.dot (Int.ofNat 0) Oom.dotU (Oom.dot (Int.negSucc 0) (Oom.V
+                                                                                             (Nat.clog 2 (Nat.card Bool))) Oom.dotZ))) _ q11 q28 q32
+                                                                                           have q34 := Oom.fuse_cancel _ _ _ _ _ _ q12 (Oom.V (Nat.clog 2 (Nat.card Bool))) (Int.ofNat 1) (Int.negSucc 0) rfl
+                                                                                           have q35 := Oom.fuse_both _ _ _ _ _ _ q34 Oom.dotU (Int.negSucc 1) (Int.ofNat 2) (Int.ofNat 0) rfl
+                                                                                           have q36 := Oom.fuse_pos _ _ _ _ _ _ q35 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) false _ Oom.miss_zero
+                                                                                             (Oom.FM.Forward.toHolds _ _ q33)
+                                                                                           have q37 := Oom.fuse_neg _ _ _ _ _ _ q10 rfl rfl rfl false true q36
+                                                                                           have q38 := Oom.fuse_left _ _ _ _ _ _ q12 (Oom.V r) (Int.ofNat 1) (Int.ofNat 1) rfl
+                                                                                           have q39 := Oom.fuse_right _ _ _ _ _ _ q38 (Oom.V (min m n)) (Int.negSucc 0) (Int.negSucc 0) rfl
+                                                                                           have q40 := Oom.fuse_cancel _ _ _ _ _ _ q39 q3 (Int.negSucc 0) (Int.ofNat 1) rfl
+                                                                                           have q41 := Oom.fuse_both _ _ _ _ _ _ q40 Oom.dotU (Int.ofNat 2) (Int.negSucc 0) (Int.ofNat 1) (@Eq.refl ℤ (Int.ofNat 1))
+                                                                                           have q44 := fun (q42 : Oom.Miss false (Oom.dot (Int.negSucc 0) Oom.dotU (Oom.dot (Int.ofNat 1) (Oom.V (min m n)) (Oom.dot (Int.negSucc 0)
+                                                                                             (Oom.V r) Oom.dotZ)))) => Oom.Laws.V_lt _ _ le (@Oom.Order.restore _ _ _ _ (@Oom.Order.step _ _ _ _ _ _ rfl) q42)
+                                                                                           have q45 := Oom.fuse_cancel _ _ _ _ _ _ q12 (Oom.V r) (Int.ofNat 1) (Int.negSucc 0) rfl
+                                                                                           have q46 := Oom.fuse_cancel _ _ _ _ _ _ q45 (Oom.V (min m n)) (Int.negSucc 0) (Int.ofNat 1) rfl
+                                                                                           have q47 := Oom.fuse_both _ _ _ _ _ _ q46 Oom.dotU (Int.ofNat 1) (Int.negSucc 0) (Int.ofNat 0) rfl
+                                                                                           have q48 := Oom.fuse_pos _ _ _ _ _ _ q47 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) true _ Oom.miss_zero
+                                                                                             (Oom.FM.Forward.toHolds _ _ q44)
+                                                                                           have q53 := fun (q1 : Nat.lt (min m n) (r + Nat.clog 2 (Nat.card Bool))) => have q51 := (fun (q49 : Oom.Miss false (Oom.dot (Int.negSucc 0) Oom.dotU
+                                                                                             (Oom.dot (Int.ofNat 1) q3 (Oom.dot (Int.negSucc 0) (Oom.V (min m n)) Oom.dotZ)))) => Oom.Laws.V_lt _ _ q1 (@Oom.Order.restore _ _ _ _
+                                                                                             (@Oom.Order.step _ _ _ q3 _ _ rfl) q49) :); have q52 := (Oom.fuse_pos _ _ _ _ _ _ q41 rfl rfl rfl true _ q48 (Oom.FM.Forward.toHolds _ _ q51) :);
+                                                                                             (Oom.FM.Forward.lift1 _ _ q5 q37 q52 :)
+                                                                                           exact Nat.le_of_not_gt q53))
   simpa [f, p] using hs.add_right (-y)
 
 /-- Dropping terms with large absolute exponent. -/

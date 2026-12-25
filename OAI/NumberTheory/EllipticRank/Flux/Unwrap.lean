@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Flux.StratumOps
 public import OAI.NumberTheory.EllipticRank.HX.Envelope
@@ -52,20 +53,47 @@ def release (U : (b.tray.pow I).Sub) := Sector.openAt (b.reveal U)
 /-- Wrap in-band pair as cut. -/
 def wrap (x : (p.V.pow I).Sector) := b.close x.envelope
 
-@[legal] theorem legal_boxIncl : Legal b.boxIncl := by unfold boxIncl; legal
-@[legal] theorem legal_boxProj : Legal b.boxProj := by unfold boxProj; legal
+theorem legal_boxIncl : Legal b.boxIncl := by unfold boxIncl; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_comp J_1) (Plot.app (Plot.app (Plot.app
+                                                (legal_pow J_1) (legal_auto (Sub.obj (roof b)) J_1)) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i => x_1 i))) (Plot.app
+                                                (Plot.app (Plot.app (legal_pow J_1) (legal_auto (p.V ×ₕ p.V) J_1)) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i => x_1 i)))
+                                                (Plot.app (Plot.app (legal_prod J_1) (Plot.app (Plot.app (Plot.app (legal_pow J_1) (legal_auto p.V J_1)) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1)
+                                                (plot_id J_1)))) (plot_proof fun i => x_1 i))) (Plot.app (Plot.app (Plot.app (legal_pow J_1) (legal_auto p.V J_1)) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1)
+                                                (plot_id J_1)))) (plot_proof fun i => x_1 i)))) (Plot.app (Plot.app (Plot.app (Iso.legal_hom J_1) (Plot.app (Plot.app (Plot.app (legal_pow J_1) (legal_auto (p.V ×ₕ p.V) J_1)) (Plot.app
+                                                (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i => x_1 i))) (Plot.app (Plot.app (legal_prod J_1) (Plot.app (Plot.app (Plot.app
+                                                (legal_pow J_1) (legal_auto p.V J_1)) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i => x_1 i))) (Plot.app (Plot.app (Plot.app
+                                                (legal_pow J_1) (legal_auto p.V J_1)) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i => x_1 i)))) (Plot.app (Plot.app (Plot.app
+                                                (Plot.app (legal_prodPow J_1) (legal_auto p.V J_1)) (legal_auto p.V J_1)) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i =>
+                                                x_1 i)))) (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_pow J_1) (legal_auto (Sub.obj (roof b)) J_1)) (legal_auto (p.V ×ₕ p.V) J_1)) (legal_auto (Sub.inc (roof b)) J_1))
+  (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i => x_1 i))
+theorem legal_boxProj : Legal b.boxProj := by unfold boxProj; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_pow J_1) (legal_auto (Sub.obj (roof b)) J_1))
+                                                (legal_auto (Sub.quo (sill b)) J_1)) (legal_auto (Sub.proj (sill b)) J_1)) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i =>
+  x_1 i)
 
-@[legal] theorem legal_reveal : Legal (fun (I : NSA.Obj.{0}) [z.G.Small I] => b.reveal (I := I)) := by
-  unfold reveal; legal
+theorem legal_reveal : Legal (fun (I : NSA.Obj.{0}) [z.G.Small I] => b.reveal (I := I)) := by
+  unfold reveal; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Viewlift.legal_up J_1) (Plot.app (Plot.app (legal_prod J_1) (Plot.app (Plot.app (Plot.app (legal_pow J_1)
+    (legal_auto p.V J_1)) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i => x_1 i))) (Plot.app (Plot.app (Plot.app (legal_pow J_1) (legal_auto p.V J_1)) (Plot.app
+    (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i => x_1 i)))) (Plot.app (Plot.app (Plot.app (legal_pow J_1) (legal_auto (tray b) J_1)) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app
+    (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i => x_1 i))) (Plot.app (Plot.app (Plot.app (legal_pow J_1) (legal_auto (Sub.obj (roof b)) J_1)) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1)
+    (plot_id J_1)))) (plot_proof fun i => x_1 i))) (Plot.app (Plot.app (legal_boxIncl b J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i => x_1 i))) (Plot.app (Plot.app
+    (legal_boxProj b J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i => x_1 i))
 
-@[legal] theorem legal_close : Legal (fun (I : NSA.Obj.{0}) [z.G.Small I] => b.close (I := I)) := by
-  unfold close; legal
+theorem legal_close : Legal (fun (I : NSA.Obj.{0}) [z.G.Small I] => b.close (I := I)) := by
+  unfold close; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Viewlift.legal_down J_1) (Plot.app (Plot.app (legal_prod J_1) (Plot.app (Plot.app (Plot.app (legal_pow J_1)
+    (legal_auto p.V J_1)) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i => x_1 i))) (Plot.app (Plot.app (Plot.app (legal_pow J_1) (legal_auto p.V J_1)) (Plot.app
+    (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i => x_1 i)))) (Plot.app (Plot.app (Plot.app (legal_pow J_1) (legal_auto (tray b) J_1)) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app
+    (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i => x_1 i))) (Plot.app (Plot.app (Plot.app (legal_pow J_1) (legal_auto (Sub.obj (roof b)) J_1)) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1)
+    (plot_id J_1)))) (plot_proof fun i => x_1 i))) (Plot.app (Plot.app (legal_boxIncl b J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i => x_1 i))) (Plot.app (Plot.app
+    (legal_boxProj b J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i => x_1 i))
 
-@[legal] theorem legal_release : Legal (fun (I : NSA.Obj.{0}) [z.G.Small I] => b.release (I := I)) := by
-  unfold release; legal
+theorem legal_release : Legal (fun (I : NSA.Obj.{0}) [z.G.Small I] => b.release (I := I)) := by
+  unfold release; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Sector.legal_openAt J_2) (Plot.app (Plot.app (Plot.app (legal_pow J_2) (legal_auto p.V J_2)) (Plot.app
+    (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (plot_proof fun i => x_1 (ieval r_1 i)))) (Plot.app (Plot.app (Plot.app (legal_reveal b J_2) (Plot.app
+    (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (plot_proof fun i => x_1 (ieval r_1 i))) ‹Plot x_2›)
 
-@[legal] theorem legal_wrap : Legal (fun (I : NSA.Obj.{0}) [z.G.Small I] => b.wrap (I := I)) := by
-  unfold wrap; legal
+theorem legal_wrap : Legal (fun (I : NSA.Obj.{0}) [z.G.Small I] => b.wrap (I := I)) := by
+  unfold wrap; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Plot.app (legal_close b J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2)
+    (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (plot_proof fun i => x_1 (ieval r_1 i))) (Plot.app (Plot.app (Sector.legal_envelope J_2) (Plot.app (Plot.app (Plot.app (legal_pow J_2) (legal_auto p.V J_2)) (Plot.app
+    (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (plot_proof fun i => x_1 (ieval r_1 i)))) ‹Plot x_2›)
 
 theorem inj_incl : (b.boxIncl I).Injective := by
   apply (p.V.prodPow p.V I).injective.comp
@@ -74,7 +102,7 @@ theorem inj_incl : (b.boxIncl I).Injective := by
 
 theorem epi_proj : (b.boxProj I).Surjective := by
   rw [boxProj, ← Hom.range_eq_top_iff, Hom.pow_range,b.sill.proj_surjective.range]
-  exact Sub.pi_top (by legal)
+  exact Sub.pi_top (by exact fun I_1 => plot_fun fun J r x a => legal_auto (Sub.quo (sill b)) J)
 
 theorem reveal_top : b.reveal (I := I) ⊤ = (b.n.pow I).envelope := by
   rw [reveal,Viewlift.up_top,boxIncl,Hom.range,Hom.image_comp,Hom.image_top,Hom.pow_range,

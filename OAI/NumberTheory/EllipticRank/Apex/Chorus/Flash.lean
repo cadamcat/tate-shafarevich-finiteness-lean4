@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Apex.Chorus.Slots
 
@@ -42,7 +43,10 @@ lemma LitVoice.mul {z w} {x y : T.Voice}
     let ⟨e,v,k⟩ := a.2 u h
     let ⟨g,t,l⟩ := b.2 u h
     ⟨e.mul g,by rw [e.val_mul g,v,t],
-      steep_mul (a := -c.r) (b := -c.r) k l (by change _ ≤ -c.r; cash [c.pos])⟩⟩
+      steep_mul (a := -c.r) (b := -c.r) k l (by change _ ≤ -c.r; (set_option backward.isDefEq.respectTransparency false in
+                                                                  have q5 := fun (q1 : ¬-c.r + -c.r ≤ -c.r) => have q2 : (0 : ℝ) < c.r := ((@Cage.pos S F C D c) :); have q3 : ((-c.r) : ℝ) < (-c.r + -c.r) := ((not_le.mp q1) :);
+                                                                    (lt_irrefl _ (by linear_combination q2 + q3 : (0 : ℝ) < 0) :)
+                                                                  exact Classical.byContradiction q5))⟩⟩
 
 lemma LitVoice.sum {z : I → Sig S L α} {x : I → T.Voice} (s : Finset I)
     (g : ∀ i, T.LitVoice c f (z i) (x i)) :

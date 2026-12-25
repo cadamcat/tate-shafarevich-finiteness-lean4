@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Ambient.Blues.MarkerInk
 
@@ -37,7 +38,15 @@ end
 def ribbon (s : Slot) (x y : ℝˢ) (A : z.Col) : (z.V x ×ₕ z.V y).Sub :=
   (z.V x ×ₕ z.V y).hull (z.pairzone s x y A)
 
-@[legal] lemma legal_ribbon : Legal z.ribbon := by unfold ribbon pairzone; legal
+lemma legal_ribbon : Legal z.ribbon := by unfold ribbon pairzone; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => plot_fun fun J_3 r_2 x_3 a => Plot.app (Plot.app (legal_hull J_3) (Plot.app
+                                            (Plot.app (legal_prod J_3) (Plot.app (Plot.app (Plot.app (Plot.app (legal_mk J_3) (legal_auto (Chassis.w (sheets z).toChassis) J_3)) (Plot.app (Sheets.legal_v (sheets z) J_3) (Plot.app
+                                            (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (legal_auto (Sheets.den (sheets z)) J_3)) (plot_proof fun i =>
+                                            Sheets.den_le (sheets z) (x_1 (ieval r_1 (ieval r_2 i)))))) (Plot.app (Plot.app (Plot.app (Plot.app (legal_mk J_3) (legal_auto (Chassis.w (sheets z).toChassis) J_3)) (Plot.app (Sheets.legal_v
+                                            (sheets z) J_3) (Plot.app (Plot.asLegal ‹Plot x_2› J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))) (legal_auto (Sheets.den (sheets z)) J_3)) (plot_proof fun i => Sheets.den_le
+                                            (sheets z) (x_2 (ieval r_2 i)))))) (Plot.app (Plot.app (Plot.app (Plot.app (Zone.legal_image J_3) (legal_auto (Sock z) J_3)) (legal_auto (Knobs.prod (String z) (String z)) J_3)) (Plot.app
+  (legal_cable z J_3) (Plot.app (Plot.app (Plot.app (Plot.app (Playhouse.legal_cardKey z.toPlayhouse J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app
+  (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_3) (Plot.app
+  (legal_ieval_const r_2 J_3) (plot_id J_3)))) ‹Plot x_3›))) (legal_auto (both z) J_3))
 
 lemma deny (x y) : (z.V x ×ₕ z.V y).den = ⊥ :=
   den_prod rfl rfl

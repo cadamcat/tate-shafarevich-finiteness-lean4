@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.LEX.Bounce
 
@@ -24,7 +25,11 @@ lemma H_bounce {W : Type} {fuel : Station E.C W} {w : E.Seat fuel} {err : ℝ}
   have k := (j.H_bid m).free (lf.at_depth 0) Test.fst_le
   have t := (j.read lf 0).add ((m.tap 1).trans
     (Knows.stamp_r.mpr .refl |>.up Test.fst_le))
-  have k' := (k.down (by skim)).cold t
+  have k' := (k.down (by (set_option backward.isDefEq.respectTransparency false in
+                          have q1 := @le_refl (Test plain (Ω E)) Test.instPreorder (Test.stamp (A + tap (Seat.sym w)) 0)
+                          have q2 := Test.subright (Test.stamp (A + tap (Seat.sym w)) 0 + tap g 1) (@le_refl (Exact (Ω E)) Test.instPreorder (tap f))
+                          have q3 := Test.both (Test.subleft (tap f) (Test.subleft (tap g 1) q1)) q2
+                          exact Test.both q3 (@Test.subleft _ _ _ _ _ (@Test.subright _ _ _ _ _ (@le_refl _ _ _)))))).cold t
   rw [Test.add_stamp,show (tap w.sym).stamp 0 = tap w.sym from rfl,
     add_right_comm _ (tap w.sym)] at k'
   rw [add_zero,zero_mul,add_zero] at i

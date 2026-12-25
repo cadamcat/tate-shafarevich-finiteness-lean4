@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Tree
 
@@ -84,7 +85,78 @@ lemma processor (t : Tree c SignType) (pool : Finset (Tree c SignType))
   obtain ⟨e⟩ : Nonempty (pool ↪ c.TaskState) := by
     apply Function.Embedding.nonempty_of_card_le
     rw [Fintype.card_coe]
-    oom
+    (set_option backward.isDefEq.respectTransparency false in
+     let q2 := Scale.stateBits c
+     have q3 := Oom.fuse_nil (Int.ofNat 1) (Int.ofNat 1) (Int.ofNat 1)
+     let q4 := Oom.V (c.p ^ shield 4096)
+     have q5 := Oom.fuse_right _ _ _ _ _ _ q3 q4 (Int.negSucc 0) (Int.negSucc 0) rfl
+     have q6 := Oom.fuse_left _ _ _ _ _ _ q5 (Oom.L #pool) (Int.ofNat 1) (Int.ofNat 1) rfl
+     let q7 := Oom.L (Fintype.card (Fin q2 → Bool))
+     have q8 := Oom.fuse_cancel _ _ _ _ _ _ q6 q7 (Int.negSucc 0) (Int.ofNat 1) (@Eq.refl ℤ (Int.ofNat 0))
+     have q9 := Oom.fuse_both _ _ _ _ _ _ q8 Oom.dotU (Int.ofNat 0) (Int.ofNat 0) (Int.ofNat 0) rfl
+     have q10 := Oom.fuse_nil (Int.ofNat 1) (Int.negSucc 0) (Int.ofNat 1)
+     have q11 := Oom.fuse_right _ _ _ _ _ _ q10 q4 (Int.ofNat 1) (Int.negSucc 0) rfl
+     let q12 := Oom.L (2 ^ q2)
+     have q13 := Oom.fuse_left _ _ _ _ _ _ q11 q12 (Int.ofNat 1) (Int.ofNat 1) rfl
+     have q14 := Oom.fuse_cancel _ _ _ _ _ _ q13 (Oom.L #pool) (Int.negSucc 0) (Int.negSucc 0) (@Eq.refl ℤ (Int.ofNat 0))
+     have q15 := Oom.fuse_both _ _ _ _ _ _ q14 Oom.dotU (Int.ofNat 0) (Int.ofNat 0) (Int.ofNat 0) rfl
+     have q16 := Oom.fuse_cancel _ _ _ _ _ _ q3 q4 (Int.negSucc 0) (Int.ofNat 1) rfl
+     let q17 := Oom.V q2
+     have q18 := Oom.fuse_cancel _ _ _ _ _ _ q16 q17 (Int.ofNat 1) (Int.negSucc 0) rfl
+     have q19 := Oom.fuse_both _ _ _ _ _ _ q18 Oom.dotU (Int.ofNat 0) (Int.ofNat 0) (Int.ofNat 0) (@Eq.refl ℤ (Int.ofNat 0))
+     have q20 := Oom.Laws.V_le _ _ (Oom.eq_le q2 _ (@Eq.refl ℕ (c.p ^ shield 4096)))
+     have q21 := Oom.FM.Forward.toHolds _ (Oom.dot (Int.ofNat 0) Oom.dotU (Oom.dot (Int.negSucc 0) q17 (Oom.dot (Int.ofNat 1) q4 Oom.dotZ))) q20
+     have q22 := Oom.fuse_pos _ _ _ _ _ _ q19 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) true _ Oom.miss_zero q21
+     have q23 := Oom.fuse_left _ _ _ _ _ _ q11 q17 (Int.ofNat 1) (Int.ofNat 1) rfl
+     have q24 := Oom.fuse_cancel _ _ _ _ _ _ q23 q12 (Int.negSucc 0) (Int.negSucc 0) (@Eq.refl ℤ (Int.ofNat 0))
+     have q25 := Oom.fuse_both _ _ _ _ _ _ q24 Oom.dotU (Int.ofNat 0) (Int.ofNat 0) (Int.ofNat 0) (@Eq.refl ℤ (Int.ofNat 0))
+     have q26 := Oom.fuse_neg _ _ _ _ _ _ q25 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) false false q22
+     have q27 := Oom.FM.Forward.lift1 (Oom.Miss false (Oom.dot (Int.ofNat 0) Oom.dotU (Oom.dot (Int.negSucc 0) q12 (Oom.dot (Int.ofNat 1) q17 Oom.dotZ)))) _ (Oom.Laws.L_powTwo_up _ _ (@Eq.refl ℕ (2 ^ q2))) q26
+     have q28 := Oom.fuse_cancel _ _ _ _ _ _ q16 q12 (Int.ofNat 1) (Int.negSucc 0) rfl
+     have q29 := Oom.fuse_both _ _ _ _ _ _ q28 Oom.dotU (Int.ofNat 0) (Int.ofNat 0) (Int.ofNat 0) (@Eq.refl ℤ (Int.ofNat 0))
+     have q30 := Oom.fuse_pos _ _ _ _ _ _ q29 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) true _ Oom.miss_zero (Oom.FM.Forward.toHolds _ _ q27)
+     have q31 := Oom.fuse_neg _ _ _ _ _ _ q15 rfl rfl rfl false false q30
+     have q32 := Oom.FM.Forward.lift1 (Oom.Miss false (Oom.dot (Int.ofNat 0) Oom.dotU (Oom.dot (Int.negSucc 0) (Oom.L #pool) (Oom.dot (Int.ofNat 1) q12 Oom.dotZ)))) _ (Oom.Laws.L_leRow _ _ card) q31
+     have q33 := Oom.fuse_cancel _ _ _ _ _ _ q16 (Oom.L #pool) (Int.ofNat 1) (Int.negSucc 0) rfl
+     have q34 := Oom.fuse_both _ _ _ _ _ _ q33 Oom.dotU (Int.ofNat 0) (Int.ofNat 0) (Int.ofNat 0) (@Eq.refl ℤ (Int.ofNat 0))
+     have q35 := Oom.fuse_pos _ _ _ _ _ _ q34 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) true _ Oom.miss_zero (Oom.FM.Forward.toHolds _ _ q32)
+     let q37 := Oom.L (Nat.card (Fin q2 → Bool))
+     have q38 := Oom.eq_bwd _ _ (@Oom.fcard (Fin q2 → Bool) Pi.instFintype)
+     have q40 := fun (q36 : Oom.Miss false (Oom.dot (Int.ofNat 0) Oom.dotU (Oom.dot (Int.ofNat 1) q7 (Oom.dot (Int.negSucc 0) q37 Oom.dotZ)))) => Oom.Laws.L_leRow _ _ (Oom.eq_le _ _ q38) (@Oom.Order.restore _ _ _ _
+       (@Oom.Order.step _ _ q37 q7 _ _ rfl) q36)
+     have q41 := Oom.fuse_right _ _ _ _ _ _ q10 q4 (Int.negSucc 0) (Int.ofNat 1) rfl
+     have q42 := Oom.fuse_left _ _ _ _ _ _ q41 q37 (Int.negSucc 0) (Int.negSucc 0) rfl
+     have q43 := Oom.fuse_cancel _ _ _ _ _ _ q42 q7 (Int.ofNat 1) (Int.ofNat 1) (@Eq.refl ℤ (Int.ofNat 0))
+     have q44 := Oom.fuse_both _ _ _ _ _ _ q43 Oom.dotU (Int.ofNat 0) (Int.ofNat 0) (Int.ofNat 0) (@Eq.refl ℤ (Int.ofNat 0))
+     have q47 := fun (q45 : Oom.Miss false (Oom.dot (Int.ofNat 0) Oom.dotU (Oom.dot (Int.ofNat 1) q37 (Oom.dot (Int.negSucc 0) q12 Oom.dotZ)))) => Oom.Laws.L_leRow _ _ (Oom.eq_le _ _ (Oom.eq_bwd _ _ (@card_bits q2)))
+       (@Oom.Order.restore _ _ _ _ (@Oom.Order.step _ _ q12 q37 _ _ rfl) q45)
+     have q50 := fun (q48 : Oom.Miss false (Oom.dot (Int.ofNat 0) Oom.dotU (Oom.dot (Int.ofNat 1) q17 (Oom.dot (Int.negSucc 0) q4 Oom.dotZ)))) => Oom.Laws.V_le _ _ (Oom.eq_le _ q2 (@Eq.refl ℕ (c.p ^ shield 4096)))
+       (@Oom.Order.restore _ _ _ _ (@Oom.Order.step _ _ q4 q17 _ _ rfl) q48)
+     have q51 := Oom.fuse_cancel _ _ _ _ _ _ q3 q4 (Int.ofNat 1) (Int.negSucc 0) rfl
+     have q52 := Oom.fuse_cancel _ _ _ _ _ _ q51 q17 (Int.negSucc 0) (Int.ofNat 1) rfl
+     have q53 := Oom.fuse_both _ _ _ _ _ _ q52 Oom.dotU (Int.ofNat 0) (Int.ofNat 0) (Int.ofNat 0) (@Eq.refl ℤ (Int.ofNat 0))
+     have q54 := Oom.fuse_pos _ _ _ _ _ _ q53 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) true _ Oom.miss_zero (Oom.FM.Forward.toHolds _ _ q50)
+     have q55 := Oom.fuse_left _ _ _ _ _ _ q41 q17 (Int.negSucc 0) (Int.negSucc 0) rfl
+     have q56 := Oom.fuse_cancel _ _ _ _ _ _ q55 q12 (Int.ofNat 1) (Int.ofNat 1) (@Eq.refl ℤ (Int.ofNat 0))
+     have q57 := Oom.fuse_both _ _ _ _ _ _ q56 Oom.dotU (Int.ofNat 0) (Int.ofNat 0) (Int.ofNat 0) (@Eq.refl ℤ (Int.ofNat 0))
+     have q58 := Oom.fuse_neg _ _ _ _ _ _ q57 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) false false q54
+     have q59 := Oom.FM.Forward.lift1 (Oom.Miss false (Oom.dot (Int.ofNat 0) Oom.dotU (Oom.dot (Int.ofNat 1) q12 (Oom.dot (Int.negSucc 0) q17 Oom.dotZ)))) _ (Oom.Laws.L_powTwo_lo _ _ (@Eq.refl ℕ (2 ^ q2))) q58
+     have q60 := Oom.fuse_cancel _ _ _ _ _ _ q51 q12 (Int.negSucc 0) (Int.ofNat 1) rfl
+     have q61 := Oom.fuse_both _ _ _ _ _ _ q60 Oom.dotU (Int.ofNat 0) (Int.ofNat 0) (Int.ofNat 0) (@Eq.refl ℤ (Int.ofNat 0))
+     have q62 := Oom.fuse_pos _ _ _ _ _ _ q61 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) true _ Oom.miss_zero (Oom.FM.Forward.toHolds _ _ q59)
+     have q63 := Oom.fuse_left _ _ _ _ _ _ q41 q12 (Int.negSucc 0) (Int.negSucc 0) rfl
+     have q64 := Oom.fuse_cancel _ _ _ _ _ _ q63 q37 (Int.ofNat 1) (Int.ofNat 1) (@Eq.refl ℤ (Int.ofNat 0))
+     have q65 := Oom.fuse_both _ _ _ _ _ _ q64 Oom.dotU (Int.ofNat 0) (Int.ofNat 0) (Int.ofNat 0) (@Eq.refl ℤ (Int.ofNat 0))
+     have q66 := Oom.fuse_neg _ _ _ _ _ _ q65 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) false false q62
+     have q67 := Oom.FM.Forward.toHolds _ _ (Oom.FM.Forward.lift1 _ _ q47 q66)
+     have q68 := Oom.fuse_cancel _ _ _ _ _ _ q51 q37 (Int.negSucc 0) (Int.ofNat 1) rfl
+     have q69 := Oom.fuse_both _ _ _ _ _ _ q68 Oom.dotU (Int.ofNat 0) (Int.ofNat 0) (Int.ofNat 0) (@Eq.refl ℤ (Int.ofNat 0))
+     have q70 := Oom.fuse_pos _ _ _ _ _ _ q69 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) true _ Oom.miss_zero q67
+     have q71 := Oom.fuse_neg _ _ _ _ _ _ q44 rfl rfl rfl false false q70
+     have q72 := Oom.FM.Forward.toHolds _ _ (Oom.FM.Forward.lift1 _ _ q40 q71)
+     have q73 := Oom.fuse_pos _ _ _ _ _ _ q9 rfl rfl rfl true _ q35 q72
+     have q74 := fun (q1 : Nat.lt (Fintype.card (Fin q2 → Bool)) #pool) => And.left (Oom.Laws.L_ltRow _ _ q1) q73
+     exact Nat.le_of_not_gt q74)
   let put (u : Tree c SignType) := if h : u ∈ pool then e ⟨u, h⟩ else default
   let get := Function.extend e (fun a => a.val) (fun _ => t)
   have id {u} (h : u ∈ pool) : get (put u) = u := by

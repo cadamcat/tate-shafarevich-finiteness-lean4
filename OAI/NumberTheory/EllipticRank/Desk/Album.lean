@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Desk.Concert
 public import OAI.NumberTheory.EllipticRank.Rebase.Result
@@ -20,6 +21,5 @@ structure Album (z : Station) (p : Concert) where
   good (v l a) : GoodCut z.toPlates z.grid (side v l a)
   cut (v l a) : z.restrict (side v l a) 1 = (book.flag v l).cut a
 
-attribute [legal] Album.legal_side
 
 end OAI.NumberTheory.RankCircuits.Square

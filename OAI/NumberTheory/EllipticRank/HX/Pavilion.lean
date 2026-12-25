@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Stack
 public import OAI.NumberTheory.EllipticRank.HX.SectorOps
@@ -79,7 +80,7 @@ variable {A : I → C.Obj} [G.Small I]
 /-- Stacking sectors in a larger room: the product of subquotients agrees
   with the induced subquotient, compatibly with lifting product cuts. -/
 theorem pavilion (a : ∀ i, (A i).Sector) {f : (Πₕ i, A i) ⟶ₕ Y} (i : f.Injective)
-    (hA : Legal A := by legal) (ha : Legal a := by legal) :
+    (hA : Legal A) (ha : Legal a) :
     let t := (pi a hA ha).image f
     ∃ e : (Πₕ i, (a i).obj) ≃ₕ t.obj,
       ∀ U : ∀ i, (a i).obj.Sub, Legal U →
@@ -89,18 +90,66 @@ theorem pavilion (a : ∀ i, (A i).Sector) {f : (Πₕ i, A i) ⟶ₕ Y} (i : f.
   let q := Hom.block (fun i => (a i).proj)
   have j : (f.comp m).Injective := by
     apply i.comp
-    unfold m; rw [← Hom.ker_eq_bot_iff,Hom.ker_block]
-    simp (disch := licit) [fun i => (a i).hi.inc_injective.ker]
+    unfold m; rw [← Hom.ker_eq_bot_iff,Hom.ker_block (hA := by exact fun I_1 => plot_fun fun J r x a_1 => Plot.app (Plot.app (Sub.legal_obj J) (Plot.app (hA J) a_1)) (Plot.app (Plot.app (legal_hi J) (Plot.app (hA J) a_1)) (Plot.app
+      (ha J) a_1))) (hB := by exact fun I => hA I) (hg := by exact fun I_1 => plot_fun fun J r x a_1 => Plot.app (Plot.app (Sub.legal_inc J) (Plot.app (hA J) a_1)) (Plot.app (Plot.app (legal_hi J) (Plot.app (hA J) a_1)) (Plot.app
+      (ha J) a_1)))]
+    exact of_eq_true
+            (Eq.trans
+              (congrFun'
+                (congrArg Eq
+                  (Eq.trans
+                    (congrArg Sub.pi
+                      (funext fun i =>
+                        (fun i => (fun i => Hom.Injective.ker (Sub.inc_injective (a i).hi)) i) i))
+                    Sub.pi_bot))
+                ⊥)
+              (eq_self ⊥))
   have r : q.Surjective := by
-    unfold q; rw [← Hom.range_eq_top_iff,Hom.range_block]
-    simp (disch := licit) [fun i => (a i).proj_surjective.range]
+    unfold q; rw [← Hom.range_eq_top_iff,Hom.range_block (hA := by exact fun I_1 => plot_fun fun J r x a_1 => Plot.app (Plot.app (Sub.legal_obj J) (Plot.app (hA J) a_1)) (Plot.app (Plot.app (legal_hi J) (Plot.app (hA J) a_1)) (Plot.app
+      (ha J) a_1))) (hB := by exact fun I_1 => plot_fun fun J r x a_1 => Plot.app (Plot.app (legal_obj J) (Plot.app (hA J) a_1)) (Plot.app (ha J) a_1))
+      (hg := by exact fun I_1 => plot_fun fun J r x a_1 => Plot.app (Plot.app (legal_proj J) (Plot.app (hA J) a_1)) (Plot.app (ha J) a_1))]
+    exact of_eq_true
+            (Eq.trans
+              (congrFun'
+                (congrArg Eq
+                  (Eq.trans
+                    (congrArg Sub.pi
+                      (funext fun i =>
+                        (fun i => (fun i => Hom.Surjective.range (proj_surjective (a i))) i) i))
+                    (Sub.pi_top
+                      (id fun I_1 =>
+                        plot_fun fun J r x a_1 =>
+                          Plot.app (Plot.app (legal_obj J) (Plot.app (hA J) a_1)) (Plot.app (ha J) a_1)))))
+                ⊤)
+              (eq_self ⊤))
   have p (U : ∀ i, (a i).obj.Sub) (l : Legal U) :
       (f.comp m).image (q.preimage (.pi U)) = f.image (.pi (fun i => (a i).up (U i))) := by
-    unfold m q; rw [Hom.image_comp,Hom.preimage_block_pi,Hom.image_block_pi]
+    unfold m q; rw [Hom.image_comp,Hom.preimage_block_pi (hA := by exact fun I_1 => plot_fun fun J r x a_1 => Plot.app (Plot.app (Sub.legal_obj J) (Plot.app (hA J) a_1)) (Plot.app (Plot.app (legal_hi J) (Plot.app (hA J) a_1)) (Plot.app
+      (ha J) a_1))) (hB := by exact fun I_1 => plot_fun fun J r x a_1 => Plot.app (Plot.app (legal_obj J) (Plot.app (hA J) a_1)) (Plot.app (ha J) a_1))
+      (hg := by exact fun I_1 => plot_fun fun J r x a_1 => Plot.app (Plot.app (legal_proj J) (Plot.app (hA J) a_1)) (Plot.app (ha J) a_1)) (hV := by exact fun I => l I),Hom.image_block_pi
+      (hA := by exact fun I_1 => plot_fun fun J r x a_1 => Plot.app (Plot.app (Sub.legal_obj J) (Plot.app (hA J) a_1)) (Plot.app (Plot.app (legal_hi J) (Plot.app (hA J) a_1)) (Plot.app (ha J) a_1))) (hB := by exact fun I => hA I)
+      (hg := by exact fun I_1 => plot_fun fun J r x a_1 => Plot.app (Plot.app (Sub.legal_inc J) (Plot.app (hA J) a_1)) (Plot.app (Plot.app (legal_hi J) (Plot.app (hA J) a_1)) (Plot.app (ha J) a_1)))
+      (hU := by exact fun I_1 => plot_fun fun J r x a_1 => Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_preimage J) (Plot.app (Plot.app (Sub.legal_obj J) (Plot.app (hA J) a_1)) (Plot.app (Plot.app (legal_hi J) (Plot.app (hA J) a_1))
+                  (Plot.app (ha J) a_1)))) (Plot.app (Plot.app (legal_obj J) (Plot.app (hA J) a_1)) (Plot.app (ha J) a_1))) (Plot.app (Plot.app (legal_proj J) (Plot.app (hA J) a_1)) (Plot.app (ha J) a_1))) (Plot.app (l J) a_1))]
     simp only [span]
   have lo : (f.comp m).image q.ker = t.lo := by
-    simpa only [Sub.pi_bot] using! p (fun _ => ⊥) (by legal)
+    simpa only [Sub.pi_bot] using! p (fun _ => ⊥) (by exact fun I_1 => plot_fun fun J r x a_1 => Plot.app (Sub.legal_bot J) (Plot.app (Plot.app (legal_obj J) (Plot.app (hA J) a_1)) (Plot.app (ha J) a_1)))
   have hi : (f.comp m).range = t.hi := by
-    simpa (disch := licit) only [Sub.pi_top, Hom.preimage_top] using! p (fun _ => ⊤) (by legal)
+    exact Eq.mp
+            (congrFun'
+              (congrArg Eq
+                (congrArg (Hom.image (Hom.comp f m))
+                  (Eq.trans
+                    (congrArg (Hom.preimage q)
+                      (Sub.pi_top
+                        (id fun I_1 =>
+                          plot_fun fun J r x a_1 =>
+                            Plot.app (Plot.app (legal_obj J) (Plot.app (hA J) a_1)) (Plot.app (ha J) a_1))))
+                    (Hom.preimage_top q))))
+              (Hom.image f (Sub.pi fun i => up (a i) ⊤)))
+            (p (fun x => ⊤) fun I_1 =>
+              plot_fun fun J r x a_1 =>
+                Plot.app (Sub.legal_top J)
+                  (Plot.app (Plot.app (legal_obj J) (Plot.app (hA J) a_1)) (Plot.app (ha J) a_1)))
   obtain ⟨e,s⟩ := t.align j r lo hi
   exact ⟨e,fun U l => (s _).trans (p U l)⟩

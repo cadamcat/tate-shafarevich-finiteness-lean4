@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.Lens.Radial
@@ -96,7 +97,11 @@ theorem dim_slice_add (s : P.Split g U) (on : P.On a b)
   rw [← on.split_left lm mr,← on.split_right lm mr,Hom.image_comp,Hom.image_comp]
   have e := ((s.slice on l r) m).tiny
   rw [(on.proj m).leak] at e
-  rtrop only [e]
+  (set_option backward.isDefEq.respectTransparency false in
+   let q2 := Hom.image (RadialView.slice P l r) U
+   have q4 := fun (q1 : ¬AlmostEq (Scale.v g) (Scale.R.val (Obj.Sub.dim (Hom.image (P m) q2)) + Scale.R.val (Obj.Sub.dim (Hom.image (Hom.id X - P m) q2))) (Scale.R.val (Obj.Sub.dim q2))) => q1 (@Iff.mpr _ _ (@Iff.refl _) (@Iff.mp _ _
+     (@Iff.refl _) e))
+   exact Classical.byContradiction q4)
 
 end Split
 end RadialView

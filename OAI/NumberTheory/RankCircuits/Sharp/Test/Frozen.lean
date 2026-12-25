@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Test.Decoder
@@ -24,7 +25,11 @@ lemma Hue.closed {K : Type} [Field K] {R : Stage K} (h : R.Hue)
   by_cases ha : 0 < a
   · exact h.ideal (x' ⟨i,a,ha,e.left⟩) _
   · rw [mul_comm]
-    exact h.ideal (y' ⟨j,b,by cash [e.eq,p.pos],e.right⟩) _
+    exact h.ideal (y' ⟨j,b,by (set_option backward.isDefEq.respectTransparency false in
+                               rename_i qi1
+                               have q8 := fun (q1 : ¬0 < b) => have q2 : (a : ℝ) ≤ 0 := ((not_lt.mp ha) :); have q3 : (0 : ℝ) < p.r := ((@Point.pos K qi1 R p) :); have q4 : (b : ℝ) ≤ 0 := ((not_lt.mp q1) :);
+                                 have q5 : ((a + b) : ℝ) = p.r := ((Join.eq e) :); have q6 : ((a + b) : ℝ) = p.r := ((Join.eq e) :); (lt_irrefl _ (by linear_combination q2 + q3 + q4 + (-(1)) * q6 : (0 : ℝ) < 0) :)
+                               exact Classical.byContradiction q8),e.right⟩) _
 
 end Stage
 

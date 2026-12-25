@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Money.Linear
 
@@ -125,146 +126,14 @@ theorem sqrtLog (x : ℝ) (h : 0 ≤ x) : scale 2 (Real.log (√x)) = Real.log x
 theorem logZero (x : ℝ) (h : 0 ≤ x) (g : x ≤ 0) : Real.log x = 0 := by
   rw [le_antisymm g h, Real.log_zero]
 
-meta section
-open Lean
-open Lin (ofId)
 
-/-- Sign clauses for y having the same sign as x. -/
-def same (pf : Expr) (i j : Nat) (redundant := false) : M Unit := do
-  let x := ofId i
-  let y := ofId j
-  let v := (← read).arena.v
-  let h := (head · #[v i, v j, pf])
-  clause (h ``Same.pos) #[.lt 0 x] (.lt 0 y) redundant
-  clause (h ``Same.np) #[.le x 0] (.le y 0) redundant (some 0)
-  clause (h ``Same.neg) #[.lt x 0] (.lt y 0) redundant
-  clause (h ``Same.nn) #[.le 0 x] (.le 0 y) redundant (some 0)
 
-def mulRules (k i j : Nat) : M Unit := do
-  let w ← read
-  let z := ofId k
-  let x := ofId i
-  let y := ofId j
-  let v := w.arena.v
-  let h := (head · #[v i, v j])
-  if let some q := (w.arena.term i).posQ? then
-    let args := (qpArgs q).push (v j)
-    -- Leave out of bag row pool, as with literal coefficients themselves.
-    tell (head ``mulScale args) (.eq (.mul q.den z) (.mul q.num.natAbs y))
-    same (head ``scaleSame args) j k true
-  else
-    if i == j then tell (head ``square #[v i]) (.le 0 z)
-    clause (h ``mulPP) #[.lt 0 x, .lt 0 y] (.lt 0 z)
-    clause (h ``mulNB) #[.le 0 x, .le y 0] (.le z 0) false (some 1)
-    clause (h ``mulBN) #[.le x 0, .le 0 y] (.le z 0) false (some 0)
-    clause (h ``mulMM) #[.lt x 0, .lt y 0] (.lt 0 z)
-    clause (h ``mulPM) #[.lt 0 x, .lt y 0] (.lt z 0)
-    clause (h ``mulMP) #[.lt x 0, .lt 0 y] (.lt z 0)
-    clause (h ``mulNN) #[.le 0 x, .le 0 y] (.le 0 z)
-    clause (h ``mulBB) #[.le x 0, .le y 0] (.le 0 z) false (some 1)
-  if w.logs then
-    let out := Fact.eq (ofId (w.l k)) (ofId (w.l i) + ofId (w.l j))
-    imp (h ``mulLogP) #[.lt 0 z] out true
-    imp (h ``mulLogM) #[.lt z 0] out
 
-def invRules (k i : Nat) : M Unit := do
-  let w ← read
-  let h := (head · #[w.arena.v i])
-  same (h ``invSame) i k
-  if w.logs then
-    tell (h ``Real.log_inv) (.eq (ofId (w.l k)) (-ofId (w.l i))) true
 
-def powRules (k i n : Nat) : M Unit := do
-  let w ← read
-  let z := ofId k
-  let x := ofId i
-  let h := fun name m => head name #[w.arena.v i, mkRawNatLit m]
-  if n % 2 != 0 then
-    same (h ``oddSame (n / 2)) i k
-  else
-    tell (h ``evenNN (n / 2)) (.le 0 z)
-    clause (h ``evenPos n) #[.lt 0 x] (.lt 0 z)
-    clause (h ``evenNeg (n / 2)) #[.lt x 0] (.lt 0 z)
-    clause (h ``powZero (n - 1)) #[.le 0 x, .le x 0] (.le z 0) false (some 1)
-  if w.logs then
-    tell (h ``powLog n) (.eq (ofId (w.l k)) (.mul n (ofId (w.l i)))) true
 
-/-- Real power (after normalization; in particular, exponent not literal zero). -/
-def rpRules (k i j : Nat) : M Unit := do
-  let w ← read
-  let z := ofId k
-  let x := ofId i
-  let y := ofId j
-  let v := w.arena.v
-  let h := (head · #[v i, v j])
-  let q? := w.arena.rat? j
-  clause (h ``rpPos) #[.lt 0 x] (.lt 0 z)
-  clause (h ``rpNN) #[.le 0 x] (.le 0 z)
-  if !q?.any (· < 0) then
-    clause (h ``rpZeroPos) #[.lt 0 y, .le 0 x, .le x 0] (.le z 0) false (some 2)
-  if !q?.any (· > 0) then
-    clause (h ``rpZeroNeg) #[.lt y 0, .le 0 x, .le x 0] (.le z 0) false (some 2)
-  if q?.isNone then
-    imp (h ``rpZero) #[.le 0 y, .le y 0] (.eq z one)
-  if w.logs then
-    let lk := ofId (w.l k)
-    if let some q := q? then
-      let lx := ofId (w.l i)
-      let pf := head (if q < 0 then ``rpM else ``rpQ) (#[v i] ++ qpArgs q)
-      imp pf #[.le 0 x] (.eq (.mul q.den lk) (.mul q.num.natAbs (if q < 0 then -lx else lx))) true
-    else
-      let r := w.powers[k]!
-      imp (mkApp2 (h ``rpLog) r.e r.proof) #[.le 0 x] (.eq lk (ofId r.id)) true
 
-def sqrtRules (k i : Nat) : M Unit := do
-  let w ← read
-  let x := ofId i
-  let z := ofId k
-  let h := (head · #[w.arena.v i])
-  tell (h ``Real.sqrt_nonneg) (.le 0 z)
-  clause (h ``sqrtP) #[.lt 0 x] (.lt 0 z)
-  clause (h ``sqrtB) #[.le x 0] (.le z 0) false (some 0)
-  if w.logs then
-    imp (h ``sqrtLog) #[.le 0 x] (.eq (.mul 2 (ofId (w.l k))) (ofId (w.l i))) true
 
-/-- Unary port with log-transparent operation. -/
-def shareLog (k i : Nat) (name : Name) : M Unit := do
-  let w ← read
-  if let (some lk, some li) := (w.l? k, w.l? i) then
-    tell (head name #[w.arena.v i]) (.eq (ofId lk) (ofId li)) true
 
-def termRules (k : Nat) : M Unit := do
-  let w ← read
-  let z := ofId k
-  match w.arena.op k with
-  | .atom _ => pure ()
-  | .zero => red (mkConst ``zeroNN) #[] (.le 0 0)
-  | .const q => constRules z q
-  | .neg x => negRules z x; shareLog k x ``Real.log_neg_eq_log
-  | .add x y => addRules z x y
-  | .abs x => absRules z x; shareLog k x ``Real.log_abs
-  | .max x y => maxRules z x y
-  | .floor x => floorRules z x
-  | .mul x y => mulRules k x y
-  | .inv x => invRules k x
-  | .pow x n => powRules k x n
-  | .rpow x y => rpRules k x y
-  | .sqrt x => sqrtRules k x
-  | .exp x =>
-    let e := #[w.arena.v x]
-    tell (head ``Real.exp_pos e) (.lt 0 z)
-    if w.logs then tell (head ``Real.log_exp e) (.eq (ofId (w.l k)) (ofId x)) true
-  | .log x =>
-    imp (head ``logZero #[w.arena.v x]) #[.le 0 (ofId x), .le (ofId x) 0] (.eq z 0)
 
-/-- Generate basic theory, extra rules, and process inputs. -/
-def basic : M Unit := do
-  let w ← read
-  for i in w.live do termRules i
-  for r in w.extra do post r true
-  for f in w.inputs do inputRules f
-  units
-  if let some l := w.l? 0 then tell (mkConst ``Real.log_zero) (.eq (ofId l) 0) true
 
-end
 end OAI.NumberTheory.HeckeWeil.Money.DB

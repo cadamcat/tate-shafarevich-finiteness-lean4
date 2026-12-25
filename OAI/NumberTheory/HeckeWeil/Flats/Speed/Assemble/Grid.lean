@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Cell
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Advance
@@ -20,13 +21,13 @@ variable {c : Scale}
 namespace Stage
 variable (s : Stage c)
 
-@[oom_inline] abbrev Descriptor := s.Pos → s.CellScore
-@[oom_inline] abbrev GridInput (r : Rep s.src) := s.Pos → Frame s.src r.key
-@[oom_inline] abbrev GridWire := s.Pos × s.Wire
+abbrev Descriptor := s.Pos → s.CellScore
+abbrev GridInput (r : Rep s.src) := s.Pos → Frame s.src r.key
+abbrev GridWire := s.Pos × s.Wire
 
-@[oom_hint] def gridMass := 2 ^ ⌜60⌝ * s.cells * s.src.mass
-@[oom_hint] def gridCost := 2 ^ ⌜60⌝ * s.cells * s.src.cost
-@[oom_hint] def gridBase :=
+def gridMass := 2 ^ ⌜60⌝ * s.cells * s.src.mass
+def gridCost := 2 ^ ⌜60⌝ * s.cells * s.src.cost
+def gridBase :=
   (2 * c.k * (s.cells * s.src.B)) * s.L +
     512 * radixExtra * (s.cells * s.src.volume)
 
@@ -56,7 +57,5 @@ structure Spliced (π : c.Partition) (s : Stage c) (r : Rep s.src) where
   visited (d y u) : weight (run (d, y, u)) ≠ 0 →
     visits (run (d, y, u)) ≤ (aggregate d).room.val
 
-attribute [oom_hint] Spliced.small
-attribute [wire_rule] Spliced.gates
 
 end OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble

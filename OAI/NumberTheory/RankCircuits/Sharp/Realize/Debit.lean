@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Test.Console
@@ -40,7 +41,11 @@ lemma post {z : Desk P β} (h : Debit x y prev a) (g : Debit y z id b) :
   liquid t := by
     refine le_trans ?_ (h.liquid t)
     simpa only [Test.pull_id] using g.liquid (fun σ => (t σ).pull prev)
-  loss := by cash [g.loss,h.loss]
+  loss := by (set_option backward.isDefEq.respectTransparency false in
+              rename_i qi1 qi2
+              have q6 := fun (q1 : ¬Desk.e x - Desk.e z ≤ a + b) => have q2 : ((Desk.e x - Desk.e y) : ℝ) ≤ a := ((@loss _ _ qi2 _ _ _ _ _ _ _ _ h) :); have q3 : ((a + b) : ℝ) < (Desk.e x - Desk.e z) := ((not_le.mp q1) :);
+                have q4 : ((Desk.e y - Desk.e z) : ℝ) ≤ b := ((@loss _ _ qi2 _ _ _ _ _ _ _ _ g) :); (lt_irrefl _ (by linear_combination q2 + q3 + q4 : (0 : ℝ) < 0) :)
+              exact Classical.byContradiction q6)
 
 lemma step (h : Debit x y prev a)
     (clear : ∀ v (s : Station K T y v) (h : s.u.R.Hue),
@@ -83,7 +88,11 @@ lemma fresh [Grading P] (x : Desk P α)
     change y.liquid (fun w => (0 : Exact γ).pull _ + (t w).pull Prod.snd) ≤ p.ht + x.liquid t at this
     simpa only [Test.zero_pull, ht, zero_add] using this
   · have : y.e = p.e + x.e := (h.H id).trans (p.ctx.ent_prod x.ctx id id)
-    rw [this,e]; cash
+    rw [this,e]; (set_option backward.isDefEq.respectTransparency false in
+                  rename_i qi1 qi2 _ _ _
+                  have q4 := fun (q1 : ¬Desk.e x - (log (Nat.cast (Nat.card γ)) + Desk.e x) ≤ -log (Nat.cast (Nat.card γ))) =>
+                    have q2 : ((-log (Nat.cast (Nat.card γ))) : ℝ) < (Desk.e x - (log (Nat.cast (Nat.card γ)) + Desk.e x)) := ((not_le.mp q1) :); (lt_irrefl _ (by linear_combination q2 : (0 : ℝ) < 0) :)
+                  exact Classical.byContradiction q4)
 
 
 end Debit

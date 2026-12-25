@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.RankCircuits.HX.Leak
 
@@ -82,10 +83,12 @@ end Partial
 
 /-- Descend a subobject by relation. -/
 def Trace.down (r : Trace X X') := r.relImage
-@[legal] theorem Trace.legal_down : Legal (@Trace.down G κ C) := by unfold down; legal
+theorem Trace.legal_down : Legal (@Trace.down G κ C) := by unfold down; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Plot.app (Sub.legal_relImage J_2) (Plot.app
+                                                             (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app
+                                                             (legal_ieval_const r_1 J_2) (plot_id J_2)))) ‹Plot x_2›
 
 theorem mem_down {x' : X'.El o} :
-    x' ∈ₕ r.down U ↔ ∃ x ∈ₕ U, Match r x x' := Sub.mem_relImage
+    x' ∈ₕ r.down U ↔ ∃ x, x ∈ₕ U ∧ Match r x x' := Sub.mem_relImage
 
 theorem Match.down {x : X.El o} {x'} (m : Match r x x') (a : x ∈ₕ U) : x' ∈ₕ r.down U :=
   mem_down.mpr ⟨_,a,m⟩

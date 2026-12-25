@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.ShaFiniteness.Initial.Venue
 
@@ -92,7 +93,7 @@ def projGraph (X : H.Obj) : (X ×ₕ X).Sub :=
   (Hom.snd ..).preimage (p.part s ⊤) ⊓ (Hom.fst .. - Hom.snd ..).preimage (p.part sᶜ ⊤)
 
 lemma pair_mem {x y : X.El o} : x.pair y ∈ₕ p.projGraph s X ↔
-    y ∈ₕ p.part s ⊤ ∧ (x-y) ∈ₕ p.part sᶜ ⊤ := by simp [projGraph, hx_mem]
+    y ∈ₕ p.part s ⊤ ∧ (x-y) ∈ₕ p.part sᶜ ⊤ := by simp [projGraph, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom]
 
 def proj (X : H.Obj) : X ⟶ₕ X where
   graph := p.projGraph s X

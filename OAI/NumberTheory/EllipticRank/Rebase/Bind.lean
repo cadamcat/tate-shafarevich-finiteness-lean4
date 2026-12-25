@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Contract
 public import OAI.NumberTheory.EllipticRank.Rebase.Mount
@@ -44,7 +45,12 @@ open OAI.NumberTheory.RankCircuits.HX.Obj
 namespace Plates
 variable {plain : Bool} (z : Plates plain)
 
-@[legal] theorem legal_onDouble : Legal (@onDouble plain z) := by unfold onDouble; legal
+theorem legal_onDouble : Legal (@onDouble plain z) := by unfold onDouble; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (legal_hull J_2) (Plot.app (Plot.app
+                                                           (Sheets.legal_V₂ z.toSheets J_2) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app
+                                                           (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))) (Plot.app (Plot.app (Plot.app (Chassis.legal_red₂ z.toChassis J_2) (Plot.app
+  (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (legal_wire J_2) (Plot.app (Plot.app (Sheets.legal_V₂ z.toSheets J_2) (Plot.app
+  (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))))) (Plot.app (Plot.app
+  (Sub.legal_zone J_2) (Plot.app (Sheets.legal_V z.toSheets J_2) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) ‹Plot x_2›))
 
 -- as zone_double in Low.PassSlot
 theorem zone_onDouble {x} (p) (U : (z.V x).Sub) :
@@ -108,8 +114,12 @@ def bind₂ (U : z.C.Zone z.w) (p) (x) := z.onDouble p (z.restrict U x)
 /-- Binding in middle window. -/
 def bind (U : z.C.Zone z.w) (p) (x) := z.onMiddle p (z.restrict U x)
 
-@[legal] theorem legal_bind₂ : Legal z.bind₂ := by unfold bind₂; legal
-@[legal] theorem legal_bind : Legal z.bind := by unfold bind; legal
+theorem legal_bind₂ : Legal z.bind₂ := by unfold bind₂; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Plot.app (legal_onDouble z J_2) (Plot.app
+                                            (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) ‹Plot x_2›) (Plot.app (Plot.app (Sheets.legal_restrict z.toSheets J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2)
+  (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) ‹Plot x_2›)
+theorem legal_bind : Legal z.bind := by unfold bind; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Plot.app (legal_onMiddle z J_2) (Plot.app
+                                          (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) ‹Plot x_2›) (Plot.app (Plot.app (Sheets.legal_restrict z.toSheets J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2)
+  (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) ‹Plot x_2›)
 
 theorem drip_bind₂ (U p x) : drip (z.slice x p) (z.bind₂ U p x) = z.bind U p x := rfl
 

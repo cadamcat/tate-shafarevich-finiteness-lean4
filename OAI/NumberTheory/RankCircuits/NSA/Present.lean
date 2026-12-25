@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.RankCircuits.NSA.Legal
 
@@ -33,7 +34,7 @@ theorem legal_family_present_iff [Testable I] (b : ∀ i, β i) :
   obtain ⟨a,ha,h⟩ := (plot_present (fun j => R (r j)) _).mp (hb.map (plot_arr r))
   let P (k : I → I) := ∃ f : ∀ i, α (k i), Legal f ∧ ∀ i, R (k i) (f i) (b (k i))
   have p : P (fun i => r (s i)) :=
-    ⟨fun i => a (s i), by legal, fun i => h _⟩
+    ⟨fun i => a (s i), by exact fun I_1 => plot_fun fun J_1 r_1 x a_1 => Plot.app (Plot.asLegal ha J_1) (Plot.app (legal_ieval_const s J_1) ‹Plot x›), fun i => h _⟩
   rw [funext e] at p
   exact p
 

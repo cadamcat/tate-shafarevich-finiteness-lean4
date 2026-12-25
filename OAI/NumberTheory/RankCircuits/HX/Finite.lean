@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 
@@ -38,7 +39,7 @@ U ≤ V ↔ U ⊆[⊤] V      -- enough at the finest
 
 Membership notation `x ∈ₕ U` is a macro `U.contains x`: RHS needs
 to be elaboratable by itself. E.g., annotate `(⊥ : X.Sub)`. Also
-binder `∃ x ∈ₕ U, ...`.
+binder `∃ x, x ∈ₕ U ∧ ...`.
 
 Crucial detection principle: inclusion at `s` iff
 `s.Vanish (U.leak V)`. At the finest precision `⊤` this means
@@ -97,13 +98,13 @@ Map constructors: `Hom.id X`, `g.comp f`, `f.pair g`, `f.prod g`,
 For pairs split into fst snd. For inclusion you can `intro s x hx`;
 or `rw [Obj.Sub.le_iff]` for top only. `Obj.Sub.leAt_iff`,
 `Obj.Sub.eqAt_iff`, `Hom.ext_iff`, etc. Simp normalizes using
-obvious element semantics. `simp [hx_mem]` for more aggressive,
+obvious element semantics. `simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom]` for more aggressive,
 including existentials. `Obj.El.exists_pair` and `Obj.El.forall_pair`
 for splitting quantified pairs. Membership lemmas named `mem_inf`,
 `mem_prod`, `mem_after`, etc., in matching namespace (e.g.,
 `Obj.Sub.mem_inv`, `Hom.mem_image`). As usual use care e.g. with
 `simp [Hom.range]` when the opposite direction is a simp lemma; prefer
-`hx_mem` or targeted rewrites.
+`_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom` or targeted rewrites.
 -/
 
 example (f : X ⟶ₕ Y) (g : X ⟶ₕ Z) :
@@ -119,7 +120,7 @@ example (f : X ⟶ₕ Y) (U : X.Sub) (x : X.El s) :
 example (R : (X ×ₕ Y).Sub) (S : (Y ×ₕ Z).Sub) :
     (S.after R).dom ≤ R.dom := by
   intro t x
-  simp [hx_mem]
+  simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom]
   rintro _ y h _
   exact ⟨y,h⟩
 
@@ -185,12 +186,13 @@ Selections in legal families indexed by any `I`, internal type
 
 example :
     Legal (fun (A B : C.Obj) (f : A ⟶ₕ B) (U : A.Sub) (V : B.Sub) =>
-      (V ⊓ f.image U).dim + V.leak (f.image U)) := by legal
+      (V ⊓ f.image U).dim + V.leak (f.image U)) := by exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => plot_fun fun J_3 r_2 x_3 a => plot_fun fun J_4 r_3 x_4 a => Plot.app (Plot.app (Scale.legal_add J_4) (Plot.app (Plot.app (Obj.Sub.legal_dim J_4) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (Plot.app (Plot.app (Plot.app (Obj.Sub.legal_inf J_4) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))) ‹Plot x_4›) (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_image J_4) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))) (Plot.app (Plot.asLegal ‹Plot x_3› J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.app (Plot.app (Obj.Sub.legal_leak J_4) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))) ‹Plot x_4›) (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_image J_4) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))) (Plot.app (Plot.asLegal ‹Plot x_3› J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))
 
 example {I : Obj.{0}} [Testable I] (U : I → X.Sub) (hU : Legal U)
     (y : ∀ i, (U i).quo.El s) (hy : Legal y) :
     ∃ x : I → X.El s, Legal x ∧ ∀ i, (U i).proj (x i) = y i :=
-  Hom.lift_range (fun i => (U i).proj) y (by simp [Hom.Surjective.range])
+  Hom.lift_range (hX := by exact fun I_1 => plot_fun fun J r x a => legal_auto X J) (hY := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Obj.Sub.legal_quo J) (legal_auto X J)) (Plot.app (hU J) ‹Plot x›))
+    (hf := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Obj.Sub.legal_proj J) (legal_auto X J)) (Plot.app (hU J) ‹Plot x›)) (hy := by exact fun I => hy I) (fun i => (U i).proj) y (by simp [Hom.Surjective.range])
 
 /-!
 ## Wires

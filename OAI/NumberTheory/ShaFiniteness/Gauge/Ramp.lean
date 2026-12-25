@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Gauge.Basic
@@ -35,8 +36,19 @@ def order : ℕˢ := Slot.m (std r.slot) D.n
 
 /-- Thinner order (the threshold) by column. -/
 def l : HFin g.J ⟶ᵢ fixed ℕ :=
-  ★[b := bucket r.N g.J, n := D.n](fun j ↦
-    (r.thinner (b j)).elim 0 (fun s ↦ s.m n))
+  @Transfer.Prog.read ((_ : (_ : PUnit.{1}) × ℕ) × ℕ) (fun ρ => Fin (delta% (delta% ρ.1).2) → ℕ) (fun (ρ : (_ : (_ : PUnit.{1}) × ℕ) × ℕ) => fun (j : Fin (delta% (delta% ρ.1).2)) => @Option.elim Stamp ℕ (@thinner D g r (@bucketStd r.N (by
+      (set_option backward.isDefEq.respectTransparency false in
+       exact @pos D g r)) (delta% (delta% ρ.1).2) j)) 0 (fun s => Stamp.m s (delta% ρ.2))) (Transfer.Prog.push ((_ : PUnit.{1}) × ℕ) (fun ρ => ℕ) (fixed ℕ) (Transfer.Prog.push PUnit.{1} (fun ρ => ℕ) (fixed ℕ) Transfer.Prog.empty (delta% g.4)) (delta% D.6)) (Arr (HFin g.J) (fixed ℕ)) (by
+      (set_option backward.isDefEq.respectTransparency false in
+       have q13 := @pos D g r
+       have q19 := fun (q1 : ShelfModel.Stage) => have q17 := (fun (q2 : ShelfModel.Sample → ℕ) (q3 : Rep q1 g.J q2) => have q6 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ g.J _ q2 (@Transfer.Prog.models_empty q1) q3 :);
+         have q8 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ g.J _ q2 (@Transfer.Prog.models_empty q1) q3 :); have q9 := (Transfer.Prog.rep_readType _ (fun ρ => Fin ρ.2) _ _ q8 :); have q10 := (Transfer.Prog.models_push _
+         (fun ρ => Type) (GermKit.U.standard Type) _ (HFin g.J) _ (fun i => Fin (q2 i)) (@Transfer.Prog.models_empty q1) q9 :); have q11 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ (fixed ℕ) _ (fun i =>
+         ℕ) q10 (@Transfer.tr_std q1 Type ℕ) :); have q12 := (Transfer.Prog.rep_readType _ (fun ρ => ρ.1.2 → ρ.2) _ _ q11 :); have q15 := (fun (q4 : ShelfModel.Sample → ℕ) (q5 : Rep q1 D.n q4) => have q7 := (Transfer.Prog.models_push _
+         (fun ρ => ℕ) (fixed ℕ) _ D.n _ q4 q6 q5 :); have q14 := (@Transfer.Prog.fits q1 ((_ : (_ : PUnit.{1}) × ℕ) × ℕ) (fun ρ => Fin ρ.1.2 → ℕ) (fun ρ j => Option.elim (r.thinner (bucketStd r.N ρ.1.2 j)) 0 fun s => Stamp.m s ρ.2)
+         (Transfer.Prog.push ((_ : PUnit.{1}) × ℕ) (fun ρ => ℕ) (fixed ℕ) (Transfer.Prog.push PUnit.{1} (fun ρ => ℕ) (fixed ℕ) Transfer.Prog.empty g.J) D.n) (Arr (HFin g.J) (fixed ℕ)) (fun i => ⟨⟨PUnit.unit, q2 i⟩, q4 i⟩) q7 q12 :);
+         (Transfer.doneBase q1 _ q14 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 Type ℕ) q15 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 Type ℕ) q17 :)
+       exact Transfer.doneClose _ _ q19))
 
 def slack (D : Script) : ℝ := (1 + rdLog D.K)⁻¹
 

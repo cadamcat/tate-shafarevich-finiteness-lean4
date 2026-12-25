@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Send
 public import OAI.NumberTheory.EllipticRank.XTR.Sector
@@ -27,8 +28,31 @@ abbrev sheetObj (X : C.Obj) {N D : C.Zone X.wire} (e : D ≤ N) : C.Obj :=
 def stitch (U : X.Sub) (e : D ≤ N) : Trace X (sheetObj X e) :=
   (X ×ₕ sheetObj X e).hull (U.zone.image ((Knobs.id _).pair (Knobs.id _)))
 
-@[legal] theorem legal_sheetObj : Legal (@sheetObj G κ C) := by unfold sheetObj; legal
-@[legal] theorem legal_stitch : Legal (@stitch G κ C) := by unfold stitch; legal
+theorem legal_sheetObj : Legal (@sheetObj G κ C) := by unfold sheetObj; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => plot_fun fun J_3 r_2 x_3 a => Plot.app (Plot.app (Plot.app (Plot.app
+                                                         (legal_mk J_3) (Plot.app (legal_wire J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app
+                                                         (legal_ieval_const r_2 J_3) (plot_id J_3))))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))
+                                                         (Plot.app (Plot.asLegal ‹Plot x_2› J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))) (plot_proof fun i => x_3 i)
+theorem legal_stitch : Legal (@stitch G κ C) := by unfold stitch; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => plot_fun fun J_3 r_2 x_3 a => plot_fun fun J_4 r_3 x_4 a => Plot.app
+                                                     (Plot.app (legal_hull J_4) (Plot.app (Plot.app (legal_prod J_4) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app
+                                                     (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.app (Plot.app (Plot.app (legal_sheetObj J_4) (Plot.app (Plot.asLegal ‹Plot x› J_4)
+                                                     (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app
+                                                     (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (Plot.app
+                                                     (Plot.asLegal ‹Plot x_2› J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))) (plot_proof fun i => x_4 i)))) (Plot.app (Plot.app (Plot.app
+  (Plot.app (Zone.legal_image J_4) (Plot.app (legal_wire J_4) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app
+  (legal_ieval_const r_3 J_4) (plot_id J_4)))))))) (Plot.app (legal_wire J_4) (Plot.app (Plot.app (legal_prod J_4) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app
+  (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.app (Plot.app (Plot.app (legal_sheetObj J_4) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app
+  (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app
+  (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))) (plot_proof
+  fun i => x_4 i))))) (Plot.app (Plot.app (Sub.legal_zone J_4) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app
+  (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_3› J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))) (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Knobs.Coherent.legal_pair J_4) (Plot.app
+  (legal_wire J_4) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))))) (Plot.app
+  (legal_wire J_4) (Plot.app (Plot.app (Plot.app (Plot.app (legal_sheetObj J_4) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app
+  (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (Plot.app
+  (Plot.asLegal ‹Plot x_2› J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))) (plot_proof fun i => x_4 i)))) (Plot.app (legal_wire J_4) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app
+  (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))))) (Plot.app (Knobs.Coherent.legal_id J_4) (Plot.app (legal_wire J_4) (Plot.app
+  (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))))) (Plot.app
+  (Knobs.Coherent.legal_id J_4) (Plot.app (legal_wire J_4) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app
+  (legal_ieval_const r_3 J_4) (plot_id J_4))))))))))
 
 variable {e : D ≤ N}
 
@@ -39,7 +63,7 @@ structure Anchor (r : Trace X (sheetObj X e)) (L U : X.Sub) : Prop where
   lo : L.zone = U.zone ⊓ D
   hi : N = U.zone ⊔ D
   same {o : Obs G} {x : X.El o} {x'} :
-    Match r x x' ↔ ∃ a ∈ₕ U.zone, ∃ h h', X.view a h = x ∧ (sheetObj X e).view a h' = x'
+    Match r x x' ↔ ∃ a, a ∈ₕ U.zone ∧ ∃ h h', X.view a h = x ∧ (sheetObj X e).view a h' = x'
 
 theorem Anchor.mk_stitch (l : L.zone = U.zone ⊓ D) (u : N = U.zone ⊔ D) :
     Anchor (stitch U e) L U := by
@@ -145,7 +169,12 @@ end Anchor
 def stone (s : X.Sector) : Trace X s.obj :=
   stitch s.hi (Sub.zone_le.mpr s.le)
 
-@[legal] theorem legal_stone : Legal (@stone G κ C) := by unfold stone; legal
+theorem legal_stone : Legal (@stone G κ C) := by unfold stone; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (legal_stitch J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1)
+                                                   (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Plot.app (Sub.legal_zone J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))
+                                                   (Plot.app (Plot.app (Sector.legal_hi J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›))) (Plot.app (Plot.app (Sub.legal_zone J_1)
+                                                   (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Plot.app (Sector.legal_lo J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app
+                                                   (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›))) (Plot.app (Plot.app (Sector.legal_hi J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1)
+                                                   (plot_id J_1)))) ‹Plot x_1›)) (plot_proof fun i => (fun {G} {κ} {C} {X} s => Sub.zone_le.mpr s.le) (x_1 i))
 
 theorem stone_frames (s : X.Sector) : Frames (stone s) s.lo s.hi :=
   (Anchor.mk_stitch (inf_eq_right.mpr (Sub.zone_le.mpr s.le)).symm

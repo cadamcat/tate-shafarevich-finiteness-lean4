@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.API.Mix
@@ -21,7 +22,7 @@ variable {g : Grid} {C : Catalog g} {α : Shape g} {P : Ports}
     map_add' _ _ := Prod.ext rfl (zero_add _).symm
     map_smul' _ _ := Prod.ext rfl (smul_zero _).symm }
 
-@[slot_simp] theorem l_stub (a : Bundle C α) : a.stub.l = a.l := rfl
+theorem l_stub (a : Bundle C α) : a.stub.l = a.l := rfl
 
 theorem proj_empty (b : Bundle C (α.prod (.empty g))) (d : ℝ) :
     (b.proj (P := P) 0 d).Same (.noop b.ctx) :=

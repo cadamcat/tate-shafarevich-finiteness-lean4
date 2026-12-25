@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.External
@@ -38,7 +39,7 @@ class Rolls {G : Scale} {kx : Sig G} (C : HX G kx) where
     x ∈ₕ U → run x t ∈ₕ U
 
   mem_push {s A} (x : C.Pin s A) (t) (U : C.Zone A) :
-    x ∈ₕ push U t ↔ ∃ y ∈ₕ U, run y t = x
+    x ∈ₕ push U t ↔ ∃ y, y ∈ₕ U ∧ run y t = x
   mem_pull {s A} (x : C.Pin s A) (t) (U V : C.Zone A) :
     x ∈ₕ pull U t V ↔ x ∈ₕ U ∧ run x t ∈ₕ V
   dim_pull {A} (t) (U V : C.Zone A) :
@@ -55,7 +56,7 @@ namespace Pin
 
 def roll (x : C.Pin s A) (t : G.R) : C.Pin s A := Rolls.run x t
 
-@[legal] theorem legal_roll (t : G.R) :
+theorem legal_roll (t : G.R) :
     Legal (fun A (x : C.Pin s A) => x.roll t) := Rolls.legal_run s t
 
 variable (x y : C.Pin s A)
@@ -90,15 +91,15 @@ def roll (U : C.Zone A) (t : G.R) : C.Zone A := Rolls.push U t
 /-- Restrict U to preimage. -/
 def rollPre (U : C.Zone A) (t : G.R) (V : C.Zone A) : C.Zone A := Rolls.pull U t V
 
-@[legal] theorem legal_roll : Legal (@roll G kx C _) := Rolls.legal_push
-@[legal] theorem legal_rollPre : Legal (@rollPre G kx C _) := Rolls.legal_pull
+theorem legal_roll : Legal (@roll G kx C _) := Rolls.legal_push
+theorem legal_rollPre : Legal (@rollPre G kx C _) := Rolls.legal_pull
 
 variable {U V : C.Zone A} {x : C.Pin s A}
 
 theorem roll_mem (U : C.Zone A) (t : G.R) (h : x ∈ₕ U) : x.roll t ∈ₕ U := Rolls.run_mem _ _ _ h
 
-@[hx_mem] theorem mem_roll :
-    x ∈ₕ U.roll t ↔ ∃ y ∈ₕ U, y.roll t = x := Rolls.mem_push ..
+theorem mem_roll :
+    x ∈ₕ U.roll t ↔ ∃ y, y ∈ₕ U ∧ y.roll t = x := Rolls.mem_push ..
 
 @[simp] theorem mem_rollPre :
     x ∈ₕ U.rollPre t V ↔ x ∈ₕ U ∧ x.roll t ∈ₕ V := Rolls.mem_pull ..
@@ -133,11 +134,13 @@ def roll (x : X.El s) (t : G.R) : X.El s :=
     (X.view p hp).roll t = X.view (p.roll t) (X.num.roll_mem t hp) := rfl
 
 
-@[legal] theorem legal_roll (t : G.R) :
+theorem legal_roll (t : G.R) :
     Legal (fun (X : C.Obj) (x : X.El s) => x.roll t) := by
-  legal_intro I X hX x hx
+  suffices h : ∀ (I : Probe) (x : NSA.Obj.El ↑I → HX.Obj C), Plot x → ∀ (x_1 : (i : NSA.Obj.El ↑I) → El (x i) s), Plot x_1 → Plot fun i => roll (x_1 i) t from fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => h J_1 (fun j => x
+    (ieval r j)) (Plot.reindex ‹Plot x› r) x_1 ‹Plot x_1›
+  refine fun I X hX x hx => (?_ : Plot fun i => roll (x i) t)
   obtain ⟨p,hp,k,rfl⟩ := plot_el hx
-  simp only [view_roll]; legal
+  simp only [view_roll]; exact Plot.app (Plot.app (Plot.app (legal_view I) hX) (Plot.app (Plot.app (Pin.legal_roll t I) (Plot.app (legal_wire I) hX)) hp)) (plot_proof fun i => Zone.roll_mem (X i).num t (k i))
 
 variable (x y : X.El s)
 
@@ -179,8 +182,28 @@ def back (U : X.Sub) (t : G.R) : X.Sub :=
     by intro s x hx; exact Zone.mem_rollPre.mpr ⟨X.le hx,U.lo (X.den.roll_mem t hx)⟩,
     by intro s x hx; exact (Zone.mem_rollPre.mp hx).1⟩
 
-@[legal] theorem legal_roll : Legal (@roll G kx C _) := by unfold roll; legal
-@[legal] theorem legal_back : Legal (@back G kx C _) := by unfold back; legal
+theorem legal_roll : Legal (@roll G kx C _) := by unfold roll; exact fun (I : Probe) => plot_fun fun (J : Probe) (r : NSA.Obj.El (↑J ⟶ᵢ ↑I)) (x : NSA.Obj.El ↑J → HX.Obj C) (a : Plot x) => plot_fun fun (J_1 : Probe) (r : NSA.Obj.El
+                                                    (↑J_1 ⟶ᵢ ↑J)) (x_1 : (j : NSA.Obj.El ↑J_1) → Obj.Sub (x (ieval r j))) (a : Plot x_1) => plot_fun fun (J_2 : Probe) (r_1 : NSA.Obj.El (↑J_2 ⟶ᵢ ↑J_1)) (x_2 : NSA.Obj.El ↑J_2 → Scale.R G)
+                                                    (a : Plot x_2) => Plot.app (Plot.app (Plot.app (Plot.app (legal_mk J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2)
+                                                    (plot_id J_2))))) (Plot.app (Plot.app (Plot.app (Zone.legal_sup J_2) (Plot.app (legal_wire J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app
+                                                    (legal_ieval_const r_1 J_2) (plot_id J_2)))))) (Plot.app (Plot.app (Plot.app (Zone.legal_roll J_2) (Plot.app (legal_wire J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app
+                                                    (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))) (Plot.app (Plot.app (legal_zone J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app
+                                                    (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2)
+                                                    (plot_id J_2))))) ‹Plot x_2›)) (Plot.app (legal_den J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))))
+                                                    (plot_proof fun (i : NSA.Obj.El ↑J_2) => (fun {G : Scale} {kx : Sig G} {C : HX G kx} [Rolls C] {X : HX.Obj C} (U : Obj.Sub X) (t : Scale.R G) => le_sup_right) (x_1 (ieval r_1 i)) (x_2 i)))
+                                                    (plot_proof fun (i : NSA.Obj.El ↑J_2) => (fun {G : Scale} {kx : Sig G} {C : HX G kx} [Rolls C] {X : HX.Obj C} (U : Obj.Sub X) (t : Scale.R G) => sup_le (LE.le.trans
+  (Zone.roll_le_self U.zone t) U.hi) X.le) (x_1 (ieval r_1 i)) (x_2 i))
+theorem legal_back : Legal (@back G kx C _) := by unfold back; exact fun (I : Probe) => plot_fun fun (J : Probe) (r : NSA.Obj.El (↑J ⟶ᵢ ↑I)) (x : NSA.Obj.El ↑J → HX.Obj C) (a : Plot x) => plot_fun fun (J_1 : Probe) (r : NSA.Obj.El
+                                                    (↑J_1 ⟶ᵢ ↑J)) (x_1 : (j : NSA.Obj.El ↑J_1) → Obj.Sub (x (ieval r j))) (a : Plot x_1) => plot_fun fun (J_2 : Probe) (r_1 : NSA.Obj.El (↑J_2 ⟶ᵢ ↑J_1)) (x_2 : NSA.Obj.El ↑J_2 → Scale.R G)
+                                                    (a : Plot x_2) => Plot.app (Plot.app (Plot.app (Plot.app (legal_mk J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2)
+                                                    (plot_id J_2))))) (Plot.app (Plot.app (Plot.app (Plot.app (Zone.legal_rollPre J_2) (Plot.app (legal_wire J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2)
+                                                    (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))) (Plot.app (legal_num J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app
+                                                    (legal_ieval_const r_1 J_2) (plot_id J_2)))))) ‹Plot x_2›) (Plot.app (Plot.app (legal_zone J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app
+                                                    (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))) (plot_proof fun (i : NSA.Obj.El ↑J_2) =>
+                                                    (fun {G : Scale} {kx : Sig G} {C : HX G kx} [Rolls C] {X : HX.Obj C} (U : Obj.Sub X) (t : Scale.R G) ⦃s : Obs G⦄ ⦃x : C.Pin s X.wire⦄ (hx : Zone.contains X.den x) => Zone.mem_rollPre.mpr
+                                                    ⟨X.le hx, U.lo (Zone.roll_mem X.den t hx)⟩) (x_1 (ieval r_1 i)) (x_2 i))) (plot_proof fun (i : NSA.Obj.El ↑J_2) =>
+  (fun {G : Scale} {kx : Sig G} {C : HX G kx} [Rolls C] {X : HX.Obj C} (U : Obj.Sub X) (t : Scale.R G) ⦃s : Obs G⦄ ⦃x : C.Pin s X.wire⦄ (hx : Zone.contains (Zone.rollPre X.num t U.zone) x) => (Zone.mem_rollPre.mp hx).left) (x_1
+  (ieval r_1 i)) (x_2 i))
 
 theorem zone_roll (U : X.Sub) (t : G.R) :
     (U.roll t).zone = U.zone.roll t ⊔ X.den := rfl
@@ -203,8 +226,8 @@ theorem roll_mem_roll (U : X.Sub) (t : G.R) (h : x ∈ₕ U) :
     (U.zone.roll_mem_roll t k)
 
 
-@[hx_mem] theorem mem_roll :
-    x ∈ₕ U.roll t ↔ ∃ y ∈ₕ U, y.roll t = x := by
+theorem mem_roll :
+    x ∈ₕ U.roll t ↔ ∃ y, y ∈ₕ U ∧ y.roll t = x := by
   constructor
   · rintro ⟨p,h,rfl⟩
     obtain ⟨q,hq,r,hr,rfl⟩ := Zone.mem_sup.mp

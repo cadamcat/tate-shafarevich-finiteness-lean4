@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.ShaFiniteness.Initial.Splice
 public import OAI.NumberTheory.ShaFiniteness.Initial.Show
@@ -34,7 +35,15 @@ variable (u : Cutting)
   surj s := ⟨s.val.width, (u.band _).ev_surj s (by
     rw [screen,max_eq_left s.val.width_pos.le])⟩
   inj s w h := (u.band w).ev_inj s (by
-    have k := max_le h s.val.width_pos.le; rw [screen]; standardize; exact k)
+    have k := max_le h s.val.width_pos.le; rw [screen]; (suffices q0 : max w 0 ≤ Stamp.width s.val from (by
+                                                            set_option backward.isDefEq.respectTransparency false in
+                                                            have q1 := @Transfer.Prog.models_empty ShelfModel.Stage.first
+                                                            have q2 := @Transfer.tr_std ShelfModel.Stage.first ℝ (max w 0)
+                                                            have q3 := Transfer.Prog.models_push _ (fun ρ => ℝ) (fixed ℝ) _ (std (max w 0)) _ (fun i => max w 0) q1 q2
+                                                            have q4 := @Transfer.tr_std ShelfModel.Stage.first ℝ (Stamp.width s.val)
+                                                            have q5 := Transfer.Prog.models_push _ (fun ρ => ℝ) (fixed ℝ) _ (std (Stamp.width s.val)) _ (fun i => Stamp.width s.val) q3 q4
+                                                            have q6 := Transfer.Prog.tr_readProp _ (fun ρ => ρ.1.2 ≤ ρ.2) _ _ q5
+                                                            exact Transfer.finish _ _ q6 (fun (q7 : ShelfModel.Sample) => q0))); exact k)
   send := u.scroll
   send_integral h _ _ k := (u.tracking h k).integral
   ev_send s _ h _ _ k := (u.tracking h k).eval s

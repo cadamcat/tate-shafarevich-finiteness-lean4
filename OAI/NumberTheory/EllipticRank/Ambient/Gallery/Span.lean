@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 
 public import OAI.NumberTheory.EllipticRank.Ambient.Gallery.Cable
@@ -23,11 +24,14 @@ Image along the first input spool of a cube cable. -/
 def axis (x : ℝˢ) : z.C.Zone z.String :=
   (z.cable (z.cubeKey x)).image z.pull
 
-@[legal] theorem legal_axis : Legal z.axis := by unfold axis; legal
+theorem legal_axis : Legal z.axis := by unfold axis; exact fun I => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (Plot.app (Zone.legal_image J) (legal_auto (Sock z) J)) (legal_auto (String z) J)) (Plot.app (legal_cable z J)
+                                          (Plot.app (Playhouse.legal_cubeKey z.toPlayhouse J) ‹Plot x›))) (legal_auto (pull z) J)
 
 abbrev liner : Liner true z.base where
   v x := z.axis (min z.bar (max 0 x))
-  legal_v := by legal
+  legal_v := by exact fun I => plot_fun fun J r x a => Plot.app (legal_axis z J) (Transfer.Prog.plot_read ((_ : (_ : PUnit.{1}) × ℝ) × ℝ) (fun ρ => ℝ) (fun ρ => min ρ.1.2 ρ.2) (Transfer.Prog.plot_push ((_ : PUnit.{1}) × ℝ) (fun ρ => ℝ)
+    (legal_auto (Transfer.Prog.push PUnit.{1} (fun ρ => ℝ) (fixed ℝ) Transfer.Prog.empty (Playhouse.bar z.toPlayhouse)) J) (Transfer.Prog.plot_read ((_ : (_ : PUnit.{1}) × ℝ) × ℝ) (fun ρ => ℝ) (fun ρ => max ρ.1.2 ρ.2)
+    (Transfer.Prog.plot_push ((_ : PUnit.{1}) × ℝ) (fun ρ => ℝ) (legal_auto (Transfer.Prog.push PUnit.{1} (fun ρ => ℝ) (fixed ℝ) Transfer.Prog.empty 0) J) ‹Plot x›))))
   den := ⊥
   le _ := bot_le
 

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.ShaFiniteness.Initial.Seating.Seated
 public import OAI.NumberTheory.EllipticRank.Rebase.Ember
@@ -33,7 +34,7 @@ lemma seated {z : Plates true} [Rooted z] (b : Span z) (h : z.Seated) : b.paper.
   obtain ⟨P,t⟩ := h p hp I e he
   refine ⟨P,t.red,?_⟩
   intro s m hs hm i
-  have f := b.sends_fly hs hp hm hm (z.flies_mask _ _ _ (seatPoint (e ★(i))))
+  have f := b.sends_fly hs hp hm hm (z.flies_mask _ _ _ (seatPoint (e (std i))))
   exact (sends_proj P f.source {i}).eq f (t.masks hs (b.valid hm) i)
 
 end Span

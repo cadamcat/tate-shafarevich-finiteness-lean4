@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Low.Twin
 public import OAI.NumberTheory.RankCircuits.HX.Quotient
@@ -25,7 +26,11 @@ theorem shot_mono (t : Tune G L) {F : X ⟶ₕ Y} (h : F.Injective) :
 theorem shot_epi (t : Tune G L) {F : X ⟶ₕ Y} (h : F.Surjective) :
     (t.shot F).Surjective := by
   rw [← Hom.range_eq_top_iff, t.shot_range, h.range]
-  simp (disch := licit) [cell]
+  exact of_eq_true
+          (Eq.trans
+            (congrFun' (congrArg Eq (Obj.Sub.pi_top (id fun I => plot_fun fun J r x a => legal_auto Y J)))
+              ⊤)
+            (eq_self ⊤))
 
 end Tune
 namespace Portal
@@ -63,7 +68,8 @@ theorem exists_left (m : F.Injective) (n : f.Injective)
     ∃ a, Maps a b F f := by
   have s := t.shot_mono m
   have ex (p) : ∃ q, b.view (t.shot F p) = f q := by
-    simpa [eq_comm, ← t.shot_range, s.eq_iff, hx_mem] using h (t.shot F p)
+    simpa [eq_comm, ← t.shot_range, s.eq_iff, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom] using h
+      (t.shot F p)
   choose g hg using ex
   have inj : Function.Injective g := by
     intro p q e
@@ -71,7 +77,8 @@ theorem exists_left (m : F.Injective) (n : f.Injective)
     apply b.view.injective; rw [hg,hg,e]
   have sur : Function.Surjective g := by
     intro q
-    have r := (h (b.view.symm (f q))).mpr (by simp [hx_mem])
+    have r := (h (b.view.symm (f q))).mpr
+      (by simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom])
     rw [← t.shot_range, Hom.mem_range] at r
     obtain ⟨p,hp⟩ := r
     refine ⟨p, n ?_⟩

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Transport.Capacity
 public import OAI.NumberTheory.EllipticRank.XTR.Transport.Tiny
@@ -27,7 +28,16 @@ theorem apart_rule {a b} (x : p.Label 2 a) (y : p.Label 2 b)
   have e := (v.tight_sup x.tight y.tight).1
   have d := p.direct_rule lo hi x y (p.label 2 south)
     (by rwa [sup_eq_left.mpr e]) m
-    (by rw [inf_eq_right.mpr e,mass_south,Scale.R.val_zero]; trop)
+    (by rw [inf_eq_right.mpr e,mass_south,Scale.R.val_zero]; (set_option backward.isDefEq.respectTransparency false in
+                                                              have q3 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                                                              let q4 : Tropic.Kit := { K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q3 }
+                                                              let q5 := Tropic.Step.one q4
+                                                              have q7 := @Nat.le_of_ble_eq_true (Nat.succ 100) 509999900 rfl
+                                                              have q8 := @Iff.mp _ (¬Tropic.Cmp q4 (Q 100) (Q 509999900) q5) (@Iff.refl _) (Q_gap q7)
+                                                              have q9 := Tropic.Step.cmp_link q4 (Scale.v (QS 509999900)) (Q 509999900) q5 (@And.right _ _ (@QS_cmp _)) (Tropic.Step.cmp_z _ _ _ _ q8)
+                                                              have q11 := fun (q1 : ¬Scale.Tiny T 0) => have q6 := (fun (q2 : ¬Tropic.Cmp q4 (Scale.v T) q5 (Tropic.Step.zero q4)) => q1 (@Iff.mpr _ _ (@Iff.refl _) q2) :);
+                                                                (Tropic.Step.cmp_link _ _ _ _ (Classical.byContradiction q6) q9 rfl :)
+                                                              exact Classical.byContradiction q11))
   rw [tiny_apart]
   rw [p.image_south,sup_bot_eq] at d
   exact d.symm

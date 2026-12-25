@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 /- Changed for OAI.NumberTheory.EllipticRank: new station extension. -/
 module
 public import OAI.NumberTheory.EllipticRank.Dense.Grid
@@ -41,12 +42,12 @@ namespace Station
 open NSA
 set_option synthInstance.maxSize 4096
 
-@[rich] theorem penalty_height (z : Station) {I : NSA.Obj.{3}}
+theorem penalty_height (z : Station) {I : NSA.Obj.{3}}
     {A : I → z.sigX.Wire} {U : ∀ i, z.C.Zone (A i)} :
     Petit A → Richly U → Penalty (fun i => z.height (U i)) :=
   z.anchor.solvent.height
 
-@[rich] theorem rich_red₂ (z : Station) {I : NSA.Obj.{3}}
+theorem rich_red₂ (z : Station) {I : NSA.Obj.{3}}
     {A : I → z.sigX.Wire} {U : ∀ i, z.C.Zone (A i)} {p : I → HPrime} :
     Petit A → Richly U → Petit p → Richly (fun i => z.red₂ (p i) (U i)) :=
   z.anchor.solvent.red₂

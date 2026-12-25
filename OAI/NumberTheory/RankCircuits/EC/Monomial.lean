@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import Mathlib.LinearAlgebra.Finsupp.LSum
 public import Mathlib.Algebra.GroupWithZero.Units.Basic
@@ -77,51 +78,14 @@ lemma int_pow_eq_zero {M : Type*} [CommGroupWithZero M] {x : M} {n : ℤ} :
   · simp [hn]
   · rw [zpow_eq_zero_iff hn]; simp [hn]
 
-open Lean Meta in
-meta partial def parse (x : Expr) : MetaM Expr := do
-  let x := x.consumeMData.headBeta
-  match_expr x with
-  | HMul.hMul _ _ _ _ a b => mkAppM ``mul #[← parse a, ← parse b]
-  | HDiv.hDiv _ _ _ _ a b => mkAppM ``div #[← parse a, ← parse b]
-  | Inv.inv _ _ a => mkAppM ``inv #[← parse a]
-  | HPow.hPow _ ty _ _ a n =>
-    if ← isDefEq ty (mkConst ``Nat) then
-      mkAppM ``nat_pow #[← parse a, n]
-    else if ← isDefEq ty (mkConst ``Int) then
-      mkAppM ``int_pow #[← parse a, n]
-    else mkAppM ``atom #[x]
-  | _ =>
-    if x.nat? == some 1 then
-      mkAppM ``one #[x]
-    else mkAppM ``atom #[x]
 
 end OAI.NumberTheory.RankCircuits.EC.Monomial
 
 namespace OAI.NumberTheory.RankCircuits.EC
 
-open Lean Meta Elab Tactic in
-scoped elab "monomial_match" : tactic =>
-  liftMetaTactic fun g ↦ g.withContext do
-    let some (_,x,y) := (← instantiateMVars (← g.getType)).consumeMData.headBeta.consumeMData.eq? | throwError "expected equality"
-    g.apply (← mkAppM ``Monomial.prove #[← Monomial.parse x, ← Monomial.parse y])
 
-open Lean.Parser.Tactic
 
-/--
-Proves identities between monomials in a commutative group with zero,
-allowing multiplication, division, inversion, signed or unsigned powers.
-Optional simp args for showing left side zero iff right side zero (which
-can remain as a goal).
--/
-scoped syntax "mon_eq" (" [" (simpStar <|> simpErase <|> simpLemma),* "]")? : tactic
 
-macro_rules
-| `(tactic| mon_eq $[[$args,*]]?) =>
-  let arr := args.getD {}
-  `(tactic|
-    (monomial_match
-     · intro; ring1
-     simp [div_eq_zero_iff, pow_eq_zero_iff', Monomial.int_pow_eq_zero,
-       or_and_right, or_assoc, or_left_comm, or_comm, $arr,*]))
+
 
 end OAI.NumberTheory.RankCircuits.EC

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Bundle.RC.Heat
@@ -134,7 +135,11 @@ private theorem lat_down' (h : Brief U) (r : ℝ) :
     l.lat (U.roll (G.ofReal r)) = (l.lat U).down (max r 0) := by
   rcases le_total 0 r with k|k
   · rw [l.lat_down h k,max_eq_left k]
-  · have hk : G.ofReal r ≤ 0 := by shadow_part G.R at k; exact k
+  · have hk : G.ofReal r ≤ 0 := by (suffices q0 : Scale.ofReal G r ≤ 0 → Scale.ofReal G r ≤ 0 from (by
+                                       set_option backward.isDefEq.respectTransparency false in
+                                       have q1 := @ShadowPart.Sharp.zero _ _ _ (@Scale.instIsStrictOrderedRingR G) _ True.intro
+                                       have q2 := @ShadowPart.Sharp.le _ _ _ (@Scale.instIsStrictOrderedRingR G) _ _ _ _ _ (ShadowPart.Sharp.residue_atom G r) q1
+                                       exact q0 (Eq.mp (propext q2) k)); clear k; intro k); exact k
     rw [U.roll_nonpos hk,max_eq_right k, Lat.down_zero]
 
 theorem lat_roll [D.Strict] (h : Brief U) {d : G.R} {r : ℝ}
@@ -143,12 +148,156 @@ theorem lat_roll [D.Strict] (h : Brief U) {d : G.R} {r : ℝ}
   rw [← l.lat_down h hr]
   have lo (s : ℝ) (hs : s < r) :
       len (l.lat (U.roll d)) ≤ len (l.lat U) - x.rank * (max s 0) := by
-    have q : G.ofReal s ≤ d := by shadow_part G.R [k] at hs; trop
+    have q : G.ofReal s ≤ d := by (suffices q0 : ¬AlmostLE 2 d (Scale.ofReal G s) → Scale.ofReal G s ≤ d from (by
+                                      set_option backward.isDefEq.respectTransparency false in
+                                      have q1 := @ShadowPart.Sharp.weaken _ _ _ (@Scale.instIsStrictOrderedRingR G) _ _ _ (ShadowPart.Sharp.residue_atom G s)
+                                      have q2 := @HasSt.lt _ _ _ (@Scale.instIsStrictOrderedRingR G) _ _ _ _ _ q1 k
+                                      exact q0 (Eq.mp (propext q2) hs)); clear hs; intro hs); (set_option backward.isDefEq.respectTransparency false in
+                                                                                               let q2 := Scale.ofReal G s
+                                                                                               have q3 := @Scale.instIsStrictOrderedRingR G
+                                                                                               let q4 : Tropic.Kit := { K := Scale.R G, field := Scale.instFieldR, order := Scale.instLinearOrderR, strict := q3 }
+                                                                                               let q5 := d - q2
+                                                                                               let q6 := max q5 0
+                                                                                               let q7 := Tropic.Step.zero q4
+                                                                                               let q8 := Tropic.Op.sub q4 q2 d
+                                                                                               let q9 := Tropic.Op.sub q4 q6 q5
+                                                                                               let q10 : (Tropic.Basis q4) := { base := 17, env := Tropic.fork q4 3 (Tropic.fork q4 1 (Tropic.fork q4 0 (fun h => Tropic.Op.sub q4 q6 q7)
+                                                                                                                                  fun h => q7) (Tropic.fork q4 2 (fun h => q6) fun h => q8)) (Tropic.fork q4 5 (Tropic.fork q4 4 (fun h => d)
+                                                                                                 fun h => q2) (Tropic.fork q4 6 (fun h => q5) fun h => q9)) }
+                                                                                               have q11 := Tropic.spot_intro q4 q10 0 (Tropic.Op.sub q4 q6 q7) 17 rfl rfl
+                                                                                               have q12 := Tropic.Lin.radd _ _ _ _ q11 _ _ (Tropic.spot_intro q4 q10 1 q7 17 rfl rfl) _ _ (Tropic.spot_intro q4 q10 2 q6 17 rfl rfl)
+                                                                                                 (Tropic.Op.subRow q4 q6 q7)
+                                                                                               have q13 := Tropic.Lin.ofZero _ _ false q6 _ (Tropic.Lin.rzNeg _ _ _ q12)
+                                                                                               have q14 := Tropic.Lin.ofGood _ _ false q6 false _ _ (Tropic.spot_intro q4 q10 1 q7 17 rfl rfl) rfl
+                                                                                               let q16 := Tropic.Step.two q4
+                                                                                               have q17 := Tropic.Lin.radd q4 q10 q8 (Tropic.Pack.spot (Nat.pow 17 3)) (Tropic.spot_intro q4 q10 3 q8 17 rfl rfl) d (Tropic.Pack.spot
+                                                                                                 (Nat.pow 17 4)) (Tropic.spot_intro q4 q10 4 d 17 rfl rfl) q2 (Tropic.Pack.spot (Nat.pow 17 5)) (Tropic.spot_intro q4 q10 5 q2 17 rfl rfl)
+                                                                                                 (Tropic.Op.subRow q4 q2 d)
+                                                                                               have q18 := Tropic.Lin.rzNeg q4 q10 (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 3)) (Tropic.Pack.spot (Nat.pow 17 4)))
+                                                                                                 (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 5)))) q17
+                                                                                               have q19 := Tropic.Lin.radd _ _ _ _ (Tropic.spot_intro q4 q10 6 q5 17 rfl rfl) _ _ (Tropic.spot_intro q4 q10 5 q2 17 rfl rfl) _ _
+                                                                                                 (Tropic.spot_intro q4 q10 4 d 17 rfl rfl) (Tropic.Op.subRow q4 d q2)
+                                                                                               have q20 := Tropic.Lin.rzPlus _ _ _ q18 _ (Tropic.Lin.rzNeg _ _ _ q19)
+                                                                                               have q21 := Tropic.Lin.rzPlus _ _ _ q20 _ (@Tropic.Lin.rzPlus q4 q10 _ (@Tropic.Lin.radd q4 q10 q9 _
+                                                                                                 (@Tropic.spot_intro q4 q10 7 q9 17 rfl rfl) q5 _ (Tropic.spot_intro q4 q10 6 q5 17 rfl rfl) q6 _ (Tropic.spot_intro q4 q10 2 q6 17 rfl rfl)
+                                                                                                 (@Tropic.Op.subRow q4 q6 q5)) _ (Tropic.Lin.rzNeg _ _ _ q12))
+                                                                                               have q22 := Tropic.Step.of_zero _ _ false (@Eq.refl (Scale.R G) q7)
+                                                                                               have q23 := Tropic.Lin.ofGood _ _ _ q8 _ _ _ (Tropic.spot_intro q4 q10 1 q7 17 rfl rfl) q22
+                                                                                               have q24 := Tropic.Lin.plus q4 q10 true q8 (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus
+                                                                                                 (Tropic.Pack.spot (Nat.pow 17 3)) (Tropic.Pack.spot (Nat.pow 17 4))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 5))))) (Tropic.Pack.swap
+                                                                                                 (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 6)) (Tropic.Pack.spot (Nat.pow 17 5))) (Tropic.Pack.swap (Tropic.Pack.spot
+                                                                                                 (Nat.pow 17 4)))))) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 7)) (Tropic.Pack.spot (Nat.pow 17 6)))
+                                                                                                 (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 2)))) (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 0))
+                                                                                                 (Tropic.Pack.spot (Nat.pow 17 1))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 2))))))) (Tropic.Lin.ofZero _ _ true q8 _ q21)
+                                                                                                 (Tropic.Pack.spot (Nat.pow 17 1)) q23
+                                                                                               have q26 := Tropic.Lin.ofGood _ _ true q8 false _ _ q11 (Tropic.Op.maxY q4 q5 q7)
+                                                                                               let q40 := Tropic.Step.one q4
+                                                                                               have q41 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+                                                                                               have q43 := fun (q39 : ¬Tropic.Cmp q4 q16 q40 q6) => @Iff.mp _ (¬¬Grow 2 1 q6) (Iff.refl (¬AlmostLE 2 d q2)) hs (@Iff.mpr _ _ (@Iff.refl _) q39)
+                                                                                               have q44 := @Iff.mp _ (¬Tropic.Cmp q4 q16 q40 (d - EmbedStd.up r)) (@Iff.refl _) k
+                                                                                               have q45 := Tropic.Step.cmp_link _ _ _ _ (Classical.byContradiction q43) (Tropic.Step.cmp_z _ _ _ _ q44)
+                                                                                               have q47 := fun (q1 : ¬q2 ≤ d) => have q30 := (fun (q29 : Tropic.Good q4 true true q8) => q1 (@Iff.mpr _ _ (@Tropic.Op.leSub q4 q2 d) q29) :);
+                                                                                                 have q32 := (fun (q15 : ¬Tropic.Cmp q4 q16 q8 q9) => have q25 := (Tropic.Lin.ofSmall q4 q10 true q8 true q9 (Tropic.Pack.spot (Nat.pow 17 7))
+                                                                                                 (Tropic.spot_intro q4 q10 7 q9 17 rfl rfl) q15 :); have q27 := (Tropic.Lin.plus _ _ _ _ (Tropic.Pack.swap (Tropic.Pack.spot
+                                                                                                 (Nat.pow 17 7))) q25 (Tropic.Pack.spot (Nat.pow 17 0)) q26 :); have q28 := (Tropic.Lin.plus q4 q10 true q8 (Tropic.Pack.plus (Tropic.Pack.plus
+                                                                                                 (Tropic.Pack.plus (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 3)) (Tropic.Pack.spot (Nat.pow 17 4)))
+                                                                                                 (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 5))))) (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 6))
+                                                                                                 (Tropic.Pack.spot (Nat.pow 17 5))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 4)))))) (Tropic.Pack.plus (Tropic.Pack.plus
+                                                                                                 (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 7)) (Tropic.Pack.spot (Nat.pow 17 6))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 2))))
+                                                                                                 (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 0)) (Tropic.Pack.spot (Nat.pow 17 1))) (Tropic.Pack.swap
+                                                                                                 (Tropic.Pack.spot (Nat.pow 17 2))))))) (Tropic.Pack.spot (Nat.pow 17 1))) q24 (Tropic.Pack.plus (Tropic.Pack.swap (Tropic.Pack.spot
+                                                                                                 (Nat.pow 17 7))) (Tropic.Pack.spot (Nat.pow 17 0))) q27 :); (Tropic.Lin.finish q4 q10 true q8 true (Tropic.Pack.spot (Nat.pow 17 3))
+                                                                                                 (Tropic.spot_intro q4 q10 3 q8 17 rfl rfl) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.swap
+                                                                                                 (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 3)) (Tropic.Pack.spot (Nat.pow 17 4))) (Tropic.Pack.swap (Tropic.Pack.spot
+                                                                                                 (Nat.pow 17 5))))) (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 6)) (Tropic.Pack.spot (Nat.pow 17 5)))
+                                                                                                 (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 4)))))) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 7))
+                                                                                                 (Tropic.Pack.spot (Nat.pow 17 6))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 2)))) (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus
+                                                                                                 (Tropic.Pack.spot (Nat.pow 17 0)) (Tropic.Pack.spot (Nat.pow 17 1))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 2))))))) (Tropic.Pack.spot
+                                                                                                 (Nat.pow 17 1))) (Tropic.Pack.plus (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 7))) (Tropic.Pack.spot (Nat.pow 17 0)))) q28 0
+                                                                                                 (@Tropic.checked q4 q10 _ 17 rfl rfl) q30 :) :); have q35 := (fun (q33 : Tropic.Good q4 false false q8) => have q34 := (@Iff.mpr _
+                                                                                                 (Tropic.Good q4 true true q8) (Tropic.Op.leSub q4 q2 d) (Tropic.Step.of_zero _ _ true q33) :); (q1 q34 :) :);
+                                                                                                 have q36 := (Tropic.Step.cmp_link _ _ _ _ (Classical.byContradiction q32) q35 :); have q37 := (Tropic.Lin.ofGood _ _ false q6 false _ _ q11
+                                                                                                 (Tropic.Op.maxComp q4 q5 q7 q36) :); have q38 := (Tropic.Lin.plus _ _ _ _ (Tropic.Pack.spot (Nat.pow 17 1)) q14 (Tropic.Pack.spot
+                                                                                                 (Nat.pow 17 0)) q37 :); (Tropic.Lin.finish _ _ _ _ false _ (@Tropic.spot_intro _ _ 2 _ 17 rfl rfl) _ (Tropic.Lin.plus _ _ _ _ _ q13 _ q38) 0
+                                                                                                                            (@Tropic.checked q4 q10 _ 17 rfl rfl) q45 :)
+                                                                                               exact Classical.byContradiction q47)
     rw [← Lat.len_down,← l.lat_down' h]
     exact len_mono (l.lat_le (h.roll k.bdd) (U.roll_anti q))
   have hi (s : ℝ) (hs : r < s) :
       len (l.lat U) - x.rank * (max s 0) ≤ len (l.lat (U.roll d)) := by
-    have q : d ≤ G.ofReal s := by shadow_part G.R [k] at hs; trop
+    have q : d ≤ G.ofReal s := by (suffices q0 : ¬AlmostLE 2 (Scale.ofReal G s) d → d ≤ Scale.ofReal G s from (by
+                                      set_option backward.isDefEq.respectTransparency false in
+                                      have q1 := @ShadowPart.Sharp.weaken _ _ _ (@Scale.instIsStrictOrderedRingR G) _ _ _ (ShadowPart.Sharp.residue_atom G s)
+                                      have q2 := @HasSt.lt _ _ _ (@Scale.instIsStrictOrderedRingR G) _ _ _ _ _ k q1
+                                      exact q0 (Eq.mp (propext q2) hs)); clear hs; intro hs); (set_option backward.isDefEq.respectTransparency false in
+                                                                                               let q2 := Scale.ofReal G s
+                                                                                               have q3 := @Scale.instIsStrictOrderedRingR G
+                                                                                               let q4 : Tropic.Kit := { K := Scale.R G, field := Scale.instFieldR, order := Scale.instLinearOrderR, strict := q3 }
+                                                                                               let q5 := q2 - d
+                                                                                               let q6 := max q5 0
+                                                                                               let q7 := Tropic.Step.zero q4
+                                                                                               let q8 := Tropic.Op.sub q4 d q2
+                                                                                               let q9 := Tropic.Op.sub q4 q6 q5
+                                                                                               let q10 : (Tropic.Basis q4) := { base := 17, env := Tropic.fork q4 3 (Tropic.fork q4 1 (Tropic.fork q4 0 (fun h => Tropic.Op.sub q4 q6 q7)
+                                                                                                                                  fun h => q7) (Tropic.fork q4 2 (fun h => q6) fun h => q8)) (Tropic.fork q4 5 (Tropic.fork q4 4 (fun h => q2)
+                                                                                                 fun h => d) (Tropic.fork q4 6 (fun h => q5) fun h => q9)) }
+                                                                                               have q11 := Tropic.spot_intro q4 q10 0 (Tropic.Op.sub q4 q6 q7) 17 rfl rfl
+                                                                                               have q12 := Tropic.Lin.radd _ _ _ _ q11 _ _ (Tropic.spot_intro q4 q10 1 q7 17 rfl rfl) _ _ (Tropic.spot_intro q4 q10 2 q6 17 rfl rfl)
+                                                                                                 (Tropic.Op.subRow q4 q6 q7)
+                                                                                               have q13 := Tropic.Lin.ofZero _ _ false q6 _ (Tropic.Lin.rzNeg _ _ _ q12)
+                                                                                               have q14 := Tropic.Lin.ofGood _ _ false q6 false _ _ (Tropic.spot_intro q4 q10 1 q7 17 rfl rfl) rfl
+                                                                                               let q16 := Tropic.Step.two q4
+                                                                                               have q17 := Tropic.Lin.radd q4 q10 q8 (Tropic.Pack.spot (Nat.pow 17 3)) (Tropic.spot_intro q4 q10 3 q8 17 rfl rfl) q2 (Tropic.Pack.spot
+                                                                                                 (Nat.pow 17 4)) (Tropic.spot_intro q4 q10 4 q2 17 rfl rfl) d (Tropic.Pack.spot (Nat.pow 17 5)) (Tropic.spot_intro q4 q10 5 d 17 rfl rfl)
+                                                                                                 (Tropic.Op.subRow q4 d q2)
+                                                                                               have q18 := Tropic.Lin.rzNeg q4 q10 (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 3)) (Tropic.Pack.spot (Nat.pow 17 4)))
+                                                                                                 (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 5)))) q17
+                                                                                               have q19 := Tropic.Lin.radd _ _ _ _ (Tropic.spot_intro q4 q10 6 q5 17 rfl rfl) _ _ (Tropic.spot_intro q4 q10 5 d 17 rfl rfl) _ _
+                                                                                                 (Tropic.spot_intro q4 q10 4 q2 17 rfl rfl) (Tropic.Op.subRow q4 q2 d)
+                                                                                               have q20 := Tropic.Lin.rzPlus _ _ _ q18 _ (Tropic.Lin.rzNeg _ _ _ q19)
+                                                                                               have q21 := Tropic.Lin.rzPlus _ _ _ q20 _ (@Tropic.Lin.rzPlus q4 q10 _ (@Tropic.Lin.radd q4 q10 q9 _
+                                                                                                 (@Tropic.spot_intro q4 q10 7 q9 17 rfl rfl) q5 _ (Tropic.spot_intro q4 q10 6 q5 17 rfl rfl) q6 _ (Tropic.spot_intro q4 q10 2 q6 17 rfl rfl)
+                                                                                                 (@Tropic.Op.subRow q4 q6 q5)) _ (Tropic.Lin.rzNeg _ _ _ q12))
+                                                                                               have q22 := Tropic.Step.of_zero _ _ false (@Eq.refl (Scale.R G) q7)
+                                                                                               have q23 := Tropic.Lin.ofGood _ _ _ q8 _ _ _ (Tropic.spot_intro q4 q10 1 q7 17 rfl rfl) q22
+                                                                                               have q24 := Tropic.Lin.plus q4 q10 true q8 (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus
+                                                                                                 (Tropic.Pack.spot (Nat.pow 17 3)) (Tropic.Pack.spot (Nat.pow 17 4))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 5))))) (Tropic.Pack.swap
+                                                                                                 (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 6)) (Tropic.Pack.spot (Nat.pow 17 5))) (Tropic.Pack.swap (Tropic.Pack.spot
+                                                                                                 (Nat.pow 17 4)))))) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 7)) (Tropic.Pack.spot (Nat.pow 17 6)))
+                                                                                                 (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 2)))) (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 0))
+                                                                                                 (Tropic.Pack.spot (Nat.pow 17 1))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 2))))))) (Tropic.Lin.ofZero _ _ true q8 _ q21)
+                                                                                                 (Tropic.Pack.spot (Nat.pow 17 1)) q23
+                                                                                               have q26 := Tropic.Lin.ofGood _ _ true q8 false _ _ q11 (Tropic.Op.maxY q4 q5 q7)
+                                                                                               let q40 := Tropic.Step.one q4
+                                                                                               have q41 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+                                                                                               have q43 := fun (q39 : ¬Tropic.Cmp q4 q16 q40 q6) => @Iff.mp _ (¬¬Grow 2 1 q6) (Iff.refl (¬AlmostLE 2 q2 d)) hs (@Iff.mpr _ _ (@Iff.refl _) q39)
+                                                                                               have q44 := @Iff.mp _ (¬Tropic.Cmp q4 q16 q40 (d - EmbedStd.up r)) (@Iff.refl _) k
+                                                                                               have q45 := Tropic.Step.cmp_link _ _ _ _ (Classical.byContradiction q43) (Tropic.Step.cmp_z _ _ _ _ q44)
+                                                                                               have q47 := fun (q1 : ¬d ≤ q2) => have q30 := (fun (q29 : Tropic.Good q4 true true q8) => q1 (@Iff.mpr _ _ (@Tropic.Op.leSub q4 d q2) q29) :);
+                                                                                                 have q32 := (fun (q15 : ¬Tropic.Cmp q4 q16 q8 q9) => have q25 := (Tropic.Lin.ofSmall q4 q10 true q8 true q9 (Tropic.Pack.spot (Nat.pow 17 7))
+                                                                                                 (Tropic.spot_intro q4 q10 7 q9 17 rfl rfl) q15 :); have q27 := (Tropic.Lin.plus _ _ _ _ (Tropic.Pack.swap (Tropic.Pack.spot
+                                                                                                 (Nat.pow 17 7))) q25 (Tropic.Pack.spot (Nat.pow 17 0)) q26 :); have q28 := (Tropic.Lin.plus q4 q10 true q8 (Tropic.Pack.plus (Tropic.Pack.plus
+                                                                                                 (Tropic.Pack.plus (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 3)) (Tropic.Pack.spot (Nat.pow 17 4)))
+                                                                                                 (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 5))))) (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 6))
+                                                                                                 (Tropic.Pack.spot (Nat.pow 17 5))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 4)))))) (Tropic.Pack.plus (Tropic.Pack.plus
+                                                                                                 (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 7)) (Tropic.Pack.spot (Nat.pow 17 6))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 2))))
+                                                                                                 (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 0)) (Tropic.Pack.spot (Nat.pow 17 1))) (Tropic.Pack.swap
+                                                                                                 (Tropic.Pack.spot (Nat.pow 17 2))))))) (Tropic.Pack.spot (Nat.pow 17 1))) q24 (Tropic.Pack.plus (Tropic.Pack.swap (Tropic.Pack.spot
+                                                                                                 (Nat.pow 17 7))) (Tropic.Pack.spot (Nat.pow 17 0))) q27 :); (Tropic.Lin.finish q4 q10 true q8 true (Tropic.Pack.spot (Nat.pow 17 3))
+                                                                                                 (Tropic.spot_intro q4 q10 3 q8 17 rfl rfl) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.swap
+                                                                                                 (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 3)) (Tropic.Pack.spot (Nat.pow 17 4))) (Tropic.Pack.swap (Tropic.Pack.spot
+                                                                                                 (Nat.pow 17 5))))) (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 6)) (Tropic.Pack.spot (Nat.pow 17 5)))
+                                                                                                 (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 4)))))) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 17 7))
+                                                                                                 (Tropic.Pack.spot (Nat.pow 17 6))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 2)))) (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus
+                                                                                                 (Tropic.Pack.spot (Nat.pow 17 0)) (Tropic.Pack.spot (Nat.pow 17 1))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 2))))))) (Tropic.Pack.spot
+                                                                                                 (Nat.pow 17 1))) (Tropic.Pack.plus (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 17 7))) (Tropic.Pack.spot (Nat.pow 17 0)))) q28 0
+                                                                                                 (@Tropic.checked q4 q10 _ 17 rfl rfl) q30 :) :); have q35 := (fun (q33 : Tropic.Good q4 false false q8) => have q34 := (@Iff.mpr _
+                                                                                                 (Tropic.Good q4 true true q8) (Tropic.Op.leSub q4 d q2) (Tropic.Step.of_zero _ _ true q33) :); (q1 q34 :) :);
+                                                                                                 have q36 := (Tropic.Step.cmp_link _ _ _ _ (Classical.byContradiction q32) q35 :); have q37 := (Tropic.Lin.ofGood _ _ false q6 false _ _ q11
+                                                                                                 (Tropic.Op.maxComp q4 q5 q7 q36) :); have q38 := (Tropic.Lin.plus _ _ _ _ (Tropic.Pack.spot (Nat.pow 17 1)) q14 (Tropic.Pack.spot
+                                                                                                 (Nat.pow 17 0)) q37 :); (Tropic.Lin.finish _ _ _ _ false _ (@Tropic.spot_intro _ _ 2 _ 17 rfl rfl) _ (Tropic.Lin.plus _ _ _ _ _ q13 _ q38) 0
+                                                                                                                            (@Tropic.checked q4 q10 _ 17 rfl rfl) q45 :)
+                                                                                               exact Classical.byContradiction q47)
     rw [← Lat.len_down,← l.lat_down' h]
     exact len_mono (l.lat_le (h.roll (HasSt.ofReal G s).bdd) (U.roll_anti q))
 

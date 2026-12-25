@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Factor
@@ -42,13 +43,14 @@ instance : CoeFun (X ≃ₕ Y) (fun _ => ∀ {s}, X.El s → Y.El s) :=
 instance : Law (X ≃ₕ Y) C.zoneSpace := Law.pull hom
 instance : AllLegal (X ≃ₕ Y) := ⟨fun u => legal_all u.hom⟩
 
-@[legal] theorem legal_hom : Legal (@hom G kx C) := by
-  legal_intro I X hX Y hY u hu
+theorem legal_hom : Legal (@hom G kx C) := by
+  suffices h : ∀ (I : Probe) (x : NSA.Obj.El ↑I → HX.Obj C), Plot x → ∀ (x_1 : NSA.Obj.El ↑I → HX.Obj C), Plot x_1 → ∀ (x_2 : (i : NSA.Obj.El ↑I) → Iso (x i) (x_1 i)), Plot x_2 → Plot fun i => (x_2 i).hom from fun I => plot_fun
+    fun J r x a => plot_fun fun J_1 r x_1 a_1 => plot_fun fun J_2 r_1 x_2 a_2 => h J_2 (fun j => x (ieval r (ieval r_1 j))) (Plot.reindex (Plot.reindex a r) r_1) (fun j => x_1 (ieval r_1 j)) (Plot.reindex a_1 r_1) x_2 a_2
+  refine fun I X hX Y hY u hu => (?_ : Plot fun i => (u i).hom)
   exact hu
 
-@[legal] theorem legal_mk : Legal (@Iso.mk G kx C) := by
-  legal_intro I X hX Y hY f hf b hb
-  exact hf
+theorem legal_mk : Legal (@Iso.mk G kx C) := by
+  exact legal_fun fun I X hX => plot_fun fun J r Y hY => plot_fun fun J₂ r₂ f hf => plot_fun fun J₃ r₃ b hb => hf.reindex r₃
 
 theorem hom_injective : Function.Injective (@hom G kx C X Y) := by
   rintro ⟨_,_⟩ ⟨_,_⟩ h
@@ -69,9 +71,35 @@ def symm (u : X ≃ₕ Y) : Y ≃ₕ X :=
 def trans (u : X ≃ₕ Y) (v : Y ≃ₕ Z) : X ≃ₕ Z :=
   ⟨v.hom.comp u, v.bijective.comp u.bijective⟩
 
-@[legal] theorem legal_refl : Legal (@refl G kx C) := by unfold refl; legal
-@[legal] theorem legal_symm : Legal (@symm G kx C) := by unfold symm; legal
-@[legal] theorem legal_trans : Legal (@trans G kx C) := by unfold trans; legal
+theorem legal_refl : Legal (@refl G kx C) := by unfold refl; exact fun (I : Probe) => plot_fun fun (J : Probe) (r : NSA.Obj.El (Arr ↑J ↑I)) (x : NSA.Obj.El ↑J → HX.Obj C) (a : Plot x) => Plot.app (Plot.app (Plot.app (Plot.app
+                                                  (legal_mk J) a) a) (Plot.app (Hom.legal_id J) a)) (plot_proof fun (i : NSA.Obj.El ↑J) => (fun {G : Scale} {kx : Sig G} {C : HX G kx} (X : HX.Obj C) => Hom.bijective_of_inverse (Hom.id X)
+  ((fun {G : Scale} {kx : Sig G} {C : HX G kx} (X : HX.Obj C) => of_eq_true (Eq.trans (forall_congr fun (x : El X ⊤) => Eq.trans (congrFun' (congrArg Eq (Eq.trans (congrArg (Hom.apply (Hom.id X)) (Hom.id_apply x)) (Hom.id_apply x))) x)
+  (eq_self x)) (implies_true (El X ⊤)))) X) ((fun {G : Scale} {kx : Sig G} {C : HX G kx} (X : HX.Obj C) => of_eq_true (Eq.trans (forall_congr fun (x : El X ⊤) => Eq.trans (congrFun' (congrArg Eq (Eq.trans (congrArg (Hom.apply (Hom.id X))
+  (Hom.id_apply x)) (Hom.id_apply x))) x) (eq_self x)) (implies_true (El X ⊤)))) X)) (x i))
+theorem legal_symm : Legal (@symm G kx C) := by unfold symm; exact fun (I : Probe) => plot_fun fun (J : Probe) (r : NSA.Obj.El (Arr ↑J ↑I)) (x : NSA.Obj.El ↑J → HX.Obj C) (a : Plot x) => plot_fun fun (J_1 : Probe) (r : NSA.Obj.El
+                                                  (Arr ↑J_1 ↑J)) (x_1 : NSA.Obj.El ↑J_1 → HX.Obj C) (a_1 : Plot x_1) => plot_fun fun (J_2 : Probe) (r_1 : NSA.Obj.El (Arr ↑J_2 ↑J_1)) (x_2 : (j : NSA.Obj.El ↑J_2) → Iso (x (ieval r
+                                                  (ieval r_1 j))) (x_1 (ieval r_1 j))) (a_2 : Plot x_2) => Plot.app (Plot.app (Plot.app (Plot.app (legal_mk J_2) (Plot.app (Plot.asLegal a_1 J_2) (Plot.app (legal_ieval_const r_1 J_2)
+                                                  (plot_id J_2)))) (Plot.app (Plot.asLegal a J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.app (Plot.app (Plot.app
+                                                  (Hom.legal_inv J_2) (Plot.app (Plot.asLegal a J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal a_1 J_2) (Plot.app
+                                                  (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app (Plot.app (Plot.app (legal_hom J_2) (Plot.app (Plot.asLegal a J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app
+                                                  (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal a_1 J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) a_2)) (plot_proof fun (i : NSA.Obj.El ↑J_2) =>
+                                                  (x_2 i).bijective))) (plot_proof fun (i : NSA.Obj.El ↑J_2) => (fun {G : Scale} {kx : Sig G} {C : HX G kx} {X Y : HX.Obj C} (u : Iso X Y) => Hom.inv_bijective u.bijective) (x_2 i))
+theorem legal_trans : Legal (@trans G kx C) := by unfold trans; exact fun (I : Probe) => plot_fun fun (J : Probe) (r : NSA.Obj.El (Arr ↑J ↑I)) (x : NSA.Obj.El ↑J → HX.Obj C) (a : Plot x) => plot_fun fun (J_1 : Probe) (r : NSA.Obj.El
+                                                    (Arr ↑J_1 ↑J)) (x_1 : NSA.Obj.El ↑J_1 → HX.Obj C) (a_1 : Plot x_1) => plot_fun fun (J_2 : Probe) (r_1 : NSA.Obj.El (Arr ↑J_2 ↑J_1)) (x_2 : NSA.Obj.El ↑J_2 → HX.Obj C) (a_2 : Plot x_2) =>
+                                                    plot_fun fun (J_3 : Probe) (r_2 : NSA.Obj.El (Arr ↑J_3 ↑J_2)) (x_3 : (j : NSA.Obj.El ↑J_3) → Iso (x (ieval r (ieval r_1 (ieval r_2 j)))) (x_1 (ieval r_1 (ieval r_2 j))))
+                                                    (a_3 : Plot x_3) => plot_fun fun (J_4 : Probe) (r_3 : NSA.Obj.El (Arr ↑J_4 ↑J_3)) (x_4 : (j : NSA.Obj.El ↑J_4) → Iso (x_1 (ieval r_1 (ieval r_2 (ieval r_3 j)))) (x_2 (ieval r_2
+                                                    (ieval r_3 j)))) (a_4 : Plot x_4) => Plot.app (Plot.app (Plot.app (Plot.app (legal_mk J_4) (Plot.app (Plot.asLegal a J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app
+                                                    (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal a_2 J_4) (Plot.app
+                                                    (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))) (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_comp J_4) (Plot.app (Plot.asLegal a J_4)
+                                                    (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app
+                                                    (Plot.asLegal a_1 J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (Plot.app (Plot.asLegal a_2 J_4)
+                                                    (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))) (Plot.app (Plot.app (Plot.app (legal_hom J_4) (Plot.app (Plot.asLegal a_1 J_4) (Plot.app
+                                                    (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (Plot.app (Plot.asLegal a_2 J_4) (Plot.app
+                                                    (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))) a_4)) (Plot.app (Plot.app (Plot.app (legal_hom J_4) (Plot.app (Plot.asLegal a J_4) (Plot.app
+                                                    (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app
+                                                    (Plot.asLegal a_1 J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (Plot.app (Plot.asLegal a_3 J_4)
+                                                    (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (plot_proof fun (i : NSA.Obj.El ↑J_4) => (fun {G : Scale} {kx : Sig G} {C : HX G kx} {X Y Z : HX.Obj C} (u : Iso X Y)
+  (v : Iso Y Z) => Hom.Bijective.comp v.bijective u.bijective) (x_3 (ieval r_3 i)) (x_4 i))
 
 variable (u : X ≃ₕ Y)
 
@@ -210,9 +238,13 @@ instance : Group X.Aut where
 @[simp] theorem image_inv_image (U : X.Sub) : u.image (u⁻¹.image U) = U :=
   image_symm_image ..
 
-@[legal] theorem legal_one : Legal (fun X : C.Obj => (1 : X.Aut)) := by legal
-@[legal] theorem legal_mul : Legal (fun (X : C.Obj) (u v : X.Aut) => u*v) := by legal
-@[legal] theorem legal_inv : Legal (fun (X : C.Obj) (u : X.Aut) => u⁻¹) := by legal
+theorem legal_one : Legal (fun X : C.Obj => (1 : X.Aut)) := by exact fun I => plot_fun fun J r x a => Plot.app (legal_refl J) a
+theorem legal_mul : Legal (fun (X : C.Obj) (u v : X.Aut) => u*v) := by exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a_1 => plot_fun fun J_2 r_1 x_2 a_2 => Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (legal_trans J_2)
+                                                                         (Plot.app (Plot.asLegal a J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal a J_2) (Plot.app
+                                                                         (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal a J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app
+                                                                         (legal_ieval_const r_1 J_2) (plot_id J_2))))) a_2) (Plot.app (Plot.asLegal a_1 J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))
+theorem legal_inv : Legal (fun (X : C.Obj) (u : X.Aut) => u⁻¹) := by exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a_1 => Plot.app (Plot.app (Plot.app (legal_symm J_1) (Plot.app (Plot.asLegal a J_1) (Plot.app
+                                                                       (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Plot.asLegal a J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) a_1
 
 instance : MulAction X.Aut X.Sub where
   smul u := u.image
@@ -221,8 +253,33 @@ instance : MulAction X.Aut X.Sub where
 
 theorem smul_eq (U : X.Sub) : u • U = u.image U := rfl
 
-@[legal] theorem legal_smul : Legal (fun (X : C.Obj) (u : X.Aut) (U : X.Sub) => u • U) := by
-  legal
+theorem legal_smul : Legal (fun (X : C.Obj) (u : X.Aut) (U : X.Sub) => u • U) := by
+  exact fun I =>
+          plot_fun fun J r x a =>
+            plot_fun fun J_1 r x_1 a_1 =>
+              plot_fun fun J_2 r_1 x_2 a_2 =>
+                Plot.app
+                  (Plot.app
+                    (Plot.app
+                      (Plot.app (Hom.legal_image J_2)
+                        (Plot.app (Plot.asLegal a J_2)
+                          (Plot.app (legal_ieval_const r J_2)
+                            (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))
+                      (Plot.app (Plot.asLegal a J_2)
+                        (Plot.app (legal_ieval_const r J_2)
+                          (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))
+                    (Plot.app
+                      (Plot.app
+                        (Plot.app (legal_hom J_2)
+                          (Plot.app (Plot.asLegal a J_2)
+                            (Plot.app (legal_ieval_const r J_2)
+                              (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))
+                        (Plot.app (Plot.asLegal a J_2)
+                          (Plot.app (legal_ieval_const r J_2)
+                            (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))
+                      (Plot.app (Plot.asLegal a_1 J_2)
+                        (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))
+                  a_2
 
 end Obj.Iso
 
@@ -245,8 +302,11 @@ instance : Ring X.End where
   left_distrib _ _ _ := by ext; simp
   right_distrib _ _ _ := by ext; simp
 
-@[legal] theorem legal_one : Legal (fun X : C.Obj => (1 : X.End)) := by legal
-@[legal] theorem legal_mul : Legal (fun (X : C.Obj) (f g : X.End) => f*g) := by legal
+theorem legal_one : Legal (fun X : C.Obj => (1 : X.End)) := by exact fun I => plot_fun fun J r x a => Plot.app (legal_id J) a
+theorem legal_mul : Legal (fun (X : C.Obj) (f g : X.End) => f*g) := by exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a_1 => plot_fun fun J_2 r_1 x_2 a_2 => Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (legal_comp J_2)
+                                                                         (Plot.app (Plot.asLegal a J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal a J_2) (Plot.app
+                                                                         (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal a J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app
+                                                                         (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal a_1 J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) a_2
 
 end Hom
 

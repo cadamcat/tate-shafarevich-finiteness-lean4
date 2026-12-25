@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Start
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Run
@@ -15,7 +16,7 @@ open scoped Circuit
 variable (c : Scale)
 
 /-- Final potential (hence width) bound needed. -/
-@[oom_hint] def target := c.E / c.r ^ ⌜4000⌝
+def target := c.E / c.r ^ ⌜4000⌝
 
 /-- Can expand any prepared network to a stage with target potential and leave room for two
 final slots. -/

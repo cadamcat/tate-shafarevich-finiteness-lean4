@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Apex.Hop.Step
 
@@ -68,7 +69,16 @@ lemma Works.light {r : ℝ} (g : C.Works h) (hr : r ≤ C.claim) : Light A r := 
       _ ≤ (1-1000*C.q)*(1-4*C.q)*Real.log 2 * (∑ᶠ i, (C.K i).mass)*h := by
         have := g.pos
         gcongr
-        cash [g.tiny]
+        (set_option backward.isDefEq.respectTransparency false in
+         rename_i qi1
+         have q2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 998)
+         have q3 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 2)
+         have q12 := fun (q1 : (¬1 - 10 ^ 4 * C.q ≤ (1 - 1000 * C.q) * (1 - 4 * C.q) :)) => have q4 : (0 : ℝ) < C.δ := ((And.left (tiny g)) :); have q5 : (C.δ : ℝ) ≤ C.q := ((And.left (And.right (tiny g))) :);
+           have q6 : (0 : ℝ) < C.δ := ((And.left (tiny g)) :); have q7 : (C.δ : ℝ) ≤ C.q := ((And.left (And.right (tiny g))) :); have q8 : (0 : ℝ) < C.δ := ((And.left (tiny g)) :);
+           have q9 : (((1 - 1000 * C.q) * (1 - 4 * C.q)) : ℝ) < (1 - 10 ^ 4 * C.q :) := ((not_le.mp q1) :); have q10 : (C.δ : ℝ) ≤ C.q := ((And.left (And.right (tiny g))) :);
+           (lt_irrefl _ (by linear_combination (mul_pos (add_pos_of_pos_of_nonneg (sub_pos.mpr q4) (sub_nonneg.mpr q5)) (add_pos_of_pos_of_nonneg (sub_pos.mpr q6)
+                              (sub_nonneg.mpr q7))) + (2249 / 1000) * q8 + (1 / 4000) * q9 + (2249 / 1000) * q10 : (0 : ℝ) < 0) :)
+         exact Classical.byContradiction q12)
       _ = _ := by ring
 
 end Hop.Cert

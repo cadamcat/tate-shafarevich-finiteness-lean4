@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.NSA.RSumMore
@@ -29,7 +30,14 @@ theorem exists_sumOn (he : Function.Injective e) (F : Finset ι) :
     refine ⟨∅,inferInstance,?_,?_⟩
     · intro i
       simp
-      standardize; simp
+      (suffices q0 : ∀ {x9 : Type u}, ∀ (x10 : x9), @Not (@Membership.mem x9 (Finset x9) _ ∅ x10) from (by
+          set_option backward.isDefEq.respectTransparency false in
+          have q18 := fun (q1 : ShelfModel.Stage) => have q16 := (fun (q2 : ShelfModel.Sample → Type u) (q3 : Rep q1 I q2) => have q15 := (fun (q4 : Reidx q1) (q5 : (i : ShelfModel.Sample) → q2 (q4.run i)) (q6 : Rep q4.stage i q5) =>
+            have q7 := (Transfer.Prog.models_push _ (fun ρ => Type u) (GermKit.U.standard (Type u)) _ I _ (fun i => q2 (q4.run i)) (@Transfer.Prog.models_empty q4.stage) (Rep.reidx q3 q4) :); have q8 := (Transfer.Prog.rep_read _ _ _ _ _
+            (@HFinset.instEmptyCollectionEl._proof_1 I) _ q7 :); have q9 := (Transfer.Prog.models_push _ (fun ρ => Finset ρ.2) (HFinset I) _ ∅ _ (fun i => ∅) q7 q8 :); have q10 := (Transfer.Prog.models_push _ (fun ρ =>
+            ρ.1.2) I _ i _ q5 q9 q6 :); have q11 := (Transfer.Prog.tr_readProp _ (fun ρ => ρ.2 ∈ ρ.1.2) _ _ q10 :); have q13 := (fun (q12 : ShelfModel.Sample) => @q0 (q2 (q4.run q12)) (q5 q12) :); have q14 := (Transfer.finish _ _
+            (Transfer.tr_not _ _ q11) q13 :); (Transfer.doneBase q4.stage _ q14 :) :); (Transfer.discharge _ _ _ _ _ q3 q15 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type (u + 1)) (Type u)) q16 :)
+          exact Transfer.doneClose _ _ q18); clear I f e hf exists_sumOn he i; intro I i); simp
     · rw [Scale.sumOn_empty hf,Finset.sum_empty]
   | insert x F h ih =>
     obtain ⟨t,l,k,u⟩ := ih

@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Low.Sleet
 
@@ -32,9 +33,13 @@ theorem amber_d (p) (a c : b.W) :
   rw [b.d_prod]; exact b.Q.red_prod ..
 
 def glint (p : b.P) (U : b.Q.H.Zone (core a)) :=
-  b.emit p (fun _ => (b.lane a p).hull U) (by legal)
+  b.emit p (fun _ => (b.lane a p).hull U) (by exact fun I => plot_fun fun J r x a_1 => legal_auto (hull (lane b a p) U) J)
 
-@[legal] theorem legal_glint : Legal (@glint b) := by unfold glint; legal
+theorem legal_glint : Legal (@glint b) := by unfold glint; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => plot_emit b (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app
+                                               (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))) (plot_fun
+  fun J_3 r_2 x_3 a => Plot.app (Plot.app (legal_hull J_3) (Plot.app (Plot.app (legal_lane b J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app
+  (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_3) (Plot.app
+  (legal_ieval_const r_2 J_3) (plot_id J_3))))
 
 open Classical in
 theorem frame_glint (k : (b.amber p a).Has U) (j) :
@@ -75,7 +80,19 @@ def melt (p : b.P) (U : b.Q.H.Zone (core a)) : b.H.Zone a :=
 theorem hit_melt (k : (b.amber p a).Has U) : (b.ruby p).Hit U (b.melt p U) :=
   ⟨k,b.q.screen ..⟩
 
-@[legal] theorem legal_melt : Legal (@melt b) := by unfold melt; legal
+theorem legal_melt : Legal (@melt b) := by unfold melt; exact fun I => plot_fun (α := fun i => W b) (β := fun i x => NSA.Obj.El b.P → b.Q.H.Zone (core x) → (Hot.fire (q b) (t b)).Zone x) fun J r x a => plot_fun (α := fun i =>
+                                             NSA.Obj.El b.P) (β := fun i x_1 => b.Q.H.Zone (core (x i)) → (Hot.fire (q b) (t b)).Zone (x i)) fun J_1 r x_1 a => plot_fun (α := fun i => b.Q.H.Zone (core (x (ieval r i)))) (β := fun i x_2 =>
+                                             (Hot.fire (q b) (t b)).Zone (x (ieval r i))) fun J_2 r_1 x_2 a => Plot.app (α := fun i => Film (hot b) (x (ieval r (ieval r_1 i)))) (β := fun i x_3 => (Hot.fire (q b) (t b)).Zone (x (ieval r
+                                             (ieval r_1 i)))) (Plot.app (α := fun i => (Sig.toKnobs (G := (reel b).L) (Reel.sig (reel b))).Wire) (β := fun i x => Film (hot b) x → (Hot.fire (q b) (t b)).Zone x) (Hot.legal_showFilm J_2)
+                                             (x := fun i => x (ieval r (ieval r_1 i))) (Plot.app (α := fun i => NSA.Obj.El ↑J) (β := fun i x => W b) (T := internalSpace Dyn) (f := fun x_3 => x) (Plot.asLegal (α := fun i => W b) ‹Plot
+                                             (α := fun i => W b) (S := internalSpace Dyn) x› J_2) (Plot.app (α := fun i => NSA.Obj.El ↑J_1) (β := fun i x => NSA.Obj.El ↑J) (legal_ieval_const r J_2) (Plot.app (α := fun i => NSA.Obj.El ↑J_2)
+                                             (β := fun i x => NSA.Obj.El ↑J_1) (legal_ieval_const r_1 J_2) (plot_id J_2))))) (x := fun i => glint b (x_1 (ieval r_1 i)) (x_2 i)) (Plot.app (α := fun i => b.Q.H.Zone (core (x (ieval r
+  (ieval r_1 i))))) (β := fun i x_3 => Film (hot b) (x (ieval r (ieval r_1 i)))) (f := fun i => glint b (x_1 (ieval r_1 i))) (Plot.app (α := fun i => NSA.Obj.El b.P) (β := fun i x_3 => b.Q.H.Zone (core (x (ieval r (ieval r_1 i)))) → Film
+  (hot b) (x (ieval r (ieval r_1 i)))) (Plot.app (α := fun i => W b) (β := fun i x => NSA.Obj.El b.P → b.Q.H.Zone (core x) → Film (hot b) x) (legal_glint b J_2) (x := fun i => x (ieval r (ieval r_1 i))) (Plot.app (α := fun i =>
+  NSA.Obj.El ↑J) (β := fun i x => W b) (T := internalSpace Dyn) (f := fun x_3 => x) (Plot.asLegal (α := fun i => W b) ‹Plot (α := fun i => W b) (S := internalSpace Dyn) x› J_2) (Plot.app (α := fun i => NSA.Obj.El ↑J_1) (β := fun i x =>
+  NSA.Obj.El ↑J) (legal_ieval_const r J_2) (Plot.app (α := fun i => NSA.Obj.El ↑J_2) (β := fun i x => NSA.Obj.El ↑J_1) (legal_ieval_const r_1 J_2) (plot_id J_2))))) (x := fun i => x_1 (ieval r_1 i)) (Plot.app (α := fun i => NSA.Obj.El ↑J_1)
+  (β := fun i x => NSA.Obj.El b.P) (T := internalSpace Dyn) (f := fun x => x_1) (Plot.asLegal (α := fun i => NSA.Obj.El b.P) ‹Plot (α := fun i => NSA.Obj.El b.P) (S := internalSpace Dyn) x_1› J_2) (Plot.app (α := fun i => NSA.Obj.El ↑J_2)
+  (β := fun i x => NSA.Obj.El ↑J_1) (legal_ieval_const r_1 J_2) (plot_id J_2)))) (x := fun i => x_2 i) ‹Plot (α := fun i => b.Q.H.Zone (core (x (ieval r (ieval r_1 i))))) (S := b.Q.H.zoneSpace) x_2›)
 
 theorem hit_red (p) {W : b.Q.C.Zone (core a)} {w : b.C.Zone a} (e : b.pale.Hit W w) :
     (b.ruby p).Hit (b.Q.red p W) (b.red p w) := by

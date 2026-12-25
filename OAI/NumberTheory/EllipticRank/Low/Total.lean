@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Low.Wash
 
@@ -21,13 +22,13 @@ def total := b.Q.ht U.montage.zone
 theorem total_nonneg : 0 ≤ b.total U := b.Q.ht_nonneg _
 
 theorem total_sum : b.total U = Scale.sum (fun j => b.Q.ht (U.frame j)) := by
-  rw [total,Film.montage_zone,b.Q.ht_pi U.frame]
+  rw [total,Film.montage_zone,b.Q.ht_pi (hW := by exact fun I => plot_fun fun J r x a_1 => legal_auto (core a) J) (hU := by exact fun I => Plot.app (Plot.app (Film.legal_frame I) (legal_auto a I)) (legal_auto U I)) U.frame]
 
 theorem bay_floor (a : b.W) : b.Q.ht (bay a).den = 0 := by
   apply le_antisymm _ (b.Q.ht_nonneg _)
   apply (b.Q.ht_image_le ..).trans
   have : b.G.Small (Cable.J a) := (Cable.small (r := b.reel) (self := a)).mono b.le
-  rw [b.Q.ht_pi (fun _ : Cable.J a => b.tape.den),Scale.sum_const,b.floor,mul_zero]
+  rw [b.Q.ht_pi (hW := by exact fun I => plot_fun fun J r x a => legal_auto b.tape.wire J) (hU := by exact fun I => plot_fun fun J r x a => legal_auto b.tape.den J) (fun _ : Cable.J a => b.tape.den),Scale.sum_const,b.floor,mul_zero]
 
 @[simp] theorem total_bot (a : b.W) : b.total (⊥ : Film b.cold a) = 0 := by
   rw [total_sum]
@@ -38,7 +39,8 @@ theorem total_lag : b.total (b.s.lag U) ≤ b.total U := by
   rw [total_sum,total_sum]
   obtain ⟨k,e⟩ := b.s.lag_sum
     (f := fun j => b.Q.ht (U.frame j)) (g := fun j => b.Q.ht ((b.s.lag U).frame j))
-    (by legal) (by legal)
+    (by exact fun I => plot_fun fun J r x a_1 => Plot.app (Plot.app (QGauge.legal_ht b.Q J) (legal_auto (core a) J)) (Plot.app (Plot.app (Plot.app (Film.legal_frame J) (legal_auto a J)) (legal_auto U J)) ‹Plot x›))
+      (by exact fun I => plot_fun fun J r x a_1 => Plot.app (Plot.app (QGauge.legal_ht b.Q J) (legal_auto (core a) J)) (Plot.app (Plot.app (Plot.app (Film.legal_frame J) (legal_auto a J)) (legal_auto (Shoot.lag (s b) U) J)) ‹Plot x›))
     (fun j => by rw [b.s.frame_lag]; split; exact b.bay_floor a; rfl)
   rw [← e]
   exact le_add_of_nonneg_right (b.Q.ht_nonneg _)
@@ -49,7 +51,8 @@ theorem total_prod (V : Film b.cold c) : b.total (U.prod V) = b.total U + b.tota
     funext j
     rw [Film.frame_prod]
     exact b.Q.ht_prod ..
-  all_goals legal
+  exacts [fun I => plot_fun fun J r x a_1 => Plot.app (Plot.app (QGauge.legal_ht b.Q J) (legal_auto (core a) J)) (Plot.app (Plot.app (Plot.app (Film.legal_frame J) (legal_auto a J)) (legal_auto U J)) ‹Plot x›), fun I => plot_fun
+    fun J r x a => Plot.app (Plot.app (QGauge.legal_ht b.Q J) (legal_auto (core c) J)) (Plot.app (Plot.app (Plot.app (Film.legal_frame J) (legal_auto c J)) (legal_auto V J)) ‹Plot x›)]
 
 def voucher :=
   Scale.sumOn b.labels (fun p =>

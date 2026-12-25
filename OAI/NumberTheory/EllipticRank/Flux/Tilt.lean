@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Board
 public import OAI.NumberTheory.EllipticRank.Flux.Layout
@@ -60,13 +61,17 @@ theorem from_tray (ci : hcard I = EjN 21) (hb : Board p.pool (d.tray I))
   obtain ⟨r,s,w,hs,hw,n,N,f,c,hN,hf,lc,e⟩ := d.layout ci τ hτ ht
   obtain ⟨v,hv,q⟩ := hb f hN hf
   let g t := v t - m.lip * c t
-  have hg : Legal g := by unfold g; legal
+  have hg : Legal g := by unfold g; exact fun I => plot_fun fun J r x a => Plot.app (Plot.app (Scale.legal_sub J) (Plot.app (hv J) ‹Plot x›)) (Plot.app (Plot.app (Scale.legal_mul J) (legal_auto m.lip J)) (Plot.app (lc J) ‹Plot x›))
   have qt (t) : d.Quoted p.base r (s t) (w t) (g t) := d.quoted_tray ci (q t) (e t)
-  obtain ⟨y,hy,ach⟩ := ((Browsable.cut p.V).prod (Browsable.cut p.V)).choose hi hc
+  obtain ⟨y,hy,ach⟩ := ((Browsable.cut p.V).prod (Browsable.cut p.V)).choose (hl := by exact fun I => plot_fun fun J r_1 x a => plot_fun fun J_1 r_2 x_1 a => Plot.app (Plot.app (Scale.legal_sub J_1) (Plot.app (Plot.app (Plot.app (Plot.app
+                                                                                         (Plot.app (Plot.app (Plot.app (legal_invoice J_1) (legal_auto d J_1)) (legal_auto (base p) J_1)) (legal_auto r J_1)) (Plot.app (hs J_1) (Plot.app
+                                                                                         (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r_2 J_1) (plot_id J_1))))) (Plot.app (hw J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app
+                                                                                         (legal_ieval_const r_2 J_1) (plot_id J_1))))) (plot_fst ‹Plot x_1›)) (plot_snd ‹Plot x_1›))) (Plot.app (hg J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1)
+    (Plot.app (legal_ieval_const r_2 J_1) (plot_id J_1))))) hi hc
     (fun t a => d.invoice p.base r (s t) (w t) a.1 a.2 - g t)
     (fun t =>
       let ⟨U,V,h⟩ := (qt t).lower
-      ⟨(U,V),by legal,sub_nonpos.mpr h⟩)
+      ⟨(U,V),by exact fun I => legal_auto (U, V) I,sub_nonpos.mpr h⟩)
     zero_lt_one
-  exact ⟨fun t => sorted p.base (y t).1 (y t).2,by legal,
+  exact ⟨fun t => sorted p.base (y t).1 (y t).2,by exact fun I => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (legal_sorted J) (legal_auto (base p) J)) (plot_fst (Plot.app (hy J) ‹Plot x›))) (plot_snd (Plot.app (hy J) ‹Plot x›)),
     fun t => (qt t).peak (n t) p.base_rated (ht t).1 (ach t)⟩

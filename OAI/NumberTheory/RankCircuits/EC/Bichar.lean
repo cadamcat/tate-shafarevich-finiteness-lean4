@@ -160,4 +160,3 @@ end Bichar
 
 end OAI.NumberTheory.RankCircuits.EC
 
-register_simp_attr expand_bichar

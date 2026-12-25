@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.External
@@ -23,7 +24,16 @@ abbrev Obj.prod (X Y : C.Obj) : C.Obj where
 
 scoped infixr:35 " ×ₕ " => Obj.prod
 
-@[legal] theorem Obj.legal_prod : Legal (@prod G kx C) := by unfold prod; legal
+theorem Obj.legal_prod : Legal (@prod G kx C) := by unfold prod; exact fun (I : Probe) => plot_fun fun (J : Probe) (r : NSA.Obj.El (↑J ⟶ᵢ ↑I)) (x : NSA.Obj.El ↑J → HX.Obj C) (a : Plot x) => plot_fun fun (J_1 : Probe) (r : NSA.Obj.El
+                                                      (↑J_1 ⟶ᵢ ↑J)) (x_1 : NSA.Obj.El ↑J_1 → HX.Obj C) (a : Plot x_1) => Plot.app (Plot.app (Plot.app (Plot.app (legal_mk J_1) (Plot.app (Plot.app (Knobs.Coherent.legal_prod J_1) (Plot.app
+                                                      (legal_wire J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))) (Plot.app (legal_wire J_1) ‹Plot x_1›))) (Plot.app (Plot.app (Plot.app
+                                                      (Plot.app (Zone.legal_prod J_1) (Plot.app (legal_wire J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))) (Plot.app
+                                                      (legal_wire J_1) ‹Plot x_1›)) (Plot.app (legal_num J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))) (Plot.app
+                                                      (legal_num J_1) ‹Plot x_1›))) (Plot.app (Plot.app (Plot.app (Plot.app (Zone.legal_prod J_1) (Plot.app (legal_wire J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app
+                                                      (legal_ieval_const r J_1) (plot_id J_1))))) (Plot.app (legal_wire J_1) ‹Plot x_1›)) (Plot.app (legal_den J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1)
+                                                      (plot_id J_1))))) (Plot.app (legal_den J_1) ‹Plot x_1›))) (plot_proof fun (i : NSA.Obj.El ↑J_1) => (fun {G : Scale} {kx : Sig G} {C : HX G kx} (X Y : HX.Obj C) ⦃s : Obs G⦄ ⦃z : C.Pin s
+  (Knobs.prod X.wire Y.wire)⦄ (h : Zone.contains (Zone.prod X.den Y.den) z) => Eq.mpr (id (congrArg (fun (_a : Prop) => _a) (propext Zone.mem_prod))) ⟨X.le (Eq.mp (congrArg (fun (_a : Prop) => _a) (propext Zone.mem_prod)) h).left, Y.le
+  (Eq.mp (congrArg (fun (_a : Prop) => _a) (propext Zone.mem_prod)) h).right⟩) (x (ieval r i)) (x_1 i))
 
 namespace Descends
 
@@ -56,9 +66,33 @@ def snd (z : (X ×ₕ Y).El s) : Y.El s := (Descends.snd X Y).act z
 def pair (x : X.El s) (y : Y.El s) : (X ×ₕ Y).El s :=
   (Descends.inl X Y).act x + (Descends.inr X Y).act y
 
-@[legal] theorem legal_fst : Legal (@fst G kx C s) := by unfold fst; legal
-@[legal] theorem legal_snd : Legal (@snd G kx C s) := by unfold snd; legal
-@[legal] theorem legal_pair : Legal (@pair G kx C s) := by unfold pair; legal
+theorem legal_fst : Legal (@fst G kx C s) := by unfold fst; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Descends.legal_act J_2) (Plot.app
+                                                  (Plot.app (legal_prod J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app
+                                                  (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app
+                                                  (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.app (Knobs.Coherent.legal_fst J_2) (Plot.app (legal_wire J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app
+                                                  (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))) (Plot.app (legal_wire J_2) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2)
+                                                  (plot_id J_2)))))) (plot_proof fun i => Descends.fst (x (ieval r (ieval r_1 i))) (x_1 (ieval r_1 i)))) ‹Plot x_2›
+theorem legal_snd : Legal (@snd G kx C s) := by unfold snd; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Descends.legal_act J_2) (Plot.app
+                                                  (Plot.app (legal_prod J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app
+                                                  (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app
+                                                  (Plot.app (Knobs.Coherent.legal_snd J_2) (Plot.app (legal_wire J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2)
+                                                  (plot_id J_2)))))) (Plot.app (legal_wire J_2) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))) (plot_proof fun i => Descends.snd (x (ieval r
+                                                  (ieval r_1 i))) (x_1 (ieval r_1 i)))) ‹Plot x_2›
+theorem legal_pair : Legal (@pair G kx C s) := by unfold pair; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => plot_fun fun J_3 r_2 x_3 a => Plot.app (Plot.app (Plot.app (legal_add J_3)
+                                                    (Plot.app (Plot.app (legal_prod J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3)
+                                                    (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.app (Plot.app
+                                                    (Plot.app (Plot.app (Descends.legal_act J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app
+                                                    (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.app (legal_prod J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app
+                                                    (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app
+                                                    (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.app (Knobs.Coherent.legal_inl J_3) (Plot.app (legal_wire J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app
+                                                    (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))))) (Plot.app (legal_wire J_3) (Plot.app (Plot.asLegal ‹Plot x_1› J_3)
+                                                    (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))))) (plot_proof fun i => Descends.inl (x (ieval r (ieval r_1 (ieval r_2 i)))) (x_1 (ieval r_1
+                                                    (ieval r_2 i))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))) (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Descends.legal_act J_3)
+  (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))) (Plot.app (Plot.app (legal_prod J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app
+  (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3)
+  (plot_id J_3)))))) (Plot.app (Plot.app (Knobs.Coherent.legal_inr J_3) (Plot.app (legal_wire J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app
+  (legal_ieval_const r_2 J_3) (plot_id J_3))))))) (Plot.app (legal_wire J_3) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))))) (plot_proof fun i =>
+  Descends.inr (x (ieval r (ieval r_1 (ieval r_2 i)))) (x_1 (ieval r_1 (ieval r_2 i))))) ‹Plot x_3›)
 
 @[simp] theorem view_fst (p : C.Pin s (X ×ₕ Y).wire) (h : p ∈ₕ (X ×ₕ Y).num) :
     ((X ×ₕ Y).view p h).fst = X.view p.fst (Zone.mem_prod.mp h).1 := rfl
@@ -129,7 +163,18 @@ def prod (U : X.Sub) (V : Y.Sub) : (X ×ₕ Y).Sub where
   lo := by intro s z h; rw [Zone.mem_prod] at h ⊢; exact ⟨U.lo h.1,V.lo h.2⟩
   hi := by intro s z h; rw [Zone.mem_prod] at h ⊢; exact ⟨U.hi h.1,V.hi h.2⟩
 
-@[legal] theorem legal_prod : Legal (@prod G kx C) := by unfold prod; legal
+theorem legal_prod : Legal (@prod G kx C) := by unfold prod; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => plot_fun fun J_3 r_2 x_3 a => Plot.app (Plot.app (Plot.app (Plot.app
+                                                  (legal_mk J_3) (Plot.app (Plot.app (Obj.legal_prod J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app
+                                                  (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))))
+                                                  (Plot.app (Plot.app (Plot.app (Plot.app (Zone.legal_prod J_3) (Plot.app (legal_wire J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app
+                                                  (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))))) (Plot.app (legal_wire J_3) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3)
+                                                  (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.app (legal_zone J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app
+                                                  (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))) (Plot.app
+                                                  (Plot.app (legal_zone J_3) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))) ‹Plot x_3›))) (plot_proof
+                                                  fun i => (fun {G} {kx} {C} {X Y} U V ⦃s⦄ ⦃z⦄ h => Eq.mpr (id (congrArg (fun _a => _a) (propext Zone.mem_prod))) ⟨@lo G kx C X U s (Pin.fst z) (Eq.mp (congrArg (fun _a => _a)
+                                                  (propext Zone.mem_prod)) h).left, @lo G kx C Y V s (Pin.snd z) (Eq.mp (congrArg (fun _a => _a) (propext Zone.mem_prod)) h).right⟩) (x_2 (ieval r_2 i)) (x_3 i))) (plot_proof fun i =>
+  (fun {G} {kx} {C} {X Y} U V ⦃s⦄ ⦃z⦄ h => Eq.mpr (id (congrArg (fun _a => _a) (propext Zone.mem_prod))) ⟨@hi G kx C X U s (Pin.fst z) (Eq.mp (congrArg (fun _a => _a) (propext Zone.mem_prod)) h).left, @hi G kx C Y V s (Pin.snd z) (Eq.mp
+  (congrArg (fun _a => _a) (propext Zone.mem_prod)) h).right⟩) (x_2 (ieval r_2 i)) (x_3 i))
 
 @[simp] theorem mem_prod {z : (X ×ₕ Y).El s} {U : X.Sub} {V : Y.Sub} :
     z ∈ₕ U.prod V ↔ z.fst ∈ₕ U ∧ z.snd ∈ₕ V := by

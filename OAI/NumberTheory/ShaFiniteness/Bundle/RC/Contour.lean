@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Bundle.RC.ModelRange
@@ -61,7 +62,33 @@ theorem model_rank {U : X.Sub} {r} (h : k.Models (a.red (std v.1) U) r) :
     refine (V.panels v.1).free_image v.2 fu ?_
     rw [← mul_div_assoc, eq_div_iff nz]
     exact V.red a v.1 v.2 U
-  have deep : 1 ≤ G.res t.bar := by trop only [d.deep,d.deep_pos]
+  have deep : 1 ≤ G.res t.bar := by (set_option backward.isDefEq.respectTransparency false in
+                                     rename_i qi1 qi2 qi3 _ _
+                                     let q2 := Scale.res G t.bar
+                                     have q3 := @Scale.instIsStrictOrderedRingR G
+                                     let q4 : Tropic.Kit := { K := Scale.R G, field := Scale.instFieldR, order := Scale.instLinearOrderR, strict := q3 }
+                                     have q5 := Tropic.spot_intro q4 ({ base := 7, env := Tropic.fork q4 0 (fun h => Tropic.Op.sub q4 (Tropic.Step.one q4) q2) (Tropic.fork q4 1 (fun h => q2) fun h => Tropic.Step.one q4) }) 0
+                                       (Tropic.Op.sub q4 (Tropic.Step.one q4) q2) 7 rfl rfl
+                                     have q6 := Tropic.spot_intro q4 ({ base := 7, env := Tropic.fork q4 0 (fun h => Tropic.Op.sub q4 (Tropic.Step.one q4) q2) (Tropic.fork q4 1 (fun h => q2) fun h => Tropic.Step.one q4) }) 1 q2 7 rfl rfl
+                                     have q7 := Tropic.spot_intro q4 ({ base := 7, env := Tropic.fork q4 0 (fun h => Tropic.Op.sub q4 (Tropic.Step.one q4) q2) (Tropic.fork q4 1 (fun h => q2) fun h => Tropic.Step.one q4) }) 2
+                                       (Tropic.Step.one q4) 7 rfl rfl
+                                     have q8 := Tropic.Lin.radd _ _ _ _ q5 _ _ q6 _ _ q7 (Tropic.Op.subRow q4 (Tropic.Step.one q4) q2)
+                                     have q9 := Tropic.Lin.ofZero _ _ true q2 _ (Tropic.Lin.rzNeg _ _ _ q8)
+                                     have q14 := Tropic.Lin.ofSmall _ _ true _ true _ _ q7 (@Iff.mp _ _ (@Iff.refl _) (@deep G κ C κH H t R K _ qi2 _ V D hotStage M d))
+                                     have q16 := Tropic.checked q4 ({ base := 7, env := Tropic.fork q4 0 (fun h => Tropic.Op.sub q4 (Tropic.Step.one q4) q2) (Tropic.fork q4 1 (fun h => q2) fun h => Tropic.Step.one q4) }) (Tropic.Pack.plus
+                                       (Tropic.Pack.plus (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 7 0)) (Tropic.Pack.spot (Nat.pow 7 1))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 7 2)))))
+                                       (Tropic.Pack.plus (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 7 2))) (Tropic.Pack.spot (Nat.pow 7 0)))) (Tropic.Pack.swap (Tropic.Pack.times (Tropic.Pack.swap (Tropic.Pack.spot
+                                       (Nat.pow 7 1))) 1))) 7 rfl rfl
+                                     have q17 := @deep_pos G κ C κH H t R _ _ qi2 qi3 V D hotStage M d
+                                     have q18 := @Iff.mp (0 < q2) (¬Tropic.Good q4 true true q2) (Tropic.Op.ltNot q4 (Tropic.Step.zero q4) q2) q17
+                                     have q20 := fun (q1 : ¬1 ≤ q2) => have q12 := (fun (q10 : ¬Tropic.Good q4 true false (Tropic.Op.sub q4 (Tropic.Step.one q4) q2)) => q1 (@Iff.mpr _ _ (@Tropic.Op.leSub q4 _ q2)
+                                       (@Tropic.Step.sign_cover q4 _ q10)) :); have q13 := (Tropic.Lin.ofGood _ _ _ q2 _ _ _ q5 (Classical.byContradiction q12) :); have q15 := (Tropic.Lin.plus _ _ _ _ (Tropic.Pack.swap (Tropic.Pack.spot
+                                       (Nat.pow 7 2))) q14 (Tropic.Pack.spot (Nat.pow 7 0)) q13 :); (Tropic.Lin.finish q4 ({ base := 7, env := Tropic.fork q4 0 (fun h => Tropic.Op.sub q4 (Tropic.Step.one q4) q2) (Tropic.fork q4 1 (fun h =>
+                                                                                                       q2) fun h => Tropic.Step.one q4) }) true q2 true (Tropic.Pack.spot (Nat.pow 7 1)) q6 (Tropic.Pack.plus (Tropic.Pack.swap
+                                                                                                       (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 7 0)) (Tropic.Pack.spot (Nat.pow 7 1))) (Tropic.Pack.swap
+                                                                                                       (Tropic.Pack.spot (Nat.pow 7 2))))) (Tropic.Pack.plus (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 7 2))) (Tropic.Pack.spot
+                                                                                                       (Nat.pow 7 0)))) (Tropic.Lin.plus _ _ _ _ _ q9 _ q15) 0 q16 q18 :)
+                                     exact Classical.byContradiction q20)
   rw [Venue.leak, Venue.panel, St.cast_one,HX.Hom.image_sup,
     HX.Obj.Sub.leak_eq, sup_assoc,sup_idem, ← HX.Obj.Sub.leak_eq,
     Panels.leak_image] at eq

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Net
 
@@ -28,10 +29,10 @@ structure Shape where
   T : Alphabet  -- cable labels (tags)
 
 /-- Sites. -/
-@[oom_inline] abbrev Shape.S (g : Shape) := g.market.S
+abbrev Shape.S (g : Shape) := g.market.S
 
 /-- Supplies. -/
-@[oom_inline] abbrev Shape.A (g : Shape) := g.market.A
+abbrev Shape.A (g : Shape) := g.market.A
 
 /-- Layout at a box: which of the pack's positions is the box taking, and which site gets
 each body (old gate) and exit (old cable pin)? -/
@@ -42,7 +43,7 @@ structure Layout (g : Shape) (k : ℕ) (D : Type) where
 
 /-- How to route a cable: stay internal to a cell (`none`), or emit (along indicated
 direction); also mark with tag. -/
-@[oom_inline] abbrev Trace (g : Shape) (D' : Type) := Option D' × g.T
+abbrev Trace (g : Shape) (D' : Type) := Option D' × g.T
 
 /-- Routing indicated locally at box; for old pins, meaningful at active positions. -/
 structure Routes (g : Shape) (k : ℕ) (D D' : Type) where
@@ -50,16 +51,16 @@ structure Routes (g : Shape) (k : ℕ) (D D' : Type) where
   supply : g.A → Trace g D'
 
 /-- Base for new-lane family of boxes. -/
-@[oom_inline] abbrev BoxBase (g : Shape) (B : Type) := B × g.R
+abbrev BoxBase (g : Shape) (B : Type) := B × g.R
 
 /-- Base for new-lane family of cells. -/
-@[oom_inline] abbrev CellBase (g : Shape) (B : Type) := B × g.L
+abbrev CellBase (g : Shape) (B : Type) := B × g.L
 
 /-- House one market transaction. -/
-@[oom_inline] abbrev Box (g : Shape) (B Y : Type) := BoxBase g B × Y
+abbrev Box (g : Shape) (B Y : Type) := BoxBase g B × Y
 
 /-- New position. -/
-@[oom_inline] abbrev Cell (g : Shape) (B Y : Type) := CellBase g B × Y
+abbrev Cell (g : Shape) (B Y : Type) := CellBase g B × Y
 
 /-- A regrouping and route plan (one per mode); each cell pulls a fixed family of nodes (box
 × site). -/
@@ -87,7 +88,7 @@ def Pattern.box (p : Pattern g k D D' B Y) (z : B × Y × Vec k) : Box g B Y :=
   ((z.1, p.owner z.1 z.2.2), z.2.1)
 
 /-- A cable address. -/
-@[oom_inline] abbrev At (g : Shape) (D' B Y : Type) := Cell g B Y × Trace g D'
+abbrev At (g : Shape) (D' B Y : Type) := Cell g B Y × Trace g D'
 
 /-- Where opposite pin would be from here (`t` false here at source). -/
 def shift [AddCommGroup Y] (f : Frame D' (CellBase g B) Y) (t : Bool)

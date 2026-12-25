@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 /- Changed for OAI.NumberTheory.EllipticRank: fair boat, sparse, mass scaling -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Lens.Sight
@@ -23,7 +24,7 @@ lemma CanDraw.plot {z : Boat} [Fair z] {X Y : z.Stage} {K L P Q : z.soil p} {r}
     (h : CanDraw X Y K L P Q r) : Plot X Y h.draw K L P Q r :=
   ⟨h.paints,h.source,h.target.fits,h.low,h.high⟩
 
-@[internal] abbrev keelLens (s t : Slot) : z.soil p := z.stroke 6 ◃ z.joint s t
+abbrev keelLens (s t : Slot) : z.soil p := z.stroke 6 ◃ z.joint s t
 
 /-- Slot-window analogue at joint lattice. -/
 def deckPair (s t : Slot) (p : HPrime) :=

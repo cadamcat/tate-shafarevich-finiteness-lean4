@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Low.Dye
 
@@ -31,8 +32,10 @@ theorem hot_wash (p) (U : Film b.cold a) (f : b.reel.sig.Arr a c) (V : Film b.co
         (b.Q.red p V.montage.zone) := by
   rw [Film.montage_image, montage_dye, montage_dye, ← Hom.image_comp, shift_pad,
     Hom.image_comp, (b.mono_pad ..).leak_image, Tune.shot]
-  let desc := Descends.block (fun _ : b.J => b.descLane f p)
-  have e : desc.hom = Hom.block (fun _ : b.J => b.wireLane f p) := Descends.hom_block _
+  let desc := Descends.block (hA := by exact fun I => plot_fun fun J r x a_1 => legal_auto (lane b a p) J) (hB := by exact fun I => plot_fun fun J r x a => legal_auto (lane b c p) J)
+    (hf := by exact fun I => plot_fun fun J r x a_1 => legal_auto (up f) J) (fun _ : b.J => b.descLane f p)
+  have e : desc.hom = Hom.block (fun _ : b.J => b.wireLane f p) := Descends.hom_block (hA := by exact fun I => plot_fun fun J r x a_1 => legal_auto (lane b a p) J) (hB := by exact fun I => plot_fun fun J r x a => legal_auto (lane b c p) J)
+    (hf := by exact fun I => plot_fun fun J r x a_1 => legal_auto (up f) J) _
   rw [← e,leak_image_zone,draft_zone,draft_zone]
   rfl
 
@@ -57,7 +60,7 @@ theorem dye_arrow (p) (U : Film b.cold a) (f : b.reel.sig.Arr a c) (V : Film b.c
 theorem dye_incl (p) {U V : Film b.cold a} (k : U.montage ⊆[b.t.zoom ⊤] V.montage) :
     (b.dye p U).montage ⊆[b.t.zoom ⊤] (b.dye p V).montage := by
   have img {h : Hall b.reel} (Z : (h.box a).Sub) : (Hom.id _).image Z = Z := by
-    ext; simp [hx_mem]
+    ext; simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_rollIm, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_join, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom]
   simpa [img] using b.dye_arrow p U (Knobs.id a) V (by simpa [img])
 
 end Booth

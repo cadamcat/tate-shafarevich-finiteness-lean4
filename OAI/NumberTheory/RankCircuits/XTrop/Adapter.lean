@@ -1,8 +1,9 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.XTrop.Grid
 public import OAI.NumberTheory.RankCircuits.Cash.ParseLemmas
-public meta import OAI.NumberTheory.RankCircuits.Trop.Builder
+public import OAI.NumberTheory.RankCircuits.Trop.Builder
 
 /-! Lifting comparisons along a Cash embedding. -/
 namespace OAI.NumberTheory.RankCircuits.Tropic.X
@@ -45,29 +46,9 @@ theorem gap (hd : e.discrete = true) : Gap k (e.send x - e.send y) := by
 end Map
 end
 
-public meta section
-open Lean Meta
 
-structure Adapter where
-  u : Level
-  src : Expr
-  emb : Expr
-  send : Expr
-  discrete : Bool
 
-def Adapter.ap (f : FieldCtx) (a : Adapter) (n : Name) : Expr :=
-  mkApp3 (mkConst n [f.u,a.u]) f.kit a.src a.emb
 
 -- As in Cash.Parse.adapter.
-def adapter? (f : FieldCtx) (X : Expr) : MetaM (Option Adapter) := do
-  let some u ← getDecLevel? X | return none
-  let type := mkApp4 (mkConst ``Cash.Embedding [f.u,u]) X f.type
-    (f.kit.getArg! 1) (f.kit.getArg! 2)
-  let .some e ← trySynthInstance type | return none
-  let term ← withTransparency .all <| whnf e
-  unless term.isAppOfArity ``Cash.Embedding.mk 9 do return none
-  let disc ← whnf (term.getArg! 7)
-  return some ⟨u,X,e,term.getArg! 5,disc.isConstOf ``Bool.true⟩
 
-end
 end OAI.NumberTheory.RankCircuits.Tropic.X

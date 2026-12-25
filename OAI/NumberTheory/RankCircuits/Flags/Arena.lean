@@ -99,11 +99,8 @@ structure Arena (g : Scale) where
 namespace Arena
 
 attribute [instance] rLaw
-attribute [rich 100] rich_petit
-attribute [rich] rich_inf rich_sup rich_add rich_smul twoway_pairing
 
 attribute [instance] lawObj lawPt allObj allPt lattice add smul
-attribute [legal] legal_sup legal_inf legal_add legal_smul
 
 namespace Obj
 export Arena (Pt)
@@ -113,9 +110,9 @@ def mass := A.weight V
 
 def const (a : g.R) : V.Pt := A.constant V a
 
-@[legal] theorem legal_mass : Legal (mass (A := A)) := A.legal_weight
+theorem legal_mass : Legal (mass (A := A)) := A.legal_weight
 
-@[legal] theorem legal_const : Legal (const (A := A)) := A.legal_constant
+theorem legal_const : Legal (const (A := A)) := A.legal_constant
 
 end Obj
 
@@ -150,20 +147,55 @@ def tail (a : g.R) := (X.shift a ⊔ Y).d Y
 
 def d₁ := X.owe Y 0 + Y.owe X 0
 
-@[legal] theorem legal_zero : Legal (fun V : A.Obj => (0 : V.Pt)) := by
+theorem legal_zero : Legal (fun V : A.Obj => (0 : V.Pt)) := by
   change Legal (fun V : A.Obj => V.const 0)
-  legal
+  exact fun I => plot_fun fun J r x a => Plot.app (Plot.app (Obj.legal_const J) ‹Plot x›) (legal_auto 0 J)
 
-@[legal] theorem legal_pair : Legal (@pair _ A) := A.legal_pairing
-@[legal] theorem legal_tr : Legal (@tr _ A) := by unfold tr; legal
-@[legal] theorem legal_shift : Legal (@shift _ A) := by unfold shift; legal
-@[legal] theorem legal_clip : Legal (@clip _ A) := by unfold clip; legal
-@[legal] theorem legal_seg : Legal (@seg _ A) := by unfold seg; legal
-@[legal] theorem legal_d : Legal (@d _ A) := by unfold d; legal
-@[legal] theorem legal_norm : Legal (@norm _ A) := by unfold norm; legal
-@[legal] theorem legal_owe : Legal (@owe _ A) := by unfold owe; legal
-@[legal] theorem legal_tail : Legal (@tail _ A) := by unfold tail; legal
-@[legal] theorem legal_d₁ : Legal (@d₁ _ A) := by unfold d₁; legal
+theorem legal_pair : Legal (@pair _ A) := A.legal_pairing
+theorem legal_tr : Legal (@tr _ A) := by unfold tr; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (Plot.app (legal_pair J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1)
+                                           (plot_id J_1)))) ‹Plot x_1›) (Plot.app (Plot.app (Obj.legal_const J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (legal_auto 1 J_1))
+theorem legal_shift : Legal (@shift _ A) := by unfold shift; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Plot.app (A.legal_add J_2) (Plot.app
+                                                 (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app
+                                                 (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app (Plot.app (Obj.legal_const J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app
+  (legal_ieval_const r_1 J_2) (plot_id J_2))))) ‹Plot x_2›)
+theorem legal_clip : Legal (@clip _ A) := by unfold clip; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Plot.app (A.legal_inf J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2)
+                                               (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.app (Plot.app (A.legal_sup J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app
+                                               (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app
+                                               (Plot.app (Obj.legal_const J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app
+                                               (Scale.legal_neg J_2) ‹Plot x_2›)))) (Plot.app (Plot.app (Obj.legal_const J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2)
+  (plot_id J_2))))) ‹Plot x_2›)
+theorem legal_seg : Legal (@seg _ A) := by unfold seg; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => plot_fun fun J_3 r_2 x_3 a => Plot.app (Plot.app (Plot.app (A.legal_add J_3) (Plot.app
+                                             (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.app (Plot.app
+                                             (A.legal_smul J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))))
+                                             (Plot.app (Plot.app (Scale.legal_sub J_3) (legal_auto 1 J_3)) (Plot.app (Plot.app (Scale.legal_min J_3) (Plot.app (Plot.app (Scale.legal_max J_3) ‹Plot x_3›) (legal_auto 0 J_3)))
+                                             (legal_auto 1 J_3)))) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.app (Plot.app
+  (A.legal_smul J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.app (Scale.legal_min J_3)
+  (Plot.app (Plot.app (Scale.legal_max J_3) ‹Plot x_3›) (legal_auto 0 J_3))) (legal_auto 1 J_3))) (Plot.app (Plot.asLegal ‹Plot x_2› J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))
+theorem legal_d : Legal (@d _ A) := by unfold d; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Scale.legal_sqrt J_2) (Plot.app (Plot.app (Scale.legal_sub J_2) (Plot.app (Plot.app
+  (Scale.legal_add J_2) (Plot.app (Plot.app (Plot.app (legal_pair J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2)
+  (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.app (Plot.app (legal_pair J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2)
+  (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) ‹Plot x_2›) ‹Plot x_2›))) (Plot.app (Plot.app (Scale.legal_mul J_2) (legal_auto 2 J_2)) (Plot.app (Plot.app (Plot.app (legal_pair J_2) (Plot.app
+  (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) ‹Plot x_2›)))
+theorem legal_norm : Legal (@norm _ A) := by unfold norm; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (Plot.app (legal_d J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app
+                                               (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›) (Plot.app (legal_zero J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))
+theorem legal_owe : Legal (@owe _ A) := by unfold owe; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => plot_fun fun J_3 r_2 x_3 a => Plot.app (Plot.app (Scale.legal_sub J_3) (Plot.app
+                                             (Plot.app (legal_tr J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))))
+                                             (Plot.app (Plot.app (Plot.app (A.legal_sup J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app
+                                             (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.app (Plot.app (legal_shift J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app
+                                             (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app
+                                             (legal_ieval_const r_2 J_3) (plot_id J_3))))) ‹Plot x_3›)) (Plot.app (Plot.asLegal ‹Plot x_2› J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.app (legal_tr J_3)
+  (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_3) (Plot.app
+  (legal_ieval_const r_2 J_3) (plot_id J_3))))
+theorem legal_tail : Legal (@tail _ A) := by unfold tail; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => plot_fun fun J_3 r_2 x_3 a => Plot.app (Plot.app (Plot.app (legal_d J_3) (Plot.app
+                                               (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.app (Plot.app
+                                               (A.legal_sup J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))))
+                                               (Plot.app (Plot.app (Plot.app (legal_shift J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app
+                                               (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))) ‹Plot x_3›))
+                                               (Plot.app (Plot.asLegal ‹Plot x_2› J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))
+theorem legal_d₁ : Legal (@d₁ _ A) := by unfold d₁; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Scale.legal_add J_2) (Plot.app (Plot.app (Plot.app (Plot.app
+                                           (legal_owe J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app
+                                           (legal_ieval_const r_1 J_2) (plot_id J_2)))) ‹Plot x_2›) (legal_auto 0 J_2))) (Plot.app (Plot.app (Plot.app (Plot.app (legal_owe J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app
+  (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) ‹Plot x_2›) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) (legal_auto 0 J_2))
 
 theorem add_le_add_pt {X Y Z U : V.Pt} : X ≤ Y → Z ≤ U → X + Z ≤ Y + U := A.add_mono
 
@@ -177,13 +209,29 @@ theorem pair_sort (Z U : V.Pt) :
 theorem bounded {I : NSA.Obj} [Testable I] {v : I → A.Obj} {x : ∀ i, (v i).Pt}
     (lv : Legal v) (lx : Legal x) : ∃ b, 0 ≤ b ∧ ∀ i, (x i).box b := by
   obtain ⟨P,r,s,e⟩ := Testable.exists_retract (A := I)
-  obtain ⟨b,p,h⟩ := A.bounded (V := fun i => v (r i)) (X := fun i => x (r i)) (by legal) (by legal)
+  obtain ⟨b,p,h⟩ := A.bounded (V := fun i => v (r i)) (X := fun i => x (r i)) (by exact fun I_1 => plot_fun fun J r_1 x a => Plot.app (lv J) (Plot.app (legal_ieval_const r J) ‹Plot x›))
+    (by exact fun I_1 => plot_fun fun J r_1 x_1 a => Plot.app (lx J) (Plot.app (legal_ieval_const r J) ‹Plot x_1›))
   exact ⟨b,p,fun i => by rw [← e i]; exact h _⟩
 
 theorem exists_box : ∃ b, 0 ≤ b ∧ X.box b :=
-  have : Testable (★(Unit)) := ⟨by standardize; infer_instance, 0, by standardize; simp⟩
-  let ⟨b,p,h⟩ := bounded (v := fun _ : ★(Unit) => V) (x := fun _ => X) (by legal) (by legal)
-  ⟨b,p,h ★(())⟩
+  have : Testable ((fixed Unit)) := ⟨by (suffices q0 : Finite Unit from (by
+                                            set_option backward.isDefEq.respectTransparency false in
+                                            have q1 := @Transfer.Prog.models_empty ShelfModel.Stage.first
+                                            have q2 := @Transfer.tr_std ShelfModel.Stage.first Type Unit
+                                            have q3 := Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ (fixed Unit) _ (fun i => Unit) q1 q2
+                                            have q4 := Transfer.Prog.tr_readProp _ (fun ρ => Finite ρ.2) _ _ q3
+                                            exact Transfer.finish _ _ (Transfer.tr_fact (IsHFinite (fixed Unit)) _ q4) (fun (q5 : ShelfModel.Sample) => q0))); infer_instance, 0, by 
+                                                                      (suffices q0 : ∀ (capture : ℕ), Nat.card Unit ≤ capture ^ 0 from (by
+                                                                          set_option backward.isDefEq.respectTransparency false in
+                                                                          have q13 := fun (q1 : ShelfModel.Stage) => have q4 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ (fixed Unit) _ (fun i => Unit)
+                                                                            (@Transfer.Prog.models_empty q1) (@Transfer.tr_std q1 Type Unit) :); have q5 := (Transfer.Prog.rep_read _ _ _ _ _ (hcard._proof_1 (fixed Unit)) _ q4 :);
+                                                                            have q6 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ (hcard (fixed Unit)) _ (fun i => Nat.card Unit) (@Transfer.Prog.models_empty q1) q5 :);
+                                                                            have q11 := (fun (q2 : ShelfModel.Sample → ℕ) (q3 : Rep q1 horizonN q2) => have q7 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ horizonN _ q2 q6 q3 :);
+                                                                            have q8 := (Transfer.Prog.tr_readProp _ (fun ρ => ρ.1.2 ≤ ρ.2 ^ 0) _ _ q7 :); have q10 := (Transfer.finish (underN horizonN (hcard (fixed Unit)) 0) _ q8 (fun
+                                                                            (q9 : ShelfModel.Sample) => q0 (q2 q9)) :); (Transfer.doneBase q1 _ q10 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 Type ℕ) q11 :)
+                                                                          exact Transfer.doneClose _ _ q13); intro capture); simp⟩
+  let ⟨b,p,h⟩ := bounded (v := fun _ : (fixed Unit) => V) (x := fun _ => X) (by exact fun I => plot_fun fun J r x a => legal_auto V J) (by exact fun I => plot_fun fun J r x a => legal_auto X J)
+  ⟨b,p,h (std ())⟩
 
 abbrev Apt := Joint V.mass V.const pair X Y
 

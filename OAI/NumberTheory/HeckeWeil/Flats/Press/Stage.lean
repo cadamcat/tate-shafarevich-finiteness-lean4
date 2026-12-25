@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Format
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Validator
@@ -14,19 +15,19 @@ open scoped Circuit Classical
 variable (c : Scale)
 
 /-- Budget for gates, seed bits and job count per slot. -/
-@[oom_hint] def charge := toll c ⌜1000000000⌝
+def charge := toll c ⌜1000000000⌝
 
 /-- Budget for job uses per page per slot. -/
-@[oom_hint] def rent := c.T ^ 2 / c.p ^ 5
+def rent := c.T ^ 2 / c.p ^ 5
 
 /-- Scratch depth boundary. -/
-@[oom_hint] def floorAt (n : ℕ) := n * strip c
+def floorAt (n : ℕ) := n * strip c
 
 /-- One-step precision. -/
-@[oom_hint] def aim := 64 * c.r * c.E
+def aim := 64 * c.r * c.E
 
 /-- Cumulative after n slots. -/
-@[oom_hint] def quality (n : ℕ) := 32 * c.r * c.E - n
+def quality (n : ℕ) := 32 * c.r * c.E - n
 
 /-- Interface for terms at one point in the expansion: public and private data pair,
 validity invariant `ok`, value (the term as a function of exterior). Also how to read
@@ -124,7 +125,7 @@ variable {I J A : Type}
 /-- Joining two arrays. -/
 def concat (x : I → A) (y : J → A) : I ⊕ J → A := Sum.elim x y
 
-@[wire_rule] lemma concat_gates [Bus A] :
+lemma concat_gates [Bus A] :
     Gates (fun p : (I → A) × (J → A) => concat p.1 p.2) 0 := by
   refine Makes.sub ?_
   rintro _ ⟨⟨i | j, k⟩, rfl⟩

@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Pin
@@ -16,8 +17,8 @@ open NSA
 
 variable {G : Scale} {kx : Sig G} {C : HX G kx} {s : Obs G} {A B D : kx.Wire}
 
-scoped macro:50 x:term:51 " ∈ₕ " U:term:51 : term => `(($U).contains $x)
-scoped binder_predicate x " ∈ₕ " U:term => `($x ∈ₕ $U)
+set_option quotPrecheck false in
+scoped notation:50 x:51 " ∈ₕ " U:51 => (U).contains x
 
 namespace Zone
 
@@ -66,8 +67,8 @@ def ker (U : C.Zone A) (f : kx.Arr A B) : C.Zone A := C.cutZone U f
 def prod (U : C.Zone A) (V : C.Zone B) : C.Zone (Knobs.prod A B) :=
   C.prodZone U V
 
-@[hx_mem] theorem mem_image {f : kx.Arr A B} {y : C.Pin s B} :
-    y ∈ₕ U.image f ↔ ∃ x ∈ₕ U, C.act f x = y := C.repr_image ..
+theorem mem_image {f : kx.Arr A B} {y : C.Pin s B} :
+    y ∈ₕ U.image f ↔ ∃ x, x ∈ₕ U ∧ C.act f x = y := C.repr_image ..
 
 @[simp] theorem mem_ker {f : kx.Arr A B} :
     x ∈ₕ U.ker f ↔ x ∈ₕ U ∧ C.act f x = 0 := C.repr_cut ..
@@ -75,10 +76,10 @@ def prod (U : C.Zone A) (V : C.Zone B) : C.Zone (Knobs.prod A B) :=
 @[simp] theorem mem_prod {V : C.Zone B} {z : C.Pin s (Knobs.prod A B)} :
     z ∈ₕ U.prod V ↔ z.fst ∈ₕ U ∧ z.snd ∈ₕ V := C.repr_prod ..
 
-@[legal] theorem legal_bot : Legal (fun A => (⊥ : C.Zone A)) := C.legal_botZone
-@[legal] theorem legal_image : Legal (@image G kx C) := C.legal_imageZone
-@[legal] theorem legal_ker : Legal (@ker G kx C) := C.legal_cutZone
-@[legal] theorem legal_prod : Legal (@prod G kx C) := C.legal_prodZone
+theorem legal_bot : Legal (fun A => (⊥ : C.Zone A)) := C.legal_botZone
+theorem legal_image : Legal (@image G kx C) := C.legal_imageZone
+theorem legal_ker : Legal (@ker G kx C) := C.legal_cutZone
+theorem legal_prod : Legal (@prod G kx C) := C.legal_prodZone
 
 instance : Min (C.Zone A) :=
   ⟨fun U V => ((U.prod V).ker (Knobs.sub _)).image (Knobs.fst ..)⟩
@@ -87,12 +88,12 @@ instance : Max (C.Zone A) :=
 
 @[simp] theorem mem_inf : x ∈ₕ U ⊓ V ↔ x ∈ₕ U ∧ x ∈ₕ V := by
   change x ∈ₕ ((U.prod V).ker (Knobs.sub _)).image (Knobs.fst ..) ↔ _
-  simp [hx_mem, Pin.exists_pair, sub_eq_zero]
+  simp [_root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, Pin.exists_pair, sub_eq_zero]
 
-@[hx_mem] theorem mem_sup :
-    x ∈ₕ U ⊔ V ↔ ∃ y ∈ₕ U, ∃ z ∈ₕ V, y + z = x := by
+theorem mem_sup :
+    x ∈ₕ U ⊔ V ↔ ∃ y, y ∈ₕ U ∧ ∃ z, z ∈ₕ V ∧ y + z = x := by
   change x ∈ₕ (U.prod V).image (Knobs.add _) ↔ _
-  simp [hx_mem, Pin.exists_pair, and_assoc]
+  simp [_root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, Pin.exists_pair, and_assoc]
 
 instance : Lattice (C.Zone A) where
   sup := (· ⊔ ·)
@@ -107,8 +108,26 @@ instance : Lattice (C.Zone A) where
     obtain ⟨_,hy,_,hz,rfl⟩ := mem_sup.mp hx
     exact W.add_mem (h hy) (g hz)
 
-@[legal] theorem legal_inf : Legal (fun A (U V : C.Zone A) => U ⊓ V) := by legal
-@[legal] theorem legal_sup : Legal (fun A (U V : C.Zone A) => U ⊔ V) := by legal
+theorem legal_inf : Legal (fun A (U V : C.Zone A) => U ⊓ V) := by exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Plot.app (Plot.app (legal_image J_2) (Plot.app (Plot.app
+                                                                    (Knobs.Coherent.legal_prod J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app
+                                                                    (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app
+                                                                    (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.app (Plot.app (Plot.app (legal_ker J_2) (Plot.app (Plot.app
+                                                                    (Knobs.Coherent.legal_prod J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app
+                                                                    (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app
+                                                                    (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.app (Plot.app (Plot.app (legal_prod J_2) (Plot.app
+                                                                    (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app
+                                                                    (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2)
+                                                                    (plot_id J_2)))) ‹Plot x_2›)) (Plot.app (Knobs.legal_sub J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app
+                                                                    (legal_ieval_const r_1 J_2) (plot_id J_2))))))) (Plot.app (Plot.app (Knobs.Coherent.legal_fst J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2)
+  (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))
+theorem legal_sup : Legal (fun A (U V : C.Zone A) => U ⊔ V) := by exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Plot.app (Plot.app (legal_image J_2) (Plot.app (Plot.app
+                                                                    (Knobs.Coherent.legal_prod J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app
+                                                                    (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app
+                                                                    (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.app (Plot.app (Plot.app (legal_prod J_2) (Plot.app
+                                                                    (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app
+                                                                    (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2)
+                                                                    (plot_id J_2)))) ‹Plot x_2›)) (Plot.app (Knobs.legal_add J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app
+  (legal_ieval_const r_1 J_2) (plot_id J_2)))))
 
 theorem le_iff : U ≤ V ↔ ∀ ⦃x : C.Pin ⊤ A⦄, x ∈ₕ U → x ∈ₕ V := by
   refine ⟨fun h _ hx => h hx, fun h => inf_eq_left.mp (ext fun x => ?_)⟩
@@ -130,17 +149,45 @@ theorem eqAt_iff : U ≡[s] V ↔ ∀ x : C.Pin s A, x ∈ₕ U ↔ x ∈ₕ V :
 theorem eqAt_mem (h : U ≡[s] V) : x ∈ₕ U ↔ x ∈ₕ V := eqAt_iff.mp h x
 
 def dim (U : C.Zone A) : G.R := C.length U
-@[legal] theorem legal_dim : Legal (@dim G kx C) := C.legal_length
+theorem legal_dim : Legal (@dim G kx C) := C.legal_length
 
 /-- Restrict to preimage (`U.whereIn f V`). -/
 def whereIn (U : C.Zone A) (f : kx.Arr A B) (V : C.Zone B) : C.Zone A :=
   ((U.prod V).ker (f.comp (Knobs.fst ..) - Knobs.snd _ _)).image (Knobs.fst ..)
 
-@[legal] theorem legal_whereIn : Legal (@whereIn G kx C) := by unfold whereIn; legal
+theorem legal_whereIn : Legal (@whereIn G kx C) := by unfold whereIn; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => plot_fun fun J_3 r_2 x_3 a => plot_fun fun J_4 r_3 x_4 a => Plot.app
+                                                        (Plot.app (Plot.app (Plot.app (legal_image J_4) (Plot.app (Plot.app (Knobs.Coherent.legal_prod J_4) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app
+                                                        (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app
+                                                        (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app
+                                                        (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.app
+                                                        (Plot.app (Plot.app (legal_ker J_4) (Plot.app (Plot.app (Knobs.Coherent.legal_prod J_4) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app
+                                                        (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app
+                                                        (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app
+                                                        (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (Plot.app (Plot.app (Plot.app (Plot.app (legal_prod J_4)
+                                                        (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app
+                                                        (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app
+                                                        (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4)
+                                                        (plot_id J_4))))) ‹Plot x_4›)) (Plot.app (Plot.app (Plot.app (Plot.app (Knobs.Coherent.legal_hsub J_4) (Plot.app (Plot.app (Knobs.Coherent.legal_prod J_4) (Plot.app
+                                                        (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4)
+                                                        (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4)
+                                                        (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4)
+                                                        (plot_id J_4)))))) (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Knobs.Coherent.legal_comp J_4) (Plot.app (Plot.app (Knobs.Coherent.legal_prod J_4) (Plot.app
+                                                        (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4)
+                                                        (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4)
+                                                        (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app
+                                                        (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app
+                                                        (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (Plot.app (Plot.asLegal ‹Plot x_3› J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))) (Plot.app (Plot.app
+                                                        (Knobs.Coherent.legal_fst J_4) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4)
+                                                        (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app
+                                                        (legal_ieval_const r_3 J_4) (plot_id J_4)))))))) (Plot.app (Plot.app (Knobs.Coherent.legal_snd J_4) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app
+                                                        (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app
+                                                        (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))))) (Plot.app (Plot.app (Knobs.Coherent.legal_fst J_4)
+  (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app
+  (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))
 
 @[simp] theorem mem_whereIn {V : C.Zone B} {f : kx.Arr A B} :
     x ∈ₕ U.whereIn f V ↔ x ∈ₕ U ∧ C.act f x ∈ₕ V := by
-  simp [whereIn,hx_mem,Pin.exists_pair,sub_eq_zero]
+  simp [whereIn,_root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image,Pin.exists_pair,sub_eq_zero]
 
 end Zone
 end OAI.NumberTheory.RankCircuits.HX

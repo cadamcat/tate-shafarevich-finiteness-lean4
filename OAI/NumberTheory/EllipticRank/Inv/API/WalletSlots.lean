@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Bank
@@ -19,28 +20,28 @@ theorem Port.Native.hero {t : P.Port} (h : t.Native) : t.stamp.hero = false := b
 theorem Port.not_native_of_source {t : P.Port} (h : t.stamp.source = none) :
     ¬ t.Native := by rintro ⟨_,rfl⟩; cases h
 
-@[slot_simp] theorem Stamp.l_one (s : P.Stamp) :
+theorem Stamp.l_one (s : P.Stamp) :
     (s.one α).l = .single ⟨α,s⟩ := rfl
 
-@[slot_simp] theorem Mask.l_portfolio (m : P.Mask) (x : Bundle P.C.tokens α) :
+theorem Mask.l_portfolio (m : P.Mask) (x : Bundle P.C.tokens α) :
     (m.portfolio x).l = x.l.map m.port := rfl
 
 theorem Mask.slots_portfolio (m : P.Mask) (x : Bundle P.C.tokens α) :
     (m.portfolio x).slots = x.slots.map m.play.slot := rfl
 
-@[slot_simp] theorem Mask.slot_key (m : P.Mask) (t : P.C.Tok) :
+theorem Mask.slot_key (m : P.Mask) (t : P.C.Tok) :
     m.play.slot (.key t) = .key (m.port t) := rfl
 
-@[slot_simp] theorem Mask.slot_aux (m : P.Mask) (a : P.C.Aux) :
+theorem Mask.slot_aux (m : P.Mask) (a : P.C.Aux) :
     m.play.slot (.aux a) = .aux a := rfl
 
-@[slot_simp] theorem supply_key (k : P.C.Key) :
+theorem supply_key (k : P.C.Key) :
     P.supply.slot (.key k) = .key (P.supplier k) := rfl
 
-@[slot_simp] theorem supply_aux (a : P.C.Aux) :
+theorem supply_aux (a : P.C.Aux) :
     P.supply.slot (.aux a) = .aux a := rfl
 
-@[slot_simp] theorem Mask.port_seed (m : P.Mask) (k : P.C.Key) :
+theorem Mask.port_seed (m : P.Mask) (k : P.C.Key) :
     m.port (.seed k) = P.supplier k := by unfold port; rw [m.seed]
 
 theorem Mask.seed_native (m : P.Mask) (k : P.C.Key) : (m.port (.seed k)).Native :=
@@ -50,12 +51,12 @@ end OAI.NumberTheory.EllipticRank.Inv.Palette
 
 namespace OAI.NumberTheory.EllipticRank.Gems
 
-@[slot_simp] theorem Bundle.l_fuse {g : Grid} {C : Catalog g} {ι : Type}
+theorem Bundle.l_fuse {g : Grid} {C : Catalog g} {ι : Type}
     [Fintype ι] {K I : ι → Shape g}
     (b : ∀ j, Bundle C ((K j).prod (I j))) :
     (fuse b).l = .pi (fun j => (b j).l) := rfl
 
-@[slot_simp] theorem Block.slots_copies {W : Type*} {α : W → Type} {P : OAI.NumberTheory.RankCircuits.Flow.Ports}
+theorem Block.slots_copies {W : Type*} {α : W → Type} {P : OAI.NumberTheory.RankCircuits.Flow.Ports}
     (A : Block α P) (n : ℕ) :
     (A.copies n).slots = .pi (fun _ : Fin n => A.slots) := rfl
 
@@ -67,16 +68,16 @@ variable {P : Palette} {l l' : P.Lot} {w : P.Wallet}
 
 open scoped Classical
 
-@[slot_simp] theorem needs_prod (l l' : P.Lot) (k : P.Port) :
+theorem needs_prod (l l' : P.Lot) (k : P.Port) :
     needs (l.prod l') k = needs l k + needs l' k := SlotList.total_prod ..
 
-@[slot_simp] theorem needs_pi {ι : Type} [Fintype ι] (x : ι → P.Lot) (k : P.Port) :
+theorem needs_pi {ι : Type} [Fintype ι] (x : ι → P.Lot) (k : P.Port) :
     needs (.pi x) k = ∑ i, needs (x i) k := SlotList.total_pi ..
 
-@[slot_simp] theorem needs_nil (k : P.Port) : needs (.nil _) k = 0 :=
+theorem needs_nil (k : P.Port) : needs (.nil _) k = 0 :=
   SlotList.total_nil _
 
-@[slot_simp] theorem needs_single (s : P.W.Slot) (k : P.Port) :
+theorem needs_single (s : P.W.Slot) (k : P.Port) :
     needs (.single s) k = (if s = .key k then 1 else 0) :=
   SlotList.total_single ..
 
@@ -114,7 +115,7 @@ theorem Has.sub (h : w.Has l) (le : l'.bag ≤ l.bag) : w.Has l' :=
 theorem Has.of_bag (h : w.Has l) (e : l'.bag = l.bag) : w.Has l' := h.sub e.le
 
 theorem has_nil (w : P.Wallet) : w.Has (.nil _) :=
-  fun k _ => by simp [slot_simp]
+  fun k _ => by simp [_root_.OAI.NumberTheory.EllipticRank.Gems.Bundle.slots_ctx, _root_.OAI.NumberTheory.EllipticRank.Gems.Bundle.slots_eq, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.card_bag, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.slots_ctx, _root_.OAI.NumberTheory.EllipticRank.Inv.Palette.Mask.port_seed, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.map_map, _root_.OAI.NumberTheory.EllipticRank.Gems.Bundle.l_single, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.map_single, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.l_wrap, _root_.OAI.NumberTheory.EllipticRank.Gems.Bundle.l_pi, _root_.OAI.NumberTheory.EllipticRank.Gems.Catalog.Slot.all_aux, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.total_nil, _root_.OAI.NumberTheory.EllipticRank.Inv.Palette.Stamp.l_one, _root_.OAI.NumberTheory.EllipticRank.Gems.Ctx.slots_single, _root_.OAI.NumberTheory.EllipticRank.Gems.Ctx.slots_pi, _root_.OAI.NumberTheory.EllipticRank.Gems.Block.slots_mk, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.total_pi, _root_.OAI.NumberTheory.EllipticRank.Inv.Palette.supply_aux, _root_.OAI.NumberTheory.EllipticRank.Gems.Bundle.slots_read, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.size_nil, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.map_nil, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.bag_single, _root_.OAI.NumberTheory.EllipticRank.Gems.Catalog.Slot.all_key, _root_.OAI.NumberTheory.EllipticRank.Gems.Catalog.Fork.l_input, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.size_prod, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.size_map, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.all_nil, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.all_map, _root_.OAI.NumberTheory.EllipticRank.Gems.Block.slots_nil, _root_.OAI.NumberTheory.EllipticRank.Inv.Palette.Wallet.needs_prod, _root_.OAI.NumberTheory.EllipticRank.Gems.Rename.slots_ctx, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.all_pi, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.bag_prod, _root_.OAI.NumberTheory.EllipticRank.Gems.Bundle.l_prod, _root_.OAI.NumberTheory.EllipticRank.Inv.Palette.Mask.l_portfolio, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.bag_map, _root_.OAI.NumberTheory.EllipticRank.Gems.Block.slots_prod, _root_.OAI.NumberTheory.EllipticRank.Gems.Bundle.l_turn, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.bag_nil, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.size_pi, _root_.OAI.NumberTheory.EllipticRank.Inv.Palette.Wallet.needs_nil, _root_.OAI.NumberTheory.EllipticRank.Gems.Block.slots_map, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.size_single, _root_.OAI.NumberTheory.EllipticRank.Inv.Palette.Wallet.needs_pi, _root_.OAI.NumberTheory.EllipticRank.Gems.Ctx.slots_prod, _root_.OAI.NumberTheory.EllipticRank.Inv.Palette.supply_key, _root_.OAI.NumberTheory.EllipticRank.Gems.Block.slots_copies, _root_.OAI.NumberTheory.EllipticRank.Gems.Bundle.l_nil, _root_.OAI.NumberTheory.EllipticRank.Gems.Block.slots_noop, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.map_pi, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.bag_pi, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.total_ofFamily, _root_.OAI.NumberTheory.EllipticRank.Inv.Palette.Mask.slot_key, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.all_single, _root_.OAI.NumberTheory.EllipticRank.Gems.Ctx.slots_ofFamily, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.total_map, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.total_prod, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.all_ofFamily, _root_.OAI.NumberTheory.EllipticRank.Gems.Bundle.l_fuse, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.map_prod, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.all_prod, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.size_ofFamily, _root_.OAI.NumberTheory.EllipticRank.Gems.Block.slots_c, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.total_single, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.bag_ofBag, _root_.OAI.NumberTheory.EllipticRank.Inv.Palette.Mask.slot_aux, _root_.OAI.NumberTheory.EllipticRank.Inv.Palette.Wallet.needs_single, _root_.OAI.NumberTheory.EllipticRank.Gems.Bundle.slots_proj, _root_.OAI.NumberTheory.EllipticRank.Gems.Block.slots_pi]
 
 theorem Has.left (h : w.Has (l.prod l')) : w.Has l :=
   h.sub (by rw [SlotList.bag_prod]; exact le_self_add)

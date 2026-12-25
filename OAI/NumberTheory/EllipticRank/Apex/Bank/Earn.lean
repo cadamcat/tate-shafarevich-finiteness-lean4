@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Apex.Bank.API
 public import OAI.NumberTheory.EllipticRank.Apex.Bank.Ticket
@@ -45,7 +46,11 @@ lemma earn_literal (good : J.Good) (fit : J.Fits L) (e : Hydro T.E)
   refine le_of_tendsto ((cont.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Ioi 0))) ?_
   filter_upwards [self_mem_nhdsWithin,
     eventually_all.mpr (fun i => mem_nhdsWithin_of_mem_nhds
-      (gt_mem_nhds (show 0 < J.h i / 4 by cash [good.high i])))] with δ dp gt
+      (gt_mem_nhds (show 0 < J.h i / 4 by (set_option backward.isDefEq.respectTransparency false in
+                                           have qq2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 2)
+                                           have qq6 := fun (qq1 : ¬0 < J.h i / 4) => have qq3 : ((J.h i / 4) : ℝ) ≤ 0 := ((not_lt.mp qq1) :); have qq4 : (0 : ℝ) < (J.h i) := ((Stencil.Good.high good i) :);
+                                             (lt_irrefl _ (by linear_combination qq3 + (1 / 4) * qq4 : (0 : ℝ) < 0) :)
+                                           exact Classical.byContradiction qq6))))] with δ dp gt
   obtain ⟨N,⟨r⟩,⟨a⟩⟩ := Lens.refine_score good fit dp
   obtain ⟨_,_,rig⟩ := Reel.exist_rig e g finite held unit q p eq ep r
   exact rig.settle a good fit (fun i => sub_nonneg.mpr (gt i).le)

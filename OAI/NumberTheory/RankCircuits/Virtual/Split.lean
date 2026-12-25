@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.Virtual.SplitPoint
@@ -77,7 +78,10 @@ lemma HasRecipe.substitute (hr : W.HasRecipe r z R) (pr : Promise T (fun n => n)
   apply hr.row_line
   filter_upwards [pr.row _ ha,tendsto_natCast_atTop_atTop.eventually (eventually_ge_atTop (b-a))]
     with n h hn
-  exact h.weaken ⟨rfl,by change b ≤ a+n; cash⟩
+  exact h.weaken ⟨rfl,by change b ≤ a+n; (set_option backward.isDefEq.respectTransparency false in
+                                          have q5 := fun (q1 : ¬b ≤ a + Nat.cast n) => have q2 : ((b - a) : ℝ) ≤ (Nat.cast n) := (hn :); have q3 : ((a + Nat.cast n) : ℝ) < b := ((not_le.mp q1) :);
+                                            (lt_irrefl _ (by linear_combination q2 + q3 : (0 : ℝ) < 0) :)
+                                          exact Classical.byContradiction q5)⟩
 
 
 /-- Splitting outcome; pieces sum up to error. -/

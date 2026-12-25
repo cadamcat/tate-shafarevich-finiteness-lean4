@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Jets.Pool
@@ -74,7 +75,7 @@ def perm (D : ActData E u) (l : Layout u M) (σ : D.script.Br) : Gate :=
   l.perm (D.arena.action σ).toEquiv
 
 /-- Rank tolerance. -/
-@[money_unfold] def tiny (u : Param) : ℝ :=
+def tiny (u : Param) : ℝ :=
   1 / u.P ^ (20 * Param.A)
 
 variable {D : ActData E u} {s : ℝ} (W : Workshop D s)
@@ -137,7 +138,7 @@ structure Endpoint (σ : D.script.Br) (t : u.Index → u.Γ) (X : D.script.R) : 
           W.testF J l (S.β none) (t none)) * Q)
 
 /-- Translation band. -/
-@[internal] def band (n : ℕˢ) (s : ℝ) : ℕˢ :=
+def band (n : ℕˢ) (s : ℝ) : ℕˢ :=
   hnceil (20 * std s * n)
 
 /-- Probe translation by p. Band-limited modulo high precision. -/
@@ -148,8 +149,26 @@ structure Translate (v : FinEmb D.K D.arena.p) (V : D.script.R) :
   narrow : ∃ Q : D.script.R, Q.Local v ∧ Q.Pure ∧ (V - Q).DivAt D.n v (10*s*u.P) ∧
     ∀ x y g, Q.coeff x y g ≠ 0 → hval (W.probe x) ≤ hval (W.probe y) + band D.n s
 
-@[internal] def lowRows {A : Obj.{0}} {k : ℕˢ} (p : HP A (HFin k)) (h : ℕˢ) : IPred A :=
-  ★(fun x ↦ h ≤ (p.get x).val)
+def lowRows {A : Obj.{0}} {k : ℕˢ} (p : HP A (HFin k)) (h : ℕˢ) : IPred A :=
+  Transfer.Prog.read ((ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × ℕ) × ℕ) × Port (delta% (delta% (delta% ρ.1).1).2) (Fin (delta% ρ.2))) (fun ρ => (delta% (delta% (delta% (delta% ρ.1).1).1).2) → Prop) (fun ρ x =>
+    (delta% (delta% (delta% ρ.1).1).2) ≤ ((delta% ρ.2).get x).val) (Transfer.Prog.push ((_ : (_ : (_ : PUnit.{1}) × Type) × ℕ) × ℕ) (fun ρ => Port (delta% (delta% (delta% ρ.1).1).2) (Fin (delta% ρ.2))) (HP A (HFin k)) (Transfer.Prog.push
+    ((_ : (_ : PUnit.{1}) × Type) × ℕ) (fun ρ => ℕ) (fixed ℕ) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => ℕ) (fixed ℕ) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty A) h) k) p)
+    (IPred A) (by
+      (set_option backward.isDefEq.respectTransparency false in
+       have q31 := fun (q1 : ShelfModel.Stage) => have q29 := (fun (q2 : ShelfModel.Sample → ℕ) (q3 : Rep q1 h q2) => have q27 := (fun (q4 : ShelfModel.Sample → Type) (q5 : Rep q1 A q4) => have q8 := (Transfer.Prog.models_push _ (fun ρ =>
+         Type) (GermKit.U.standard Type) _ A _ q4 (@Transfer.Prog.models_empty q1) q5 :); have q25 := (fun (q6 : ShelfModel.Sample → ℕ) (q7 : Rep q1 k q6) => have q9 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ k _ q6
+         (@Transfer.Prog.models_empty q1) q7 :); have q10 := (Transfer.Prog.rep_readType _ (fun ρ => Fin ρ.2) _ _ q9 :); have q11 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ (HFin k) _ (fun i => Fin
+         (q6 i)) q8 q10 :); have q12 := (Transfer.Prog.rep_readType _ (fun ρ => Port ρ.1.2 ρ.2) _ _ q11 :); have q23 := (fun (q13 : Reidx q1) (q14 : (i : ShelfModel.Sample) → Port (q4 (q13.run i)) (Fin (q6 (q13.run i))))
+         (q15 : Rep q13.stage p q14) => have q16 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ A _ (fun i => q4 (q13.run i)) (@Transfer.Prog.models_empty q13.stage) (Rep.reidx q5 q13) :);
+         have q17 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ h _ (fun i => q2 (q13.run i)) q16 (Rep.reidx q3 q13) :); have q18 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ k _ (fun i => q6 (q13.run i)) q17
+         (Rep.reidx q7 q13) :); have q19 := (Transfer.Prog.models_push _ (fun ρ => Port ρ.1.1.2 (Fin ρ.2)) (HP A (HFin k)) _ p _ q14 q18 q15 :); have q20 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _
+         (fixed Prop) _ (fun i => Prop) q16 (@Transfer.tr_std q13.stage Type Prop) :); have q21 := (Transfer.Prog.rep_readType _ (fun ρ => ρ.1.2 → ρ.2) _ _ q20 :); have q22 := (@Transfer.Prog.fits q13.stage
+         ((ρ : (_ : (_ : (_ : PUnit.{1}) × Type) × ℕ) × ℕ) × Port ρ.1.1.2 (Fin ρ.2)) (fun ρ => ρ.1.1.1.2 → Prop) (fun ρ x => ρ.1.1.2 ≤ (ρ.2.get x).val) (Transfer.Prog.push ((_ : (_ : (_ : PUnit.{1}) × Type) × ℕ) × ℕ) (fun ρ => Port ρ.1.1.2
+         (Fin ρ.2)) (HP A (HFin k)) (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × ℕ) (fun ρ => ℕ) (fixed ℕ) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => ℕ) (fixed ℕ) (Transfer.Prog.push PUnit.{1} (fun ρ => Type)
+         (GermKit.U.standard Type) Transfer.Prog.empty A) h) k) p) (IPred A) (fun i => ⟨⟨⟨⟨PUnit.unit, q4 (q13.run i)⟩, q2 (q13.run i)⟩, q6 (q13.run i)⟩, q14 i⟩) q19 q21 :); (Transfer.doneBase q13.stage _ q22 :) :); (Transfer.discharge _ _
+         (HP A (HFin k)) _ _ q12 q23 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 Type ℕ) q25 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q27 :) :);
+         (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 Type ℕ) q29 :)
+       exact Transfer.doneClose _ _ q31))
 
 /-- Re-expansion certificate. `X` is the center operator for torsion
 arguments, `Y` and `Z` for the paths at the two centers, `V` the

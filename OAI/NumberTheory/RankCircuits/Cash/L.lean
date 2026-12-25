@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.Cash.L.Front
@@ -16,29 +17,41 @@ instance realLaw : Law ℝ where
   strict _ _ := Real.log_lt_log
   prod _ _ := Real.log_mul
   tangent _ := Real.log_lt_sub_one_of_pos
-  two := ⟨by cash [Real.log_two_gt_d9], by cash [Real.log_two_lt_d9]⟩
+  two := ⟨by (set_option backward.isDefEq.respectTransparency false in
+              have q2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 69314716)
+              have q3 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 99999998)
+              have q4 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+              have q8 := fun (q1 : ¬69314718 / 100000000 < Real.log 2) => have q5 : ((Real.log 2) : ℝ) ≤ (69314718 / 100000000) := ((not_lt.mp q1) :);
+                have q6 : (0.6931471803 : ℝ) < (Real.log 2) := ((by exact_mod_cast Real.log_two_gt_d9) :); (lt_irrefl _ (by linear_combination q5 + q6 : (0 : ℝ) < 0) :)
+              exact Classical.byContradiction q8), by (set_option backward.isDefEq.respectTransparency false in
+                                                       have q2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+                                                       have q3 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 69314717)
+                                                       have q4 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 99999998)
+                                                       have q8 := fun (q1 : ¬Real.log 2 < 69314719 / 100000000) => have q5 : ((Real.log 2) : ℝ) < 0.6931471808 := ((by exact_mod_cast Real.log_two_lt_d9) :);
+                                                         have q6 : ((69314719 / 100000000) : ℝ) ≤ (Real.log 2) := ((not_lt.mp q1) :); (lt_irrefl _ (by linear_combination q5 + q6 : (0 : ℝ) < 0) :)
+                                                       exact Classical.byContradiction q8)⟩
 
-@[lcash_rule] theorem exp (x : ℝ) :
+theorem exp (x : ℝ) :
     0 < Real.exp x ∧ Real.log (Real.exp x) = x :=
   ⟨Real.exp_pos _, Real.log_exp _⟩
 
-@[lcash_rule lhs] theorem logb (x y : ℝ) :
+theorem logb (x y : ℝ) :
     Real.logb x y = Real.log y / Real.log x := rfl
 
-@[lcash_rule lhs] theorem inv (x : ℝ) :
+theorem inv (x : ℝ) :
     (x⁻¹ = 0 ∨ x ≠ 0) ∧ (x = 0 ∨ x⁻¹ ≠ 0) ∧ Real.log x⁻¹ = -Real.log x :=
   ⟨(eq_or_ne x 0).imp_left inv_eq_zero.mpr,
     (eq_or_ne x 0).imp_right inv_ne_zero, Real.log_inv x⟩
 
-@[lcash_rule lhs] theorem abs (x : ℝ) :
+theorem abs (x : ℝ) :
     (|x| = 0 ∨ x ≠ 0) ∧ (x = 0 ∨ 0 < |x|) ∧ Real.log |x| = Real.log x :=
   ⟨(eq_or_ne x 0).imp_left abs_eq_zero.mpr, (eq_or_ne x 0).imp_right abs_pos.mpr, Real.log_abs x⟩
 
-@[lcash_rule] theorem sqrt (x : ℝ) :
+theorem sqrt (x : ℝ) :
     √x = √x ∧ (Real.log √x = Real.log x / 2 ∨ x < 0) :=
   ⟨rfl, (le_or_gt 0 x).imp_left Real.log_sqrt⟩
 
-@[lcash_rule lhs] theorem rpow (x y : ℝ) :
+theorem rpow (x y : ℝ) :
     (x ^ y = 1 ∨ y ≠ 0) ∧
     (x ^ y = 0 ∨ x ≠ 0 ∨ y = 0) ∧
     (x < 0 ∨ 0 ≤ x ^ y) ∧
@@ -61,9 +74,9 @@ instance realLaw : Law ℝ where
       rw [Real.zero_rpow k, Real.log_zero, mul_zero]
     · exact Real.log_rpow p y
 
-@[lcash_rule lhs] theorem rpowTerm (x y : ℝ) : Real.rpow x y = x ^ y := rfl
+theorem rpowTerm (x y : ℝ) : Real.rpow x y = x ^ y := rfl
 
-@[lcash_rule lhs] theorem npow (x : ℝ) (n : ℕ) :
+theorem npow (x : ℝ) (n : ℕ) :
     (x ^ n = 1 ∨ (n : ℝ) ≠ 0) ∧
     (x ^ n = 0 ∨ x ≠ 0 ∨ (n : ℝ) = 0) ∧
     (x = 0 ∨ x ^ n ≠ 0) ∧
@@ -72,7 +85,7 @@ instance realLaw : Law ℝ where
   rw [Real.rpow_natCast] at r
   exact ⟨r.1, r.2.1, (eq_or_ne x 0).imp_right (pow_ne_zero n), Real.log_pow x n⟩
 
-@[lcash_rule lhs] theorem zpow (x : ℝ) (n : ℤ) :
+theorem zpow (x : ℝ) (n : ℤ) :
     (x ^ n = 1 ∨ (n : ℝ) ≠ 0) ∧
     (x ^ n = 0 ∨ x ≠ 0 ∨ (n : ℝ) = 0) ∧
     (x < 0 ∨ 0 ≤ x ^ n) ∧
@@ -82,15 +95,15 @@ instance realLaw : Law ℝ where
   rw [Real.rpow_intCast] at r
   exact ⟨r.1, r.2.1, r.2.2.1, (eq_or_ne x 0).imp_right (zpow_ne_zero n), Real.log_zpow x n⟩
 
-@[lcash_rule lhs] theorem natGap (n : ℕ) :
+theorem natGap (n : ℕ) :
     (n : ℝ) = 0 ∨ 1 ≤ (n : ℝ) :=
   (Nat.eq_zero_or_pos n).imp Nat.cast_eq_zero.mpr (fun h => by exact_mod_cast h)
 
-@[lcash_rule lhs] theorem intGap (n : ℤ) :
+theorem intGap (n : ℤ) :
     (n : ℝ) = 0 ∨ 1 ≤ (n : ℝ) ∨ (n : ℝ) ≤ -1 := by
   exact_mod_cast (show n = 0 ∨ 1 ≤ n ∨ n ≤ -1 by omega)
 
-@[lcash_rule lhs] theorem natLogFacts {K : Type*} [NatCast K] (b x : ℕ) :
+theorem natLogFacts {K : Type*} [NatCast K] (b x : ℕ) :
     ((Nat.log b x : ℕ) : K) = Nat.log b x ∧
     (Nat.log b x = 0 ∨ 1 < b) ∧
     (Nat.log b x = 0 ∨ 1 < x) ∧
@@ -101,7 +114,7 @@ instance realLaw : Law ℝ where
    or_iff_not_imp_right.mpr (Nat.pow_log_le_self b),
    (lt_or_ge 1 b).imp_left (fun h => Nat.lt_pow_succ_log_self h x)⟩
 
-@[lcash_rule lhs] theorem natClogFacts {K : Type*} [NatCast K] (b x : ℕ) :
+theorem natClogFacts {K : Type*} [NatCast K] (b x : ℕ) :
     ((Nat.clog b x : ℕ) : K) = Nat.clog b x ∧
     (Nat.clog b x = 0 ∨ 1 < b) ∧
     (x ≤ b ^ Nat.clog b x ∨ b ≤ 1) ∧
@@ -121,5 +134,5 @@ instance realLaw : Law ℝ where
     rw [pow_succ]
     exact Nat.mul_lt_mul_of_pos_right t (by omega)
 
-@[lcash_rule lhs] theorem natLog2 {K : Type*} [NatCast K] (x : ℕ) :
+theorem natLog2 {K : Type*} [NatCast K] (x : ℕ) :
     (x.log2 : K) = Nat.log 2 x := by rw [Nat.log2_eq_log_two]

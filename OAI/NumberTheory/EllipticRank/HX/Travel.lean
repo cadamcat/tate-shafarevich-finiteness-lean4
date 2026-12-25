@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.RankCircuits.HX.Leak
 
@@ -19,7 +20,10 @@ variable {U V : C.Zone A}
 /-- Symmetric distance between cuts/zones (also dimension of join minus dimension of meet). -/
 def travel (U V : C.Zone A) : G.R := U.leak V + V.leak U
 
-@[legal] theorem legal_travel : Legal (@travel G kx C) := by unfold travel; legal
+theorem legal_travel : Legal (@travel G kx C) := by unfold travel; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Scale.legal_add J_2) (Plot.app (Plot.app (Plot.app
+                                                      (legal_leak J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2)
+                                                      (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) ‹Plot x_2›)) (Plot.app (Plot.app (Plot.app (legal_leak J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app
+  (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) ‹Plot x_2›) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))
 
 theorem travel_nonneg (U V : C.Zone A) : 0 ≤ U.travel V :=
   add_nonneg (leak_nonneg ..) (leak_nonneg ..)
@@ -71,7 +75,10 @@ variable {U V : X.Sub}
 /-- Symmetric distance between cuts/zones (also dimension of join minus dimension of meet). -/
 def travel (U V : X.Sub) : G.R := U.leak V + V.leak U
 
-@[legal] theorem legal_travel : Legal (@travel G kx C) := by unfold travel; legal
+theorem legal_travel : Legal (@travel G kx C) := by unfold travel; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Scale.legal_add J_2) (Plot.app (Plot.app (Plot.app
+                                                      (legal_leak J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2)
+                                                      (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) ‹Plot x_2›)) (Plot.app (Plot.app (Plot.app (legal_leak J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app
+  (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) ‹Plot x_2›) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))
 
 theorem travel_nonneg (U V : X.Sub) : 0 ≤ U.travel V :=
   add_nonneg (leak_nonneg ..) (leak_nonneg ..)

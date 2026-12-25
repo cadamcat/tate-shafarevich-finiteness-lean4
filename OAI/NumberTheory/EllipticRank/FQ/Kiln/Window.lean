@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Kiln.WideOps
 public import OAI.NumberTheory.EllipticRank.Low.Compiler
@@ -34,7 +35,7 @@ theorem stable (ha : Legal a) {E : ∀ p, Plan (a p)} (h : Legal E) :
   let r := opack fun p => τ.lengthRead (E p)
   filter_upwards [Oracle.master.agreeAll r] with t ht p
   have e := (ht p).symm
-  rw [opack_apply (by legal)] at e
+  rw [opack_apply (by exact fun I => plot_fun fun J r x a_1 => Plot.app (Plot.app (Method.legal_lengthRead τ J) (Plot.app (ha J) ‹Plot x›)) (Plot.app (h J) ‹Plot x›))] at e
   exact ((lab τ Oracle.master).length_reads (E p)).score_eq.symm.trans
     ((congrArg _ e).trans ((lab τ t).length_reads (E p)).score_eq)
 
@@ -59,7 +60,7 @@ theorem window {g : I → P} (hg : IsInternal g) (ha : Legal a)
   rw [← funext b]
   apply readout (q := fun t i => ((lab τ t).zone (B i)).dim)
     (Wide.meters k τ y) (fun t i => (lab τ t).length_reads (B i))
-  filter_upwards [stable τ ha (E := fun p => (S p).both (T p)) (by legal),
+  filter_upwards [stable τ ha (E := fun p => (S p).both (T p)) (by exact fun I => plot_fun fun J r x a_1 => Plot.app (Plot.app (Plot.app (Plan.legal_both J) (Plot.app (ha J) ‹Plot x›)) (Plot.app (s J) ‹Plot x›)) (Plot.app (l J) ‹Plot x›)),
     stable τ ha l] with t g₁ g₂ i
   specialize g₁ (g i)
   rw [zone_both,zone_both, inf_eq_left.mpr (vw _)] at g₁

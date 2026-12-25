@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Oom.Rules
 public import Mathlib.Data.ZMod.Basic
@@ -18,7 +19,7 @@ namespace OAI.NumberTheory.HeckeWeil.Flats.Press
 abbrev Vec (n : ℕ) := Fin n → ZMod 2
 
 /-- High × low lane bits. -/
-@[oom_inline] abbrev Lane (h l : ℕ) := Vec h × Vec l
+abbrev Lane (h l : ℕ) := Vec h × Vec l
 
 variable {k h l : ℕ}
 

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Bundle.RC.Heating.Vessel
@@ -95,9 +96,58 @@ theorem center_le (B : G.R) : Monotone (center B) :=
 
 include hB in
 open St in
+set_option maxHeartbeats 4000000 in
 theorem bounds (s) : 0 ≤ center B s ∧ center B s ≤ B := by
   unfold center
-  trop [hB.pos, hB.large]
+  (set_option backward.isDefEq.respectTransparency false in
+   have q2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+   let q3 := B / 2 + Scale.ofReal G s
+   have q5 := @Scale.instIsStrictOrderedRingR G
+   let q6 : Tropic.Kit := { K := Scale.R G, field := Scale.instFieldR, order := Scale.instLinearOrderR, strict := q5 }
+   have q8 := fun (q4 : Tropic.Good q6 false false (Tropic.Step.one q6)) => Tropic.Step.pos_one _ (Tropic.Step.of_zero _ _ true q4)
+   have q10 := Tropic.Op.flipMul q6 B (Tropic.Op.inv q6 2) (B / 2) (Tropic.Op.divRow q6 B 2)
+   have q11 := Tropic.Op.scaleInv _ _ _ _ (Tropic.Op.castRow q6 2)
+   let q12 : (Tropic.Basis q6) := { base := 21, env := Tropic.fork q6 2 (Tropic.fork q6 0 (fun h => B / 2) (Tropic.fork q6 1 (fun h => B) fun h => Scale.ofReal G s)) (Tropic.fork q6 3 (fun h => q3) (Tropic.fork q6 4 (fun h =>
+     Tropic.Op.sub q6 q3 B) fun h => Tropic.Step.one q6)) }
+   have q13 := Tropic.Lin.rscale _ _ _ _ (Tropic.spot_intro q6 q12 0 (B / 2) 21 rfl rfl) _ _ (Tropic.spot_intro q6 q12 1 B 21 rfl rfl) _ _ (Tropic.Op.scaleMul _ _ _ _ _ _ q10 q11)
+   have q14 := Tropic.Lin.rzTimes _ _ _ (@Tropic.Lin.rzNeg q6 q12 _ (@Tropic.Lin.radd q6 q12 _ _ (@Tropic.spot_intro q6 q12 4 _ 21 rfl rfl) B _ (Tropic.spot_intro q6 q12 1 B 21 rfl rfl) q3 _ (@Tropic.spot_intro q6 q12 3 q3 21 rfl rfl)
+     (@Tropic.Op.subRow q6 q3 B))) 2
+   have q15 := Tropic.Lin.rzPlus _ _ _ (@Tropic.Lin.rzTimes q6 q12 _ (@Tropic.Lin.radd q6 q12 _ _ (Tropic.spot_intro q6 q12 0 (B / 2) 21 rfl rfl) _ _ (@Tropic.spot_intro q6 q12 2 _ 21 rfl rfl) q3 _
+     (@Tropic.spot_intro q6 q12 3 q3 21 rfl rfl) rfl) 2) _ q14
+   have q16 := Tropic.Lin.rzPlus _ _ _ (Tropic.Lin.rzNeg _ _ _ q13) _ q15
+   have q17 := Tropic.spot_intro q6 q12 2 (Scale.ofReal G s) 21 rfl rfl
+   have q22 := Tropic.Lin.rzTimes _ _ _ (@Tropic.Lin.rzNeg q6 q12 _ (@Tropic.Lin.radd q6 q12 _ _ (Tropic.spot_intro q6 q12 0 (B / 2) 21 rfl rfl) _ _ q17 q3 _ (@Tropic.spot_intro q6 q12 3 q3 21 rfl rfl) rfl)) 2
+   have q23 := Tropic.Lin.ofZero _ _ true B _ (Tropic.Lin.rzPlus _ _ _ q13 _ q22)
+   have q25 := Tropic.spot_intro q6 q12 5 (Tropic.Step.one q6) 21 rfl rfl
+   let q26 := Tropic.Step.two q6
+   have q27 := @Iff.mp _ (¬Tropic.Cmp q6 q26 B (Tropic.Step.one q6)) (Iff.refl (¬Grow 2 B 1)) (Deep.large hB)
+   have q31 := Tropic.checked q6 q12 (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 21 1)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 21 5)))) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 21 5))
+     (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 21 2)))) (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 21 2)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 21 1)))))) 21 rfl rfl
+   have q33 := fun (q24 : Tropic.Promo q6 false B (Scale.ofReal G s)) => have q28 := (Tropic.Step.cmp_link _ q26 _ _ (Tropic.Step.promo_cmp _ _ _ _ q24) (Tropic.Step.cmp_z _ _ _ _ q27) :);
+     have q29 := (Tropic.Mag.weak _ _ _ q26 _ _ q17 _ _ q25 (@And.left _ _ (@estimates G s)) q28 (Tropic.Mag.rootMark q6 q26) :); have q30 := (Tropic.Mag.weak _ _ _ q26 _ _ (Tropic.spot_intro q6 q12 1 B 21 rfl rfl) _ _ q17
+     (Tropic.Step.promo_cmp _ _ _ _ q24) (Tropic.Step.cmp_z _ _ _ _ q27) (Tropic.Mag.rootMark q6 q26) :); have q32 := (Tropic.Mag.forceOut _ _ _ _ _ _ q25 _ _ (Tropic.spot_intro q6 q12 1 B 21 rfl rfl) q27 q8 _
+     (Tropic.Mag.plus _ _ _ _ q29 _ q30) q31 :); (Tropic.Mag.finish _ _ q32 :)
+   have q34 := Tropic.Lin.times _ _ _ _ (Tropic.Pack.spot (Nat.pow 21 2)) (Tropic.Lin.ofNotPromo _ _ _ _ _ _ q17 q33) 2
+   have q38 := @Iff.mp (0 < B) (¬Tropic.Good q6 true true B) (Tropic.Op.ltNot q6 (Tropic.Step.zero q6) B) (Deep.pos hB)
+   have q40 := fun (q21 : ¬Tropic.Promo q6 true B q3) => have q35 := (Tropic.Lin.ofNotPromo _ _ _ _ _ _ (Tropic.spot_intro q6 q12 3 q3 21 rfl rfl) q21 :); have q36 := (Tropic.Lin.times _ _ _ _ (Tropic.Pack.swap (Tropic.Pack.spot
+     (Nat.pow 21 3))) q35 2 :); have q37 := (Tropic.Lin.plus _ _ _ _ _ q23 _ (Tropic.Lin.plus _ _ _ _ _ q34 _ q36) :);
+     (Tropic.Lin.finish q6 q12 true B true (Tropic.Pack.spot (Nat.pow 21 1)) (Tropic.spot_intro q6 q12 1 B 21 rfl rfl) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.times (Tropic.Pack.spot (Nat.pow 21 0)) 2)
+        (Tropic.Pack.swap (Tropic.Pack.times (Tropic.Pack.spot (Nat.pow 21 1)) 1))) (Tropic.Pack.times (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 21 0)) (Tropic.Pack.spot (Nat.pow 21 2)))
+        (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 21 3))))) 2)) (Tropic.Pack.plus (Tropic.Pack.times (Tropic.Pack.spot (Nat.pow 21 2)) 2) (Tropic.Pack.times (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 21 3))) 2))) q37 0
+        (@Tropic.checked q6 q12 _ 21 rfl rfl) q38 :)
+   have q42 := fun (q20 : ¬Tropic.Good q6 true false q3) => Tropic.Step.promo_sign _ _ _ _ (Classical.byContradiction q40) (Tropic.Step.sign_cover _ _ q20)
+   have q55 := fun (q1 : ¬(0 ≤ q3 ∧ q3 ≤ B)) => have q44 := (fun (q19 : ¬Tropic.Good q6 true false (Tropic.Op.sub q6 q3 B)) => have q43 := (@And.intro (0 ≤ q3) _ (Classical.byContradiction q42) (@Iff.mpr _ _ (@Tropic.Op.leSub q6 q3 B)
+     (@Tropic.Step.sign_cover q6 _ q19)) :); (q1 q43 :) :); have q45 := (Tropic.Lin.ofGood _ _ _ B _ _ _ (@Tropic.spot_intro q6 q12 4 _ 21 rfl rfl) (Classical.byContradiction q44) :); have q46 := (Tropic.Lin.times _ _ _ _ (Tropic.Pack.spot
+     (Nat.pow 21 4)) q45 2 :); have q49 := (fun (q9 : ¬Tropic.Promo q6 true B (Scale.ofReal G s)) => have q18 := (Tropic.Lin.times _ _ _ _ (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 21 2))) (Tropic.Lin.ofNotPromo _ _ _ _ _ _ q17 q9) 2 :);
+     have q47 := (Tropic.Lin.plus _ _ _ _ _ (Tropic.Lin.ofZero _ _ true B _ q16) _ (Tropic.Lin.plus _ _ _ _ _ q18 _ q46) :); (Tropic.Lin.finish q6 q12 true B true (Tropic.Pack.spot (Nat.pow 21 1)) (@Tropic.spot_intro q6 _ 1 B 21 rfl rfl)
+     (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.times (Tropic.Pack.spot (Nat.pow 21 0)) 2) (Tropic.Pack.swap (Tropic.Pack.times (Tropic.Pack.spot (Nat.pow 21 1)) 1)))) (Tropic.Pack.plus
+     (Tropic.Pack.times (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 21 0)) (Tropic.Pack.spot (Nat.pow 21 2))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 21 3)))) 2) (Tropic.Pack.times (Tropic.Pack.swap (Tropic.Pack.plus
+     (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 21 4)) (Tropic.Pack.spot (Nat.pow 21 1))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 21 3))))) 2))) (Tropic.Pack.plus (Tropic.Pack.times (Tropic.Pack.swap (Tropic.Pack.spot
+     (Nat.pow 21 2))) 2) (Tropic.Pack.times (Tropic.Pack.spot (Nat.pow 21 4)) 2))) q47 0 (@Tropic.checked q6 q12 _ 21 rfl rfl) q38 :) :); have q50 := (Tropic.Step.promo_cmp _ _ _ _ (Classical.byContradiction q49) :);
+     have q51 := (Tropic.Step.cmp_link _ q26 _ _ q50 (Tropic.Step.cmp_z _ _ _ _ q27) :); have q52 := (Tropic.Mag.weak _ _ _ q26 _ _ q17 _ _ q25 (And.left (estimates G s)) q51 (Tropic.Mag.rootMark q6 q26) :);
+     have q53 := (Tropic.Mag.weak _ _ _ q26 _ _ (Tropic.spot_intro q6 q12 1 B 21 rfl rfl) _ _ q17 q50 (Tropic.Step.cmp_z _ _ _ _ q27) (Tropic.Mag.rootMark q6 q26) :); have q54 := (Tropic.Mag.forceOut _ _ _ _ _ _ q25 _ _
+     (Tropic.spot_intro q6 q12 1 B 21 rfl rfl) q27 q8 _ (Tropic.Mag.plus _ _ _ _ q52 _ q53) q31 :); (Tropic.Mag.finish _ _ q54 :)
+   exact Classical.byContradiction q55)
 
 theorem center_sub (B : G.R) (s t) :
     center B s - center B t = G.ofReal (s - t) := by

@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Dense.Fringe
 
@@ -61,6 +62,7 @@ def twin (f : Bool → Bool → (X ⟶ₕ Y))
 
 open Hom (single eval)
 
+set_option maxRecDepth 100000 in
 /-- Block recovery gives rank bound. -/
 lemma double_bit {H K : NSA.Obj.{0}} [G.Small H] [G.Small K]
     (A : X.pow J ⟶ₕ Y.pow I) (B : X.pow K ⟶ₕ Y.pow H)
@@ -82,7 +84,7 @@ lemma double_bit {H K : NSA.Obj.{0}} [G.Small H] [G.Small K]
       (outlet a true).comp (eval (fun _ => Y) (r true i))
   refine recover_two A B pre post ?_
   intro a b
-  refine Hom.entry_ext (fun i j => ?_)
+  refine Hom.entry_ext (hA := by exact fun I => plot_fun fun J_1 r x a => legal_auto X J_1) (fun i j => ?_)
   have rc₀ := lr false
   have rc₁ := lr true
   have cc₀ := lc false
@@ -90,7 +92,341 @@ lemma double_bit {H K : NSA.Obj.{0}} [G.Small H] [G.Small K]
   ext x
   rw [show (if a = b then A else 0).entry i j = (if a = b then A.entry i j else 0) by split <;> simp]
   rw [← recovery]
-  simp (disch := licit) [Hom.entry_apply,twin,pre,post]
+  refine Eq.mpr
+           (id
+             (congr
+               (congrArg Eq
+                 (Eq.trans
+                   (Hom.entry_apply
+                     (Hom.comp
+                       (Hom.pi fun i =>
+                         Hom.comp (outlet a false) (eval (fun x => Y) (r false i)) +
+                           Hom.comp (outlet a true) (eval (fun x => Y) (r true i)))
+                       (Hom.comp B
+                         (Hom.copi fun j =>
+                           Hom.comp (single (fun x => X) (c false j)) (inlet b false) +
+                             Hom.comp (single (fun x => X) (c true j)) (inlet b true))))
+                     i j x)
+                   (Eq.trans
+                     (Eq.trans
+                       (congrFun'
+                         (congrArg El.eval
+                           (Eq.trans
+                             (Hom.comp_apply
+                               (Hom.pi fun i =>
+                                 Hom.comp (outlet a false) (eval (fun x => Y) (r false i)) +
+                                   Hom.comp (outlet a true) (eval (fun x => Y) (r true i)))
+                               (Hom.comp B
+                                 (Hom.copi fun j =>
+                                   Hom.comp (single (fun x => X) (c false j)) (inlet b false) +
+                                     Hom.comp (single (fun x => X) (c true j)) (inlet b true)))
+                               (Hom.apply (single (fun x => X) j) x))
+                             (Eq.trans
+                               (congrArg
+                                 (Hom.apply
+                                   (Hom.pi fun i =>
+                                     Hom.comp (outlet a false) (eval (fun x => Y) (r false i)) +
+                                       Hom.comp (outlet a true) (eval (fun x => Y) (r true i))))
+                                 (Eq.trans
+                                   (Hom.comp_apply B
+                                     (Hom.copi fun j =>
+                                       Hom.comp (single (fun x => X) (c false j)) (inlet b false) +
+                                         Hom.comp (single (fun x => X) (c true j)) (inlet b true))
+                                     (Hom.apply (single (fun x => X) j) x))
+                                   (Eq.trans
+                                     (congrArg (Hom.apply B)
+                                       (Eq.trans
+                                         (Hom.copi_single
+                                           (id fun I => plot_fun fun J_1 r x a => legal_auto X J_1)
+                                           (id fun I =>
+                                             plot_fun fun J_1 r x a =>
+                                               Plot.app
+                                                 (Plot.app
+                                                   (Plot.app
+                                                     (Plot.app (Hom.legal_add J_1) (legal_auto X J_1))
+                                                     (legal_auto (pi fun j => X) J_1))
+                                                   (Plot.app
+                                                     (Plot.app
+                                                       (Plot.app
+                                                         (Plot.app
+                                                           (Plot.app (Hom.legal_comp J_1) (legal_auto X J_1))
+                                                           (legal_auto X J_1))
+                                                         (legal_auto (pi fun j => X) J_1))
+                                                       (Plot.app
+                                                         (Plot.app
+                                                           (Plot.app
+                                                             (Plot.app (Hom.legal_single J_1)
+                                                               (legal_auto K J_1))
+                                                             (plot_proof fun i => ‹Scale.Small G K›))
+                                                           (plot_fun fun J r x a => legal_auto X J))
+                                                         (Plot.app (cc₀ J_1) a)))
+                                                     (legal_auto (inlet b false) J_1)))
+                                                 (Plot.app
+                                                   (Plot.app
+                                                     (Plot.app
+                                                       (Plot.app
+                                                         (Plot.app (Hom.legal_comp J_1) (legal_auto X J_1))
+                                                         (legal_auto X J_1))
+                                                       (legal_auto (pi fun j => X) J_1))
+                                                     (Plot.app
+                                                       (Plot.app
+                                                         (Plot.app
+                                                           (Plot.app (Hom.legal_single J_1)
+                                                             (legal_auto K J_1))
+                                                           (plot_proof fun i => ‹Scale.Small G K›))
+                                                         (plot_fun fun J r x a => legal_auto X J))
+                                                       (Plot.app (cc₁ J_1) a)))
+                                                   (legal_auto (inlet b true) J_1))))
+                                         (Eq.trans
+                                           (Hom.add_apply
+                                             (Hom.comp (single (fun x => X) (c false j)) (inlet b false))
+                                             (Hom.comp (single (fun x => X) (c true j)) (inlet b true)) x)
+                                           (congr
+                                             (congrArg HAdd.hAdd
+                                               (Hom.comp_apply (single (fun x => X) (c false j))
+                                                 (inlet b false) x))
+                                             (Hom.comp_apply (single (fun x => X) (c true j)) (inlet b true)
+                                               x)))))
+                                     (Hom.apply_add B
+                                       (Hom.apply (single (fun x => X) (c false j))
+                                         (Hom.apply (inlet b false) x))
+                                       (Hom.apply (single (fun x => X) (c true j))
+                                         (Hom.apply (inlet b true) x))))))
+                               (Hom.apply_add
+                                 (Hom.pi fun i =>
+                                   Hom.comp (outlet a false) (eval (fun x => Y) (r false i)) +
+                                     Hom.comp (outlet a true) (eval (fun x => Y) (r true i)))
+                                 (Hom.apply B
+                                   (Hom.apply (single (fun x => X) (c false j))
+                                     (Hom.apply (inlet b false) x)))
+                                 (Hom.apply B
+                                   (Hom.apply (single (fun x => X) (c true j))
+                                     (Hom.apply (inlet b true) x)))))))
+                         i)
+                       (El.eval_add
+                         (Hom.apply
+                           (Hom.pi fun i =>
+                             Hom.comp (outlet a false) (eval (fun x => Y) (r false i)) +
+                               Hom.comp (outlet a true) (eval (fun x => Y) (r true i)))
+                           (Hom.apply B
+                             (Hom.apply (single (fun x => X) (c false j)) (Hom.apply (inlet b false) x))))
+                         (Hom.apply
+                           (Hom.pi fun i =>
+                             Hom.comp (outlet a false) (eval (fun x => Y) (r false i)) +
+                               Hom.comp (outlet a true) (eval (fun x => Y) (r true i)))
+                           (Hom.apply B
+                             (Hom.apply (single (fun x => X) (c true j)) (Hom.apply (inlet b true) x))))
+                         i))
+                     (congr
+                       (congrArg HAdd.hAdd
+                         (Eq.trans
+                           (Hom.eval_pi (id fun I_1 => plot_fun fun J r x a => legal_auto Y J)
+                             (id fun I_1 =>
+                               plot_fun fun J r_1 x a_1 =>
+                                 Plot.app
+                                   (Plot.app
+                                     (Plot.app (Plot.app (Hom.legal_add J) (legal_auto (pi fun i => Y) J))
+                                       (legal_auto Y J))
+                                     (Plot.app
+                                       (Plot.app
+                                         (Plot.app
+                                           (Plot.app
+                                             (Plot.app (Hom.legal_comp J) (legal_auto (pi fun i => Y) J))
+                                             (legal_auto Y J))
+                                           (legal_auto Y J))
+                                         (legal_auto (outlet a false) J))
+                                       (Plot.app
+                                         (Plot.app
+                                           (Plot.app (Plot.app (Hom.legal_eval J) (legal_auto H J))
+                                             (plot_proof fun i => ‹Scale.Small G H›))
+                                           (plot_fun fun J_1 r x a => legal_auto Y J_1))
+                                         (Plot.app (rc₀ J) a_1))))
+                                   (Plot.app
+                                     (Plot.app
+                                       (Plot.app
+                                         (Plot.app
+                                           (Plot.app (Hom.legal_comp J) (legal_auto (pi fun i => Y) J))
+                                           (legal_auto Y J))
+                                         (legal_auto Y J))
+                                       (legal_auto (outlet a true) J))
+                                     (Plot.app
+                                       (Plot.app
+                                         (Plot.app (Plot.app (Hom.legal_eval J) (legal_auto H J))
+                                           (plot_proof fun i => ‹Scale.Small G H›))
+                                         (plot_fun fun J_1 r x a => legal_auto Y J_1))
+                                       (Plot.app (rc₁ J) a_1)))))
+                           (Eq.trans
+                             (Hom.add_apply (Hom.comp (outlet a false) (eval (fun x => Y) (r false i)))
+                               (Hom.comp (outlet a true) (eval (fun x => Y) (r true i)))
+                               (Hom.apply B
+                                 (Hom.apply (single (fun x => X) (c false j))
+                                   (Hom.apply (inlet b false) x))))
+                             (congr
+                               (congrArg HAdd.hAdd
+                                 (Hom.comp_apply (outlet a false) (eval (fun x => Y) (r false i))
+                                   (Hom.apply B
+                                     (Hom.apply (single (fun x => X) (c false j))
+                                       (Hom.apply (inlet b false) x)))))
+                               (Hom.comp_apply (outlet a true) (eval (fun x => Y) (r true i))
+                                 (Hom.apply B
+                                   (Hom.apply (single (fun x => X) (c false j))
+                                     (Hom.apply (inlet b false) x))))))))
+                       (Eq.trans
+                         (Hom.eval_pi (id fun I_1 => plot_fun fun J r x a => legal_auto Y J)
+                           (id fun I_1 =>
+                             plot_fun fun J r_1 x a_1 =>
+                               Plot.app
+                                 (Plot.app
+                                   (Plot.app (Plot.app (Hom.legal_add J) (legal_auto (pi fun i => Y) J))
+                                     (legal_auto Y J))
+                                   (Plot.app
+                                     (Plot.app
+                                       (Plot.app
+                                         (Plot.app
+                                           (Plot.app (Hom.legal_comp J) (legal_auto (pi fun i => Y) J))
+                                           (legal_auto Y J))
+                                         (legal_auto Y J))
+                                       (legal_auto (outlet a false) J))
+                                     (Plot.app
+                                       (Plot.app
+                                         (Plot.app (Plot.app (Hom.legal_eval J) (legal_auto H J))
+                                           (plot_proof fun i => ‹Scale.Small G H›))
+                                         (plot_fun fun J_1 r x a => legal_auto Y J_1))
+                                       (Plot.app (rc₀ J) a_1))))
+                                 (Plot.app
+                                   (Plot.app
+                                     (Plot.app
+                                       (Plot.app (Plot.app (Hom.legal_comp J) (legal_auto (pi fun i => Y) J))
+                                         (legal_auto Y J))
+                                       (legal_auto Y J))
+                                     (legal_auto (outlet a true) J))
+                                   (Plot.app
+                                     (Plot.app
+                                       (Plot.app (Plot.app (Hom.legal_eval J) (legal_auto H J))
+                                         (plot_proof fun i => ‹Scale.Small G H›))
+                                       (plot_fun fun J_1 r x a => legal_auto Y J_1))
+                                     (Plot.app (rc₁ J) a_1)))))
+                         (Eq.trans
+                           (Hom.add_apply (Hom.comp (outlet a false) (eval (fun x => Y) (r false i)))
+                             (Hom.comp (outlet a true) (eval (fun x => Y) (r true i)))
+                             (Hom.apply B
+                               (Hom.apply (single (fun x => X) (c true j)) (Hom.apply (inlet b true) x))))
+                           (congr
+                             (congrArg HAdd.hAdd
+                               (Hom.comp_apply (outlet a false) (eval (fun x => Y) (r false i))
+                                 (Hom.apply B
+                                   (Hom.apply (single (fun x => X) (c true j))
+                                     (Hom.apply (inlet b true) x)))))
+                             (Hom.comp_apply (outlet a true) (eval (fun x => Y) (r true i))
+                               (Hom.apply B
+                                 (Hom.apply (single (fun x => X) (c true j))
+                                   (Hom.apply (inlet b true) x)))))))))))
+               (Eq.trans
+                 (Hom.add_apply
+                   (Hom.comp (outlet a false)
+                     (Hom.comp (Hom.entry B (r false i) (c false j)) (inlet b false) +
+                       Hom.comp (Hom.entry B (r false i) (c true j)) (inlet b true)))
+                   (Hom.comp (outlet a true)
+                     (Hom.comp (Hom.entry B (r true i) (c false j)) (inlet b false) +
+                       Hom.comp (Hom.entry B (r true i) (c true j)) (inlet b true)))
+                   x)
+                 (congr
+                   (congrArg HAdd.hAdd
+                     (Eq.trans
+                       (Hom.comp_apply (outlet a false)
+                         (Hom.comp (Hom.entry B (r false i) (c false j)) (inlet b false) +
+                           Hom.comp (Hom.entry B (r false i) (c true j)) (inlet b true))
+                         x)
+                       (Eq.trans
+                         (congrArg (Hom.apply (outlet a false))
+                           (Eq.trans
+                             (Hom.add_apply (Hom.comp (Hom.entry B (r false i) (c false j)) (inlet b false))
+                               (Hom.comp (Hom.entry B (r false i) (c true j)) (inlet b true)) x)
+                             (congr
+                               (congrArg HAdd.hAdd
+                                 (Eq.trans
+                                   (Hom.comp_apply (Hom.entry B (r false i) (c false j)) (inlet b false) x)
+                                   (Hom.entry_apply B (r false i) (c false j)
+                                     (Hom.apply (inlet b false) x))))
+                               (Eq.trans
+                                 (Hom.comp_apply (Hom.entry B (r false i) (c true j)) (inlet b true) x)
+                                 (Hom.entry_apply B (r false i) (c true j) (Hom.apply (inlet b true) x))))))
+                         (Hom.apply_add (outlet a false)
+                           (El.eval
+                             (Hom.apply B
+                               (Hom.apply (single (fun x => X) (c false j)) (Hom.apply (inlet b false) x)))
+                             (r false i))
+                           (El.eval
+                             (Hom.apply B
+                               (Hom.apply (single (fun x => X) (c true j)) (Hom.apply (inlet b true) x)))
+                             (r false i))))))
+                   (Eq.trans
+                     (Hom.comp_apply (outlet a true)
+                       (Hom.comp (Hom.entry B (r true i) (c false j)) (inlet b false) +
+                         Hom.comp (Hom.entry B (r true i) (c true j)) (inlet b true))
+                       x)
+                     (Eq.trans
+                       (congrArg (Hom.apply (outlet a true))
+                         (Eq.trans
+                           (Hom.add_apply (Hom.comp (Hom.entry B (r true i) (c false j)) (inlet b false))
+                             (Hom.comp (Hom.entry B (r true i) (c true j)) (inlet b true)) x)
+                           (congr
+                             (congrArg HAdd.hAdd
+                               (Eq.trans
+                                 (Hom.comp_apply (Hom.entry B (r true i) (c false j)) (inlet b false) x)
+                                 (Hom.entry_apply B (r true i) (c false j) (Hom.apply (inlet b false) x))))
+                             (Eq.trans (Hom.comp_apply (Hom.entry B (r true i) (c true j)) (inlet b true) x)
+                               (Hom.entry_apply B (r true i) (c true j) (Hom.apply (inlet b true) x))))))
+                       (Hom.apply_add (outlet a true)
+                         (El.eval
+                           (Hom.apply B
+                             (Hom.apply (single (fun x => X) (c false j)) (Hom.apply (inlet b false) x)))
+                           (r true i))
+                         (El.eval
+                           (Hom.apply B
+                             (Hom.apply (single (fun x => X) (c true j)) (Hom.apply (inlet b true) x)))
+                           (r true i)))))))))
+           (?_ :
+             Hom.apply (outlet a false)
+                     (El.eval
+                       (Hom.apply B
+                         (Hom.apply (single (fun x => X) (c false j)) (Hom.apply (inlet b false) x)))
+                       (r false i)) +
+                   Hom.apply (outlet a true)
+                     (El.eval
+                       (Hom.apply B
+                         (Hom.apply (single (fun x => X) (c false j)) (Hom.apply (inlet b false) x)))
+                       (r true i)) +
+                 (Hom.apply (outlet a false)
+                     (El.eval
+                       (Hom.apply B
+                         (Hom.apply (single (fun x => X) (c true j)) (Hom.apply (inlet b true) x)))
+                       (r false i)) +
+                   Hom.apply (outlet a true)
+                     (El.eval
+                       (Hom.apply B
+                         (Hom.apply (single (fun x => X) (c true j)) (Hom.apply (inlet b true) x)))
+                       (r true i))) =
+               Hom.apply (outlet a false)
+                     (El.eval
+                       (Hom.apply B
+                         (Hom.apply (single (fun x => X) (c false j)) (Hom.apply (inlet b false) x)))
+                       (r false i)) +
+                   Hom.apply (outlet a false)
+                     (El.eval
+                       (Hom.apply B
+                         (Hom.apply (single (fun x => X) (c true j)) (Hom.apply (inlet b true) x)))
+                       (r false i)) +
+                 (Hom.apply (outlet a true)
+                     (El.eval
+                       (Hom.apply B
+                         (Hom.apply (single (fun x => X) (c false j)) (Hom.apply (inlet b false) x)))
+                       (r true i)) +
+                   Hom.apply (outlet a true)
+                     (El.eval
+                       (Hom.apply B
+                         (Hom.apply (single (fun x => X) (c true j)) (Hom.apply (inlet b true) x)))
+                       (r true i))))
   exact add_add_add_comm ..
 
 end Dense

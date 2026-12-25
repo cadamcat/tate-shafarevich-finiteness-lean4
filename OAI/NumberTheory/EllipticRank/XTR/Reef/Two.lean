@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Stack
 
@@ -30,7 +31,32 @@ theorem stack (h : Two V) (t : Stack V W) : Two W := by
   obtain ⟨I,a,b,s,⟨e⟩⟩ := t
   have p : Two (Πₕ _ : I, V) := by
     rw [Two,Hom.injective_iff_top]; intro x y g; ext i; apply h
-    simpa (disch := licit) using congrArg (fun z => z.eval i) g
+    exact Eq.mpr
+            (id
+              (congr
+                (congrArg Eq
+                  (Eq.trans (Hom.add_apply (Hom.id V) (Hom.id V) (El.eval x i))
+                    (congr (congrArg HAdd.hAdd (Hom.id_apply (El.eval x i))) (Hom.id_apply (El.eval x i)))))
+                (Eq.trans (Hom.add_apply (Hom.id V) (Hom.id V) (El.eval y i))
+                  (congr (congrArg HAdd.hAdd (Hom.id_apply (El.eval y i))) (Hom.id_apply (El.eval y i))))))
+            (Eq.mp
+              (congr
+                (congrArg Eq
+                  (Eq.trans
+                    (congrFun'
+                      (congrArg El.eval
+                        (Eq.trans (Hom.add_apply (Hom.id (pi fun x => V)) (Hom.id (pi fun x => V)) x)
+                          (congr (congrArg HAdd.hAdd (Hom.id_apply x)) (Hom.id_apply x))))
+                      i)
+                    (El.eval_add x x i)))
+                (Eq.trans
+                  (congrFun'
+                    (congrArg El.eval
+                      (Eq.trans (Hom.add_apply (Hom.id (pi fun x => V)) (Hom.id (pi fun x => V)) y)
+                        (congr (congrArg HAdd.hAdd (Hom.id_apply y)) (Hom.id_apply y))))
+                    i)
+                  (El.eval_add y y i)))
+              (congrArg (fun z => El.eval z i) g))
   exact ((p.mono s.hi.inc_injective).epi s.proj_surjective).epi e.surjective
 
 

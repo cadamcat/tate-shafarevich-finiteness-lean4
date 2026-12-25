@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.HX.Little
 
@@ -48,7 +49,6 @@ structure Plate (h : D ≤ G) (X : C.Obj) where
     ∃ N : ℕ, ∀ n ≥ N, ∃ i : P ⟶ᵢ ℕˢ, ∀ p, browse n (A p) (i p) = U p
 
 namespace Plate
-attribute [legal] legal_browse
 
 variable {h : D ≤ G} {X : C.Obj}
 

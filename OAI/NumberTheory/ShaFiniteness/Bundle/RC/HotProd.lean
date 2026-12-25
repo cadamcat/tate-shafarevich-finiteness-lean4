@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Bundle.RC.HotBasic
@@ -25,7 +26,31 @@ variable {read : ∀ X : H.Obj, X.Sub → X.Sub → G.R}
 theorem Bar.prod (h : Bar B X) (k : Bar B Y) : Bar B (X ×ₕ Y) := by
   obtain ⟨a,u,ha⟩ := h
   obtain ⟨b,v,hb⟩ := k
-  exact ⟨a+b,u.prod v,by trop⟩
+  exact ⟨a+b,u.prod v,by (set_option backward.isDefEq.respectTransparency false in
+                          have q3 := @Scale.instIsStrictOrderedRingR G
+                          let q4 : Tropic.Kit := { K := Scale.R G, field := Scale.instFieldR, order := Scale.instLinearOrderR, strict := q3 }
+                          let q5 := Tropic.Step.one q4
+                          have q7 := fun (q2 : Tropic.Good q4 false false q5) => Tropic.Step.pos_one _ (Tropic.Step.of_zero _ _ true q2)
+                          let q9 := Tropic.Step.two q4
+                          have q10 := Tropic.spot_intro q4 ({ base := 7, env := Tropic.fork q4 1 (Tropic.fork q4 0 (fun h => q5) fun h => a + b) (Tropic.fork q4 2 (fun h => b) fun h => a) }) 3 a 7 rfl rfl
+                          have q11 := Tropic.spot_intro q4 ({ base := 7, env := Tropic.fork q4 1 (Tropic.fork q4 0 (fun h => q5) fun h => a + b) (Tropic.fork q4 2 (fun h => b) fun h => a) }) 2 b 7 rfl rfl
+                          have q12 := Tropic.spot_intro q4 ({ base := 7, env := Tropic.fork q4 1 (Tropic.fork q4 0 (fun h => q5) fun h => a + b) (Tropic.fork q4 2 (fun h => b) fun h => a) }) 1 (a + b) 7 rfl rfl
+                          have q13 := Tropic.Lin.radd _ _ _ _ q10 _ _ q11 _ _ q12 (@Eq.refl (Scale.R G) (a + b))
+                          have q14 := Tropic.Lin.ofZero _ _ false (a + b) _ (Tropic.Lin.rzNeg _ _ _ q13)
+                          have q23 := Tropic.spot_intro q4 ({ base := 7, env := Tropic.fork q4 1 (Tropic.fork q4 0 (fun h => q5) fun h => a + b) (Tropic.fork q4 2 (fun h => b) fun h => a) }) 0 q5 7 rfl rfl
+                          have q26 := Tropic.checked q4 ({ base := 7, env := Tropic.fork q4 1 (Tropic.fork q4 0 (fun h => q5) fun h => a + b) (Tropic.fork q4 2 (fun h => b) fun h => a) }) (Tropic.Pack.plus (Tropic.Pack.plus
+                            (Tropic.Pack.spot (Nat.pow 7 1)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 7 0)))) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 7 0)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 7 2))))
+                            (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 7 2)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 7 1)))))) 7 rfl rfl
+                          have q28 := fun (q1 : ¬Grow 2 (a + b) 1) => have q18 := (fun (q15 : Tropic.Cmp q4 q9 (a + b) a) => have q16 := (Tropic.Mag.plus _ _ _ _ (@Tropic.Mag.weak q4 _ q9 q9 a _ q10 q5 _
+                            (@Tropic.spot_intro q4 _ 0 q5 7 rfl rfl) ha (@Tropic.Step.cmp_link q4 q9 _ a q15 (@Tropic.Step.cmp_z q4 q9 _ q5 q1)) (@Tropic.Mag.rootMark q4 q9)) _ (@Tropic.Mag.weak q4 _ q9 q9 _ _ q12 a _ q10 q15
+                            (@Tropic.Step.cmp_z q4 q9 _ q5 q1) (@Tropic.Mag.rootMark q4 q9)) :); have q17 := (Tropic.Mag.forceOut _ _ _ q9 _ _ (@Tropic.spot_intro q4 _ 0 q5 7 rfl rfl) _ _ q12 q1 q7 _ q16
+                            (@Tropic.checked q4 _ _ 7 rfl rfl) :); (Tropic.Mag.finish _ _ q17 :) :); have q21 := (fun (q8 : ¬Tropic.Cmp q4 q9 (a + b) b) => have q19 := (Tropic.Lin.plus _ _ _ _ (Tropic.Pack.spot (Nat.pow 7 3))
+                            (Tropic.Lin.ofSmall _ _ false _ false _ _ q10 q18) (Tropic.Pack.spot (Nat.pow 7 2)) (Tropic.Lin.ofSmall _ _ false _ false _ _ q11 q8) :); (Tropic.Lin.finish _ _ _ _ false _
+                            (@Tropic.spot_intro q4 _ 1 _ 7 rfl rfl) _ (Tropic.Lin.plus _ _ _ _ _ q14 _ q19) 0 (@Tropic.checked q4 _ _ 7 rfl rfl) (Tropic.Step.cmp_z q4 q9 (a + b) q5 q1) :) :); have q22 := (Tropic.Step.cmp_link _ _ _ _
+                            (Classical.byContradiction q21) (Tropic.Step.cmp_z q4 q9 (a + b) q5 q1) :); have q24 := (Tropic.Mag.weak _ _ _ q9 _ _ q11 _ _ q23 hb q22 (Tropic.Mag.rootMark q4 q9) :); have q25 := (Tropic.Mag.plus _ _ _ _ q24 _
+                            (@Tropic.Mag.weak q4 _ q9 q9 _ _ q12 b _ q11 (Classical.byContradiction q21) (Tropic.Step.cmp_z q4 q9 (a + b) q5 q1) (Tropic.Mag.rootMark q4 q9)) :);
+                            have q27 := (Tropic.Mag.forceOut _ _ _ q9 _ _ q23 _ _ q12 q1 q7 _ q25 q26 :); (Tropic.Mag.finish _ _ q27 :)
+                          exact Classical.byContradiction q28)⟩
 
 namespace Heat.Link
 

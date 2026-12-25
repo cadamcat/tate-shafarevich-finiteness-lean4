@@ -29,11 +29,8 @@ verification of the metaprogram. Intermediate machinery of our proof, not
 for use in stating the final target.
 -/
 
-/-- The compiled implementation of `sealImpl`. -/
-def sealImplCore {α : Sort u} (a : α) : {x // x = a} := ⟨a,rfl⟩
-
 /-- Reducibility barrier for implementation-heavy primitives. -/
-@[irreducible, implemented_by sealImplCore]
+@[irreducible]
 def sealImpl : {α : Sort u} → (a : α) → {x // x = a} := Classical.choice ⟨fun a => ⟨a,rfl⟩⟩
 
 def sealOp {α : Sort u} (a : α) : α := (sealImpl a).val

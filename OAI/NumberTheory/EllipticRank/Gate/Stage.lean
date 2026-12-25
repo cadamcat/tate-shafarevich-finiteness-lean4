@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Gate.Dial
 public import OAI.NumberTheory.EllipticRank.Housing.Region
@@ -62,7 +63,12 @@ theorem width_pos : 0 < t.width := zero_lt_one.trans_le t.width_ge
 theorem ratio_pos : 0 < t.ratio := zero_lt_one.trans_le t.ratio_ge
 
 theorem ω_pos (c) : 0 < t.ω c :=
-  div_pos (Finset.sum_pos (fun i _ => Sector.mass_pos _) Finset.univ_nonempty) (by cash [t.N_large])
+  div_pos (Finset.sum_pos (fun i _ => Sector.mass_pos _) Finset.univ_nonempty) (by (set_option backward.isDefEq.respectTransparency false in
+                                                                                    have q2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+                                                                                    have q4 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 999998)
+                                                                                    have q7 := fun (q1 : @Not (@LT.lt ℝ _ 0 (2 * Nat.cast t.N))) => have q3 : ((2 * Nat.cast t.N) : ℝ) ≤ 0 := ((not_lt.mp q1) :);
+                                                                                      have q5 : (1000000 : ℝ) ≤ (Nat.cast t.N) := ((Dial.N_large t.toDial) :); (lt_irrefl _ (by linear_combination q3 + 2 * q5 : (0 : ℝ) < 0) :)
+                                                                                    exact Classical.byContradiction q7))
 
 theorem W_pos : 0 < t.W := by
   unfold W

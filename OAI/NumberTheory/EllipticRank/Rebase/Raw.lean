@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Pages
 
@@ -19,7 +20,7 @@ def loft := (z.basic.mid z.bigger).v
 def ledge := (z.basic.mid (z.basic.mid z.bigger)).v
 
 /-- Plus-slot range: allows low frequencies. -/
-@[internal] def Extra (s : Slot) :=
+def Extra (s : Slot) :=
   s.t ≤ z.loft ∧ s.a⁻¹ ≤ z.bar^2 ∧ s.b ≤ z.slotCap
 
 end Params
@@ -45,8 +46,24 @@ def onMiddle {plain} (z : Plates plain) (p : HPrime) {x} (U : (z.V x).Sub) :
     (z.Vy x p).Sub := (z.slice x p).image
       ((z.film x p).inc.preimage (z.onDouble p U))
 
-@[legal] theorem legal_onMiddle {plain} (z : Plates plain) :
-    Legal (@onMiddle plain z) := by unfold onMiddle onDouble; legal
+theorem legal_onMiddle {plain} (z : Plates plain) :
+    Legal (@onMiddle plain z) := by unfold onMiddle onDouble; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_image J_2) (Plot.app (Plot.app
+                                      (Obj.Sub.legal_obj J_2) (Plot.app (Plot.app (Sheets.legal_V₂ z.toSheets J_2) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app
+                                      (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))) (Plot.app (Plot.app (Sheets.legal_film z.toSheets J_2) (Plot.app
+                                      (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2)
+                                      (plot_id J_2))))))) (Plot.app (Plot.app (Sheets.legal_Vy z.toSheets J_2) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app
+                                      (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))) (Plot.app (Plot.app (Sheets.legal_slice z.toSheets J_2) (Plot.app
+                                      (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2)
+                                      (plot_id J_2)))))) (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_preimage J_2) (Plot.app (Plot.app (Obj.Sub.legal_obj J_2) (Plot.app (Plot.app (Sheets.legal_V₂ z.toSheets J_2) (Plot.app
+      (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))) (Plot.app
+      (Plot.app (Sheets.legal_film z.toSheets J_2) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app
+      (legal_ieval_const r_1 J_2) (plot_id J_2))))))) (Plot.app (Plot.app (Sheets.legal_V₂ z.toSheets J_2) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app (Plot.asLegal ‹Plot x› J_2)
+      (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))) (Plot.app (Plot.app (Obj.Sub.legal_inc J_2) (Plot.app (Plot.app (Sheets.legal_V₂ z.toSheets J_2) (Plot.app (Plot.asLegal ‹Plot x_1› J_2)
+      (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))) (Plot.app (Plot.app
+      (Sheets.legal_film z.toSheets J_2) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app
+      (legal_ieval_const r_1 J_2) (plot_id J_2))))))) (Plot.app (Plot.app (Obj.legal_hull J_2) (Plot.app (Plot.app
+      (Sheets.legal_V₂ z.toSheets J_2) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2)
+        (plot_id J_2)))) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))) (Plot.app (Plot.app (Plot.app (Chassis.legal_red₂ z.toChassis J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Obj.legal_wire J_2) (Plot.app (Plot.app (Sheets.legal_V₂ z.toSheets J_2) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))))) (Plot.app (Plot.app (Obj.Sub.legal_zone J_2) (Plot.app (Sheets.legal_V z.toSheets J_2) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) ‹Plot x_2›))))
 
 end Plates
 
@@ -55,7 +72,6 @@ structure Air (z : Plates true) where
   fly₂ (s : Slot) (p : HPrime) (A : z.localMat p) : z.Y₂ s p ⟶ₕ z.Y₂ s p
   legal_fly₂ : Legal fly₂
 
-attribute [legal] Air.legal_fly₂
 
 /-- Extras on raw station: plus-slot hot reading rule for reduced cold
 kernel, and lattice actions on the double bar over live slots. -/

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Low.Portal
 
@@ -66,7 +67,7 @@ theorem prodView_inr (p) :
 theorem dim_pair (U : (X ×ₕ Y).Sub) :
     U.dim = ((Hom.inr X Y).preimage U).dim + ((Hom.fst X Y).image U).dim := by
   have p : (Hom.inr X Y).preimage U = U.vert := by ext; simp
-  have q : (Hom.fst X Y).image U = U.dom := by ext; simp [hx_mem, HX.Obj.El.exists_pair]
+  have q : (Hom.fst X Y).image U = U.dom := by ext; simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom, HX.Obj.El.exists_pair]
   rw [p,q,U.dim_vert_add_dom]
 
 def prod : Portal t (X ×ₕ Y) (x ×ₕ y) where
@@ -127,14 +128,14 @@ theorem Matches.prod (h : a.Matches U u) (k : b.Matches V v) :
 theorem Matches.sup (h : a.Matches U u) (k : a.Matches U' u') :
     a.Matches (U ⊔ U') (u ⊔ u') := by
   have e : U ⊔ U' = (Hom.fst X X + Hom.snd X X).image (U.prod U') := by
-    ext; simp [hx_mem,HX.Obj.El.exists_pair, and_assoc, ← exists_and_left]
+    ext; simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom,HX.Obj.El.exists_pair, and_assoc, ← exists_and_left]
   have d : u ⊔ u' = (Hom.fst x x + Hom.snd x x).image (u.prod u') := by
-    ext; simp [hx_mem,HX.Obj.El.exists_pair, and_assoc, ← exists_and_left]
+    ext; simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom,HX.Obj.El.exists_pair, and_assoc, ← exists_and_left]
   rw [e,d]
   exact ((a.fst a).add (a.snd a)).image (h.prod k)
 
 theorem graph_range (F : X ⟶ₕ Y) :
-    F.graph = ((Hom.id _).pair F).range := by ext; simp [hx_mem,HX.Obj.El.ext_iff]
+    F.graph = ((Hom.id _).pair F).range := by ext; simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom,HX.Obj.El.ext_iff]
 
 theorem Maps.graph (h : a.Maps b F f) :
     (a.prod b).Matches F.graph f.graph := by

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Flags.MixRead
@@ -49,7 +50,7 @@ lemma law_mixV [Nonempty ι] (hb : m.Splits b) (hr : ∀ i, Balanced (r i)) :
     displ 0 (b.mix (fun i => m.f u.base (r i))) = gaussianReal 0 2 := by
   rw [hb.law_mix_f u.base hr, t.rate_cut, grid_log_divV]; norm_num
 
-@[money_unfold] def grainV (u : ParamV) (ρ : ℝ) :=
+def grainV (u : ParamV) (ρ : ℝ) :=
   u.base.ratio * (100 * (2 * u.h) * √√ρ)
 
 include hm

@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Square.STA.Slot
@@ -69,8 +70,14 @@ abbrev home (s : Slot) (m : Mode) : z.curve.Bundle (z.X s) (fun p => z.Y s p m) 
 def paint (s : Slot) (p : HPrime) (m : Mode) : (z.X s).Sub → (z.Y s p m).Sub :=
   (z.home s m).red p
 
-@[legal] theorem legal_home : Legal z.home := by unfold home; legal
-@[legal] theorem legal_paint : Legal z.paint := by unfold paint; legal
+theorem legal_home : Legal z.home := by unfold home; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (Plot.app (legal_slot z J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app
+                                          (legal_ieval_const r J_1) (plot_id J_1)))) (legal_auto 0 J_1)) (Plot.app (Swatch.legal_const J_1) ‹Plot x_1›)
+theorem legal_paint : Legal z.paint := by unfold paint; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Plot.app (Plot.app (legal_red J_2) (Plot.app
+                                            (legal_X z.toSheets J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))) (plot_fun fun J_3 r_2 x_3 a => Plot.app
+                                            (Plot.app (Plot.app (legal_Y z.toPlates J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3)
+                                            (plot_id J_3)))))) ‹Plot x_3›) (Plot.app (Plot.asLegal ‹Plot x_2› J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))) (Plot.app (Plot.app (legal_home z J_2) (Plot.app
+                                            (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) ‹Plot x_2›)) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app
+  (legal_ieval_const r_1 J_2) (plot_id J_2)))
 
 theorem spec_to_home (hs : z.Live s) (hp : z.Has p) (x : ℝˢ)
     (hm : z.Valid (M p)) :
@@ -89,7 +96,7 @@ theorem slot_red (hs : z.Live s) (hp : z.Has p) (x : ℝˢ)
     (z.slot s x M).red p = z.paint s p (M p) := by
   funext U
   have ident {G : Scale} {κC : HX.Sig G} {C : HX G κC} {X : C.Obj} (V : X.Sub) : (Hom.id _).image V = V := by
-    ext; simp [hx_mem]
+    ext; simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_rollIm, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_join, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom]
   simpa only [ident,paint] using (z.spec_from_home hs hp x hm).red_eq (by intro _ _ _; simp) U
 
 theorem home_spec_ver (hs : z.Live s) (hp : z.Has p)

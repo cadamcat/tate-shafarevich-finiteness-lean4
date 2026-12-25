@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Tactic.Primitives
 public import OAI.NumberTheory.RankCircuits.Rich.Tokens
@@ -8,29 +9,26 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.NSA
 
-attribute [rich_pred] Reward Global TwoWay Penalty
-attribute [rich_legal] Global.legal Reward.legal
-attribute [rich_pull] Global.pull Reward.pull
 
 variable {G : Scale} {I J : Obj} {f g : I → G.R}
 
-@[rich_pull] theorem Penalty.pull (h : Penalty f) (u : J → I)
-    (hu : IsInternal u := by rich) :
+theorem Penalty.pull (h : Penalty f) (u : J → I)
+    (hu : IsInternal u) :
     Penalty (fun j => f (u j)) :=
   Reward.pull h u hu
 
-@[rich_pull] theorem TwoWay.pull (h : TwoWay f) (u : J → I)
-    (hu : IsInternal u := by rich) :
+theorem TwoWay.pull (h : TwoWay f) (u : J → I)
+    (hu : IsInternal u) :
     TwoWay (fun j => f (u j)) :=
   ⟨h.1.pull u hu,h.2.pull u hu⟩
 
-@[rich_legal] theorem Penalty.legal (h : Penalty f) : Legal f := by
+theorem Penalty.legal (h : Penalty f) : Legal f := by
   let m := fun i => -f i
   have : Legal m := Reward.legal h
-  have : Legal (fun i => - m i) := by legal
+  have : Legal (fun i => - m i) := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Scale.legal_neg J) (Plot.app (this J) ‹Plot x›)
   simpa only [m,neg_neg] using this
 
-@[rich_legal] theorem TwoWay.legal (h : TwoWay f) : Legal f :=
+theorem TwoWay.legal (h : TwoWay f) : Legal f :=
   h.1.legal
 
 theorem Penalty.congr (h : Penalty f) (e : ∀ i, f i = g i) : Penalty g :=
@@ -39,62 +37,76 @@ theorem Penalty.congr (h : Penalty f) (e : ∀ i, f i = g i) : Penalty g :=
 theorem TwoWay.congr (h : TwoWay f) (e : ∀ i, f i = g i) : TwoWay g :=
   funext e ▸ h
 
-@[rich 720] theorem TwoWay.reward (h : TwoWay f) : Reward f := h.1
+theorem TwoWay.reward (h : TwoWay f) : Reward f := h.1
 
-@[rich 720] theorem TwoWay.penalty (h : TwoWay f) : Penalty f := h.2
+theorem TwoWay.penalty (h : TwoWay f) : Penalty f := h.2
 
 theorem Global.penalty (h : Global f) : Penalty f := h.neg.reward
 
-@[rich 200] theorem Global.twoWay (h : Global f) : TwoWay f := ⟨h.reward,h.penalty⟩
+theorem Global.twoWay (h : Global f) : TwoWay f := ⟨h.reward,h.penalty⟩
 
-@[rich 210] theorem TwoWay.mk (h : Reward f) (k : Penalty f) : TwoWay f := ⟨h,k⟩
+theorem TwoWay.mk (h : Reward f) (k : Penalty f) : TwoWay f := ⟨h,k⟩
 
 /-- Petit implies global by factoring along a small projection. -/
-@[rich 200] theorem Petit.global (h : Petit f) : Global f := by
+theorem Petit.global (h : Petit f) : Global f := by
   obtain ⟨_,r,x,l,rfl⟩ := h.factor
-  exact l.global.pull r
+  exact l.global.pull (hu := by (set_option backward.isDefEq.respectTransparency false in
+                      rename_i qi1
+                      have q46 := fun (q1 : ShelfModel.Stage) => have q44 := (fun (q2 : ShelfModel.Sample → Type u_1) (q3 : Rep q1 I q2) => have q6 := (Transfer.Prog.models_push _ (fun ρ => Type u_1) (GermKit.U.standard (Type u_1)) _ I _ q2
+                        (@Transfer.Prog.models_empty q1) q3 :); have q42 := (fun (q4 : ShelfModel.Sample → Type 3) (q5 : Rep q1 qi1.obj q4) => have q7 := (Transfer.Prog.models_push _ (fun ρ => Type 3) (GermKit.U.standard
+                        (Type 3)) _ qi1.obj _ q4 q6 q5 :); have q8 := (Transfer.Prog.rep_readType _ (fun ρ => ρ.1.2 → ρ.2) _ _ q7 :); have q40 := (fun (q9 : Reidx q1) (q10 : (i : ShelfModel.Sample) → q2 (q9.run i) → q4 (q9.run i))
+                        (q11 : Rep q9.stage r q10) => have q12 := (Transfer.Prog.models_push _ (fun ρ => Type u_1) (GermKit.U.standard (Type u_1)) _ I _ (fun i => q2 (q9.run i)) (@Transfer.Prog.models_empty q9.stage) (Rep.reidx q3 q9) :);
+                        have q13 := (Transfer.Prog.models_push _ (fun ρ => Type 3) (GermKit.U.standard (Type 3)) _ qi1.obj _ (fun i => q4 (q9.run i)) q12 (Rep.reidx q5 q9) :); have q14 := (Transfer.Prog.rep_readType _ (fun ρ =>
+                        ρ.1.2 → ρ.2) _ _ q13 :); have q34 := (fun (q15 : Obj.El (Arr I qi1.obj)) (q16 : Reidx q9.stage) (q17 : (i : ShelfModel.Sample) → q2 (q9.run (q16.run i)) → q4 (q9.run (q16.run i))) (q18 : Rep q16.stage q15 q17) =>
+                        have q32 := (fun (q19 : Obj.El I) (q20 : Reidx q16.stage) (q21 : (i : ShelfModel.Sample) → q2 (q9.run (q16.run (q20.run i)))) (q22 : Rep q20.stage q19 q21) => have q23 := (Transfer.Prog.models_push _ (fun ρ =>
+                        Type u_1) (GermKit.U.standard (Type u_1)) _ I _ (fun i => q2 (q9.run (q16.run (q20.run i)))) (@Transfer.Prog.models_empty q20.stage) (Rep.reidx (Rep.reidx (Rep.reidx q3 q9) q16) q20) :);
+                        have q24 := (Transfer.Prog.models_push _ (fun ρ => Type 3) (GermKit.U.standard (Type 3)) _ qi1.obj _ (fun i => q4 (q9.run (q16.run (q20.run i)))) q23 (Rep.reidx (Rep.reidx (Rep.reidx q5 q9) q16) q20) :);
+                        have q25 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.2 → ρ.2) (Arr I qi1.obj) _ r _ (fun i => q10 (q16.run (q20.run i))) q24 (Rep.reidx (Rep.reidx q11 q16) q20) :); have q26 := (Transfer.Prog.models_push _
+                        (fun ρ => ρ.1.1.2) I _ q19 _ q21 q25 q22 :); have q27 := (Transfer.Prog.rep_read _ _ _ _ _ (@ieval._proof_1 I qi1.obj r q19) _ q26 :); have q28 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.2 → ρ.2)
+                        (Arr I qi1.obj) _ q15 _ (fun i => q17 (q20.run i)) q24 (@Rep.reidx _ _ _ q15 q17 q18 q20) :); have q29 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.1.2) I _ q19 _ q21 q28 q22 :);
+                        have q30 := (Transfer.Prog.rep_read _ _ _ _ _ (@ieval._proof_1 I qi1.obj q15 q19) _ q29 :); (Transfer.tr_eq _ _ (ieval r q19) (ieval q15 q19) _ _ q27 q30 :) :); (Transfer.tr_all _ _ (fun i => ieval r i = ieval q15 i)
+                        (fun i i_1 => q10 (q16.run i) i_1 = q17 i i_1) (Rep.reidx (Rep.reidx q3 q9) q16) q32 :) :); have q35 := (@Transfer.tr_ex q9.stage (Arr I qi1.obj) (fun i => q2 (q9.run i) → q4 (q9.run i)) (fun g =>
+                        ∀ (i : Obj.El I), ieval r i = ieval g i) (fun i g => ∀ (i_1 : q2 (q9.run i)), q10 i i_1 = g i_1) q14 q34 :); have q38 := (fun (q36 : ShelfModel.Sample) => @AutoInt.solve (q2 (q9.run q36)) (q4 (q9.run q36))
+                        (q10 q36) :); (Transfer.doneBase q9.stage _ (Transfer.finish _ _ q35 q38) :) :); (Transfer.discharge _ _ (Arr I qi1.obj) _ _ q8 q40 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 4)
+                        (Type 3)) q42 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type (u_1 + 1)) (Type u_1)) q44 :)
+                      exact AutoInt.of_spec (Transfer.doneClose _ _ q46))) r
 
-attribute [rich high] Global.const
 
-@[rich high] theorem TwoWay.const (x : G.R) : TwoWay (fun _ : I => x) :=
+theorem TwoWay.const (x : G.R) : TwoWay (fun _ : I => x) :=
   (Global.const _).twoWay
 
-attribute [rich] Global.add Global.sub Global.max Global.min Global.mul
-  Global.neg Global.abs Global.pow Global.sqrt Global.inv Global.div Global.res
-attribute [rich 1010] Global.div_const
-attribute [rich] Reward.add Reward.max
 
-@[rich] theorem Reward.penalty_neg (h : Reward f) : Penalty (fun i => -f i) := by
+theorem Reward.penalty_neg (h : Reward f) : Penalty (fun i => -f i) := by
   simpa only [Penalty,neg_neg]
 
-@[rich] theorem Penalty.reward_neg (h : Penalty f) : Reward (fun i => -f i) := h
+theorem Penalty.reward_neg (h : Penalty f) : Reward (fun i => -f i) := h
 
-@[rich] theorem TwoWay.neg (h : TwoWay f) : TwoWay (fun i => -f i) :=
+theorem TwoWay.neg (h : TwoWay f) : TwoWay (fun i => -f i) :=
   ⟨h.2.reward_neg,h.1.penalty_neg⟩
 
-@[rich] theorem Penalty.add (h : Penalty f) (k : Penalty g) : Penalty (fun i => f i + g i) := by
+theorem Penalty.add (h : Penalty f) (k : Penalty g) : Penalty (fun i => f i + g i) := by
   simp only [Penalty,neg_add]
   exact Reward.add h k
 
-@[rich] theorem TwoWay.add (h : TwoWay f) (k : TwoWay g) : TwoWay (fun i => f i + g i) :=
+theorem TwoWay.add (h : TwoWay f) (k : TwoWay g) : TwoWay (fun i => f i + g i) :=
   ⟨h.1.add k.1,h.2.add k.2⟩
 
-@[rich] theorem Reward.sub_penalty (h : Reward f) (k : Penalty g) :
+theorem Reward.sub_penalty (h : Reward f) (k : Penalty g) :
     Reward (fun i => f i - g i) := by
   simpa only [sub_eq_add_neg] using h.add k.reward_neg
 
-@[rich] theorem Penalty.sub_reward (h : Penalty f) (k : Reward g) :
+theorem Penalty.sub_reward (h : Penalty f) (k : Reward g) :
     Penalty (fun i => f i - g i) := by
   simpa only [sub_eq_add_neg] using h.add k.penalty_neg
 
-@[rich] theorem TwoWay.sub (h : TwoWay f) (k : TwoWay g) : TwoWay (fun i => f i - g i) :=
+theorem TwoWay.sub (h : TwoWay f) (k : TwoWay g) : TwoWay (fun i => f i - g i) :=
   ⟨h.1.sub_penalty k.2,h.2.sub_reward k.1⟩
 
-@[rich] theorem Penalty.min (h : Penalty f) (k : Penalty g) :
+theorem Penalty.min (h : Penalty f) (k : Penalty g) :
     Penalty (fun i => min (f i) (g i)) := by
   simpa only [Penalty, neg_inf] using Reward.max h k
 
-@[rich] theorem TwoWay.reward_abs (h : TwoWay f) : Reward (fun i => |f i|) :=
+theorem TwoWay.reward_abs (h : TwoWay f) : Reward (fun i => |f i|) :=
   h.1.max h.2.reward_neg
 
 theorem Penalty.mul_left (h : Penalty f) (k : Global g) (nn : ∀ i, 0 ≤ g i) :
@@ -126,67 +138,67 @@ conditions first where present. -/
 
 namespace RichRules
 
-@[rich 1001] theorem mul_reward_left (n : ∀ i, 0 ≤ g i) (k : Global g)
+theorem mul_reward_left (n : ∀ i, 0 ≤ g i) (k : Global g)
     (h : Reward f) : Reward (fun i => g i * f i) :=
   h.mul_left k n
 
-@[rich 1000] theorem mul_reward_right (n : ∀ i, 0 ≤ g i) (k : Global g)
+theorem mul_reward_right (n : ∀ i, 0 ≤ g i) (k : Global g)
     (h : Reward f) : Reward (fun i => f i * g i) :=
   h.mul_right k n
 
-@[rich] theorem div_reward (n : ∀ i, 0 ≤ g i)
+theorem div_reward (n : ∀ i, 0 ≤ g i)
     (k : Global (fun i => (g i)⁻¹))
     (h : Reward f) : Reward (fun i => f i / g i) := by
   simpa only [div_eq_mul_inv] using h.mul_right k (fun i => inv_nonneg.mpr (n i))
 
-@[rich 1001] theorem mul_penalty_left (n : ∀ i, 0 ≤ g i) (k : Global g)
+theorem mul_penalty_left (n : ∀ i, 0 ≤ g i) (k : Global g)
     (h : Penalty f) : Penalty (fun i => g i * f i) :=
   h.mul_left k n
 
-@[rich 1000] theorem mul_penalty_right (n : ∀ i, 0 ≤ g i) (k : Global g)
+theorem mul_penalty_right (n : ∀ i, 0 ≤ g i) (k : Global g)
     (h : Penalty f) : Penalty (fun i => f i * g i) :=
   h.mul_right k n
 
-@[rich] theorem div_penalty (n : ∀ i, 0 ≤ g i)
+theorem div_penalty (n : ∀ i, 0 ≤ g i)
     (k : Global (fun i => (g i)⁻¹))
     (h : Penalty f) : Penalty (fun i => f i / g i) := by
   simpa only [div_eq_mul_inv] using h.mul_right k (fun i => inv_nonneg.mpr (n i))
 
-@[rich 1001] theorem mul_twoway_left (k : Global g)
+theorem mul_twoway_left (k : Global g)
     (h : TwoWay f) : TwoWay (fun i => g i * f i) :=
   h.mul_left k
 
-@[rich 1000] theorem mul_twoway_right (k : Global g)
+theorem mul_twoway_right (k : Global g)
     (h : TwoWay f) : TwoWay (fun i => f i * g i) :=
   h.mul_right k
 
-@[rich] theorem div_twoway (k : Global (fun i => (g i)⁻¹))
+theorem div_twoway (k : Global (fun i => (g i)⁻¹))
     (h : TwoWay f) : TwoWay (fun i => f i / g i) := by
   simpa only [div_eq_mul_inv] using h.mul_right k
 
-@[rich 999] theorem mul_reward_left_nonpos (n : ∀ i, g i ≤ 0) (k : Global g)
+theorem mul_reward_left_nonpos (n : ∀ i, g i ≤ 0) (k : Global g)
     (h : Penalty f) : Reward (fun i => g i * f i) := by
   simpa only [neg_mul_neg] using h.reward_neg.mul_left k.neg (fun i => neg_nonneg.mpr (n i))
 
-@[rich 998] theorem mul_reward_right_nonpos (n : ∀ i, g i ≤ 0) (k : Global g)
+theorem mul_reward_right_nonpos (n : ∀ i, g i ≤ 0) (k : Global g)
     (h : Penalty f) : Reward (fun i => f i * g i) := by
   simpa only [neg_mul_neg] using h.reward_neg.mul_right k.neg (fun i => neg_nonneg.mpr (n i))
 
-@[rich 999] theorem mul_penalty_left_nonpos (n : ∀ i, g i ≤ 0) (k : Global g)
+theorem mul_penalty_left_nonpos (n : ∀ i, g i ≤ 0) (k : Global g)
     (h : Reward f) : Penalty (fun i => g i * f i) := by
   simpa only [neg_mul_neg] using h.penalty_neg.mul_left k.neg (fun i => neg_nonneg.mpr (n i))
 
-@[rich 998] theorem mul_penalty_right_nonpos (n : ∀ i, g i ≤ 0) (k : Global g)
+theorem mul_penalty_right_nonpos (n : ∀ i, g i ≤ 0) (k : Global g)
     (h : Reward f) : Penalty (fun i => f i * g i) := by
   simpa only [neg_mul_neg] using h.penalty_neg.mul_right k.neg (fun i => neg_nonneg.mpr (n i))
 
-@[rich 998] theorem div_reward_nonpos (n : ∀ i, g i ≤ 0)
+theorem div_reward_nonpos (n : ∀ i, g i ≤ 0)
     (k : Global (fun i => (g i)⁻¹))
     (h : Penalty f) : Reward (fun i => f i / g i) := by
   simp only [div_eq_mul_inv]
   exact mul_reward_right_nonpos (fun i => inv_nonpos.mpr (n i)) k h
 
-@[rich 998] theorem div_penalty_nonpos (n : ∀ i, g i ≤ 0)
+theorem div_penalty_nonpos (n : ∀ i, g i ≤ 0)
     (k : Global (fun i => (g i)⁻¹))
     (h : Reward f) : Penalty (fun i => f i / g i) := by
   simp only [div_eq_mul_inv]

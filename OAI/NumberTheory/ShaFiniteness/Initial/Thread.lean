@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Initial.Plans
@@ -70,7 +71,17 @@ public theorem planned (raw : Roster) : Plans := by
   intro u e p
   subst κ
   obtain ⟨z,b,m,h,g,s⟩ := h u.stage rfl (by
-    standardize; exact u.invites.complex)
+    (suffices q0 : @Exists ((field u.d).K) (fun (i : (field u.d).K) => @Eq ((field u.d).K) (@HPow.hPow ((field u.d).K) ℕ ((field u.d).K) (@instHPow ((field u.d).K) ℕ (@NPow.toPow ((field u.d).K) (@Monoid.toNPow ((field u.d).K)
+       (@Semiring.toMonoid ((field u.d).K) (@DivisionSemiring.toSemiring ((field u.d).K) (@Semifield.toDivisionSemiring ((field u.d).K) (@Field.toSemifield ((field u.d).K) ((field u.d).field)))))))) i 2) (@Neg.neg ((field u.d).K)
+       (@NegZeroClass.toNeg ((field u.d).K) (@SubNegZeroMonoid.toNegZeroClass ((field u.d).K) (@SubtractionMonoid.toSubNegZeroMonoid ((field u.d).K) (@SubtractionCommMonoid.toSubtractionMonoid ((field u.d).K)
+       (@AddCommGroup.toDivisionAddCommMonoid ((field u.d).K) ((field u.d).field.toDivisionRing.toAddCommGroup)))))) (@OfNat.ofNat ((field u.d).K) (nat_lit 1) (@One.toOfNat1 ((field u.d).K)
+       ((field u.d).field.toDivisionRing.toAddGroupWithOne.toOne))))) from (by
+        set_option backward.isDefEq.respectTransparency false in
+        have q2 := @Transfer.Prog.models_empty ShelfModel.Stage.first
+        have q3 := @Transfer.tr_std ShelfModel.Stage.first StationField (field u.d)
+        have q4 := Transfer.Prog.models_push _ (fun ρ => StationField) (fixed StationField) _ ((Setup.stage u).k) _ (fun i => field u.d) q2 q3
+        have q5 := Transfer.Prog.tr_readProp _ (fun (ρ : (_ : PUnit.{1}) × StationField) => ∃ (i : ρ.2.K), i ^ OfNat.ofNat (nat_lit 2) = -OfNat.ofNat (nat_lit 1) :) _ _ q4
+        exact Transfer.finish _ _ q5 (fun (q1 : ShelfModel.Sample) => q0))); exact u.invites.complex)
   have sent : Sent u.stage p := by
     rw [← m]
     obtain ⟨t,k⟩ := h.souvenirs

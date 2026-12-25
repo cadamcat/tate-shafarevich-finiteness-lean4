@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.API.Tape
@@ -15,7 +16,7 @@ variable {P : Ports} {c d : Ctx α} {X Y : Type}
 @[implicit_reducible] def Ctx.tap (c : Ctx α) (a : ℝ) (f : c.Ω → X) : Block α P :=
   (Tape.tap c a f).block
 
-@[slot_simp] theorem Ctx.slots_tap (a : ℝ) (f : c.Ω → X) :
+theorem Ctx.slots_tap (a : ℝ) (f : c.Ω → X) :
     (c.tap (P := P) a f).slots = c.toSlotList := rfl
 
 namespace Block.Same

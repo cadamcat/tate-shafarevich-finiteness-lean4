@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Protocols.Holds
@@ -49,7 +50,13 @@ theorem cold_sum (x : Desk P α) (t : Exact α)
   | @insert i s hi ih =>
     rw [Finset.sum_insert hi,Finset.sum_insert hi,add_comm (Test.exact ..),←add_assoc]
     refine (cold_add x _ (h i) _).trans ?_
-    cash only [ih]
+    (set_option backward.isDefEq.respectTransparency false in
+     rename_i qi1 qi2 _
+     have q5 := fun (q1 : ¬cold x (t + ∑ x ∈ s, Test.exact (d x) (f x)) + d i * Desk.H x (f i) ≤ cold x t + (d i * Desk.H x (f i) + ∑ x_1 ∈ s, d x_1 * Desk.H x (f x_1))) =>
+       have q2 : ((cold x (t + ∑ x ∈ s, Test.exact (d x) (f x))) : ℝ) ≤ (cold x t + ∑ i ∈ s, d i * Desk.H x (f i)) := (ih :);
+       have q3 : ((cold x t + (d i * Desk.H x (f i) + ∑ x_1 ∈ s, d x_1 * Desk.H x (f x_1))) : ℝ) < (cold x (t + ∑ x ∈ s, Test.exact (d x) (f x)) + d i * Desk.H x (f i)) := ((not_le.mp q1) :);
+       (lt_irrefl _ (by linear_combination q2 + q3 : (0 : ℝ) < 0) :)
+     exact Classical.byContradiction q5)
 
 
 theorem cold_merge {c : Flow.Ctx P.flow} {x : Desk P c.Ω}

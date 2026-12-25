@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.ShaFiniteness.Initial.Seating.Palette
 public import OAI.NumberTheory.RankCircuits.Rectangle.Engine.Paints
@@ -23,7 +24,7 @@ variable [PrismAPI] (z : Boat) [Fair z] {p : HPrime}
 /-- Germ pruning picks a palette component. -/
 def Picking : Prop :=
   ∀ {o} {U : z.H.Zone z.w} {x : z.Bit o},
-    U ≤ z.master p → x ∈ₕ U → ∃ y ∈ₕ c.pick s U,
+    U ≤ z.master p → x ∈ₕ U → ∃ y, y ∈ₕ c.pick s U ∧
       x - y ∈ₕ c.pick sᶜ U ∧ Tint z.sea (r.paint (z.dyeHot p x)) (z.dyeHot p y)
 
 variable {z c s r}

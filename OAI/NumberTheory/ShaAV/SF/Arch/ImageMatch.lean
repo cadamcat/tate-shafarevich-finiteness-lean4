@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaAV.SF.Arch.Image
@@ -28,7 +29,7 @@ variable [FlagTheory.{1}]
     (L : FrameV D d) {hd : d ∣ u.D} {hk : k ∣ u.D} (hb : u.R ∣ k)
     (p : PatternV u.dim hd hk)
 
-@[money_unfold] def fractureV (u : ParamV) (k : ℕ) (C R : ℝ) :=
+def fractureV (u : ParamV) (k : ℕ) (C R : ℝ) :=
   √(8 * grainV u (18 * (u.dim:ℝ) * u.R * (C*R + 3/k)))
 
 namespace Canvas

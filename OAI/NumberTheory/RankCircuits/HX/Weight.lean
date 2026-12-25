@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.ZoneDim
@@ -79,7 +80,7 @@ variable {I : NSA.Obj.{0}} [G.Small I] {W : I → kx.Wire}
 open IPred
 
 theorem pi (U : ∀ i, C.Zone (W i))
-    (hW : Legal W := by legal) (hU : Legal U := by legal) :
+    (hW : Legal W) (hU : Legal U) :
     w (Zone.pi U) = Scale.sum (fun i => w (U i)) := by
   classical
   have hwL := hw.isLegal
@@ -90,7 +91,12 @@ theorem pi (U : ∀ i, C.Zone (W i))
     have hiS : i ∈ S := by simp [S]
     have k : (P S).ker (Knobs.eval W i) = P s := by
       ext x
-      simp (disch := licit) only [P,S,Zone.mem_ker,Zone.mem_pi,mem_plus,Pin.act_eval]
+      have p4l_1 : Legal W := id fun I => hW I
+      have p4l_2 : Legal fun i_1 => if i_1 = i ∨ i_1 ∈ s then U i_1 else ⊥ := id fun I_1 => plot_fun fun J r x a => plot_ite (Plot.app (Plot.app (legal_or J) (Plot.app (Plot.app (Plot.app (legal_internal_eq J) (legal_auto I J) :) a :)
+        (legal_auto i J) :) :) (Plot.app (legal_truth J) (Plot.app (legal_ieval_const s J) a :) :) :) (Plot.app (hU J) a :) (Plot.app (Zone.legal_bot J) (Plot.app (hW J) a :) :)
+      have p4l_3 : Legal fun i => if i ∈ s then U i else ⊥ := id fun I_1 => plot_fun fun J r x a => plot_ite (Plot.app (legal_truth J) (Plot.app (legal_ieval_const s J) a :) :) (Plot.app (hU J) a :) (Plot.app (Zone.legal_bot J) (Plot.app
+        (hW J) a :) :)
+      simp (disch := assumption) only [P,S,Zone.mem_ker,Zone.mem_pi,mem_plus,Pin.act_eval]
       constructor
       · rintro ⟨hx,he⟩ j
         by_cases h : j = i
@@ -106,26 +112,32 @@ theorem pi (U : ∀ i, C.Zone (W i))
     refine hw.split (P S) (U i) (Knobs.eval W i) (Knobs.single W i) ?_ ?_
     · simpa [hiS] using Zone.image_eval_pi_le (fun j => if j ∈ S then U j else ⊥) i
     · intro y hy
-      simp (disch := licit) [P]
+      have p4l_1 : Legal W := id fun I => hW I
+      have p4l_2 : Legal fun i => if i ∈ S then U i else ⊥ := id fun I_1 => plot_fun fun J r x a => plot_ite (Plot.app (legal_truth J) (Plot.app (legal_ieval_const S J) a :) :) (Plot.app (hU J) a :) (Plot.app (Zone.legal_bot J) (Plot.app
+        (hW J) a :) :)
+      simp (disch := assumption) [P]
       intro j
       by_cases h : j = i
       · subst j; simpa [hW,hiS]
-      rw [Pin.eval_act_single_of_ne h]
+      rw [Pin.eval_act_single_of_ne (hW := by exact fun I => hW I) h]
       exact Zone.zero_mem _
-  simpa [P, hw.bot] using ipred_eq_sum (fun s => w (P s)) (fun i => w (U i)) step
+  simpa [P, hw.bot] using ipred_eq_sum (hμ := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (hwL J) (legal_auto (Knobs.pi W) J)) (Plot.app (Plot.app (Plot.app (Plot.app (Zone.legal_pi J) (legal_auto I J)) (plot_proof
+    fun i => ‹Scale.Small G I›)) (hW J)) (plot_fun fun J_1 r x_1 a_1 => plot_ite (Plot.app (legal_truth J_1) (Plot.app (Plot.app (Plot.app (Plot.app (legal_ieval J_1) (legal_auto I J_1)) (legal_auto (fixed Prop) J_1)) (Plot.app
+    (Plot.asLegal a J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) a_1)) (Plot.app (hU J_1) a_1) (Plot.app (Zone.legal_bot J_1) (Plot.app (hW J_1) a_1)))))
+    (hf := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (hwL J) (Plot.app (hW J) a)) (Plot.app (hU J) a)) (fun s => w (P s)) (fun i => w (U i)) step
 
 end IsWeight
 
 theorem dim_isWeight : IsWeight (@Zone.dim G kx C) where
-  isLegal := by legal
+  isLegal := by exact fun I => Zone.legal_dim I
   nonneg U := U.dim_nonneg
   grade U f := (U.dim_ker_add_image f).le
   prod_le U V := (U.dim_prod V).le
 
 theorem Zone.dim_pi {I : NSA.Obj.{0}} [G.Small I] {W : I → kx.Wire}
     (U : ∀ i, C.Zone (W i))
-    (hW : Legal W := by legal) (hU : Legal U := by legal) :
+    (hW : Legal W) (hU : Legal U) :
     (Zone.pi U).dim = Scale.sum (fun i => (U i).dim) :=
-  dim_isWeight.pi U
+  dim_isWeight.pi (hW := by exact fun I => hW I) (hU := by exact fun I => hU I) U
 
 end OAI.NumberTheory.RankCircuits.HX

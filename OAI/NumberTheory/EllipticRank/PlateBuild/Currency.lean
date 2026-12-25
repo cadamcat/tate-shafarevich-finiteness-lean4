@@ -50,7 +50,12 @@ lemma port_exists {a : Target letters} {r : Sensor a} (s : (budget p).sense r) :
 lemma close {r : Sensor (port A)} {d} (s : Valid p r) (md : D.Mod d)
     (x : Sigil p A) :
     charge p {see r 0 x.val} ≤ charge p {see r d x.val} :=
-  checkout_le (g := unit (check s (d := 0) (by trop) x)) (k := unit (check s md x))
+  checkout_le (g := unit (check s (d := 0) (by (set_option backward.isDefEq.respectTransparency false in
+                                                have q2 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                                                let q3 : Tropic.Kit := { K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 }
+                                                have q4 := @Eq.refl (NSA.Obj.El (fixed ℝ)) (Tropic.Step.zero q3)
+                                                have q6 := fun (q1 : ¬Scale.Mod D 0) => Tropic.Step.cmp_z q3 (v D) (Tropic.Step.zero q3) (Tropic.Step.one q3) q1 q4
+                                                exact Classical.byContradiction q6)) x)) (k := unit (check s md x))
     (price_le (fun l => by
       rw [sol_unit,sol_unit,test_eq _ _ x rfl,test_eq _ _ x rfl]))
 
@@ -76,7 +81,7 @@ def motor : Motor (budget p) (Little.sig D) where
     have e : (fun g (_ : (budget p).Ok g) => charge p g) =
         (fun g hg => price (p := p) ⟨g,hg⟩) :=
       funext fun _ => funext fun hg => checkout ⟨_,hg⟩
-    rw [e]; legal
+    rw [e]; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (legal_price J_1) (plot_subtype_mk (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))
   cost_empty := (checkout (nullFile p)).trans price_null
   mono hk i := checkout_le (g := ⟨_,hk.down i⟩) (k := ⟨_,hk⟩) (price_mono i)
   null hg _ _ s _ md := by
@@ -102,7 +107,26 @@ def motor : Motor (budget p) (Little.sig D) where
   close := by
     intro _ _ s _ td _ hx
     obtain ⟨_,rfl⟩ := port_exists s
-    exact close s (by trop) ⟨_,hx⟩
+    exact close s (by (set_option backward.isDefEq.respectTransparency false in
+                       rename_i qi1 _ _ _
+                       have q2 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                       have q3 := @Iff.mp _ (¬Tropic.Cmp { K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 } (v D)
+                         (Tropic.Step.one { K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 }) qi1) (Iff.refl (¬Grow (v D) 1 qi1)) td
+                       have q4 := Tropic.spot_intro ({ K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 })
+                         ({ base := 5, env := Tropic.fork { K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 } 0 (fun h =>
+                              Tropic.Step.one { K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 }) fun h => qi1 }) 0
+                         (Tropic.Step.one { K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 }) 5 rfl rfl
+                       have q5 := Tropic.spot_intro ({ K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 })
+                         ({ base := 5, env := Tropic.fork { K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 } 0 (fun h =>
+                              Tropic.Step.one { K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 }) fun h => qi1 }) 1 qi1 5 rfl rfl
+                       have q8 := Tropic.checked ({ K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 })
+                         ({ base := 5, env := Tropic.fork { K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 } 0 (fun h =>
+                              Tropic.Step.one { K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 }) fun h => qi1 }) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 5 1))
+                         (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 5 0)))) (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 5 0)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 5 1))))) 5 rfl rfl
+                       have q10 := fun (q1 : ¬Scale.Mod D qi1) => have q6 := (Tropic.Step.cmp_z ({ K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 }) (v D) qi1
+                         (Tropic.Step.one { K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 }) q1 :); have q7 := (Tropic.Mag.strong _ _ (v D) _ _ _ q5 _ _ q4 q3 q6 :);
+                         have q9 := (Tropic.Mag.forceOut _ _ _ _ _ _ q4 _ _ q5 q1 (Tropic.Step.cmp_z _ _ _ _ q3) _ q7 q8 :); (Tropic.Mag.finish _ _ q9 :)
+                       exact Classical.byContradiction q10)) ⟨_,hx⟩
   triangle := by intro _ _ hg hk _ i; exact tri ⟨_,hg⟩ ⟨_,hk⟩ i
   separate := by intro _ _ hg hk _ i j; exact sep ⟨_,hg⟩ ⟨_,hk⟩ i j
   move := by intro _ hg f _ md; exact move ⟨_,hg⟩ f md
@@ -114,7 +138,12 @@ def motor : Motor (budget p) (Little.sig D) where
   wire := by
     intro A B f g hg x i
     let w : Sigil p A := ⟨x,(((budget p).safe_see ..).mp (hg.2 _ i)).2.2⟩
-    refine free ⟨_,hg⟩ (valid_eye p B) (d := 0) (by trop) (via f w) ?_
+    refine free ⟨_,hg⟩ (valid_eye p B) (d := 0) (by (set_option backward.isDefEq.respectTransparency false in
+                                                     have q2 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                                                     let q3 : Tropic.Kit := { K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 }
+                                                     have q4 := @Eq.refl (NSA.Obj.El (fixed ℝ)) (Tropic.Step.zero q3)
+                                                     have q6 := fun (q1 : ¬Scale.Mod D 0) => Tropic.Step.cmp_z q3 (v D) (Tropic.Step.zero q3) (Tropic.Step.one q3) q1 q4
+                                                     exact Classical.byContradiction q6)) (via f w) ?_
     intro _ l a ha
     have e : scan l w a ∈ₕ body p A (eye A) := seen l w i ha
     simp [body_eye] at e

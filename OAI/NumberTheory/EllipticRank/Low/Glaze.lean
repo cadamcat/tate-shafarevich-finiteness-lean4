@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Low.Wash
 
@@ -22,10 +23,12 @@ theorem red_screen (p) {U : Film b.cold a} {u : b.C.Zone a} (e : Screens U u) :
   let k := (Screens.exists_rep u).choose_spec.same e
   (b.q.screen b.t _).change ⟨b.dye_incl p k.1,b.dye_incl p k.2⟩
 
-@[legal] theorem legal_red : Legal (@red b) := by
-  legal_intro I a ha p hp u hu
+theorem legal_red : Legal (@red b) := by
+  suffices h : ∀ (I : Probe) (x : NSA.Obj.El ↑I → W b), Plot x → ∀ (x_1 : NSA.Obj.El ↑I → NSA.Obj.El b.P), Plot x_1 → ∀ (x_2 : (i : NSA.Obj.El ↑I) → (C b).Zone (x i)), Plot x_2 → Plot fun i => red b (x_1 i) (x_2 i) from fun I => plot_fun
+    fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => h J_2 (fun j => x (ieval r (ieval r_1 j))) (Plot.reindex (Plot.reindex ‹Plot x› r) r_1) (fun j => x_1 (ieval r_1 j)) (Plot.reindex ‹Plot x_1› r_1) x_2 ‹Plot x_2›
+  refine fun I a ha p hp u hu => (?_ : Plot fun i => red b (p i) (u i))
   obtain ⟨_,_,e⟩ := Screens.plot.mp hu
-  exact Screens.plot.mpr ⟨_, by legal, fun i => b.red_screen _ (e i)⟩
+  exact Screens.plot.mpr ⟨_, by (rename_i p4_1 p4_2; exact Plot.app (Plot.app (Plot.app (legal_dye b I) ha) hp) ‹Plot p4_1›), fun i => b.red_screen _ (e i)⟩
 
 theorem rich_red {I : NSA.Obj.{3}} {P : Probe} (g : I → P)
     (A : P → b.W) (p : P → b.P)
@@ -55,7 +58,8 @@ abbrev bar : QBar b.L b.P b.labels b.d b.reel.sig where
   C := b.C
   H := b.H
   red p {_} u := b.red p u
-  legal_red := by legal
+  legal_red := by exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Plot.app (legal_red b J_2) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2)
+                    (plot_id J_2)))) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) ‹Plot x_2›
   depth_nonneg := b.d_nonneg
   free_red h := b.free_red h
   red_off {p} h {_} u := by

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Voice
 public import OAI.NumberTheory.EllipticRank.FQ.Mill
@@ -53,4 +54,4 @@ abbrev silence (p) {a} (x : z.Ore a) {r} (t : z.Cmd r)
     (_ : z.Clear x r) (_ : z.Valid t) :=
   o.mute p x t
 
-@[legal] theorem legal_silence : Legal (@silence z o) := o.legal_mute
+theorem legal_silence : Legal (@silence z o) := o.legal_mute

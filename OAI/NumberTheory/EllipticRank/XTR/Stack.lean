@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.HX.Biprod
 public import OAI.NumberTheory.EllipticRank.XTR.BaseSpec
@@ -48,8 +49,16 @@ def proj (s : V.Sector) : s.hi.obj ⟶ₕ s.obj := s.ksub.proj
 
 theorem proj_surjective (s : V.Sector) : s.proj.Surjective := s.ksub.proj_surjective
 
-@[legal] theorem legal_ksub : Legal (@ksub G κ C) := by unfold ksub; legal
-@[legal] theorem legal_proj : Legal (@proj G κ C) := by unfold proj; legal
+theorem legal_ksub : Legal (@ksub G κ C) := by unfold ksub; exact fun (I : Probe) => plot_fun fun (J : Probe) (r : NSA.Obj.El (Arr ↑J ↑I)) (x : NSA.Obj.El ↑J → HX.Obj C) (a : Plot x) => plot_fun fun (J_1 : Probe) (r : NSA.Obj.El
+                                                 (Arr ↑J_1 ↑J)) (x_1 : (j : NSA.Obj.El ↑J_1) → Sector (x (ieval r j))) (a_1 : Plot x_1) => Plot.app (Plot.app (Plot.app (Plot.app (Sub.legal_mk J_1) (Plot.app (Plot.app (Sub.legal_obj J_1)
+                                                 (Plot.app (Plot.asLegal a J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Plot.app (legal_hi J_1) (Plot.app (Plot.asLegal a J_1) (Plot.app (legal_ieval_const r J_1)
+                                                 (plot_id J_1)))) a_1))) (Plot.app (Plot.app (Sub.legal_zone J_1) (Plot.app (Plot.asLegal a J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Plot.app (legal_lo J_1)
+                                                 (Plot.app (Plot.asLegal a J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) a_1))) (plot_proof fun (i : NSA.Obj.El ↑J_1) =>
+                                                 (fun {G : Scale} {κ : Sig G} {C : HX G κ} {V : HX.Obj C} (s : Sector V) => s.lo.lo) (x_1 i))) (plot_proof fun (i : NSA.Obj.El ↑J_1) =>
+  (fun {G : Scale} {κ : Sig G} {C : HX G κ} {V : HX.Obj C} (s : Sector V) => Sub.zone_le.mpr s.le) (x_1 i))
+theorem legal_proj : Legal (@proj G κ C) := by unfold proj; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a_1 => Plot.app (Plot.app (Sub.legal_proj J_1) (Plot.app (Plot.app (Sub.legal_obj J_1) (Plot.app (Plot.asLegal a J_1)
+                                                 (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Plot.app (legal_hi J_1) (Plot.app (Plot.asLegal a J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) a_1))) (Plot.app
+  (Plot.app (legal_ksub J_1) (Plot.app (Plot.asLegal a J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) a_1)
 
 end Sector
 end OAI.NumberTheory.RankCircuits.HX.Obj
@@ -65,17 +74,25 @@ variable {O W : C.Obj} {I : NSA.Obj.{0}} [G.Small I]
 
 private theorem block_mono {A B : I → C.Obj} {f : ∀ i, A i ⟶ₕ B i}
     (h : ∀ i, (f i).Injective)
-    (ha : Legal A := by legal) (hb : Legal B := by legal) (hf : Legal f := by legal) :
+    (ha : Legal A) (hb : Legal B) (hf : Legal f) :
     (Hom.block f).Injective := by
-  rw [← Hom.ker_eq_bot_iff, Hom.ker_block]
+  rw [← Hom.ker_eq_bot_iff, Hom.ker_block (hA := by exact fun I => ha I) (hB := by exact fun I => hb I) (hg := by exact fun I => hf I)]
   simp [fun i => (h i).ker]
 
 private theorem block_epi {A B : I → C.Obj} {f : ∀ i, A i ⟶ₕ B i}
     (h : ∀ i, (f i).Surjective)
-    (ha : Legal A := by legal) (hb : Legal B := by legal) (hf : Legal f := by legal) :
+    (ha : Legal A) (hb : Legal B) (hf : Legal f) :
     (Hom.block f).Surjective := by
-  rw [← Hom.range_eq_top_iff, Hom.range_block]
-  simp (disch := licit) [fun i => (h i).range]
+  rw [← Hom.range_eq_top_iff, Hom.range_block (hA := by exact fun I => ha I) (hB := by exact fun I => hb I) (hg := by exact fun I => hf I)]
+  exact of_eq_true
+          (Eq.trans
+            (congrFun'
+              (congrArg Eq
+                (Eq.trans
+                  (congrArg Sub.pi (funext fun i => (fun i => (fun i => Hom.Surjective.range (h i)) i) i))
+                  (Sub.pi_top (id fun I => hb I))))
+              ⊤)
+            (eq_self ⊤))
 
 namespace Stack
 
@@ -102,13 +119,19 @@ theorem power (v : Stack O V) (I : NSA.Obj.{0}) [ledgerD.Small I] [G.Small I] :
   obtain ⟨J,j,k,s,⟨e⟩⟩ := v
   have h : Stack O (Πₕ _ : I, Πₕ _ : J, O) :=
     ⟨I ×ᵢ J,inferInstance,inferInstance,.full _,⟨O.powProd I J⟩⟩
-  exact (h.mono (block_mono fun _ => s.hi.inc_injective)).epi
-    (block_epi fun _ => e.surjective.comp s.proj_surjective)
+  exact (h.mono (block_mono (ha := by exact fun I_1 => plot_fun fun J_1 r x a => legal_auto (Sub.obj s.hi) J_1) (hb := by exact fun I_1 => plot_fun fun J_1 r x a => legal_auto (pi fun x => O) J_1)
+    (hf := by exact fun I_1 => plot_fun fun J_1 r x a => legal_auto (Sub.inc s.hi) J_1) fun _ => s.hi.inc_injective)).epi
+    (block_epi (ha := by exact fun I_1 => plot_fun fun J_1 r x a => legal_auto (Sub.obj s.hi) J_1) (hb := by exact fun I_1 => plot_fun fun J r x a => legal_auto V J)
+       (hf := by exact fun I_1 => plot_fun fun J_1 r x a => legal_auto (Hom.comp e.hom (Sector.proj s)) J_1) fun _ => e.surjective.comp s.proj_surjective)
 
 theorem sectors (v : Stack O V) [ledgerD.Small I] (s : I → V.Sector)
-    (hs : Legal s := by legal) :
+    (hs : Legal s) :
     Stack O (Πₕ i, (s i).obj) :=
-  ((v.power I).mono (block_mono fun i => (s i).hi.inc_injective)).epi
-    (block_epi fun i => (s i).proj_surjective)
+  ((v.power I).mono (block_mono (ha := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Sub.legal_obj J) (legal_auto V J)) (Plot.app (Plot.app (Sector.legal_hi J) (legal_auto V J)) (Plot.app (hs J) a)))
+    (hb := by exact fun I_1 => plot_fun fun J r x a => legal_auto V J) (hf := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Sub.legal_inc J) (legal_auto V J)) (Plot.app (Plot.app (Sector.legal_hi J) (legal_auto V J))
+    (Plot.app (hs J) a))) fun i => (s i).hi.inc_injective)).epi
+    (block_epi (ha := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Sub.legal_obj J) (legal_auto V J)) (Plot.app (Plot.app (Sector.legal_hi J) (legal_auto V J)) (Plot.app (hs J) a)))
+       (hb := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Sector.legal_obj J) (legal_auto V J)) (Plot.app (hs J) a))
+       (hf := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Sector.legal_proj J) (legal_auto V J)) (Plot.app (hs J) a)) fun i => (s i).proj_surjective)
 
 end Stack

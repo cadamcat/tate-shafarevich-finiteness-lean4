@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.Analytic.Zeta.Euler
@@ -24,12 +25,16 @@ lemma moments : FinMoments K := by
 lemma moment_pos {s : ℝ} (hs : 1 < s) : 0 < moment K s := by
   rw [moment_form K hs]
   exact ENNReal.ofReal_pos.mpr
-    (mul_pos (infFactor_pos K (by cash)) (Real.exp_pos _))
+    (mul_pos (infFactor_pos K (by (set_option backward.isDefEq.respectTransparency false in
+                                   have q4 := fun (q1 : ¬0 < s) => have q2 : (s : ℝ) ≤ 0 := ((not_lt.mp q1) :); (lt_irrefl _ (by linear_combination q2 + hs : (0 : ℝ) < 0) :)
+                                   exact Classical.byContradiction q4))) (Real.exp_pos _))
 
 lemma moment_real {s : ℝ} (hs : 1 < s) :
     (moment K s).toReal = infFactor K s * Real.exp (logits K s).re := by
   rw [moment_form K hs, ENNReal.toReal_ofReal]
-  exact mul_nonneg (infFactor_pos K (by cash)).le (Real.exp_pos _).le
+  exact mul_nonneg (infFactor_pos K (by (set_option backward.isDefEq.respectTransparency false in
+                                         have q4 := fun (q1 : ¬0 < s) => have q2 : (s : ℝ) ≤ 0 := ((not_lt.mp q1) :); (lt_irrefl _ (by linear_combination q2 + hs : (0 : ℝ) < 0) :)
+                                         exact Classical.byContradiction q4))).le (Real.exp_pos _).le
 
 lemma pole_positive : 0 < pole K :=
   pole_pos K (moments K 2 (by norm_num)) (moment_pos K (by norm_num))
@@ -85,7 +90,11 @@ lemma regular_jet (hs : 0 < s.re) :
   · exact Jet.of_exp (((hasDerivAt_id' s).const_mul _).congr_deriv (mul_one _))
   have hd := differentiableAt_Gamma (s/k K) fun m e ↦ by
     rw [e, neg_re, natCast_re] at hsk
-    cash
+    (set_option backward.isDefEq.respectTransparency false in
+     have q2 := @Cash.Rules.natNonneg ℝ ({ f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }) m
+     have q3 : (0 : ℝ) ≤ (Nat.cast m) := q2
+     have q4 := lt_irrefl _ (by linear_combination q3 + hsk : (0 : ℝ) < 0)
+     exact Classical.byContradiction (fun (q1 : ¬False) => q4))
   have hn := Gamma_ne_zero_of_re_pos hsk
   have h := hd.hasDerivAt.comp s ((hasDerivAt_id' s).div_const (k K : ℂ))
   have hk : (k K : ℂ) ≠ 0 := by exact_mod_cast (k_pos K).ne'
@@ -105,7 +114,9 @@ def formGrad (s : ℂ) :=
 lemma form_jet (hs : 1 < s.re) :
     Jet (form K) (formGrad K s) s := by
   have hne : s ≠ 1 := fun e ↦ (by simp [e] at hs)
-  exact ((regular_jet K (by cash)).mul (Jet.of_deriv
+  exact ((regular_jet K (by (set_option backward.isDefEq.respectTransparency false in
+                             have q4 := fun (q1 : ¬0 < s.re) => have q2 : (s.re : ℝ) ≤ 0 := ((not_lt.mp q1) :); (lt_irrefl _ (by linear_combination q2 + hs : (0 : ℝ) < 0) :)
+                             exact Classical.byContradiction q4))).mul (Jet.of_deriv
     ((hasDerivAt_id' s).sub_const 1) (sub_ne_zero.mpr hne))).mul (Jet.of_exp (deriv_logits K hs))
 
 lemma axis_freq (P : ℂ → Prop) (x : ℝ) (h : ∀ y : ℝ, x < y → P y) :
@@ -127,7 +138,9 @@ lemma formula (hs : 1 < s.re) : xi K s = form K s := by
       (hd.analyticOnNhd (DirSeries.half_open 1)) (DirSeries.half_conn 1)
       (z₀ := ((2 : ℝ) : ℂ)) h2 (axis_freq _ 2 ?_) hs
   intro y hy
-  have hy' : 1 < y := by cash
+  have hy' : 1 < y := by (set_option backward.isDefEq.respectTransparency false in
+                          have q4 := fun (q1 : ¬1 < y) => have q2 : (y : ℝ) ≤ 1 := ((not_lt.mp q1) :); (lt_irrefl _ (by linear_combination q2 + hy : (0 : ℝ) < 0) :)
+                          exact Classical.byContradiction q4)
   rw [xi_real K (moments K) hy', moment_real K hy', infFactor, form, regular]
   push_cast
   rw [(sum_real_logits K hy').2, ← Gamma_ofReal]

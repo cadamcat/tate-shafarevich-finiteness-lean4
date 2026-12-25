@@ -17,16 +17,16 @@ class Ultra : Prop where
 
 namespace Abs
 
-@[mist_rule rhs] lemma basic : 0 ≤ v x ∧ (v x = 0 ↔ x = 0) :=
+lemma basic : 0 ≤ v x ∧ (v x = 0 ↔ x = 0) :=
   ⟨v.nonneg _, v.eq_zero⟩
-@[mist_rule] lemma zero : v 0 = 0 := map_zero _
-@[mist_rule] lemma one : v 1 = 1 := map_one _
-@[mist_rule] lemma neg : v (-x) = v x := v.map_neg _
-@[mist_rule] lemma mul : v (x*y) = v x * v y := map_mul _ _ _
-@[mist_rule] lemma div : v (x/y) = v x / v y := map_div₀ _ _ _
-@[mist_rule] lemma inv : v x⁻¹ = (v x)⁻¹ := map_inv₀ _ _
-@[mist_rule] lemma pow (n : ℕ) : v (x^n) = v x ^ n := map_pow _ _ _
-@[mist_rule] lemma zpow (n : ℤ) : v (x^n) = v x ^ n := map_zpow₀ _ _ _
+lemma zero : v 0 = 0 := map_zero _
+lemma one : v 1 = 1 := map_one _
+lemma neg : v (-x) = v x := v.map_neg _
+lemma mul : v (x*y) = v x * v y := map_mul _ _ _
+lemma div : v (x/y) = v x / v y := map_div₀ _ _ _
+lemma inv : v x⁻¹ = (v x)⁻¹ := map_inv₀ _ _
+lemma pow (n : ℕ) : v (x^n) = v x ^ n := map_pow _ _ _
+lemma zpow (n : ℤ) : v (x^n) = v x ^ n := map_zpow₀ _ _ _
 
 end Abs
 
@@ -34,12 +34,12 @@ namespace Ultra
 
 variable [Ultra v]
 
-@[mist_rule] lemma nat (n : ℕ) : v (n:K) ≤ 1 := na.apply_natCast_le_one
-@[mist_rule] lemma int (n : ℤ) : v (n:K) ≤ 1 := na.apply_intCast_le_one
-@[mist_rule] lemma num (n : ℕ) [Nat.AtLeastTwo n] : v (OfNat.ofNat n) ≤ 1 :=
+lemma nat (n : ℕ) : v (n:K) ≤ 1 := na.apply_natCast_le_one
+lemma int (n : ℤ) : v (n:K) ≤ 1 := na.apply_intCast_le_one
+lemma num (n : ℕ) [Nat.AtLeastTwo n] : v (OfNat.ofNat n) ≤ 1 :=
   nat v n
 
-@[mist_rule] lemma add :
+lemma add :
     (v (x+y) ≤ v x ∨ v y = v (x+y)) ∧
     (v y ≤ v (x+y) ∨ v x = v y) ∧
     (v x ≤ v y ∨ v (x+y) = v x) := by
@@ -52,7 +52,7 @@ variable [Ultra v]
     · rw [max_eq_left e]
       exact ⟨.inl le_rfl,.inl e,.inr rfl⟩
 
-@[mist_rule] lemma sub :
+lemma sub :
     (v (x-y) ≤ v x ∨ v y = v (x-y)) ∧
     (v y ≤ v (x-y) ∨ v x = v y) ∧
     (v x ≤ v y ∨ v (x-y) = v x) := by

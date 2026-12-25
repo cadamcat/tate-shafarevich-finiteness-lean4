@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Basic
@@ -34,11 +35,17 @@ attribute [simp] act_id act_comp act_add act_add_map
 @[simp] theorem act_sub_map (f g : kx.Arr A B) (x : C.Pin s A) :
     C.act (f-g) x = C.act f x - C.act g x := by simp [sub_eq_add_neg]
 
-@[legal] theorem legal_neg : Legal (fun A (x : C.Pin s A) => -x) := by
-  simpa using show Legal (fun A (x : C.Pin s A) => C.act (-Knobs.id A) x) from by legal
+theorem legal_neg : Legal (fun A (x : C.Pin s A) => -x) := by
+  simpa using show Legal (fun A (x : C.Pin s A) => C.act (-Knobs.id A) x) from by exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (Plot.app (Plot.app (C.legal_act s J_1) (Plot.app
+                                                                                    (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1)
+                                                                                    (plot_id J_1)))) (Plot.app (Plot.app (Plot.app (Knobs.Coherent.legal_neg J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1)
+                                                                                    (plot_id J_1)))) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Knobs.Coherent.legal_id J_1)
+                                                                                    (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))))) ‹Plot x_1›
 
-@[legal] theorem legal_sub : Legal (fun A (x y : C.Pin s A) => x-y) := by
-  simp only [sub_eq_add_neg]; legal
+theorem legal_sub : Legal (fun A (x y : C.Pin s A) => x-y) := by
+  simp only [sub_eq_add_neg]; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Plot.app (C.legal_add s J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app
+    (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app (Plot.app (legal_neg J_2) (Plot.app
+    (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) ‹Plot x_2›)
 
 namespace Pin
 
@@ -47,9 +54,29 @@ def snd (z : C.Pin s (Knobs.prod A B)) : C.Pin s B := C.act (Knobs.snd ..) z
 def pair (x : C.Pin s A) (y : C.Pin s B) : C.Pin s (Knobs.prod A B) :=
   C.act (Knobs.inl ..) x + C.act (Knobs.inr ..) y
 
-@[legal] theorem legal_fst : Legal (@fst G kx C s) := by unfold fst; legal
-@[legal] theorem legal_snd : Legal (@snd G kx C s) := by unfold snd; legal
-@[legal] theorem legal_pair : Legal (@pair G kx C s) := by unfold pair; legal
+theorem legal_fst : Legal (@fst G kx C s) := by unfold fst; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Plot.app (Plot.app (C.legal_act s J_2) (Plot.app (Plot.app
+                                                  (Knobs.Coherent.legal_prod J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app
+                                                  (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app
+                                                  (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.app (Knobs.Coherent.legal_fst J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app
+                                                  (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) ‹Plot x_2›
+theorem legal_snd : Legal (@snd G kx C s) := by unfold snd; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Plot.app (Plot.app (C.legal_act s J_2) (Plot.app (Plot.app
+                                                  (Knobs.Coherent.legal_prod J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app
+                                                  (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app
+                                                  (Plot.app (Knobs.Coherent.legal_snd J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app
+                                                  (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) ‹Plot x_2›
+theorem legal_pair : Legal (@pair G kx C s) := by unfold pair; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => plot_fun fun J_3 r_2 x_3 a => Plot.app (Plot.app (Plot.app (C.legal_add s J_3)
+                                                    (Plot.app (Plot.app (Knobs.Coherent.legal_prod J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app
+                                                    (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))))
+                                                    (Plot.app (Plot.app (Plot.app (Plot.app (C.legal_act s J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app
+                                                    (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.app (Knobs.Coherent.legal_prod J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app
+                                                    (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app
+                                                    (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.app (Knobs.Coherent.legal_inl J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app
+                                                    (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app
+                                                    (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))) (Plot.app (Plot.app (Plot.app (Plot.app
+  (C.legal_act s J_3) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))) (Plot.app (Plot.app (Knobs.Coherent.legal_prod J_3) (Plot.app
+  (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3)
+  (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.app (Knobs.Coherent.legal_inr J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app
+  (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) ‹Plot x_3›)
 
 variable (x : C.Pin s A) (y : C.Pin s B) (z : C.Pin s (Knobs.prod A B))
 

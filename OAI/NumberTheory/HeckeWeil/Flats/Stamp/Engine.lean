@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Stamp.Train
 
@@ -82,19 +83,19 @@ namespace Engine
 variable (E : Engine)
 
 /-- Aggregated key. -/
-@[oom_inline] abbrev Code := Key E.M.A E.w E.b
+abbrev Code := Key E.M.A E.w E.b
 
 /-- Demand pins. -/
-@[oom_inline] abbrev Input := Pins E.r.width
+abbrev Input := Pins E.r.width
 
 /-- Padded bits for every supply edge. -/
-@[oom_inline] abbrev BusMap := E.M.A → Bits E.w
+abbrev BusMap := E.M.A → Bits E.w
 
 /-- Block header length. -/
 def len (i : E.T.I) := (E.T.block i).len
 
 /-- Whole header (blockwise). -/
-@[oom_inline] abbrev Tag := ∀ i, Bits (E.len i)
+abbrev Tag := ∀ i, Bits (E.len i)
 
 /-- Read leaf. -/
 def leaf (i) (t : Bits (E.len i)) :=
@@ -107,12 +108,57 @@ def label (i) (t : Bits (E.len i)) :=
 lemma mass : E.r.mass ≤ E.w :=
   (Nat.le_mul_of_pos_left _ E.pos).trans E.wide
 
-@[oom_hint] lemma size : Nat.card E.T.I ≤ E.w := by
+lemma size : Nat.card E.T.I ≤ E.w := by
   rw [Nat.card_eq_fintype_card]; exact E.runs.length.trans E.mass
 
-@[oom_hint] lemma short (i) : E.len i ≤ E.s := by
+lemma short (i) : E.len i ≤ E.s := by
   unfold len Block.len
-  oom [ (E.runs.fits i).card ]
+  (set_option backward.isDefEq.respectTransparency false in
+   let q2 := E.T.block i
+   let q3 := Fintype.card q2.J
+   let q4 := Nat.clog 2 q3
+   have q5 := Oom.fuse_nil (Int.ofNat 1) (Int.negSucc 0) (Int.ofNat 1)
+   let q6 := Oom.L (Nat.card q2.J)
+   have q7 := Oom.fuse_right _ _ _ _ _ _ q5 q6 (Int.ofNat 1) (Int.negSucc 0) rfl
+   let q8 := Oom.L q3
+   have q9 := Oom.fuse_left _ _ _ _ _ _ q7 q8 (Int.ofNat 1) (Int.ofNat 1) rfl
+   let q10 := Oom.L q4
+   have q11 := Oom.fuse_cancel _ _ _ _ _ _ q9 q10 (Int.negSucc 0) (Int.negSucc 0) (@Eq.refl ℤ (Int.ofNat 0))
+   have q12 := Oom.fuse_both _ _ _ _ _ _ q11 Oom.dotU (Int.ofNat 0) (Int.ofNat 0) (Int.ofNat 0) rfl
+   have q13 := Oom.fuse_nil (Int.ofNat 1) (Int.ofNat 1) (Int.ofNat 1)
+   have q14 := Oom.fuse_cancel _ _ _ _ _ _ q13 q6 (Int.negSucc 0) (Int.ofNat 1) rfl
+   have q15 := Oom.fuse_cancel _ _ _ _ _ _ q14 q8 (Int.ofNat 1) (Int.negSucc 0) rfl
+   have q16 := Oom.fuse_both _ _ _ _ _ _ q15 Oom.dotU (Int.ofNat 0) (Int.ofNat 0) (Int.ofNat 0) (@Eq.refl ℤ (Int.ofNat 0))
+   have q17 := Oom.Laws.L_leRow _ _ (Oom.eq_le _ _ (@Oom.fcard q2.J q2.finite))
+   have q18 := Oom.FM.Forward.toHolds _ (Oom.dot (Int.ofNat 0) Oom.dotU (Oom.dot (Int.negSucc 0) q8 (Oom.dot (Int.ofNat 1) q6 Oom.dotZ))) q17
+   have q19 := Oom.fuse_pos _ _ _ _ _ _ q16 rfl rfl rfl true _ Oom.miss_zero q18
+   have q20 := Oom.fuse_neg _ _ _ _ _ _ q12 rfl rfl rfl false false q19
+   have q21 := Oom.fuse_left _ _ _ _ _ _ q13 q6 (Int.ofNat 1) (Int.ofNat 1) rfl
+   let q22 := Oom.L E.s
+   have q23 := Oom.fuse_right _ _ _ _ _ _ q21 q22 (Int.negSucc 0) (Int.negSucc 0) rfl
+   have q24 := Oom.fuse_cancel _ _ _ _ _ _ q23 q10 (Int.negSucc 0) (Int.ofNat 1) (@Eq.refl ℤ (Int.ofNat 0))
+   have q25 := Oom.fuse_both _ _ _ _ _ _ q24 Oom.dotU (Int.ofNat 0) (Int.ofNat 0) (Int.ofNat 0) (@Eq.refl ℤ (Int.ofNat 0))
+   have q28 := fun (q26 : Oom.Miss false (Oom.dot (Int.ofNat 0) Oom.dotU (Oom.dot (Int.ofNat 1) q22 (Oom.dot (Int.negSucc 0) q8 Oom.dotZ)))) => Oom.Laws.L_leRow _ _ (Block.Fits.card (Train.Runs.fits (runs E) i)) (@Oom.Order.restore _ _ _ _
+     (@Oom.Order.step _ _ q8 q22 _ _ rfl) q26)
+   have q29 := Oom.fuse_right _ _ _ _ _ _ q5 q6 (Int.negSucc 0) (Int.ofNat 1) rfl
+   have q30 := Oom.fuse_left _ _ _ _ _ _ q29 q8 (Int.negSucc 0) (Int.negSucc 0) rfl
+   have q31 := Oom.fuse_cancel _ _ _ _ _ _ q30 q22 (Int.ofNat 1) (Int.ofNat 1) (@Eq.refl ℤ (Int.ofNat 0))
+   have q32 := Oom.fuse_both _ _ _ _ _ _ q31 Oom.dotU (Int.ofNat 0) (Int.ofNat 0) (Int.ofNat 0) (@Eq.refl ℤ (Int.ofNat 0))
+   have q34 := Oom.eq_le _ _ (Oom.eq_bwd _ _ (@Oom.fcard q2.J q2.finite))
+   have q36 := fun (q33 : Oom.Miss false (Oom.dot (Int.ofNat 0) Oom.dotU (Oom.dot (Int.ofNat 1) q8 (Oom.dot (Int.negSucc 0) q6 Oom.dotZ)))) => Oom.Laws.L_leRow _ _ q34 (@Oom.Order.restore _ _ _ _ (@Oom.Order.step _ _ q6 q8 _ _ rfl) q33)
+   have q37 := Oom.fuse_cancel _ _ _ _ _ _ q13 q6 (Int.ofNat 1) (Int.negSucc 0) rfl
+   have q38 := Oom.fuse_cancel _ _ _ _ _ _ q37 q8 (Int.negSucc 0) (Int.ofNat 1) rfl
+   have q39 := Oom.fuse_both _ _ _ _ _ _ q38 Oom.dotU (Int.ofNat 0) (Int.ofNat 0) (Int.ofNat 0) (@Eq.refl ℤ (Int.ofNat 0))
+   have q40 := Oom.fuse_pos _ _ _ _ _ _ q39 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) true _ Oom.miss_zero (Oom.FM.Forward.toHolds _ _ q36)
+   have q41 := Oom.fuse_neg _ _ _ _ _ _ q32 rfl rfl rfl false false q40
+   have q42 := Oom.FM.Forward.toHolds _ _ (Oom.FM.Forward.lift1 _ _ q28 q41)
+   have q43 := Oom.fuse_cancel _ _ _ _ _ _ q37 q22 (Int.negSucc 0) (Int.ofNat 1) rfl
+   have q44 := Oom.fuse_both _ _ _ _ _ _ q43 Oom.dotU (Int.ofNat 0) (Int.ofNat 0) (Int.ofNat 0) (@Eq.refl ℤ (Int.ofNat 0))
+   have q45 := Oom.fuse_pos _ _ _ _ _ _ q44 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) true _ Oom.miss_zero q42
+   have q51 := fun (q1 : Nat.lt E.s q4) => have q48 := (fun (q46 : Oom.Miss true (Oom.dot (Int.ofNat 0) Oom.dotU (Oom.dot (Int.ofNat 1) q10 (Oom.dot (Int.negSucc 0) q22 Oom.dotZ)))) => And.left (Oom.Laws.L_ltRow _ _ q1)
+     (@Oom.Order.restore _ _ _ _ (@Oom.Order.step _ _ q22 q10 _ _ rfl) q46) :); have q49 := (Oom.fuse_pos _ _ _ _ _ _ q25 rfl rfl rfl false _ q45 (Oom.FM.Forward.toHolds _ _ q48) :);
+     (Oom.FM.Forward.lift1 (Oom.Miss false (Oom.dot (Int.ofNat 0) Oom.dotU (Oom.dot (Int.negSucc 0) q10 (Oom.dot (Int.ofNat 1) q8 Oom.dotZ)))) _ (Oom.Laws.L_leRow _ _ (Oom.C.self q3)) q20 q49 :)
+   exact Nat.le_of_not_gt q51)
 
 /-- Block metadata without header stock. -/
 def info (i) (t : Bits (E.len i)) : Key E.M.A E.s E.s where
@@ -146,7 +192,7 @@ lemma packed_qty (t) : qty (E.head + E.payload t) ≤ E.N * E.r.mass := by
 lemma packed_le (t a) : E.head a + E.payload t a ≤ E.w :=
   (le_qty (E.head + E.payload t) a).trans ((E.packed_qty t).trans E.wide)
 
-@[oom_hint] lemma head_le (a) : E.head a ≤ E.w :=
+lemma head_le (a) : E.head a ≤ E.w :=
   (Nat.le_add_right ..).trans (E.packed_le (fun _ _ => false) a)
 
 lemma sum_le {f : E.T.I → ℕ} (h : ∀ i, f i ≤ E.s) : ∑ i, f i ≤ E.b :=

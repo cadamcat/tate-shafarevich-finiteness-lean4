@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.ShaFiniteness.Initial.Tracks
 
@@ -101,7 +102,16 @@ theorem bijective :
     rw [u.z.powMat_ofNat]
     apply u.z.vx_radix s.X.width (u.band n).width s.Z.width
     · generalize s.e = k
-      standardize
+      (suffices q0 : ∀ (x13 : ℕ), @LT.lt ℕ _ (@OfNat.ofNat ℕ (nat_lit 0) Zero.toOfNat0) (p.val ^ x13) from (by
+          set_option backward.isDefEq.respectTransparency false in
+          have q5 := @instPowHy._proof_1 ℕ ℕ NPow.toPow (HPrime.nat (std p)) k
+          have q16 := fun (q1 : ShelfModel.Stage) => have q4 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ 0 _ (fun i => 0) (@Transfer.Prog.models_empty q1) (@Transfer.tr_std q1 ℕ 0) :); have q6 := (Transfer.Prog.models_push _
+            (fun ρ => Nat.Primes) hPrimes _ (std p) _ (fun i => p) (@Transfer.Prog.models_empty q1) (@Transfer.tr_std q1 Nat.Primes p) :); have q7 := (Transfer.Prog.rep_read _ _ _ _ _ (HPrime.nat._proof_1 (std p)) _ q6 :);
+            have q8 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ (HPrime.nat (std p)) _ (fun i => p.val) (@Transfer.Prog.models_empty q1) q7 :); have q14 := (fun (q2 : ShelfModel.Sample → ℕ) (q3 : Rep q1 k q2) =>
+            have q9 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ k _ q2 q8 q3 :); have q10 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ (HPrime.nat (std p) ^ k :) _ (fun i => p.val ^ q2 i :) q4
+            (Transfer.Prog.rep_read _ _ _ _ _ q5 _ q9) :); have q11 := (Transfer.Prog.tr_readProp _ (fun ρ => ρ.1.2 < ρ.2) _ _ q10 :); have q13 := (Transfer.finish _ _ q11 (fun (q12 : ShelfModel.Sample) => q0 (q2 q12)) :);
+            (Transfer.doneBase q1 _ q13 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 Type ℕ) q14 :)
+          exact Transfer.doneClose _ _ q16); clear k; intro k)
       exact pow_pos p.prop.pos _
     · rw [s.plus]; exact .refl _
     · rw [u.z.logSize_power, s.fare]; exact .refl _

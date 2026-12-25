@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Price.Blank
@@ -46,7 +47,11 @@ theorem exchange {c : Ctx P.W.Sym} (y : Bundle P.W α)
     rw [abs_neg,abs_of_nonneg ha] at t
     exact t
   change w.q.fare v (.tap c a z) ≤ w.q.fare v (.tap (c.prod y.ctx) a f) + _
-  cash only [h,r]
+  (set_option backward.isDefEq.respectTransparency false in
+   have q4 := fun (q1 : ¬Db.fare w.q v (Tape.tap c a z) ≤ Db.fare w.q v (Tape.tap (Ctx.prod c (Bundle.ctx y)) a f) + a * (Db.ent w.q (Ctx.prod c (Bundle.ctx y)) g - wr y + we y)) =>
+     have q2 : ((Db.fare w.q v (Tape.tap (Ctx.prod c (Bundle.ctx y)) a f) + a * (Db.ent w.q (Ctx.prod c (Bundle.ctx y)) g - wr y + we y)) : ℝ) < (Db.fare w.q v (Tape.tap c a z)) := ((not_le.mp q1) :);
+     (lt_irrefl _ (by linear_combination h + q2 + r : (0 : ℝ) < 0) :)
+   exact Classical.byContradiction q4)
 
 /-- Substitute y for x; contaminate by difference of labels. -/
 theorem contaminate (x y : Bundle P.W α) (h : w.Has (x.slots.prod y.slots)) (v)
@@ -76,7 +81,9 @@ theorem diff_lower (x y : Bundle P.W α) (h : w.Has (x.slots.prod y.slots)) :
     hw.tap_const x.ctx h.left _ 1 f (fun _ _ => rfl)
   have e' : w.q.cost none (y.read 1 f) = 0 :=
     hw.tap_const y.ctx h.right _ 1 f (fun _ _ => rfl)
-  cash only [t,e,e']
+  (set_option backward.isDefEq.respectTransparency false in
+   have q4 := fun (q1 : ¬wr y - we y ≤ Db.diff w.q x y) => have q2 : ((Db.diff w.q x y) : ℝ) < (wr y - we y) := ((not_le.mp q1) :); (lt_irrefl _ (by linear_combination (-(1)) * e + q2 + e' + t : (0 : ℝ) < 0) :)
+   exact Classical.byContradiction q4)
 
 end Sound
 

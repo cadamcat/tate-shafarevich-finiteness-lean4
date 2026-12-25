@@ -22,7 +22,14 @@ namespace Obj.Sub
 def meetOn (Y : I → V.Sub) (s : IPred I) : V.Sub :=
   ⋀ₕ i, (if i ∈ s then Y i else ⊤)
 
-@[legal] lemma legal_meetOn : Legal (@meetOn G κ C) := by unfold meetOn; legal
+lemma legal_meetOn : Legal (@meetOn G κ C) := by unfold meetOn; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => plot_fun fun J_3 r_2 x_3 a => plot_fun fun J_4 r_3 x_4 a => Plot.app (Plot.app
+                                                   (Plot.app (Plot.app (legal_meet J_4) (Plot.app (Plot.asLegal ‹Plot x_1› J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app
+                                                   (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (plot_proof fun i => x_2 (ieval r_2 (ieval r_3 i)))) (Plot.app (Plot.asLegal ‹Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app
+                                                   (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (plot_fun fun J_5 r_4 x_5 a => plot_ite (Plot.app
+  (legal_truth J_5) (Plot.app (Plot.app (Plot.app (Plot.app (legal_ieval J_5) (Plot.app (Plot.asLegal ‹Plot x_1› J_5) (Plot.app (legal_ieval_const r_1 J_5) (Plot.app (legal_ieval_const r_2 J_5) (Plot.app (legal_ieval_const r_3 J_5)
+  (Plot.app (legal_ieval_const r_4 J_5) (plot_id J_5))))))) (legal_auto (fixed Prop) J_5)) (Plot.app (Plot.asLegal ‹Plot x_4› J_5) (Plot.app (legal_ieval_const r_4 J_5) (plot_id J_5)))) ‹Plot x_5›)) (Plot.app (Plot.app
+  (Plot.asLegal ‹Plot x_3› J_5) (Plot.app (legal_ieval_const r_3 J_5) (Plot.app (legal_ieval_const r_4 J_5) (plot_id J_5)))) ‹Plot x_5›) (Plot.app (legal_top J_5) (Plot.app (Plot.asLegal ‹Plot x› J_5) (Plot.app (legal_ieval_const r J_5)
+  (Plot.app (legal_ieval_const r_1 J_5) (Plot.app (legal_ieval_const r_2 J_5) (Plot.app (legal_ieval_const r_3 J_5) (Plot.app (legal_ieval_const r_4 J_5) (plot_id J_5)))))))))
 
 lemma meetOn_le (Y : I → V.Sub) {s : IPred I} {i} (hi : i ∈ s) :
     meetOn Y s ≤ Y i := by
@@ -30,24 +37,24 @@ lemma meetOn_le (Y : I → V.Sub) {s : IPred I} {i} (hi : i ∈ s) :
   exact (meet_le _ i).trans (by simp [hi])
 
 lemma le_meetOn {Y : I → V.Sub} {s : IPred I} {X : V.Sub}
-    (h : ∀ i ∈ s, X ≤ Y i) (ly : Legal Y := by legal) : X ≤ meetOn Y s :=
-  le_meet fun i => by split; exact h i ‹_›; exact le_top
+    (h : ∀ i ∈ s, X ≤ Y i) (ly : Legal Y) : X ≤ meetOn Y s :=
+  le_meet (hU := by exact fun I_1 => plot_fun fun J r x a => plot_ite (Plot.app (legal_truth J) (Plot.app (legal_ieval_const s J) ‹Plot x›)) (Plot.app (ly J) ‹Plot x›) (legal_auto ⊤ J)) fun i => by split; exact h i ‹_›; exact le_top
 
 
-lemma meetOn_plus (Y : I → V.Sub) (i : I) (s : IPred I) (ly : Legal Y := by legal) :
+lemma meetOn_plus (Y : I → V.Sub) (i : I) (s : IPred I) (ly : Legal Y) :
     meetOn Y (IPred.plus i s) = Y i ⊓ meetOn Y s := by
   apply le_antisymm
   · exact le_inf (meetOn_le Y (by simp))
-      (le_meetOn fun j hj => meetOn_le Y (by simp [hj]))
-  · refine le_meetOn fun j hj => ?_
+      (le_meetOn (ly := by exact fun I => ly I) fun j hj => meetOn_le Y (by simp [hj]))
+  · refine le_meetOn (ly := by exact fun I => ly I) fun j hj => ?_
     rcases IPred.mem_plus.mp hj with rfl | h
     · exact inf_le_left
     · exact inf_le_right.trans (meetOn_le Y h)
 
 lemma meetOn_mem {Y : I → V.Sub} {s : IPred I} {x : V.El ⊤}
-    (h : ∀ i ∈ s, x ∈ₕ Y i) (ly : Legal Y := by legal) :
+    (h : ∀ i ∈ s, x ∈ₕ Y i) (ly : Legal Y) :
     x ∈ₕ meetOn Y s := by
-  rw [meetOn, mem_meet]
+  rw [meetOn, mem_meet (hU := by exact fun I_1 => plot_fun fun J r x a => plot_ite (Plot.app (legal_truth J) (Plot.app (legal_ieval_const s J) ‹Plot x›)) (Plot.app (ly J) ‹Plot x›) (legal_auto ⊤ J))]
   intro i
   split
   · exact h i ‹_›
@@ -70,22 +77,26 @@ variable [Nonempty I]
 lemma insert (X : U.Sub) (Y : I → U.Sub) (r : G.R)
     (h : ∀ (s : IPred I) (i : I), i ∉ s → (∃ j, j ∈ s) →
       r + (Y i ⊓ Sub.meetOn Y s).leak X ≤ (Y i).leak X + (Sub.meetOn Y s).leak X)
-    (ly : Legal Y := by legal) :
+    (ly : Legal Y) :
     (G.res (hcard I)-1) * r + (Sub.meet Y).leak X ≤ Scale.sum (fun i => (Y i).leak X) := by
   let pot (s : IPred I) := if ∃ j, j ∈ s then (Sub.meetOn Y s).leak X else r
   have z (s : IPred I) (i : I) (hi : i ∉ s) :
       pot (IPred.plus i s) ≤ pot s + ((Y i).leak X - r) := by
-    unfold pot; rw [if_pos ⟨i,by simp⟩, Sub.meetOn_plus Y]
+    unfold pot; rw [if_pos ⟨i,by simp⟩, Sub.meetOn_plus (ly := by exact fun I => ly I) Y]
     split
     · linarith only [h s i hi ‹_›]
     · rw [add_sub_cancel]
       exact Sub.leak_mono_left inf_le_left X
-  have t := ipred_le_sum pot (fun i => (Y i).leak X - r) z
+  have t := ipred_le_sum (hμ := by exact fun I_1 => plot_fun fun J r_1 x a => plot_ite (plot_internal_exists (legal_auto I J) (plot_fun fun J_1 r x_1 a => Plot.app (legal_truth J_1) (Plot.app (Plot.app (Plot.app (Plot.app (legal_ieval J_1)
+                                     (legal_auto I J_1)) (legal_auto (fixed Prop) J_1)) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›))) (Plot.app (Plot.app (Plot.app
+                                     (Sub.legal_leak J) (legal_auto U J)) (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Sub.legal_meetOn J) (legal_auto U J)) (legal_auto I J)) (plot_proof fun i => ‹Scale.Small G I›)) (ly J)) ‹Plot x›))
+                                     (legal_auto X J)) (legal_auto r J)) (hf := by exact fun I_1 => plot_fun fun J r_1 x a => Plot.app (Plot.app (Scale.legal_sub J) (Plot.app (Plot.app (Plot.app (Sub.legal_leak J) (legal_auto U J))
+                                                                                     (Plot.app (ly J) ‹Plot x›)) (legal_auto X J))) (legal_auto r J)) pot (fun i => (Y i).leak X - r) z
   rw [Scale.sum_sub, Scale.sum_const] at t
   · simp only [pot,IPred.mem_fullP,IPred.mem_emptyP,Sub.meetOn_full,
       exists_const,if_true,if_false] at t
     linarith only [t]
-  all_goals legal
+  exacts [fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (Sub.legal_leak J) (legal_auto U J)) (Plot.app (ly J) ‹Plot x›)) (legal_auto X J), fun I_1 => plot_fun fun J r_1 x a => legal_auto r J]
 
 
 variable (S : V.Sub) (X : U.Sub)
@@ -101,7 +112,7 @@ lemma prefixBound (T : V ⟶ₕ U) (P : I → (V ⟶ₕ U)) (n : G.R)
       let W := Sub.meetOn (fun j => (P j).image S ⊔ X) s
       ∃ Z : U.Sub, Z.leak W ≤ n ∧
         ∀ x : V.El ⊤, x ∈ₕ S → P i x ∈ₕ W → T x ∈ₕ Z)
-    (lp : Legal P := by legal) :
+    (lp : Legal P) :
     (G.res (hcard I)-1) * ((T.image S).leak X - n) +
       (⋀ₕ i, ((P i).image S ⊔ X)).leak X ≤
     Scale.sum (fun i => ((P i).image S).leak X) := by
@@ -110,7 +121,8 @@ lemma prefixBound (T : V ⟶ₕ U) (P : I → (V ⟶ₕ U)) (n : G.R)
       (Sub.meet Y).leak X ≤ Scale.sum (fun i => (Y i).leak X) by
     simpa only [Y, sup_leak] using this
 
-  refine insert X Y _ ?_
+  refine insert (ly := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (Sub.legal_sup J) (legal_auto U J)) (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_image J) (legal_auto V J)) (legal_auto U J)) (Plot.app
+                            (lp J) ‹Plot x›)) (legal_auto S J))) (legal_auto X J)) X Y _ ?_
   intro s i hi hs
   let W := Sub.meetOn Y s
   obtain ⟨Z, nz, win⟩ := h s i hi hs
@@ -118,7 +130,8 @@ lemma prefixBound (T : V ⟶ₕ U) (P : I → (V ⟶ₕ U)) (n : G.R)
   have b : (T.image S).leak Z ≤ (Y i).leak W :=
     Sub.leak_le S T (P i) le_rfl le_sup_left win
   have a := (Y i).leak_inf W X
-  have xw : X ≤ W := Sub.le_meetOn fun _ _ => le_sup_right
+  have xw : X ≤ W := Sub.le_meetOn (ly := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (Sub.legal_sup J) (legal_auto U J)) (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_image J) (legal_auto V J))
+                                               (legal_auto U J)) (Plot.app (lp J) ‹Plot x›)) (legal_auto S J))) (legal_auto X J)) fun _ _ => le_sup_right
   rw [inf_eq_right.mpr xw] at a
   linarith only [nz, b, a, (T.image S).leak_triangle Z X, Z.leak_triangle W X]
 
@@ -132,9 +145,10 @@ lemma direction (B : V ⟶ₕ U) (P : I → (V ⟶ₕ U))
     (s : IPred I) (i : I) (hi : i ∉ s)
     (x : V.El ⊤) (hx : x ∈ₕ S)
     (hp : P i x ∈ₕ Sub.meetOn (fun j => (P j).image S ⊔ X) s)
-    (lp : Legal P := by legal) :
+    (lp : Legal P) :
     B x ∈ₕ Sub.meetOn (fun j => (P j).image S ⊔ X) s := by
-  refine Sub.meetOn_mem fun j hj => ?_
+  refine Sub.meetOn_mem (ly := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (Sub.legal_sup J) (legal_auto U J)) (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_image J) (legal_auto V J)) (legal_auto U J))
+                                    (Plot.app (lp J) ‹Plot x›)) (legal_auto S J))) (legal_auto X J)) fun j hj => ?_
   obtain ⟨z,e,c⟩ := diff i j (by rintro rfl; contradiction)
   apply c
   rw [Hom.mem_preimage, ← Hom.comp_apply, ← e, Hom.sub_apply]
@@ -146,12 +160,12 @@ lemma leading (B : V ⟶ₕ U) (P : I → (V ⟶ₕ U))
     (diff : ∀ i j, i ≠ j → ∃ z : U ⟶ₕ U,
       P i - P j = z.comp B ∧
       z.preimage ((P j).image S ⊔ X) ≤ (P j).image S ⊔ X)
-    (lp : Legal P := by legal) :
+    (lp : Legal P) :
     (G.res (hcard I)-1) * (B.image S).leak X ≤
     Scale.sum (fun i => ((P i).image S).leak X) := by
-  have h := prefixBound S X B P 0
+  have h := prefixBound (lp := by exact fun I => lp I) S X B P 0
     (fun s i hi _ => ⟨_, (Sub.leak_self _).le, fun x hx hp =>
-      direction S X B P diff s i hi x hx hp⟩)
+      direction (lp := by exact fun I => lp I) S X B P diff s i hi x hx hp⟩)
   rw [sub_zero] at h
   exact le_trans (le_add_of_nonneg_right (Sub.leak_nonneg _ _)) h
 
@@ -189,15 +203,15 @@ lemma eval (A B : V ⟶ₕ U) (t : I → (U ⟶ₕ U))
     (noise : ∀ s : IPred I, (∃ j, j ∈ s) →
       let W := Sub.meetOn (fun j => (P j).image S ⊔ X) s
       (z.image W).leak W ≤ n)
-    (lp : Legal P := by legal) :
+    (lp : Legal P) :
     (G.res (hcard I)-1) * (((A + z.comp B).image S).leak X - n) ≤
     Scale.sum (fun i => ((P i).image S).leak X) := by
   refine le_trans (le_add_of_nonneg_right (Sub.leak_nonneg _ _))
-    (prefixBound S X _ P n ?_)
+    (prefixBound (lp := by exact fun I => lp I) S X _ P n ?_)
   intro s i hi hs W
   refine ⟨z.image W ⊔ W, (sup_leak W _).le.trans (noise s hs), ?_⟩
   intro x hx hp
-  have b : B x ∈ₕ W := direction S X B P
+  have b : B x ∈ₕ W := direction (lp := by exact fun I => lp I) S X B P
     (diff_affine S X A B t P eq stable inj) s i hi x hx hp
   have tb := stable i W (Hom.mem_image.mpr ⟨_,b,rfl⟩)
   rw [eq,Hom.add_apply,Hom.comp_apply] at hp
@@ -209,14 +223,18 @@ omit [Nonempty I] in
 /-- A simple (not sharp) way of paying for noise in `eval`. -/
 lemma roughNoise (P : I → (V ⟶ₕ U)) (z : U ⟶ₕ U) (w : V ⟶ₕ V)
     (comm : ∀ i, z.comp (P i) = (P i).comp w)
-    (s : IPred I) (lp : Legal P := by legal) :
+    (s : IPred I) (lp : Legal P) :
     let W := Sub.meetOn (fun j => (P j).image S ⊔ X) s
     (z.image W).leak W ≤ G.res (hcard I) * ((w.image S).leak S + (z.image X).leak X) := by
   intro W
   rw [← Scale.sum_const]
   unfold W Sub.meetOn
-  refine (Sub.leak_meet _ _).trans ?_
-  refine Scale.sum_mono (by legal) (by legal) fun i => ?_
+  refine (Sub.leak_meet (hU := by exact fun I_1 => plot_fun fun J r x a => plot_ite (Plot.app (legal_truth J) (Plot.app (legal_ieval_const s J) ‹Plot x›)) (Plot.app (Plot.app (Plot.app (Sub.legal_sup J) (legal_auto U J)) (Plot.app (Plot.app
+                                    (Plot.app (Plot.app (Hom.legal_image J) (legal_auto V J)) (legal_auto U J)) (Plot.app (lp J) ‹Plot x›)) (legal_auto S J))) (legal_auto X J)) (legal_auto ⊤ J)) _ _).trans ?_
+  refine Scale.sum_mono (by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (Sub.legal_leak J) (legal_auto U J)) (legal_auto (Hom.image z (⋀ₕ (i : NSA.Obj.El I), if i ∈ s then (fun j => Hom.image
+                              (P j) S ⊔ X) i else ⊤)) J)) (plot_ite (Plot.app (legal_truth J) (Plot.app (legal_ieval_const s J) ‹Plot x›)) (Plot.app (Plot.app (Plot.app (Sub.legal_sup J) (legal_auto U J)) (Plot.app (Plot.app (Plot.app
+    (Plot.app (Hom.legal_image J) (legal_auto V J)) (legal_auto U J)) (Plot.app (lp J) ‹Plot x›)) (legal_auto S J))) (legal_auto X J)) (legal_auto ⊤ J)))
+    (by exact fun I_1 => plot_fun fun J r x a => legal_auto (Sub.leak (Hom.image w S) S + Sub.leak (Hom.image z X) X) J) fun i => ?_
   split
   · rename_i hi
     refine (Sub.leak_mono_left (z.image_mono

@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Low.FilmSize
 
@@ -81,8 +82,11 @@ theorem Playbill.plays (p : Playbill h t) (U : Film h a) (ok : p.OK U) :
     Plays U (p.cast U ok) :=
   ⟨rfl,rfl⟩
 
-@[legal] theorem Playbill.legal_cast (p : Playbill h t) : Legal (fun a => p.cast (a := a)) := by
-  legal_intro P a ha U hU ok hok
+theorem Playbill.legal_cast (p : Playbill h t) : Legal (fun a => p.cast (a := a)) := by
+  suffices p4h : ∀ (I : Probe) (x : NSA.Obj.El ↑I → (Reel.sig r).Wire), Plot x → ∀ (x_1 : (i : NSA.Obj.El ↑I) → Film h (x i)), Plot x_1 → ∀ (x_2 : ∀ (i : NSA.Obj.El ↑I), p.OK (x_1 i)), Plot x_2 → Plot fun i => cast p (x_1 i) (x_2 i) from
+    fun I => plot_fun fun J r_1 x a => plot_fun fun J_1 r_2 x_1 a => plot_fun fun J_2 r_3 x_2 a => p4h J_2 (fun j => x (ieval r_2 (ieval r_3 j))) (Plot.reindex (Plot.reindex ‹Plot x› r_2) r_3) (fun j => x_1 (ieval r_3 j))
+    (Plot.reindex ‹Plot x_1› r_3) x_2 ‹Plot x_2›
+  refine fun P a ha U hU ok hok => (?_ : Plot fun i => cast p (U i) (ok i))
   exact Plays.plot.mpr ⟨_,hU,fun _ => p.plays ..⟩
 
 namespace Plays
@@ -124,8 +128,10 @@ variable [Sized h t]
 theorem Slide.by_top (u v : Slide p a) (e : u.repr ⊤ = v.repr ⊤) : u = v :=
   (u.play.equate v.play).mpr (u.play.same_of v.play e)
 
-@[legal] theorem Slide.legal_length : Legal (@length r h t p) := by
-  legal_intro P a ha u hu
+theorem Slide.legal_length : Legal (@length r h t p) := by
+  suffices p4h : ∀ (I : Probe) (x : NSA.Obj.El ↑I → (Reel.sig r).Wire), Plot x → ∀ (x_1 : (i : NSA.Obj.El ↑I) → Slide p (x i)), Plot x_1 → Plot fun i => (x_1 i).length from fun I => plot_fun fun J r_1 x a => plot_fun fun J_1 r_2 x_1 a =>
+    p4h J_1 (fun j => x (ieval r_2 j)) (Plot.reindex ‹Plot x› r_2) x_1 ‹Plot x_1›
+  refine fun P a ha u hu => (?_ : Plot fun i => (u i).length)
   obtain ⟨U,hU,e⟩ := Plays.plot.mp hu
   simp only [(e _).size]
-  legal
+  exact Plot.app (Plot.app (Film.legal_len P) ha) hU

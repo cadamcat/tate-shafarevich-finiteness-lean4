@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Test.SeedGate
@@ -24,8 +25,12 @@ theorem transmission [PrismAPI] (local_ : Local)
           ∀ P : Setup F S, Laws P → Engines P C := by
   obtain ⟨C₀,_,fuel⟩ := fuel_supply digits
   have hA := Token.reserve_big C₀
-  obtain ⟨C,hC,get⟩ := layouts (Token.reserve C₀) (by cash)
-  refine ⟨C, by cash, ?_⟩
+  obtain ⟨C,hC,get⟩ := layouts (Token.reserve C₀) (by (set_option backward.isDefEq.respectTransparency false in
+                                                       have q4 := fun (q1 : ¬1 ≤ Token.reserve C₀) => have q2 : ((Token.reserve C₀) : ℝ) < 1 := ((not_le.mp q1) :); (lt_irrefl _ (by linear_combination q2 + hA : (0 : ℝ) < 0) :)
+                                                       exact Classical.byContradiction q4))
+  refine ⟨C, by (set_option backward.isDefEq.respectTransparency false in
+                 have q4 := fun (q1 : ¬1 ≤ C) => have q2 : (C : ℝ) < 1 := ((not_le.mp q1) :); (lt_irrefl _ (by linear_combination q2 + hA + hC : (0 : ℝ) < 0) :)
+                 exact Classical.byContradiction q4), ?_⟩
   intro F _ _ S T P laws K _ _ _ _ ι
   obtain ⟨focus,_,wide⟩ := fuel K
   obtain ⟨ϖ,r,hr,layers⟩ := local_ K

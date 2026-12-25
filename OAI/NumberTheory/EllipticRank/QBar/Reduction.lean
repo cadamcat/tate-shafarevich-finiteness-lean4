@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.QBar.Base
 public import OAI.NumberTheory.RankCircuits.HX.Weight
@@ -26,7 +27,11 @@ open Classical in
 /-- Effective width, zero at a missing label. -/
 def active (_q : QBar G P labels D sigX) (p : P) : G.R := if p ∈ labels then D else 0
 
-@[legal] theorem legal_active : Legal (q.active) := by unfold active; legal
+theorem legal_active : Legal (q.active) := by unfold active; exact fun I => plot_fun (α := fun i => NSA.Obj.El P) (β := fun i x => Scale.R G) fun J r x a => @plot_ite _ (fun i => Scale.R G) _ _ (fun i => x i ∈ labels) (fun i =>
+                                                Classical.propDecidable (x i ∈ labels)) _ _ (Transfer.Prog.plot_readProp ((ρ : (ρ : (_ : PUnit.{1}) × Type) × Finset ρ.2) × ρ.1.2) (fun ρ => Membership.mem (γ := Finset ρ.1.1.2) ρ.1.2 ρ.2)
+                                                (Transfer.Prog.plot_push ((ρ : (_ : PUnit.{1}) × Type) × Finset ρ.2) (fun ρ => ρ.1.2) (legal_auto (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Finset ρ.2) (HFinset P)
+                                                (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty P) labels) J) ‹Plot (α := fun i => NSA.Obj.El P) (S := internalSpace Dyn) x›)) (legal_auto D J)
+                                                (legal_auto 0 J)
 
 theorem active_nonneg : 0 ≤ q.active p := by unfold active; split; exact q.depth_nonneg; exact le_rfl
 
@@ -83,17 +88,20 @@ theorem red_prod (U : q.C.Zone A) (V : q.C.Zone B) :
   · simp [dim_red, mul_add]
 
 theorem red_pi {I : NSA.Obj.{0}} [G.Small I] {W : I → sigX.Wire}
-    (U : ∀ i, q.C.Zone (W i)) (hW : Legal W := by legal) (hU : Legal U := by legal) :
+    (U : ∀ i, q.C.Zone (W i)) (hW : Legal W) (hU : Legal U) :
     q.red p (Zone.pi U) = Zone.pi (fun i => q.red p (U i)) := by
   apply Zone.eq_of_le_of_dim_ge
   · rw [Zone.le_iff]
     intro x hx
-    rw [Zone.mem_pi]
+    rw [Zone.mem_pi (hW := by exact fun I => hW I) (hU := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (q.legal_red J) (legal_auto p J)) (Plot.app (hW J) ‹Plot x›)) (Plot.app (hU J) ‹Plot x›))]
     exact fun i => q.red_carries _ _ _ _ (Zone.image_eval_pi_le U i)
       (Zone.act_mem_image _ hx)
-  · rw [dim_red, Zone.dim_pi U, Zone.dim_pi (fun i => q.red p (U i))]
+  · rw [dim_red, Zone.dim_pi (hW := by exact fun I => hW I) (hU := by exact fun I => hU I) U, Zone.dim_pi (hW := by exact fun I => hW I)
+      (hU := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (q.legal_red J) (legal_auto p J)) (Plot.app (hW J) ‹Plot x›)) (Plot.app (hU J) ‹Plot x›)) (fun i => q.red p (U i))]
     simp only [dim_red]
     rw [Scale.sum_mul (G := G) (I := I)]
-    legal
+    exact fun I_1 =>
+            plot_fun fun J r x a =>
+              Plot.app (Plot.app (Zone.legal_dim J) (Plot.app (hW J) ‹Plot x›)) (Plot.app (hU J) ‹Plot x›)
 
 end OAI.NumberTheory.RankCircuits.QBar

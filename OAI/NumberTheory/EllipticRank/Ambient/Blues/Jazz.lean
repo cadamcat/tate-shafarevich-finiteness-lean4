@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Ambient.Blues.AllCast
 public import OAI.NumberTheory.RankCircuits.Frost.Dial
@@ -21,7 +22,10 @@ variable {s t : Slot} {x y : ℝˢ} {A : z.Col}
 variable [z.Starry] [Spectrum.WAPI]
 
 lemma wise : Frost.Wise z.cfg (X := z.X) z.res where
-  legal_X := by legal
+  legal_X := by exact fun I => plot_fun fun J r x a => Plot.app (Sheets.legal_V (sheets z) J) (Transfer.Prog.plot_read ((_ : (_ : PUnit.{1}) × ℝ) × ℝ) (fun ρ => ℝ) (fun ρ => ρ.1.2 * ρ.2) (Transfer.Prog.plot_push ((_ : PUnit.{1}) × ℝ)
+    (fun ρ => ℝ) (Transfer.Prog.plot_push PUnit.{1} (fun ρ => ℝ) (legal_auto Transfer.Prog.empty J) (Transfer.Prog.plot_read ((_ : PUnit.{1}) × Stamp) (fun ρ => ℝ) (fun ρ => ρ.2.t) (Transfer.Prog.plot_push PUnit.{1} (fun ρ => Stamp)
+    (legal_auto Transfer.Prog.empty J) ‹Plot x›))) (Transfer.Prog.plot_read ((_ : PUnit.{1}) × Band) (fun ρ => ℝ) (fun ρ => Band.ell ρ.2) (Transfer.Prog.plot_push PUnit.{1} (fun ρ => Band) (legal_auto Transfer.Prog.empty J)
+    (Transfer.Prog.plot_read ((_ : PUnit.{1}) × Stamp) (fun ρ => Band) (fun ρ => ρ.2.toBand) (Transfer.Prog.plot_push PUnit.{1} (fun ρ => Stamp) (legal_auto Transfer.Prog.empty J) ‹Plot x›))))))
   legal_r := z.legal_res
   self hs := z.ev_self (z.lamp_live hs)
   trans hs e p := z.res_ev ((z.lamp_live hs).mono e) p (z.lamp_live hs).mu

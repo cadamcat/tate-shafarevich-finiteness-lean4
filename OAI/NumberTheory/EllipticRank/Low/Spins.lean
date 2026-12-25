@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Low.Turn
 
@@ -31,12 +32,12 @@ theorem Hot.spins {I : NSA.Obj.{3}} {P : Probe} (g : I → P) (A : P → r.sig.W
   constructor <;> refine ⟨fun _ => trivial,?_⟩
   · intro K u hu j hj
     simp only [Film.frame_roll]
-    exact q.reset <| (q.roll (a := B) _ X (hg.comp hu) (by legal) hX
-      (hU.rush u hu j hj) (hV.rush u hu j hj)).1.sup _ B
+    exact q.reset <| (q.roll (a := B) _ X (hg.comp hu) (by exact fun I => plot_fun fun J r_1 x a => Plot.app (legal_core J) (Plot.app (hA J) ‹Plot x›)) hX
+      (hU.rush u hu j hj) (hV.rush u hu j hj)).1.sup (ha := by exact fun I => plot_fun fun J r_1 x a => Plot.app (legal_core J) (Plot.app (hA J) ‹Plot x›)) _ B
       ((q.spool.wall hA).1 _ (hg.comp hu) j hj) (hg.comp hu)
   · intro K u hu j hj
     simp only [Film.frame_inf_back]
-    exact (q.roll (a := B) _ X (hg.comp hu) (by legal) hX
+    exact (q.roll (a := B) _ X (hg.comp hu) (by exact fun I => plot_fun fun J r_1 x a => Plot.app (legal_core J) (Plot.app (hA J) ‹Plot x›)) hX
       (hU.rush u hu j hj) (hV.rush u hu j hj)).2
 
 variable [Steady h t]

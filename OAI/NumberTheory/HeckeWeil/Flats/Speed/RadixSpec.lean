@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Bank
 public import OAI.NumberTheory.HeckeWeil.Flats.CheckSpec
@@ -6,7 +7,7 @@ public import OAI.NumberTheory.HeckeWeil.Flats.CheckSpec
 noncomputable section
 namespace OAI.NumberTheory.HeckeWeil.Flats.Speed
 
-@[oom_hint] def pairCost (I C α : Type) [Bus C] [Bus α] :=
+def pairCost (I C α : Type) [Bus C] [Bus α] :=
   2 ^ shield 1000000 * (1 + Nat.card C) ^ 8 * (1 + Nat.card I) *
   (1 + width C + width α + Nat.clog 2 (Nat.card I))
 
@@ -24,9 +25,9 @@ class PairAPI : Prop where
         Gates (fun p : (I → C) × (I → C) × (I → α) =>
           (fun i => p.2.2 ((π p.1 p.2.1).symm i))) (pairCost I C α)
 
-@[oom_hint] def radixFee (D : ℕ) := 2 ^ (shield 1000000000000000 * D)
-@[oom_hint] def radixExtra := 2 ^ shield 20
-@[oom_hint] def radixSlots (D n b : ℕ) := radixExtra * D * n / b
+def radixFee (D : ℕ) := 2 ^ (shield 1000000000000000 * D)
+def radixExtra := 2 ^ shield 20
+def radixSlots (D n b : ℕ) := radixExtra * D * n / b
 
 /-- Replace a large-arity call by small-arity calls exactly. E.g.,
 arity b^D to b with width penalty 4 and volume penalty O(D). -/

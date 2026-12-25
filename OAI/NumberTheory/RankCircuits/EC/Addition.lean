@@ -24,9 +24,14 @@ lemma add_sigma' {u v} (hu : pr u ≠ 0) (hv : pr v ≠ 0) :
   rw [x_coord,x_coord,←sub_div,←Kron.prod_neg hx hy,kron,kron,
     show -T.coord u+T.coord v= -(T.coord u-T.coord v) by abel,
     theta_neg,theta_neg,neg_mul,neg_div_neg_eq]
-  simp only [sigma,map_add,map_sub,expand_bichar]
+  simp only [sigma,map_add,map_sub,_root_.OAI.NumberTheory.RankCircuits.EC.Bichar.zero_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.zero_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.add_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.add_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.sub_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.sub_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.neg_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.neg_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.nsmul_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.nsmul_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.zsmul_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.zsmul_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.sum_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.sum_right]
   show _ = _
-  mon_eq [theta_ne hx,theta_ne hy,T.sne]
+  (apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.prove
+   case hx => (with_reducible repeat' first | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.one 1 | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.mul | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.div | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.inv | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.nat_pow | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.atom _)
+   case hy => (with_reducible repeat' first | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.one 1 | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.mul | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.div | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.inv | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.nat_pow | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.atom _)
+   · intro; ring1
+   simp [div_eq_zero_iff, pow_eq_zero_iff', _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow_eq_zero,
+     or_and_right, or_assoc, or_left_comm, or_comm, theta_ne hx,theta_ne hy,T.sne])
 
 open Classical in
 /-- Numerator of x. -/
@@ -50,7 +55,12 @@ private lemma add_period_right {l} (hl : pr l = 0) (u) :
   rw [add_comm,sub_eq_add_neg,add_comm u,T.sigma_period hl,T.sigma_period (by simp [hl]),
     mult,mult,eps_neg,phase.neg_left]
   conv => rhs; rw [← one_mul (_^2),← eps_sq hl]
-  mon_eq
+  (apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.prove
+   case hx => (with_reducible repeat' first | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.one 1 | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.mul | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.div | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.inv | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.nat_pow | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.atom _)
+   case hy => (with_reducible repeat' first | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.one 1 | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.mul | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.div | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.inv | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.nat_pow | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.atom _)
+   · intro; ring1
+   simp [div_eq_zero_iff, pow_eq_zero_iff', _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow_eq_zero,
+     or_and_right, or_assoc, or_left_comm, or_comm])
 
 lemma add_sigma (u v) :
     T.sigma (u+v) * T.sigma (u-v) =
@@ -86,9 +96,14 @@ lemma add_local {u v} (t) (hu : pr (u+T.chart.symm t) ≠ 0) (hv : pr v ≠ 0) :
   unfold S trace
   rw [add_right_comm, show u-v+T.chart.symm t = u+T.chart.symm t-v by abel,
     div_mul_div_comm, T.add_sigma' hu hv]
-  simp only [changeAt,expand_bichar]
+  simp only [changeAt,_root_.OAI.NumberTheory.RankCircuits.EC.Bichar.zero_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.zero_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.add_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.add_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.sub_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.sub_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.neg_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.neg_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.nsmul_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.nsmul_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.zsmul_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.zsmul_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.sum_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.sum_right]
   show _ = _
-  mon_eq
+  (apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.prove
+   case hx => (with_reducible repeat' first | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.one 1 | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.mul | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.div | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.inv | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.nat_pow | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.atom _)
+   case hy => (with_reducible repeat' first | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.one 1 | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.mul | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.div | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.inv | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.nat_pow | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.atom _)
+   · intro; ring1
+   simp [div_eq_zero_iff, pow_eq_zero_iff', _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow_eq_zero,
+     or_and_right, or_assoc, or_left_comm, or_comm])
 
 open Filter Topology
 
@@ -115,9 +130,14 @@ lemma S_double (u t) : T.S (u+u) (t+t) =
     -2 * T.y (pr (u+T.chart.symm t)) * T.S u t ^ 4 := by
   unfold S trace
   rw [map_add,add_add_add_comm,sigma_double]
-  simp only [changeAt,expand_bichar]
+  simp only [changeAt,_root_.OAI.NumberTheory.RankCircuits.EC.Bichar.zero_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.zero_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.add_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.add_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.sub_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.sub_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.neg_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.neg_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.nsmul_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.nsmul_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.zsmul_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.zsmul_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.sum_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.sum_right]
   show _ = _
-  mon_eq
+  (apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.prove
+   case hx => (with_reducible repeat' first | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.one 1 | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.mul | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.div | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.inv | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.nat_pow | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.atom _)
+   case hy => (with_reducible repeat' first | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.one 1 | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.mul | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.div | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.inv | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.nat_pow | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.atom _)
+   · intro; ring1
+   simp [div_eq_zero_iff, pow_eq_zero_iff', _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow_eq_zero,
+     or_and_right, or_assoc, or_left_comm, or_comm])
 
 lemma eps_double {u} (hu : pr u ≠ 0) (h : pr u + pr u = 0) :
     eps (u+u) = -(3*T.x (pr u)^2 + T.A) * T.sigma u ^ 4 := by

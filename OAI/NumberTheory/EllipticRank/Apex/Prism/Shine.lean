@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Apex.Prism.Seek
 
@@ -55,7 +56,15 @@ lemma good : (g.stencil a).Good where
   kept_has := g.edge
   kept_sum := g.sum
   scores := g.scores
-  high k := mul_pos (mul_pos (P.T.c_pos k.1) (show 0 < 1-2*P.T.q by cash [g.tint.tiny])) beat_pos
+  high k := mul_pos (mul_pos (P.T.c_pos k.1) (show 0 < 1-2*P.T.q by (set_option backward.isDefEq.respectTransparency false in
+                                                                     rename_i qi1
+                                                                     have q2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+                                                                     have q4 := And.right (And.right (And.right (Tint.Good.tiny (tint g))))
+                                                                     have q5 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 8)
+                                                                     have q10 := fun (q1 : ¬0 < 1 - 2 * P.T.q) => have q3 : ((1 - 2 * P.T.q) : ℝ) ≤ 0 := ((not_lt.mp q1) :); have q6 : (P.T.q : ℝ) ≤ (1 / 10 ^ 6) := ((And.right q4) :);
+                                                                       have q7 : (0 : ℝ) < P.T.h := ((And.left (Tint.Good.tiny (tint g))) :); have q8 : (P.T.h : ℝ) ≤ P.T.q := ((And.left (And.right (Tint.Good.tiny (tint g)))) :);
+                                                                       (lt_irrefl _ (by linear_combination q3 + 1000000 * q6 + 999998 * q7 + 999998 * q8 : (0 : ℝ) < 0) :)
+                                                                     exact Classical.byContradiction q10))) beat_pos
   wet k := (g.facet k.2).wet.divide (P.T.c_pos k.1)
   rate s := rate_zone (a := a) (X := P.bulb s) s.1.1 ((g.stencil a).slot s) (g.bulb_money s)
 
@@ -72,12 +81,32 @@ lemma beacon_good : (g.beacon a).Good where
   low k := by
     change P.T.c k.1 * _ * _ ≤ _
     exact mul_le_mul_of_nonneg_right
-      (by cash [g.tint.tiny,g.tint.left k.1,g.tint.right k.1]) beat_pos.le
+      (by (set_option backward.isDefEq.respectTransparency false in
+           rename_i qi1
+           have q2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+           have q3 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 30)
+           have q8 := And.right (And.right (And.right (Tint.Good.tiny (tint g))))
+           have q9 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 8)
+           have q17 := fun (q1 : ¬Tint.c P.T k.1 * (1 - 2 * P.T.q) ≤ 2) => have q4 : ((Tint.c P.T k.1) : ℝ) ≤ (2 - 32 * P.T.q) := ((Tint.Good.right (tint g) k.1) :); have q5 : (0 : ℝ) < P.T.h := ((And.left (Tint.Good.tiny (tint g))) :);
+             have q6 : (P.T.h : ℝ) ≤ P.T.q := ((And.left (And.right (Tint.Good.tiny (tint g)))) :); have q7 : (2 : ℝ) < (Tint.c P.T k.1 * (1 - 2 * P.T.q)) := ((not_le.mp q1) :); have q10 : (P.T.q : ℝ) ≤ (1 / 10 ^ 6) := ((And.right q8) :);
+             have q11 : (0 : ℝ) < P.T.h := ((And.left (Tint.Good.tiny (tint g))) :); have q12 : (P.T.h : ℝ) ≤ P.T.q := ((And.left (And.right (Tint.Good.tiny (tint g)))) :);
+             have q13 : ((1 + 32 * P.T.q) : ℝ) ≤ (Tint.c P.T k.1) := ((Tint.Good.left (tint g) k.1) :); have q14 : (0 : ℝ) < P.T.h := ((And.left (Tint.Good.tiny (tint g))) :); have q15 : (P.T.h : ℝ) ≤ P.T.q := ((And.left (And.right
+             (Tint.Good.tiny (tint g)))) :); (lt_irrefl _ (by linear_combination q4 + 32 * q5 + 32 * q6 + q7 + 2 * (mul_pos (add_pos_of_pos_of_nonneg (add_pos_of_pos_of_nonneg (add_pos_of_nonneg_of_pos (mul_nonneg
+                                                                (by norm_num : (0 : ℝ) ≤ 1000000) (sub_nonneg.mpr q10)) (mul_pos (by norm_num : (0 : ℝ) < 1000032) (sub_pos.mpr q11))) (mul_nonneg (by norm_num : (0 : ℝ) ≤ 1000032)
+                                                                (sub_nonneg.mpr q12))) (sub_nonneg.mpr q13)) (add_pos_of_pos_of_nonneg (sub_pos.mpr q14) (sub_nonneg.mpr q15))) : (0 : ℝ) < 0) :)
+           exact Classical.byContradiction q17)) beat_pos.le
   level j p hp := by
     change P.T.c j.1.1 * (1 - 2*P.T.q) * beat ≤ beat * (p : Space ι).fst
     erw [mul_comm _ beat, ← fst_u j.1.1 p]
     exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-      (by cash [(g.gz j).shell (u j.1.1 p) (interior_subset hp)])
+      (by (set_option backward.isDefEq.respectTransparency false in
+           rename_i qi1
+           have q2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+           have q3 := Facet.GoodZ.shell (gz g j) _ (@interior_subset _ _ _ _ hp)
+           have q6 := @Cash.Rules.abs_rule ℝ ({ f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }) (u j.fst.1 p none - 1)
+           have q9 := fun (q1 : ¬1 - 2 * P.T.q ≤ u j.fst.1 p none) => have q4 : ((|u j.fst.1 p none - 1|) : ℝ) ≤ (2 * P.T.q) := (q3 :); have q5 : ((u j.fst.1 p none) : ℝ) < (1 - 2 * P.T.q) := ((not_le.mp q1) :);
+             have q7 : ((-(u j.fst.1 p none - 1)) : ℝ) ≤ (|u j.fst.1 p none - 1|) := ((And.left (And.right (And.right q6))) :); (lt_irrefl _ (by linear_combination q4 + q5 + q7 : (0 : ℝ) < 0) :)
+           exact Classical.byContradiction q9))
       (P.T.c_pos _).le) beat_pos.le
   margin j p hp := by
     refine ⟨?_,g.z_ext j p hp⟩
@@ -109,7 +138,14 @@ lemma high : beat * r ≤ (g.stencil a).credit := by
       (1-2*P.T.q) * (1-20*P.T.q) * (1-600*P.T.q) := by
     have h : 1-22*P.T.q ≤ (1-2*P.T.q)*(1-20*P.T.q) := by nlinarith
     exact le_trans (by nlinarith [g.tint.q_pos])
-      (mul_le_mul_of_nonneg_right h (by cash))
+      (mul_le_mul_of_nonneg_right h (by (set_option backward.isDefEq.respectTransparency false in
+                                         rename_i qi1
+                                         have q2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 598)
+                                         have q4 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 8)
+                                         have q9 := fun (q1 : ¬0 ≤ 1 - 600 * P.T.q) => have q3 : ((1 - 600 * P.T.q) : ℝ) < 0 := ((not_le.mp q1) :); have q5 : (P.T.q : ℝ) ≤ (1 / 10 ^ 6) := ((And.right (And.right (And.right
+                                           (And.right t)))) :); have q6 : (0 : ℝ) < P.T.h := ((And.left t) :); have q7 : (P.T.h : ℝ) ≤ P.T.q := ((And.left (And.right t)) :);
+                                           (lt_irrefl _ (by linear_combination q3 + 1000000 * q5 + 999400 * q6 + 999400 * q7 : (0 : ℝ) < 0) :)
+                                         exact Classical.byContradiction q9)))
   have nf : 0 ≤ ∑ᶠ k, (P.F k).fuel :=
     finsum_nonneg fun k => Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ =>
       ((g.facet k).wet.rate _).le
@@ -123,7 +159,20 @@ lemma high : beat * r ≤ (g.stencil a).credit := by
       gcongr ?_ * _
       refine (mul_le_mul_of_nonneg_right s (by positivity : 0 ≤ Real.log 2)).trans ?_
       rw [mul_assoc _ (1-600*P.T.q)]
-      exact mul_le_mul_of_nonneg_left g.tint.count (by cash)
+      exact mul_le_mul_of_nonneg_left g.tint.count (by (set_option backward.isDefEq.respectTransparency false in
+                                                        rename_i qi1
+                                                        have q2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+                                                        have q3 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 18)
+                                                        have q4 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 8)
+                                                        have q13 := fun (q1 : ¬0 ≤ (1 - 2 * P.T.q) * (1 - 20 * P.T.q)) => have q5 : (P.T.q : ℝ) ≤ (1 / 10 ^ 6) := ((And.right (And.right (And.right (And.right t)))) :);
+                                                          have q6 : (0 : ℝ) < P.T.h := ((And.left t) :); have q7 : (P.T.h : ℝ) ≤ P.T.q := ((And.left (And.right t)) :); have q8 : (P.T.q : ℝ) ≤ (1 / 10 ^ 6) := ((And.right (And.right
+                                                          (And.right (And.right t)))) :); have q9 : (0 : ℝ) < P.T.h := ((And.left t) :); have q10 : (P.T.h : ℝ) ≤ P.T.q := ((And.left (And.right t)) :);
+                                                          have q11 : (((1 - 2 * P.T.q) * (1 - 20 * P.T.q)) : ℝ) < 0 := ((not_le.mp q1) :);
+                                                          (lt_irrefl _ (by linear_combination (mul_pos (add_pos_of_pos_of_nonneg (add_pos_of_nonneg_of_pos (mul_nonneg (by norm_num : (0 : ℝ) ≤ 1000000) (sub_nonneg.mpr q5)) (mul_pos
+                                                                             (by norm_num : (0 : ℝ) < 999998) (sub_pos.mpr q6))) (mul_nonneg (by norm_num : (0 : ℝ) ≤ 999998) (sub_nonneg.mpr q7))) (add_pos_of_pos_of_nonneg
+                                                                             (add_pos_of_nonneg_of_pos (mul_nonneg (by norm_num : (0 : ℝ) ≤ 1000000) (sub_nonneg.mpr q8)) (mul_pos (by norm_num : (0 : ℝ) < 999980) (sub_pos.mpr q9)))
+                                                                             (mul_nonneg (by norm_num : (0 : ℝ) ≤ 999980) (sub_nonneg.mpr q10)))) + q11 : (0 : ℝ) < 0) :)
+                                                        exact Classical.byContradiction q13))
     _ = _ := by ring
 
 end Prism.Valid

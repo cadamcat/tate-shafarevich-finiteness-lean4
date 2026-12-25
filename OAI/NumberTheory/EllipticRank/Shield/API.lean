@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.Rectangle.Gauges
@@ -27,13 +28,40 @@ abbrev Line (L : NSA.Obj.{0}) := L ⟶ᵢ fixed ℕ
 
 abbrev Button := fixed (ℕ → Bool)
 
-@[internal] def select {L : NSA.Obj.{0}} (index : Line L) (b : Button) : Pas.Swatch L :=
-  ★(b ∘ index)
+def select {L : NSA.Obj.{0}} (index : Line L) (b : Button) : Pas.Swatch L :=
+  Transfer.Prog.read ((ρ : (_ : (_ : PUnit.{1}) × Type) × (ℕ → Bool)) × ((delta% (delta% ρ.1).2) → ℕ)) (fun ρ => (delta% (delta% (delta% ρ.1).1).2) → Bool) (fun ρ => (delta% (delta% ρ.1).2) ∘ (delta% ρ.2)) (Transfer.Prog.push
+    ((_ : (_ : PUnit.{1}) × Type) × (ℕ → Bool)) (fun ρ => (delta% (delta% ρ.1).2) → ℕ) (Line L) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => ℕ → Bool) Button (Transfer.Prog.push PUnit.{1} (fun ρ => Type)
+    (GermKit.U.standard Type) Transfer.Prog.empty L) b) index) (Swatch L) (by
+      (set_option backward.isDefEq.respectTransparency false in
+       have q23 := fun (q1 : ShelfModel.Stage) => have q21 := (fun (q2 : ShelfModel.Sample → ℕ → Bool) (q3 : Rep q1 b q2) => have q19 := (fun (q4 : ShelfModel.Sample → Type) (q5 : Rep q1 L q4) => have q6 := (Transfer.Prog.models_push _
+         (fun ρ => Type) (GermKit.U.standard Type) _ L _ q4 (@Transfer.Prog.models_empty q1) q5 :); have q7 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ (fixed ℕ) _ (fun i => ℕ) q6
+         (@Transfer.tr_std q1 Type ℕ) :); have q8 := (Transfer.Prog.rep_readType _ (fun ρ => ρ.1.2 → ρ.2) _ _ q7 :); have q18 := (fun (q9 : Reidx q1) (q10 : (i : ShelfModel.Sample) → q4 (q9.run i) → ℕ) (q11 : Rep q9.stage index q10) =>
+         have q12 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ L _ (fun i => q4 (q9.run i)) (@Transfer.Prog.models_empty q9.stage) (Rep.reidx q5 q9) :); have q13 := (Transfer.Prog.models_push _ (fun ρ =>
+         ℕ → Bool) Button _ b _ (fun i => q2 (q9.run i)) q12 (Rep.reidx q3 q9) :); have q14 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.2 → ℕ) (Line L) _ index _ q10 q13 q11 :); have q15 := (Transfer.Prog.models_push _ (fun ρ => Type)
+         (GermKit.U.standard Type) _ (fixed Bool) _ (fun i => Bool) q12 (@Transfer.tr_std q9.stage Type Bool) :); have q16 := (Transfer.Prog.rep_readType _ (fun ρ => ρ.1.2 → ρ.2) _ _ q15 :); have q17 := (@Transfer.Prog.fits q9.stage
+         ((ρ : (_ : (_ : PUnit.{1}) × Type) × (ℕ → Bool)) × (ρ.1.2 → ℕ)) (fun ρ => ρ.1.1.2 → Bool) (fun ρ => ρ.1.2 ∘ ρ.2) (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type) × (ℕ → Bool)) (fun ρ => ρ.1.2 → ℕ) (Line L) (Transfer.Prog.push
+         ((_ : PUnit.{1}) × Type) (fun ρ => ℕ → Bool) Button (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty L) b) index) (Swatch L) (fun i => ⟨⟨⟨PUnit.unit, q4 (q9.run i)⟩, q2
+         (q9.run i)⟩, q10 i⟩) q14 q16 :); (Transfer.doneBase q9.stage _ q17 :) :); (Transfer.discharge _ _ (Line L) _ _ q8 q18 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q19 :) :);
+         (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 Type (ℕ → Bool)) q21 :)
+       exact Transfer.doneClose _ _ q23))
 
-@[internal] def _root_.OAI.NumberTheory.RankCircuits.Square.Params.squareInt
-    (z : Params) (A : zMat z.L) : z.intSquare := ★(A)
+def _root_.OAI.NumberTheory.RankCircuits.Square.Params.squareInt
+    (z : Params) (A : zMat z.L) : z.intSquare := Transfer.Prog.read ((ρ : (_ : PUnit.{1}) × Type) × Matrix (delta% ρ.2) (delta% ρ.2) ℤ) (fun ρ => Matrix (delta% (delta% ρ.1).2) (delta% (delta% ρ.1).2) ℤ) (fun ρ => (delta% ρ.2))
+      (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Matrix (delta% ρ.2) (delta% ρ.2) ℤ) (zMat z.L) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty (delta% z.toSettings.12)) A)
+      (Params.intSquare z) (by
+                                                     (set_option backward.isDefEq.respectTransparency false in
+                                                      have q17 := fun (q1 : ShelfModel.Stage) => have q15 := (fun (q2 : ShelfModel.Sample → Type) (q3 : Rep q1 z.L q2) => have q4 := (Transfer.Prog.models_push _ (fun ρ => Type)
+                                                        (GermKit.U.standard Type) _ z.L _ q2 (@Transfer.Prog.models_empty q1) q3 :); have q5 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ z.L _ q2 q4 q3 :);
+                                                        have q6 := (Transfer.Prog.rep_readType _ (fun ρ => Matrix ρ.1.2 ρ.2 ℤ) _ _ q5 :); have q14 := (fun (q7 : Reidx q1) (q8 : (i : ShelfModel.Sample) → Matrix (q2 (q7.run i)) (q2
+                                                        (q7.run i)) ℤ) (q9 : Rep q7.stage A q8) => have q10 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ z.L _ (fun i => q2 (q7.run i))
+                                                        (@Transfer.Prog.models_empty q7.stage) (Rep.reidx q3 q7) :); have q11 := (Transfer.Prog.models_push _ (fun ρ => Matrix ρ.2 ρ.2 ℤ) (zMat z.L) _ A _ q8 q10 q9 :);
+                                                        have q12 := (Transfer.Prog.rep_readType _ (fun ρ => Matrix ρ.2 ρ.2 ℤ) _ _ q10 :); have q13 := (@Transfer.Prog.fits q7.stage ((ρ : (_ : PUnit.{1}) × Type) × Matrix ρ.2 ρ.2 ℤ) (fun ρ =>
+                                                        Matrix ρ.1.2 ρ.1.2 ℤ) (fun ρ => ρ.2) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Matrix ρ.2 ρ.2 ℤ) (zMat z.L) (Transfer.Prog.push PUnit.{1} (fun ρ => Type)
+                                                        (GermKit.U.standard Type) Transfer.Prog.empty z.L) A) (Params.intSquare z) (fun i => ⟨⟨PUnit.unit, q2 (q7.run i)⟩, q8 i⟩) q11 q12 :); (Transfer.doneBase q7.stage _ q13 :) :);
+                                                        (Transfer.discharge _ _ (zMat z.L) _ _ q6 q14 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q15 :)
+                                                      exact Transfer.doneClose _ _ q17))
 
-@[internal] abbrev _root_.OAI.NumberTheory.RankCircuits.Square.Params.front (z : Params) (A : zMat z.L) :=
+abbrev _root_.OAI.NumberTheory.RankCircuits.Square.Params.front (z : Params) (A : zMat z.L) :=
   z.fromInt (z.squareInt A)
 
 /-- Inputs for a shield test. -/
@@ -60,8 +88,14 @@ structure Deck {plain : Bool} (z : Plates plain) [HIdx z.L] where
   B : zMat z.L
   factor : E * U = N
   inverse : N * B = (w : ℤˢ) • (1 : zMat z.L)
-  upper : ★(∀ i j, U i j ≠ 0 → index i ≤ index j)
-  lower : ★(∀ i j, N i j ≠ 0 → index j ≤ index i)
+  upper : (Transfer.Prog.readProp ((ρ : (ρ : (_ : PUnit.{1}) × Type) × Matrix (delta% ρ.2) (delta% ρ.2) ℤ) × ((delta% (delta% ρ.1).2) → ℕ)) (fun ρ =>
+    ∀ (i j : (delta% (delta% (delta% ρ.1).1).2)), (delta% (delta% ρ.1).2) i j ≠ 0 → (delta% ρ.2) i ≤ (delta% ρ.2) j) (Transfer.Prog.push ((ρ : (_ : PUnit.{1}) × Type) × Matrix (delta% ρ.2) (delta% ρ.2) ℤ) (fun ρ =>
+    (delta% (delta% ρ.1).2) → ℕ) (Line z.L) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Matrix (delta% ρ.2) (delta% ρ.2) ℤ) (zMat z.L) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty
+    (delta% z.toSettings.12)) U) index))
+  lower : (Transfer.Prog.readProp ((ρ : (ρ : (_ : PUnit.{1}) × Type) × Matrix (delta% ρ.2) (delta% ρ.2) ℤ) × ((delta% (delta% ρ.1).2) → ℕ)) (fun ρ =>
+    ∀ (i j : (delta% (delta% (delta% ρ.1).1).2)), (delta% (delta% ρ.1).2) i j ≠ 0 → (delta% ρ.2) j ≤ (delta% ρ.2) i) (Transfer.Prog.push ((ρ : (_ : PUnit.{1}) × Type) × Matrix (delta% ρ.2) (delta% ρ.2) ℤ) (fun ρ =>
+    (delta% (delta% ρ.1).2) → ℕ) (Line z.L) (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Matrix (delta% ρ.2) (delta% ρ.2) ℤ) (zMat z.L) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty
+    (delta% z.toSettings.12)) N) index))
 
   -- Spin
   J : NSA.Obj.{0}

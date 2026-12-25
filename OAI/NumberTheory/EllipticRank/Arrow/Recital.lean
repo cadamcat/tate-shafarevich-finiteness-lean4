@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Arrow.Booth
 public import OAI.NumberTheory.EllipticRank.Arrow.Concert
@@ -74,7 +75,7 @@ theorem ht_act (k) : m.ht (z.act m k).graph.zone = 0 :=
 
 theorem recital_active {a tol} (h : z.Ready tol a) (nn : 0 ≤ tol) (mod : z.G.Mod tol) :
     ((z.recital m).gate a).ker.dim ≤ z.G.res tol * (z.booth m).dim := by
-  have l := Hom.Links.many_pi z.Pad (fun i => z.link_pick m i (.inr a))
+  have l := Hom.Links.many_pi (hf := by exact fun I => legal_solo z m I) z.Pad (fun i => z.link_pick m i (.inr a))
   have e := l.kernel (z.solos_bijective m)
   rw [Hom.kernel_many, card_pad] at e
   change (z.play m a).ker.dim = _ * ((z.recital m).gate a).ker.dim at e

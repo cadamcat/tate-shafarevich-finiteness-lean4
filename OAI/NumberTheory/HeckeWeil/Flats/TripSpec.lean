@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.SpeedSpec
 public import OAI.NumberTheory.HeckeWeil.Flats.Paid
@@ -27,9 +28,9 @@ namespace Scale
 
 variable (c : Scale)
 
-@[oom_hint] def fullPrice := 2 * c.k * c.E
-@[oom_hint] def speedSave := c.E / c.r ^ ⌜100⌝
-@[oom_hint] def tripSave := c.E / c.r ^ ⌜500⌝
+def fullPrice := 2 * c.k * c.E
+def speedSave := c.E / c.r ^ ⌜100⌝
+def tripSave := c.E / c.r ^ ⌜500⌝
 
 def slotPole (π : c.Partition) (s : c.Slot) : Point c.k := pole (π s.1).1
 

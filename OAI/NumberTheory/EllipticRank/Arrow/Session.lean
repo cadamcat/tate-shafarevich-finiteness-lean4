@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Arrow.Jam
 public import OAI.NumberTheory.EllipticRank.Arrow.Little
@@ -17,7 +18,8 @@ variable {z : Playhouse} (b : Showpiece z) (v : View)
 
 /-- Solo plate section as a subobject of booth. -/
 abbrev pit (x : ℝˢ) : (z.box v).Sub := (z.box v).subzone ((b.plates v .solo).v x)
-@[legal] theorem legal_pit : Legal (b.pit v) := by unfold pit; legal
+theorem legal_pit : Legal (b.pit v) := by unfold pit; exact fun I => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (legal_subzone J) (legal_auto (Playhouse.box z v) J)) (plot_proof fun i => Playhouse.instWholeBox z v)) (Plot.app
+  (Sheets.legal_v (plates b v Rack.solo).toSheets J) ‹Plot x›)
 
 abbrev _root_.OAI.NumberTheory.EllipticRank.Casting.Playhouse.soloBand (z : Playhouse) (v : View) :
     Housing.Action (z.showing v).env (z.showing v).stock (z.box v) :=
@@ -52,7 +54,8 @@ theorem legal_op : Legal (fun x hx => s.op v k (x := x) hx) := by
   suffices ∀ f : (U : (z.box v).Sub) → (z.soloBand v).Stable U → (U.obj ⟶ₕ U.obj),
       Legal f → Legal (fun x hx => f (b.pit v x) (s.stable v hx)) from
     this (fun U e => (z.soloBand v).atSub U k e) ((z.soloBand v).legal_atSub k)
-  intro f h; legal
+  intro f h; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (h J_1) (Plot.app (legal_pit b v J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))) (plot_proof
+    fun i => stable v s (x_1 i))
 
 theorem links {x y} (hx : (z.raw v).Width x) (hy : (z.raw v).Width y)
     (f : (b.plates v .solo).V x ⟶ₕ (b.plates v .solo).V y)

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Unwrap
 
@@ -23,7 +24,34 @@ variable (d : Menu p)
 namespace Band
 variable {d} (b : d.Band)
 
-theorem high (z : Input) [Regime z] : compileScale ≤ z.G := by xrtrop
+theorem high (z : Input) [Regime z] : compileScale ≤ z.G := by (set_option backward.isDefEq.respectTransparency false in
+                                                                rename_i qi1
+                                                                have q2 := Ej_gap (@Nat.le_of_ble_eq_true (Nat.succ 0) 5 rfl)
+                                                                have q3 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                                                                let q4 : Tropic.Kit := { K := Hy ℝ, field := instFieldHy, order := instLinearOrderHy, strict := q3 }
+                                                                have q5 := @Iff.mp _ (¬Tropic.Cmp q4 (Ej 0) (Ej 5) (Tropic.Step.one q4)) (@Iff.refl _) q2
+                                                                have q6 := Tropic.Step.cmp_link q4 (Scale.v compileScale) (Ej 5) (Tropic.Step.one q4) (@And.right _ _ (@EjS_cmp _)) (Tropic.Step.cmp_z _ _ _ _ q5)
+                                                                have q7 := Tropic.spot_intro q4 ({ base := 5, env := Tropic.fork q4 0 (fun h => Tropic.Step.one q4) (Tropic.fork q4 1 (fun h => Scale.v compileScale) fun h => Ej 50) }) 0
+                                                                  (Tropic.Step.one q4) 5 rfl rfl
+                                                                have q8 := Tropic.spot_intro q4 ({ base := 5, env := Tropic.fork q4 0 (fun h => Tropic.Step.one q4) (Tropic.fork q4 1 (fun h => Scale.v compileScale) fun h => Ej 50) }) 1
+                                                                  (Scale.v compileScale) 5 rfl rfl
+                                                                have q10 := Tropic.Mag.rootMark q4 (Tropic.Mag.join q4 (Scale.v z.G) (Ej 5))
+                                                                have q12 := Tropic.checked q4 ({ base := 5, env := Tropic.fork q4 0 (fun h => Tropic.Step.one q4) (Tropic.fork q4 1 (fun h => Scale.v compileScale) fun h => Ej 50) })
+                                                                  (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 5 1)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 5 0)))) (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 5 0))
+                                                                  (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 5 1))))) 5 rfl rfl
+                                                                have q14 := Ej_gap (@Nat.le_of_ble_eq_true (Nat.succ 5) 50 rfl)
+                                                                have q15 := @Iff.mp _ (¬Tropic.Cmp q4 (Ej 5) (Ej 50) (Tropic.Step.one q4)) (@Iff.refl _) q14
+                                                                have q16 := Tropic.Mag.weak _ _ _ _ _ _ (@Tropic.spot_intro q4 _ 2 _ 5 rfl rfl) _ _ q7 (@high_size _ qi1) (Tropic.Step.cmp_z _ _ _ _ q15) (@Tropic.Mag.leftMark q4 _ _ _ q10)
+                                                                have q17 := Tropic.spot_intro q4 ({ base := 5, env := Tropic.fork q4 0 (fun h => Tropic.Step.one q4) (Tropic.fork q4 1 (fun h => Scale.v compileScale) fun h => Ej 50) }) 2
+                                                                  (Ej 50) 5 rfl rfl
+                                                                have q18 := Tropic.checked q4 ({ base := 5, env := Tropic.fork q4 0 (fun h => Tropic.Step.one q4) (Tropic.fork q4 1 (fun h => Scale.v compileScale) fun h => Ej 50) })
+                                                                  (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 5 2)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 5 0)))) (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 5 0))
+                                                                  (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 5 2))))) 5 rfl rfl
+                                                                have q19 := Tropic.Mag.forceOut _ _ _ _ _ _ q7 _ _ q17 q15 q6 _ q16 q18
+                                                                have q21 := fun (q1 : ¬compileScale ≤ z.G) => have q9 := (Tropic.Step.cmp_z q4 (Scale.v z.G) (Scale.v compileScale) (Tropic.Step.one q4) q1 :);
+                                                                  have q11 := (Tropic.Mag.weak _ _ _ _ _ _ q8 _ _ q7 (And.left (EjS_cmp 5)) q9 (Tropic.Mag.rightMark _ _ _ _ q10) :);
+                                                                  have q13 := (Tropic.Mag.forceOut _ _ _ _ _ _ q7 _ _ q8 q1 q6 _ q11 q12 :); (Tropic.Mag.finish _ _ (Tropic.Mag.joinOut _ _ _ _ q13 q19) :)
+                                                                exact Classical.byContradiction q21)
 
 variable [compileScale.Small I] [compileScale.Small J]
 variable (f : compileScale.MatZ J I)

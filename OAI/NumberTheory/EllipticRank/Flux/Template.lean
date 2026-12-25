@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Output
 
@@ -38,6 +39,5 @@ structure Template (C : HX G k) where
       P V ok ∧ Legal u ∧ (∀ t, ok (emit u t)) ∧ penalty u ≤ 0
 
 attribute [instance] Template.testable
-attribute [legal] Template.legal_emit Template.legal_penalty
 
 end OAI.NumberTheory.EllipticRank.Flux

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.StampSpec
 
@@ -14,7 +15,7 @@ open scoped Classical
 variable {S D : Type} [Fintype D]
 
 /-- Bits assigned to wires with lengths specified by q. -/
-@[oom_inline] abbrev Stock {D : Type} (q : D → ℕ) := ∀ i, Bits (q i)
+abbrev Stock {D : Type} (q : D → ℕ) := ∀ i, Bits (q i)
 
 /-- Total width, including any marked edges. -/
 def qty (q : D → ℕ) := ∑ i, q i

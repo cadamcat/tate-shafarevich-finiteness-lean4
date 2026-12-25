@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Tactic
 
@@ -14,72 +15,29 @@ theorem hoistAux {I : Obj} {α β : I → Sort u} {x : ∀ i, α i} {y : ∀ i, 
     (h : ∀ i, x i ≍ y i) : x ≍ y :=
   Function.hfunext rfl (by rintro i _ e; obtain rfl := eq_of_heq e; exact h i)
 
-public meta section
 
-open Lean Meta Elab Tactic
 
-/-- Given terms proving `vᵢ ≍ xᵢ` with RHS free variables in dependency
-order, replace those variables by `vᵢ` in target. For abstractible goals
-(target is well-typed as a function of the variables). -/
-elab "replace_using " ts:term,+ : tactic => withMainContext do
-  let mut xs := #[]
-  let mut vs := #[]
-  let mut hs := #[]
-  for t in ts.getElems do
-    let h ← instantiateMVars (← elabTerm t none)
-    let e ← inferType h
-    unless e.isAppOfArity ``HEq 4 do throwError "expected HEq"
-    let x := e.appArg!
-    unless x.isFVar do throwError "expected variable, got {x}"
-    xs := xs.push x
-    vs := vs.push (e.getArg! 1)
-    hs := hs.push h
-  let g ← getMainGoal
-  let m ← mkLambdaFVars xs (← instantiateMVars (← g.getType))
-  check m
-  let th ← mkHCongrWithArity m xs.size
-  let mut p := th.proof
-  for x in xs, v in vs, h in hs, k in th.argKinds do
-    let h ← match k with
-      | .eq => mkEqOfHEq h
-      | .heq => pure h
-      | _ => throwError "unsupported"
-    p := mkApp3 p v x h
-  p ← mkEqOfHEq p
-  let new ← Core.betaReduce (mkAppN m vs)
-  check p
-  let q ← mkFreshExprSyntheticOpaqueMVar new (← g.getTag)
-  g.assign (← mkEqMP p q)
-  replaceMainGoal [q.mvarId!]
 
-/-- Hoist petit families: `small_hoist x y with P r f` replaces
-(free variables) x,y in target by `fun i => x (r (f i))` etc. Here
-r:P→I and f:I→P internal, P a probe. May be dependent (y family
-depending on x) so long as target is well-typed as a function of the
-variables (in order). Uses `rich` to prove `Knotted x` etc. -/
-macro "small_hoist " xs:ident+ " with " P:ident r:ident f:ident : tactic => do
-  let joint ← xs.foldrM (fun x j =>
-    `(OnKernel.and (by exact (by rich : Knotted @$x)) $j))
-    (← `(OnKernel.all (R := fun _ _ => True) (fun _ _ => trivial)))
-  let mut h ← `(k i)
-  let mut eqs := #[]
-  for x in xs do
-    eqs := eqs.push (← `(show (@fun i => @$x ($r ($f i))) ≍ @$x from
-      hoistAux (fun i => ($h).1)))
-    h ← `(($h).2)
-  `(tactic|
-    (obtain ⟨$P:ident,$r:ident,$f:ident,k⟩ := OnKernel.factor $joint
-     replace_using $eqs,*
-     clear k))
 
-end
 
 example {I : Obj} (D : I → Obj) (x : ∀ i, D i) (h : Petit D) (hx : Petit x) :
     Nonempty (∀ i, Subtype (· = x i)) := by
-  small_hoist D x with P r f
+  (suffices q0 : ∀ (P : Probe) (r : Obj.El (Arr P.obj I)) (f : Obj.El (Arr I P.obj)), Nonempty ((i : Obj.El I) → { x_1 // x_1 = x (ieval r (ieval f i)) }) from (by
+      set_option backward.isDefEq.respectTransparency false in
+      have q3 := OnKernel.all (fun (q1 : Obj.El I) (q2 : Obj.El I) => trivial)
+      have q4 := OnKernel.and (Petit.knotted h) (OnKernel.and (Petit.knotted hx) q3)
+      have q26 := fun (q5 : Probe) (q6 : ∃ (u : Obj.El (Arr q5.obj I)) (r : Obj.El (Arr I q5.obj)), ∀ (i : Obj.El I), D (ieval u (ieval r i)) ≍ D i ∧ x (ieval u (ieval r i)) ≍ x i ∧ True) => have q24 := (fun (q7 : Obj.El (Arr q5.obj I))
+        (q8 : ∃ r, ∀ (i : Obj.El I), D (ieval q7 (ieval r i)) ≍ D i ∧ x (ieval q7 (ieval r i)) ≍ x i ∧ True) => have q22 := (fun (q9 : Obj.El (Arr I q5.obj)) (q10 : ∀ (i : Obj.El I), D (ieval q7 (ieval q9 i)) ≍ D i ∧ x (ieval q7
+        (ieval q9 i)) ≍ x i ∧ True) => have q16 := (fun (q11 : (i : Obj.El I) → Obj.El (D (ieval q7 (ieval q9 i)))) (q12 : (i : Obj.El I) → Obj.El (D (ieval q7 (ieval q9 i)))) (q13 : q11 ≍ q12) => have q14 := (@HEq.refl Prop (Nonempty
+        ((i : Obj.El I) → { x // x = q11 i })) :); (@Eq.ndrec ((i : Obj.El I) → Obj.El (D (ieval q7 (ieval q9 i)))) q11 (fun x' => Nonempty ((i : Obj.El I) → { x // x = q11 i }) ≍ Nonempty ((i : Obj.El I) → { x // x = x' i })) q14 q12
+        (eq_of_heq q13) :) :); have q18 := (hoistAux (fun (q17 : Obj.El I) => And.left (q10 q17)) :); have q20 := (fun (q19 : Obj.El I) => And.left (And.right (q10 q19)) :); have q21 := (@Eq.ndrec (Obj.El.{u_1} I → Obj.{u_2}) (fun i => D
+        (ieval q7 (ieval q9 i))) (fun D' => ∀ (x : (i : Obj.El I) → Obj.El (D (ieval q7 (ieval q9 i)))) (x' : (i : Obj.El I) → Obj.El (D' i)), x ≍ x' → Nonempty ((i : Obj.El I) → { x_1 // x_1 = x i }) ≍ Nonempty
+        ((i : Obj.El I) → { x // x = x' i })) q16 D (eq_of_heq q18) (fun i => x (ieval q7 (ieval q9 i))) x (hoistAux q20) :); (Eq.mp (eq_of_heq q21) (q0 q5 q7 q9) :) :); (@Exists.casesOn _ _ (fun x_1 => Nonempty
+        ((i : Obj.El I) → { x_2 // x_2 = x i })) q8 q22 :) :); (@Exists.casesOn _ _ (fun x_1 => Nonempty ((i : Obj.El I) → { x_2 // x_2 = x i })) q6 q24 :)
+      exact @Exists.casesOn _ _ (fun x_1 => Nonempty ((i : Obj.El I) → { x_2 // x_2 = x i })) (OnKernel.factor q4) q26); intro P r f)
   exact ⟨fun _ => ⟨_,rfl⟩⟩
 
-@[rich high] theorem Knotted.proofs {I : Obj} {p : I → Prop} (x : ∀ i, p i) :
+theorem Knotted.proofs {I : Obj} {p : I → Prop} (x : ∀ i, p i) :
     Knotted x := OnKernel.all fun _ _ => proof_irrel_heq ..
 
 end OAI.NumberTheory.RankCircuits.NSA

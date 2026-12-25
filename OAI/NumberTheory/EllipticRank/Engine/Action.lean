@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Engine.EntailLinear
 
@@ -13,7 +14,7 @@ variable {s : AlphabetH} {G : Scale} {B : Budget G s}
 variable {o : Obs G}
 
 /-- Add u-of-private to private tests. -/
-@[internal] def tilt (f : Socket s) (u : Op s) : Op s := 1 + u * peek f
+def tilt (f : Socket s) (u : Op s) : Op s := 1 + u * peek f
 
 theorem tilt_plug (f : Socket s) (u : Op s) : tilt f u * plug f = plug f + u :=
   Op.ext _ _ fun _ _ => by simp [tilt]
@@ -99,7 +100,12 @@ theorem posted (i : Socket s) {d} (md : G.Mod d) (hd : 0 ≤ d) :
   exact e
 
 theorem plug (f : Socket s) : M.Action f.range (plug f) :=
-  posted _ (by trop) le_rfl
+  posted _ (by (set_option backward.isDefEq.respectTransparency false in
+                have q2 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                let q3 : Tropic.Kit := { K := Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 }
+                have q4 := @Eq.refl (Obj.El (fixed ℝ)) (Tropic.Step.zero q3)
+                have q6 := fun (q1 : ¬Scale.Mod G 0) => Tropic.Step.cmp_z q3 (Scale.v G) (Tropic.Step.zero q3) (Tropic.Step.one q3) q1 q4
+                exact Classical.byContradiction q6)) le_rfl
 
 end Action
 namespace Knows

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Scale
@@ -13,38 +14,69 @@ open scoped Classical
 
 variable (c : Scale)
 
-@[oom_hint] def pageCount := 2 * c.k * (c.P / c.q / c.T)
-@[oom_hint] def extFill := c.T ^ 2 - c.T ^ 2 / c.r ^ ⌜1000⌝
-@[oom_hint] def innerFill := c.T ^ 2 / c.r ^ ⌜2000⌝
+def pageCount := 2 * c.k * (c.P / c.q / c.T)
+def extFill := c.T ^ 2 - c.T ^ 2 / c.r ^ ⌜1000⌝
+def innerFill := c.T ^ 2 / c.r ^ ⌜2000⌝
 
-@[oom_inline] abbrev Page := Fin c.pageCount
-@[oom_inline] abbrev Outer := c.Page × Fin c.extFill
-@[oom_inline] abbrev Inner := c.Page × Fin c.innerFill
-@[oom_inline] abbrev Addr := Fin (c.extFill + c.innerFill)
-@[oom_inline] abbrev Slot := c.Page × Fin c.T
-@[oom_inline] abbrev Exterior := c.Outer → Bits c.q
-@[oom_inline] abbrev Scratch := c.Inner → Bits c.q
+abbrev Page := Fin c.pageCount
+abbrev Outer := c.Page × Fin c.extFill
+abbrev Inner := c.Page × Fin c.innerFill
+abbrev Addr := Fin (c.extFill + c.innerFill)
+abbrev Slot := c.Page × Fin c.T
+abbrev Exterior := c.Outer → Bits c.q
+abbrev Scratch := c.Inner → Bits c.q
 
-@[oom_hint] def settingLen := c.P / c.J ^ 8
-@[oom_inline] abbrev Setting := Bits c.settingLen
-@[oom_inline] abbrev Socket := c.Slot → Bits c.q
-@[oom_inline] abbrev Worker := c.Setting × c.Socket → ℚ
+def settingLen := c.P / c.J ^ 8
+abbrev Setting := Bits c.settingLen
+abbrev Socket := c.Slot → Bits c.q
+abbrev Worker := c.Setting × c.Socket → ℚ
 
-@[oom_hint] def workerCost := c.P * c.s ^ ⌜128⌝
-@[oom_hint] def topWidth := c.h * c.s ^ ⌜104⌝
+def workerCost := c.P * c.s ^ ⌜128⌝
+def topWidth := c.h * c.s ^ ⌜104⌝
 
 def Taggable (w : c.Worker) : Prop :=
   Tagged w (2 ^ c.h) c.topWidth c.s c.workerCost c.workerCost
 
-@[oom_hint] def shellExp := c.r ^ 3 * c.E
-@[oom_hint] def planCost := c.E / c.J ^ 6
+def shellExp := c.r ^ 3 * c.E
+def planCost := c.E / c.J ^ 6
 
 @[ext] structure Cmd where
   setting : Fin c.T → c.Setting
   addr : Fin c.T → c.Slot → c.Addr
   exponent : Signed c.shellExp
 
-derive_bus Cmd c
+instance _root_.OAI.NumberTheory.HeckeWeil.Flats.Scale.Cmd.bus : Bus (Cmd c) := Bus.equiv
+  (Equiv.mk (fun p : Cmd c => (p.setting, (p.addr, p.exponent))) (fun t : (Fin c.T → c.Setting) × (Fin c.T → c.Slot → c.Addr) × Signed c.shellExp => (⟨t.1, t.2.1, t.2.2⟩ : Cmd c)) (fun _ => rfl) (fun _ => rfl))
+
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Scale.Cmd.bus_width :
+    width (Cmd c) = width ((Fin c.T → c.Setting) × (Fin c.T → c.Slot → c.Addr) × Signed c.shellExp) := rfl
+
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Scale.Cmd.bus_mk :
+    Gates (fun t : (Fin c.T → c.Setting) × (Fin c.T → c.Slot → c.Addr) × Signed c.shellExp => (⟨t.1, t.2.1, t.2.2⟩ : Cmd c)) 0 := Cost.own ((Fin c.T → c.Setting) × (Fin c.T → c.Slot → c.Addr) × Signed c.shellExp)
+
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Scale.Cmd.bus_proj_setting :
+    Gates (fun p : Cmd c => p.setting) 0 :=
+  let h : Cost (.own (Cmd c)) (fun p : Cmd c => (p.setting, (p.addr, p.exponent))) 0 := Cost.own (Cmd c)
+  (Cost.fst h)
+
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Scale.Cmd.bus_proj_addr :
+    Gates (fun p : Cmd c => p.addr) 0 :=
+  let h : Cost (.own (Cmd c)) (fun p : Cmd c => (p.setting, (p.addr, p.exponent))) 0 := Cost.own (Cmd c)
+  (Cost.fst (Cost.snd h))
+
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Scale.Cmd.bus_proj_exponent :
+    Gates (fun p : Cmd c => p.exponent) 0 :=
+  let h : Cost (.own (Cmd c)) (fun p : Cmd c => (p.setting, (p.addr, p.exponent))) 0 := Cost.own (Cmd c)
+  (Cost.snd (Cost.snd h))
+
+instance _root_.OAI.NumberTheory.HeckeWeil.Flats.Scale.Cmd.bus_pin : Finite (Pin (Cmd c)) :=
+  inferInstanceAs (Finite (Pin ((Fin c.T → c.Setting) × (Fin c.T → c.Slot → c.Addr) × Signed c.shellExp)))
+
+instance _root_.OAI.NumberTheory.HeckeWeil.Flats.Scale.Cmd.bus_finite : Finite (Cmd c) := Bus.finite (Cmd c)
+
+instance _root_.OAI.NumberTheory.HeckeWeil.Flats.Scale.Cmd.bus_ready : Ready (Cmd c) :=
+  Ready.equiv
+    (Equiv.mk (fun p : Cmd c => (p.setting, (p.addr, p.exponent))) (fun t : (Fin c.T → c.Setting) × (Fin c.T → c.Slot → c.Addr) × Signed c.shellExp => (⟨t.1, t.2.1, t.2.2⟩ : Cmd c)) (fun _ => rfl) (fun _ => rfl))
 instance : Fintype c.Cmd := .ofFinite _
 
 /-- Small controller. Evaluation strategy:
@@ -58,7 +90,6 @@ structure Plan where
   cmd : Bits bits → Option c.Cmd
   gates : Gates cmd c.planCost
 
-attribute [oom_hint] Plan.small
 
 section shell
 variable {c : Scale}
@@ -79,21 +110,20 @@ end shell
 
 /-! ## Prepared graph -/
 
-@[oom_inline] abbrev Lane := Fin c.dH → ZMod 2
-@[oom_inline] abbrev Slice := Fin (c.H / c.q)
+abbrev Lane := Fin c.dH → ZMod 2
+abbrev Slice := Fin (c.H / c.q)
 abbrev Unlane := c.Lane ≃ c.Slice × Fin c.q
 
 theorem card_lane : Nat.card c.Lane = c.H := by
   rw [Nat.card_fun, Nat.card_fin, Nat.card_eq_fintype_card, ZMod.card, H_eq]
 
-attribute [oom_hint] card_lane
 
-@[oom_hint] def graphExp := c.E * c.s ^ ⌜400⌝
-@[oom_hint] def graphSize := c.graphExp / c.H
-@[oom_inline] abbrev GraphIndex := Signed c.graphExp
+def graphExp := c.E * c.s ^ ⌜400⌝
+def graphSize := c.graphExp / c.H
+abbrev GraphIndex := Signed c.graphExp
 
 /-- The directions along which a node has an outgoing and incoming cable. -/
-@[oom_inline] abbrev Dir := Fin 6
+abbrev Dir := Fin 6
 
 /-- A signed network with n rows of H lanes. Across rows and lanes there
 are binary cables: step d sends row v to another row with an XOR shift of
@@ -113,7 +143,6 @@ structure Prepared where
   /-- Incoming, outgoing, exterior pin, lane bit, flag for exponent. -/
   sign : Fin n → (Dir → Bool) → (Dir → Bool) → Bool → ZMod 2 → Bool → SignType
 
-attribute [oom_hint] Prepared.small
 
 namespace Prepared
 variable {c : Scale} (g : c.Prepared) (u : c.Unlane)
@@ -121,7 +150,7 @@ variable {c : Scale} (g : c.Prepared) (u : c.Unlane)
 def input (x : c.Exterior) (v : Fin g.n) (l : c.Lane) : Bool :=
   Function.extend g.pin x (fun _ _ => false) (v, (u l).1) (u l).2
 
-@[oom_inline] abbrev Cables := Fin g.n → c.Lane → Dir → Bool
+abbrev Cables := Fin g.n → c.Lane → Dir → Bool
 
 def incoming (b : g.Cables) (v : Fin g.n) (l : c.Lane) (d : Dir) : Bool :=
   let s := (g.step d).symm v

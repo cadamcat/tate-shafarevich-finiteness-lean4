@@ -28,7 +28,7 @@ variable {D B X J : Type}
 def Gate.Small (g : Gate D J) : Prop := ∀ e x, |g.sign e x| ≤ 1
 
 /-- Cable index (source and direction). -/
-@[oom_inline] abbrev Cable (D B X : Type) := (B × X) × D
+abbrev Cable (D B X : Type) := (B × X) × D
 
 /-- From global cable data to incident cable data. -/
 def Frame.feed [AddCommGroup X] (g : Frame D B X)

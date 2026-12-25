@@ -30,10 +30,10 @@ abbrev Market.listing (m : Market) : Stamp.Market where
   pos := m.εpos
 
 /-- Demand wire index (old pin). -/
-@[oom_inline] abbrev Demand (k : ℕ) (D : Type) := Vec k × Port D
+abbrev Demand (k : ℕ) (D : Type) := Vec k × Port D
 
 /-- Stamp ticket indices (as opposed to job keys). -/
-@[oom_inline] abbrev Key (g : Shape) (cap : ℕ) := Stamp.Key g.A cap cap
+abbrev Key (g : Shape) (cap : ℕ) := Stamp.Key g.A cap cap
 
 /-- Ticket fee data used in geometry. -/
 def fee {cap : ℕ} (x : Key g cap) : Fee g :=

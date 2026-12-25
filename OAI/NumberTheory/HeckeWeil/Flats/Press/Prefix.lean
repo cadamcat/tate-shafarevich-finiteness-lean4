@@ -15,11 +15,11 @@ open scoped Classical
 variable {I : Type} [Fintype I] {d : ℕ}
 
 /-- Range for offsets. -/
-@[oom_inline] abbrev Span (I : Type) (d : ℕ) := Fin (Nat.card I * d + 1)
+abbrev Span (I : Type) (d : ℕ) := Fin (Nat.card I * d + 1)
 
 /-- Rank-order prefix offsets (exclusive prefix). Both a public circuit when on arcs, and
 locally checkable by private jobs when on lanes. -/
-@[wire_rule] def spool (w : I → Fin d) : I → Span I d :=
+def spool (w : I → Fin d) : I → Span I d :=
   Seg.offset (fun i => ((), w i))
 
 namespace spool

@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Kiln.Graph
 
@@ -19,7 +20,16 @@ variable (E : Plan a)
 def mint : Stamp a :=
   (E.load.sortK E.probe).batch.sortI E.read
 
-@[legal] theorem legal_mint : Legal (@mint z) := by unfold mint; legal
+theorem legal_mint : Legal (@mint z) := by unfold mint; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (Plot.app (Plot.app (Batch.legal_sortI J_1) (Plot.app (Plot.app (legal_input J_1) (Plot.app
+                                             (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›)) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))
+                                             (Transfer.Prog.plot_read ((ρ : (ρ : (_ : PUnit.{1}) × Frame) × Shape ρ.2.g) × Coin ρ.1.2 ρ.2) (fun ρ => Bundle (Catalog.tokens ρ.1.1.2.C) ρ.1.2) (fun ρ => Coin.batch ρ.2) (Transfer.Prog.plot_push
+                                             ((ρ : (_ : PUnit.{1}) × Frame) × Shape ρ.2.g) (fun ρ => Coin ρ.1.2 ρ.2) (Transfer.Prog.plot_push ((_ : PUnit.{1}) × Frame) (fun ρ => Shape ρ.2.g) (legal_auto
+                                             (Transfer.Prog.push PUnit.{1} (fun ρ => Frame) (fixed Frame) Transfer.Prog.empty z.2) J_1) (plot_val (Plot.app (Plot.app (legal_input J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app
+                                             (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›))) (Plot.app (Plot.app (Plot.app (Plot.app (Batch.legal_sortK J_1) (Plot.app (Plot.app (legal_input J_1) (Plot.app
+                                             (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›)) (Plot.app (Plot.app (legal_query J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app
+                                             (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›)) (Plot.app (Plot.app (legal_load J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1)
+                                             (plot_id J_1)))) ‹Plot x_1›)) (Plot.app (Plot.app (legal_probe J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›))))) (Plot.app (Plot.app
+  (legal_read J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›)
 
 theorem ready_mint : E.mint.Ready :=
   Batch.Ready.sortI (E.ready_load.sortK _) _
@@ -40,14 +50,16 @@ theorem present_stamp {P : Obj} [Testable P] {a : P → z.sig.Wire}
     ∃ (s : ∀ p, Stamp (a p)) (h : ∀ p, (s p).Ready), Legal s ∧
       U = fun p => (s p).batch.zone (h p) := by
   obtain ⟨E,e,rfl⟩ := (Lab.cold z).present hu
-  exact ⟨_,fun p => (E p).ready_mint,by legal,funext fun p => (E p).zone_mint.symm⟩
+  exact ⟨_,fun p => (E p).ready_mint,by exact fun I => plot_fun fun J r x a_1 => Plot.app (Plot.app (Plan.legal_mint J) (Plot.app (ha J) ‹Plot x›)) (Plot.app (e J) ‹Plot x›),funext fun p => (E p).zone_mint.symm⟩
 
 theorem present_batch {P : Obj} [Testable P] {a : P → z.sig.Wire}
     {U : ∀ p, (C z).Zone (a p)} (ha : Legal a) (hu : Legal U) :
     ∃ (x : ∀ p, Batch (a p)) (h : ∀ p, (x p).Ready), Legal x ∧
       U = fun p => (x p).zone (h p) := by
   obtain ⟨s,h,hs,rfl⟩ := present_stamp ha hu
-  exact ⟨_,h,by legal,rfl⟩
+  exact ⟨_,h,by exact fun I => plot_fun fun J r x a_1 => Transfer.Prog.plot_read ((ρ : (ρ : (_ : PUnit.{1}) × Frame) × Shape ρ.2.g) × Coin ρ.1.2 ρ.2) (fun ρ => Bundle (Catalog.tokens ρ.1.1.2.C) ρ.1.2) (fun ρ => Coin.batch ρ.2)
+                  (Transfer.Prog.plot_push ((ρ : (_ : PUnit.{1}) × Frame) × Shape ρ.2.g) (fun ρ => Coin ρ.1.2 ρ.2) (Transfer.Prog.plot_push ((_ : PUnit.{1}) × Frame) (fun ρ => Shape ρ.2.g) (legal_auto (Transfer.Prog.push PUnit.{1} (fun ρ =>
+                  Frame) (fixed Frame) Transfer.Prog.empty z.2) J) (plot_val (Plot.app (ha J) ‹Plot x›))) (Plot.app (hs J) ‹Plot x›)),rfl⟩
 
 theorem rep_stamp (U : (C z).Zone a) :
     ∃ (s : Stamp a) (h : s.Ready), U = s.batch.zone h :=

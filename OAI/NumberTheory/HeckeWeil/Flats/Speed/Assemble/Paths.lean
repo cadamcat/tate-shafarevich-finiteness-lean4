@@ -17,17 +17,17 @@ namespace Splice
 variable {c : Scale}
 
 /-- A pair of rail bundles: owner and axis -/
-@[oom_inline] abbrev Line (s : Stage c) := s.Pos × Fin c.k
+abbrev Line (s : Stage c) := s.Pos × Fin c.k
 
 /-- Variables to contract for one pair:
 direct from the same-side terminal; and the path
 `0, 1, ..., Q` to the opposite terminal via Q catalyst cells.
 Variable `j+1` is tied to variable `j` if the corresponding
 catalyst cell returns its catalyst. -/
-@[oom_inline] abbrev Trail (s : Stage c) :=
+abbrev Trail (s : Stage c) :=
   s.Bundle × (Fin (s.Q + 1) → s.Bundle)
 
-@[oom_inline] abbrev Hidden (s : Stage c) := Line s → Trail s
+abbrev Hidden (s : Stage c) := Line s → Trail s
 
 variable {s : Stage c}
 
@@ -54,7 +54,7 @@ def edgeIndex (a : s.Pos) (t : Tip c.k) : Fin (s.Q + 1) :=
   if t.1 = (a t.2).1 then j.succ else j.castSucc
 
 /-- Filling catalysts at position a -/
-@[wire_rule] def ports (h : Hidden s) (a : s.Pos) : s.Ports :=
+def ports (h : Hidden s) (a : s.Pos) : s.Ports :=
   fun t q => (h (across a t.2 q, t.2)).2 (edgeIndex a t)
 
 lemma path_constant (h : Hidden s)
@@ -75,16 +75,16 @@ lemma path_constant (h : Hidden s)
 variable (π : c.Partition) {r : Rep s.src}
 
 /-- A terminal's bundle belonging to a -/
-@[wire_rule] def input (y : s.GridInput r) (a : s.Pos) (t : Tip c.k) : s.Bundle :=
+def input (y : s.GridInput r) (a : s.Pos) (t : Tip c.k) : s.Bundle :=
   fun m => ((y a).2 m.1).2 (π.symm (t, m.2.1), m.2.2.1) m.2.2.2
 
 /-- Owner's substituted bundle: direct copy for this side,
 innermost edge for the other -/
-@[wire_rule] def output (h : Hidden s) (a : s.Pos) (t : Tip c.k) : s.Bundle :=
+def output (h : Hidden s) (a : s.Pos) (t : Tip c.k) : s.Bundle :=
   if t.1 = (a t.2).1 then (h (a, t.2)).1 else (h (a, t.2)).2 0
 
 /-- All inputs assembled for evaluating a cell coefficient -/
-@[wire_rule] def image (y : s.GridInput r) (h : Hidden s) (a : s.Pos) :
+def image (y : s.GridInput r) (h : Hidden s) (a : s.Pos) :
     s.CellInput r :=
   let f : Frame s.src r.key := ((y a).1, fun u =>
     (((y a).2 u).1, fun i j =>
@@ -113,7 +113,7 @@ lemma return_expected (y : s.GridInput r) (a : s.Pos) :
   rfl
 
 /-- Check both endpoints at the terminals -/
-@[wire_rule] def link (y : s.GridInput r) (h : Hidden s) (l : Line s) : SignType :=
+def link (y : s.GridInput r) (h : Hidden s) (l : Line s) : SignType :=
   (if input π y l.1 (friend l) = (h l).1 then 1 else 0) *
   (if input π y l.1 (other l) = (h l).2 (Fin.last s.Q) then 1 else 0)
 

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Activation.Fresh
@@ -28,7 +29,12 @@ variable (P) [C.Full] {ι κ : Type} [Fintype ι] [Fintype κ]
 variable {b : D.S ⟶ᵢ fixed ι} {b' : D.S ⟶ᵢ fixed κ}
 
 lemma map_blocks_mask (ht : T.Rat) {s : Set ι} {s' : Set κ}
-    (h : ∀ σ x y g, (T σ).coeff x y g ≠ 0 → ★(b y ∈ s) → ★(b' x ∈ s')) :
+    (h : ∀ σ x y g, (T σ).coeff x y g ≠ 0 → (Transfer.Prog.readProp ((ρ : (ρ : (_ : PUnit.{1}) × Type) × ((delta% ρ.2) → ι)) × (delta% (delta% ρ.1).2)) (fun ρ => (delta% (delta% ρ.1).2) (delta% ρ.2) ∈ s) (Transfer.Prog.push
+       ((ρ : (_ : PUnit.{1}) × Type) × ((delta% ρ.2) → ι)) (fun ρ => (delta% (delta% ρ.1).2)) D.S (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => (delta% ρ.2) → ι) (Arr D.S (fixed ι)) (Transfer.Prog.push PUnit.{1} (fun ρ => Type)
+       (GermKit.U.standard Type) Transfer.Prog.empty (delta% D.5)) b) y)) → 
+                                                         (Transfer.Prog.readProp ((ρ : (ρ : (_ : PUnit.{1}) × Type) × ((delta% ρ.2) → κ)) × (delta% (delta% ρ.1).2)) (fun ρ => (delta% (delta% ρ.1).2) (delta% ρ.2) ∈ s') (Transfer.Prog.push
+                                                           ((ρ : (_ : PUnit.{1}) × Type) × ((delta% ρ.2) → κ)) (fun ρ => (delta% (delta% ρ.1).2)) D.S (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => (delta% ρ.2) → κ) (Arr D.S
+                                                           (fixed κ)) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty (delta% D.5)) b') x))) :
     (P.act T).map ((P.specAction.blocks b).mask s) ≤
       (P.specAction.blocks b').mask s' := by
   refine Split.act_map_le ?_ ht fun σ =>

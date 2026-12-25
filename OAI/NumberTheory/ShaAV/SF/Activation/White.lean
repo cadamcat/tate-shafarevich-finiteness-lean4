@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaAV.SF.Activation.Uncolored
@@ -69,7 +70,21 @@ private lemma error {x y : c.S.State}
   rw [h, sub_zero] at hp
   rw [← show len (indic X) = len X from len_ind _, ← pair_shift_left, ← c.show_shift]
   apply hp.trans
-  refine le_of_sq_le_sq ?_ (mul_nonneg (actSlot _).width_pos.le (by money only))
+  refine le_of_sq_le_sq ?_ (mul_nonneg (actSlot _).width_pos.le (by (set_option backward.isDefEq.respectTransparency false in
+                                                                     rename_i qi1 qi2 qi3
+                                                                     have q7 := fun (q2 : (ParamV.P u)⁻¹ * scale c.q < 0) (q3 : 0 ≤ scale c.q) => have q6 := (fun (q4 : 0 ≤ (ParamV.P u)⁻¹) => HeckeWeil.Money.absurdLe _ _
+                                                                       (HeckeWeil.Money.DB.mulNN _ _ q4 q3) q2 :); (HeckeWeil.Money.refuteLe _ _ q6 :)
+                                                                     have q10 := HeckeWeil.Money.DB.evenNN (Nat.cast (Param.r u.base)) 50
+                                                                     have q11 := HeckeWeil.Money.NormLemma.tr _ (HPow.hPow (α := ℝ) (β := ℝ) (Nat.cast (Param.r u.base)) (Nat.cast (OfNat.ofNat (nat_lit 100)))) _
+                                                                       (HeckeWeil.Money.Translate.rpowN (ParamV.X u) 100) (@HeckeWeil.Money.NormLemma.tr _ _ _ (@HeckeWeil.Money.NormLemma.co₂ _ _ _ _ _ (@HeckeWeil.Money.NormLemma.rr _)
+                                                                       (@HeckeWeil.Money.NormLemma.qp_nat 99)) (@HeckeWeil.Money.NormLemma.rpnat _ 99))
+                                                                     have q12 := HeckeWeil.Money.Translate.r_le _ _ _ _ q11 (HeckeWeil.Money.NormLemma.rr (ParamV.P u))
+                                                                     have q13 := HeckeWeil.Money.Translate.yes _ _ q12 (@And.left _ _ (@ParamV.P_bounds u))
+                                                                     have q14 := HeckeWeil.Money.DB.Same.nn (HeckeWeil.Money.DB.invSame (ParamV.P u)) (HeckeWeil.Money.stepLL _ _ _ q10 q13)
+                                                                     have q15 := fun (q1 : ¬0 ≤ scale c.q / ParamV.P u) => have q8 := (HeckeWeil.Money.Translate.no _ _ (@HeckeWeil.Money.Translate.r_le _ _ _ _
+                                                                       (@HeckeWeil.Money.NormLemma.rr _) (@HeckeWeil.Money.NormLemma.tr _ _ _ (@HeckeWeil.Money.Translate.rdiv _ _) (@HeckeWeil.Money.NormLemma.ticomm _ _))) q1 :);
+                                                                       have q9 := (HeckeWeil.Money.protectCut _ q7 (HeckeWeil.Money.refuteLe _ _ q8) (HeckeWeil.Money.relax _ _ (scale_pos c.q)) :); (HeckeWeil.Money.badPair _ _ q9 q14 :)
+                                                                     exact Classical.byContradiction q15)))
   rw [mul_pow, c.dist_sq_show, show size (indic X) ^ 2 = len X from size_sq_ind _]
   have : len X ≤ (actSlot c.q).width := (len_le_total X).trans_eq c.vol
   calc

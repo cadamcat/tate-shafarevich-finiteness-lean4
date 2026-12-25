@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Scale
@@ -93,7 +94,5 @@ theorem actSlot_mem : actSlot q ∈ targetMenu := by
     simp [thinSlot]]
   exact thinSlot_mem ..
 
-attribute [money_add actSlot] actSlot_t actSlot_width actSlot_nu_bounds
-attribute [money_add scale] scale_pos
 
 end OAI.NumberTheory.ShaFiniteness

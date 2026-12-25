@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Track
 
@@ -33,11 +34,19 @@ variable {F : Pointer p A} {H : Pointer p B} {f : p.V ⟶ₕ p.V}
 def trace (A : Wire) (F : Pointer p A) (_ : Passable F) :=
   w.post A (track b A F)
 
-@[legal] theorem legal_trace (A : Wire) : Legal (w.trace A) := by
+theorem legal_trace (A : Wire) : Legal (w.trace A) := by
   let k x (_ : b.Tight x) := w.post A x
   have lk : Legal k := w.legal_post A
   change Legal (fun F h => k _ (treads b h))
-  legal
+  exact fun I =>
+          plot_fun fun J r x a =>
+            plot_fun fun J_1 r x_1 a =>
+              Plot.app
+                (Plot.app (lk J_1)
+                  (Plot.app (legal_track b A J_1)
+                    (Plot.app (Plot.asLegal ‹Plot x› J_1)
+                      (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))))
+                (plot_proof fun i => treads b (x_1 i))
 
 /-- An intertwining diagram with raw matrix `a` implies
   trace inclusion under compiled `a`.
@@ -68,7 +77,7 @@ theorem onto_cell (h : Passable F)
   refine w.receive cell b.tight_n (io a (treads b h)).1 (spy.mp ?_)
   rw [Sub.leAt_iff]
   intro y hy
-  rw [Sector.lo_pow,Sub.pow,Sub.mem_pi] at hy
+  rw [Sector.lo_pow,Sub.pow,Sub.mem_pi (hA := by exact fun I => plot_fun fun J r x a => legal_auto p.V J) (hU := by exact fun I => plot_fun fun J r x a => legal_auto b.n.lo J)] at hy
   have x : back p y ∈ₕ b.n.lo := hy dot
   exact Sub.mem_sup.mpr ⟨y,Hom.mem_image.mpr ⟨_,direct b h x,by
     rw [← Hom.comp_apply,e,← Hom.comp_apply,eye_back,Hom.id_apply]⟩,0,
@@ -92,7 +101,7 @@ theorem faithful (h : Passable F)
   obtain ⟨x,_,u,hu,rfl⟩ := unpack b r
   have j := (b.s.lo.pow cell.ix).sub_mem (Hom.mem_preimage.mp v) (run_safe a hu)
   rw [Hom.apply_add,add_sub_cancel_right, ← Hom.comp_apply,e,Hom.comp_apply,
-      Sub.pow, eye, Hom.single_mem_pi] at j
+      Sub.pow, eye, Hom.single_mem_pi (hA := by exact fun I => plot_fun fun J r x a => legal_auto p.V J) (hU := by exact fun I => plot_fun fun J r x a => legal_auto b.s.lo J)] at j
   exact Sub.add_mem _ (travels b.guarded_s h (return_of_ker b.guarded_s g t j)) hu
 
 /-- Reading a compiled track witnesses a joint cell value. -/

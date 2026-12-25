@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 
 public import OAI.NumberTheory.EllipticRank.Shield.Split
@@ -29,14 +30,18 @@ variable (a : Stencil) [z.G.Small a.I] [b.out.G.Small a.I]
 lemma cost : F.tune.Span ((up t).cost a) (t.cost a) := by
   rw [Deck.cost, Deck.cost, (up t).scan_rank, t.scan_rank]
   let : s.L.Small a.I := inferInstanceAs (b.out.G.Small a.I)
-  refine Portal.pi_rank (a := F.Y t.s t.p .canon)
+  refine Portal.pi_rank (hY := by exact fun I => plot_fun fun J r x a_1 => Plot.app (Plot.app (Plot.app (Plates.legal_Y z J) (Plot.app (Deck.legal_out t a J) ‹Plot x›)) (legal_auto t.p J)) (legal_auto Mode.canon J))
+    (hy := by exact fun I => plot_fun fun J r x a_1 => Plot.app (Plot.app (Plot.app (Plates.legal_Y (KitParts.out b) J) (Plot.app (Deck.legal_out t a J) ‹Plot x›)) (legal_auto t.p J)) (legal_auto Mode.canon J))
+    (hF := by exact fun I => Plot.app (Deck.legal_row (up t) a I) (legal_auto (Deck.walk (up t) (up t).s) I)) (hf := by exact fun I => Plot.app (Deck.legal_row t a I) (legal_auto (Deck.walk t t.s) I)) (a := F.Y t.s t.p .canon)
     (b := fun i => F.Y (t.out a i) t.p .canon) (fun i => ?_)
   exact (F.resY _ _ _ _).comp ((F.fly _ _ _ _ _).comp (F.fly _ _ _ _ _))
 
 lemma fee : F.tune.Span ((up t).fee a) (t.fee a) := by
   rw [Deck.fee, Deck.fee, (up t).scan_rank, t.scan_rank]
   let : s.L.Small a.I := inferInstanceAs (b.out.G.Small a.I)
-  refine Portal.pi_rank (a := F.Y t.s t.p .canon)
+  refine Portal.pi_rank (hY := by exact fun I => plot_fun fun J r x a_1 => Plot.app (Plot.app (Plot.app (Plates.legal_Y z J) (Plot.app (Deck.legal_out t a J) ‹Plot x›)) (legal_auto t.p J)) (legal_auto Mode.canon J))
+    (hy := by exact fun I => plot_fun fun J r x a_1 => Plot.app (Plot.app (Plot.app (Plates.legal_Y (KitParts.out b) J) (Plot.app (Deck.legal_out t a J) ‹Plot x›)) (legal_auto t.p J)) (legal_auto Mode.canon J))
+    (hF := by exact fun I => Plot.app (Deck.legal_row (up t) a I) (legal_auto (Deck.gated (up t) (up t).s) I)) (hf := by exact fun I => Plot.app (Deck.legal_row t a I) (legal_auto (Deck.gated t t.s) I)) (a := F.Y t.s t.p .canon)
     (b := fun i => F.Y (t.out a i) t.p .canon) (fun i => ?_)
   exact (F.resY _ _ _ _).comp
     ((F.fly _ _ _ _ _).comp ((F.fly _ _ _ _ _).comp ((F.fly _ _ _ _ _).comp ((F.fly _ _ _ _ _).comp (F.fly _ _ _ _ _)))))

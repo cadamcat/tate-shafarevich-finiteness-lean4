@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 /- Changed for OAI.NumberTheory.EllipticRank: sparse legality. -/
 module
 
@@ -14,6 +15,21 @@ abbrev EPR (_ : EC.Env) := fixed Unit
 instance : Nonempty (fixed Unit) := ⟨std ()⟩
 
 instance : Testable (fixed Unit) :=
-  ⟨by standardize; infer_instance,0,by standardize; simp⟩
+  ⟨by (suffices q0 : Finite Unit from (by
+          set_option backward.isDefEq.respectTransparency false in
+          have q1 := @Transfer.Prog.models_empty ShelfModel.Stage.first
+          have q2 := @Transfer.tr_std ShelfModel.Stage.first Type Unit
+          have q3 := Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ (fixed Unit) _ (fun i => Unit) q1 q2
+          have q4 := Transfer.Prog.tr_readProp _ (fun ρ => Finite ρ.2) _ _ q3
+          exact Transfer.finish _ _ (Transfer.tr_fact (IsHFinite (fixed Unit)) _ q4) (fun (q5 : ShelfModel.Sample) => q0))); infer_instance,0,by 
+                                       (suffices q0 : ∀ (capture : ℕ), Nat.card Unit ≤ capture ^ 0 from (by
+                                           set_option backward.isDefEq.respectTransparency false in
+                                           have q13 := fun (q1 : ShelfModel.Stage) => have q4 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ (fixed Unit) _ (fun i => Unit) (@Transfer.Prog.models_empty q1)
+                                             (@Transfer.tr_std q1 Type Unit) :); have q5 := (Transfer.Prog.rep_read _ _ _ _ _ (hcard._proof_1 (fixed Unit)) _ q4 :); have q6 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ (hcard
+                                             (fixed Unit)) _ (fun i => Nat.card Unit) (@Transfer.Prog.models_empty q1) q5 :); have q11 := (fun (q2 : ShelfModel.Sample → ℕ) (q3 : Rep q1 horizonN q2) => have q7 := (Transfer.Prog.models_push _
+                                             (fun ρ => ℕ) (fixed ℕ) _ horizonN _ q2 q6 q3 :); have q8 := (Transfer.Prog.tr_readProp _ ((fun ρ => ρ.1.2 ≤ ρ.2 ^ 0 : ((_ : (_ : PUnit.{1}) × ℕ) × ℕ → Prop)) :) _ _ q7 :);
+                                             have q10 := (Transfer.finish (underN horizonN (hcard (fixed Unit)) 0) _ q8 (fun (q9 : ShelfModel.Sample) => q0 (q2 q9)) :); (Transfer.doneBase q1 _ q10 :) :);
+                                             (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 Type ℕ) q11 :)
+                                           exact Transfer.doneClose _ _ q13); intro capture); simp⟩
 
 end OAI.NumberTheory.RankCircuits.Leaf

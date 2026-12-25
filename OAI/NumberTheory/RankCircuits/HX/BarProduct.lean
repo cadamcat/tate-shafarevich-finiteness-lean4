@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Bar
@@ -44,19 +45,20 @@ variable {I : NSA.Obj.{0}} [G.Small I] {A : I → C.Obj}
   {W : ∀ i, (A i).Sub} {r : I → G.R}
 
 theorem Sub.free_pi (b : 0 ≤ B) (h : ∀ i, (W i).Free B (r i))
-    (ha : Legal A := by legal) (hw : Legal W := by legal) (hr : Legal r := by legal) :
+    (ha : Legal A) (hw : Legal W) (hr : Legal r) :
     (Sub.pi W).Free B (Scale.sum r) where
   nonneg := b
   dim_roll t := by
-    rw [Sub.roll_pi, Sub.dim_pi (fun i => (W i).roll t), ← Scale.sum_mul _ hr]
+    rw [Sub.roll_pi (hF := by exact fun I => ha I) (hV := by exact fun I => hw I), Sub.dim_pi (hA := by exact fun I => ha I)
+      (hU := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (legal_roll J) (Plot.app (ha J) ‹Plot x›)) (Plot.app (hw J) ‹Plot x›)) (legal_auto t J)) (fun i => (W i).roll t), ← Scale.sum_mul _ hr]
     congr 1
     exact funext fun i => (h i).dim_roll t
 
 theorem free_pi (b : 0 ≤ B) (h : ∀ i, (A i).Free B (r i))
-    (ha : Legal A := by legal) (hr : Legal r := by legal) :
+    (ha : Legal A) (hr : Legal r) :
     (Πₕ i, A i).Free B (Scale.sum r) := by
-  rw [Free, ← Sub.pi_top]
-  exact Sub.free_pi b h
+  rw [Free, ← Sub.pi_top (hA := by exact fun I => ha I)]
+  exact Sub.free_pi (ha := by exact fun I => ha I) (hw := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Sub.legal_top J) (Plot.app (ha J) ‹Plot x›)) (hr := by exact fun I => hr I) b h
 
 end Obj
 end OAI.NumberTheory.RankCircuits.HX

@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.HX.SectorOps
 public import OAI.NumberTheory.EllipticRank.HX.Biprod
@@ -22,8 +23,23 @@ def envelope (x : V.Sector) := x.lo.prod x.hi
 def openAt (U : (V ×ₕ V).Sub) : V.Sector :=
   ⟨(Hom.fst _ _).image U, (Hom.fst _ _).image U ⊔ (Hom.snd _ _).image U,le_sup_left⟩
 
-@[legal] theorem legal_envelope : Legal (@envelope G kx C) := by unfold envelope; legal
-@[legal] theorem legal_openAt : Legal (@openAt G kx C) := by unfold openAt; legal
+theorem legal_envelope : Legal (@envelope G kx C) := by unfold envelope; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (Plot.app (Plot.app (Sub.legal_prod J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1)
+                                                          (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Plot.app (legal_lo J_1)
+                                                          (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›)) (Plot.app (Plot.app (legal_hi J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1)
+  (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›)
+theorem legal_openAt : Legal (@openAt G kx C) := by unfold openAt; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (Plot.app (Plot.app (legal_mk J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app
+                                                      (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_image J_1) (Plot.app (Plot.app (legal_prod J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1)
+                                                      (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))) (Plot.app (Plot.asLegal ‹Plot x› J_1)
+                                                      (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Plot.app (Hom.legal_fst J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))
+                                                      (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))) ‹Plot x_1›)) (Plot.app (Plot.app (Plot.app (Sub.legal_sup J_1) (Plot.app
+                                                      (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_image J_1) (Plot.app (Plot.app (legal_prod J_1)
+                                                      (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))))
+                                                      (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Plot.app (Hom.legal_fst J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app
+                                                      (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))) ‹Plot x_1›)) (Plot.app (Plot.app (Plot.app
+                                                      (Plot.app (Hom.legal_image J_1) (Plot.app (Plot.app (legal_prod J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app
+                                                      (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app
+                                                      (Plot.app (Hom.legal_snd J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app
+                                                      (legal_ieval_const r J_1) (plot_id J_1))))) ‹Plot x_1›))) (plot_proof fun i => (fun {G} {kx} {C} {V} U => le_sup_left) (x_1 i))
 
 theorem openAt_mono : Monotone (openAt (V := V)) :=
   fun _ _ h => ⟨Hom.image_mono _ h,sup_le_sup (Hom.image_mono _ h) (Hom.image_mono _ h)⟩
@@ -36,9 +52,9 @@ theorem sub_envelope (U : (V ×ₕ V).Sub) : U ≤ (openAt U).envelope := by
 
 @[simp] theorem open_envelope (x : V.Sector) : openAt x.envelope = x := by
   have a : (Hom.fst _ _).image x.envelope = x.lo := by
-    ext v; simp [envelope,hx_mem,El.exists_pair]
+    ext v; simp [envelope,_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_join, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom,El.exists_pair]
   have b : (Hom.snd _ _).image x.envelope = x.hi := by
-    ext v; simp [envelope,hx_mem,El.exists_pair]
+    ext v; simp [envelope,_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_join, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom,El.exists_pair]
   unfold openAt
   exact Sector.ext a (show _ ⊔ _ = _ by rw [a,b,sup_eq_right.mpr x.le])
 
@@ -85,7 +101,8 @@ theorem envelope_image (x : V.Sector) (f : V ⟶ₕ W) :
 theorem envelope_pow [G.Small I] (x : V.Sector) :
     (V.prodPow V I).hom.image (x.envelope.pow I) = (x.pow I).envelope := by
   ext z
-  rw [Iso.mem_image,Sub.mem_pi]
+  rw [Iso.mem_image,Sub.mem_pi (hA := by exact fun I_1 => plot_fun fun J r x a => legal_auto (V ×ₕ V) J) (hU := by exact fun I_1 => plot_fun fun J r x_1 a => legal_auto (envelope x) J)]
   unfold envelope
-  rw [Sub.mem_prod,lo_pow,hi_pow,Sub.mem_pi,Sub.mem_pi]
+  rw [Sub.mem_prod,lo_pow,hi_pow,Sub.mem_pi (hA := by exact fun I_1 => plot_fun fun J r x a => legal_auto V J) (hU := by exact fun I_1 => plot_fun fun J r x_1 a => legal_auto x.lo J),Sub.mem_pi
+    (hA := by exact fun I_1 => plot_fun fun J r x a => legal_auto V J) (hU := by exact fun I_1 => plot_fun fun J r x_1 a => legal_auto x.hi J)]
   simp [forall_and]

@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 
 public import OAI.NumberTheory.RankCircuits.HX.Finite
@@ -69,7 +70,7 @@ For future reference, dimensions will also satisfy product formulas.
 Also reduces equality of product elements to coordinate equality.
 
 The basic membership and evaluation lemmas are generally simp;
-also `hx_mem` for e.g. `Sub.mem_join`. To discharge legality
+also `_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_join, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom` for e.g. `Sub.mem_join`. To discharge legality
 premises use `simp (disch := licit)` (`licit` is a variant of
 `legal` changing transparency and handling autoParam).
 Or `simp (disch := first | assumption | licit)` etc.
@@ -84,35 +85,40 @@ E.g. `rw [f.apply_sum]`, not `rw [Hom.apply_sum]`.
 
 example (f : ∀ i, X ⟶ₕ A i) (hA : Legal A) (hf : Legal f)
     (x : X.El s) (i : I) : (Hom.pi f x).eval i = f i x := by
-  rw [Hom.eval_pi]
+  rw [Hom.eval_pi (hA := by exact fun I => hA I) (hf := by exact fun I => hf I)]
 
 
 example (f : ∀ i, X ⟶ₕ A i) (hA : Legal A) (hf : Legal f)
     (g : Y ⟶ₕ X) :
     (Hom.pi f).comp g = Hom.pi (fun i => (f i).comp g) := by
-  ext; simp (disch := licit)
+  ext; (rename_i p4_1 p4_2 p4_3; exact of_eq_true (Eq.trans (congr (congrArg Eq (Eq.trans (congrFun (congrArg El.eval (Hom.comp_apply (Hom.pi f) g p4_2)) p4_3) (Hom.eval_pi (id fun I => hA I) (id fun I => hf I)))) (Eq.trans (Hom.eval_pi (id
+    fun I => hA I) (id fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_comp J) (legal_auto Y J)) (legal_auto X J)) (Plot.app (hA J) a)) (Plot.app (hf J) a)) (legal_auto g J))) (Hom.comp_apply
+    (f p4_3) g p4_2))) (eq_self (Hom.apply (f p4_3) (Hom.apply g p4_2)))))
 
 example (U : I → X.Sub) (W : X.Sub) (hU : Legal U)
     (h : ∀ i, U i ≤ W) : (⋁ₕ i, U i) ≤ W :=
-  Sub.join_le h
+  Sub.join_le (hU := by exact fun I => hU I) h
 
 example [s.q.Small I] (x : (Πₕ i, A i).El s)
     (U : ∀ i, (A i).Sub) (hA : Legal A) (hU : Legal U)
     (hx : x ∈ₕ Sub.pi U) (i : I) : x.eval i ∈ₕ U i :=
-  (Sub.mem_pi ..).mp hx i
+  (Sub.mem_pi (hA := by exact fun I => hA I) (hU := by exact fun I => hU I) ..).mp hx i
 
+set_option maxHeartbeats 4000000 in
 example (f : X ⟶ₕ Y) (U : I → X.Sub) (hU : Legal U) :
     f.image (⋀ₕ i, U i) ≤ ⋀ₕ i, f.image (U i) := by
   rw [Sub.le_iff]
   intro y hy
   obtain ⟨x,hx,rfl⟩ := Hom.mem_image.mp hy
-  rw [Sub.mem_meet] at hx ⊢
+  rw [Sub.mem_meet (hU := by first
+                          | exact fun I => hU I
+                          | exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_image J) (legal_auto X J)) (legal_auto Y J)) (legal_auto f J)) (Plot.app (hU J) a))] at hx ⊢
   exact fun i => f.mem_image_of_mem (hx i)
 
 example (f : (Πₕ i, A i) ⟶ₕ X) (hA : Legal A)
     (h : ∀ i, f.comp (Hom.single A i) = 0) :
     f = 0 := by
-  refine Hom.pi_left_ext ?_
+  refine Hom.pi_left_ext (hA := by exact fun I => hA I) ?_
   intro i
   rw [h]; ext; simp
 

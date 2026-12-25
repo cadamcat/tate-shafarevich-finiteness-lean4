@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.EllipticRank.IPC.Launch
@@ -82,7 +83,12 @@ lemma src_side : tap A.src ≤ T.base J.ub.box := A.x.at_side a h.sub h.ab
 
 lemma liveY : (A.cut.foyer T).Live (A.deck T) J.Y :=
   (h.R.works.known _ _ _ h.typeF _).up
-    (Test.both (h.f0.trans (by unfold Arm.deck; skim)) (by unfold Arm.deck; skim))
+    (Test.both (h.f0.trans (by unfold Arm.deck; (set_option backward.isDefEq.respectTransparency false in
+                                                 have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (Stage.foot T)
+                                                 exact Test.subleft (tap (Seat.sym A.p)) (Test.subleft (tap (Seat.sym A.f)) q1)))) (by
+                                                           unfold Arm.deck; (set_option backward.isDefEq.respectTransparency false in
+                                                                             have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym A.f))
+                                                                             exact Test.subleft (tap (Seat.sym A.p)) (Test.subright (Stage.foot T) q1))))
 
 lemma liveCable : (A.cut.foyer T).Live (A.deck T) J.cable :=
   Live.map₂ (h.promote (.le h.i0)) h.liveY (· - ·)

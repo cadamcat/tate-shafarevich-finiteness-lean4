@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaFiniteness.FS.BranchAPI
@@ -29,7 +30,16 @@ namespace Bop
 lemma safe_top (A : D.Bop) : A.Safe ⊤ := by
   intro σ
   change (A σ).Supported Set.univ
-  standardize; simp
+  (suffices q0 : ∀ (capture : Type) (capture_1 : Matrix capture capture (MonoidAlgebra D.K Gate)) (i j : capture) (g : Gate), DFunLike.coe (capture_1 i j).coeff g ≠ 0 → g ∈ Set.univ from (by
+      set_option backward.isDefEq.respectTransparency false in
+      have q20 := fun (q1 : ShelfModel.Stage) => have q18 := (fun (q2 : ShelfModel.Sample → Type) (q3 : Rep q1 D.S q2) => have q4 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ D.S _ q2
+        (@Transfer.Prog.models_empty q1) q3 :); have q5 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ D.S _ q2 q4 q3 :); have q6 := (Transfer.Prog.rep_readType _ (fun ρ => Matrix ρ.1.2 ρ.2
+        (MonoidAlgebra D.K Gate)) _ _ q5 :); have q16 := (fun (q7 : Reidx q1) (q8 : (i : ShelfModel.Sample) → Matrix (q2 (q7.run i)) (q2 (q7.run i)) (MonoidAlgebra D.K Gate)) (q9 : Rep q7.stage (A σ) q8) =>
+        have q10 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ D.S _ (fun i => q2 (q7.run i)) (@Transfer.Prog.models_empty q7.stage) (Rep.reidx q3 q7) :); have q11 := (Transfer.Prog.models_push _ (fun ρ =>
+        Matrix ρ.2 ρ.2 (MonoidAlgebra D.K Gate)) (opObj D.S D.K Gate) _ (A σ) _ q8 q10 q9 :); have q12 := (Transfer.Prog.tr_readProp _ (fun ρ => ∀ (i j : ρ.1.2) (g : Gate), DFunLike.coe (ρ.2 i j).coeff g ≠ 0 → g ∈ Set.univ) _ _ q11 :);
+        have q14 := (fun (q13 : ShelfModel.Sample) => q0 (q2 (q7.run q13)) (q8 q13) :); have q15 := (Transfer.finish (Op.Supported (A σ) Set.univ) _ q12 q14 :); (Transfer.doneBase q7.stage _ q15 :) :); (Transfer.discharge _ _
+        (opObj D.S D.K Gate) _ _ q6 q16 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 (Type 1) Type) q18 :)
+      exact Transfer.doneClose _ _ q20); intro capture capture); simp
 
 lemma Pure.safe (h : A.Pure) (H) : A.Safe H :=
   fun σ => Op.Supported.mono (h σ) (Set.singleton_subset_iff.mpr H.one_mem)

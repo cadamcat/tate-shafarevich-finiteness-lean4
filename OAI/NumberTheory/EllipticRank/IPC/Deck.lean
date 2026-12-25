@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.EllipticRank.IPC.Arm
@@ -99,7 +100,12 @@ lemma y : (A.cut.foyer T).Live (A.deck T) A.y :=
   (h.live_y _).trans (.add (h.promote (.le h.img)) (.le (Test.snd_le.trans Test.fst_le)))
 
 lemma z : (A.cut.foyer T).Live (A.deck T) A.z :=
-  (h.live_z _).up (by unfold deck; skim)
+  (h.live_z _).up (by unfold deck; (set_option backward.isDefEq.respectTransparency false in
+                                    have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym A.p))
+                                    have q2 := Test.subright (Stage.foot T + tap (Seat.sym A.f)) q1
+                                    have q3 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym A.f))
+                                    have q4 := Test.subleft (tap (Seat.sym A.p)) (Test.subright (Stage.foot T) q3)
+                                    exact Test.both q2 q4))
 
 set_option linter.unusedSectionVars false in
 lemma spark : T.τ.p (T.foot + tap A.img 1) = A.spark T := by

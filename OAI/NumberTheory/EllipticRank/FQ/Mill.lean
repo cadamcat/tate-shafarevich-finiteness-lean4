@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Ore
 public import OAI.NumberTheory.EllipticRank.QBar.Base
@@ -23,9 +24,20 @@ def meanRoll [z.G.Small z.Ω] (f : z.Ω → z.G.R) :=
 set_option allowUnsafeReducibility true in
 attribute [local reducible] Input.pair Input.pairShape in
 /-- Acceptance predicate on coupon data. -/
-@[internal] def Accept {src fog dst : z.Reg} (x : z.Ore fog)
+def Accept {src fog dst : z.Reg} (x : z.Ore fog)
     (test : z.Ω ⟶ᵢ z.Map (z.pair src fog) dst) (S : ℝˢ) : Prop :=
-  ★[F := z.f](F.accept ⟨_, _, x, fun _ => _, test, S⟩)
+  Transfer.Prog.readProp ((_ : (ρ : (ρ : (ρ : (ρ : (ρ : (_ : PUnit.{1}) × Frame) × Shape (delta% ρ.2).g) × Shape (delta% (delta% ρ.1).2).g) × Bundle (delta% (delta% (delta% ρ.1).1).2).C (delta% ρ.2)) × Shape
+    (delta% (delta% (delta% (delta% ρ.1).1).1).2).g) × ((delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).2).roll.Ω → Shape.Hom (Shape.prod (delta% (delta% (delta% (delta% ρ.1).1).1).2) (delta% (delta% (delta% ρ.1).1).2))
+    (delta% ρ.2))) × ℝ) (fun ρ => (delta% (delta% (delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).1).1).2).accept { src := (delta% (delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).1).2), fog := (delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).2), noise := (delta% (delta% (delta% (delta% ρ.1).1).1).2), dst := fun x =>
+                                                                                                                            (delta% (delta% (delta% ρ.1).1).2), test := (delta% (delta% ρ.1).2), S := (delta% ρ.2) }) (Transfer.Prog.push
+    ((ρ : (ρ : (ρ : (ρ : (ρ : (_ : PUnit.{1}) × Frame) × Shape (delta% ρ.2).g) × Shape (delta% (delta% ρ.1).2).g) × Bundle (delta% (delta% (delta% ρ.1).1).2).C (delta% ρ.2)) × Shape
+    (delta% (delta% (delta% (delta% ρ.1).1).1).2).g) × ((delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).2).roll.Ω → Shape.Hom (Shape.prod (delta% (delta% (delta% (delta% ρ.1).1).1).2) (delta% (delta% (delta% ρ.1).1).2)) (delta% ρ.2)))
+    (fun ρ => ℝ) (fixed ℝ) (Transfer.Prog.push ((ρ : (ρ : (ρ : (ρ : (_ : PUnit.{1}) × Frame) × Shape (delta% ρ.2).g) × Shape (delta% (delta% ρ.1).2).g) × Bundle (delta% (delta% (delta% ρ.1).1).2).C (delta% ρ.2)) × Shape
+    (delta% (delta% (delta% (delta% ρ.1).1).1).2).g) (fun ρ => (delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).2).roll.Ω → Shape.Hom (Shape.prod (delta% (delta% (delta% (delta% ρ.1).1).1).2) (delta% (delta% (delta% ρ.1).1).2))
+    (delta% ρ.2)) (Arr (Ω z) (Map z (pair z src fog) dst)) (Transfer.Prog.push ((ρ : (ρ : (ρ : (_ : PUnit.{1}) × Frame) × Shape (delta% ρ.2).g) × Shape (delta% (delta% ρ.1).2).g) × Bundle (delta% (delta% (delta% ρ.1).1).2).C (delta% ρ.2))
+    (fun ρ => Shape (delta% (delta% (delta% (delta% ρ.1).1).1).2).g) (shapes z) (Transfer.Prog.push ((ρ : (ρ : (_ : PUnit.{1}) × Frame) × Shape (delta% ρ.2).g) × Shape (delta% (delta% ρ.1).2).g) (fun ρ => Bundle
+    (delta% (delta% (delta% ρ.1).1).2).C (delta% ρ.2)) (Ore z fog) (Transfer.Prog.push ((ρ : (_ : PUnit.{1}) × Frame) × Shape (delta% ρ.2).g) (fun ρ => Shape (delta% (delta% ρ.1).2).g) (shapes z) (Transfer.Prog.push
+    ((_ : PUnit.{1}) × Frame) (fun ρ => Shape (delta% ρ.2).g) (shapes z) (Transfer.Prog.push PUnit.{1} (fun ρ => Frame) (fixed Frame) Transfer.Prog.empty (delta% z.2)) (delta% src.1)) (delta% fog.1)) x) (delta% dst.1)) test) S)
 
 /-- Average of lengths for the coupon test. Used to charge arbitrary zones
 (`Mill.cash`). -/
@@ -52,7 +64,14 @@ structure Mill (z : Input) extends QGauge z.G z.P z.marks (z.G.res z.D) z.sig wh
   ingot {a : z.Reg} : z.Ore a → C.Zone a
   legal_ingot : Legal (fun (a : z.Reg) (x : z.Ore a) (_ : z.Fine x) => ingot x)
   proj_ingot {a b} {x : z.Ore a} {y : z.Ore b} (hx : z.Fine x)
-    (f : z.Map a b) (h : ★(Projects x y f)) :
+    (f : z.Map a b) (h : (Transfer.Prog.readProp ((ρ : (ρ : (ρ : (ρ : (ρ : (_ : PUnit.{1}) × Frame) × Shape (delta% ρ.2).g) × Shape (delta% (delta% ρ.1).2).g) × Bundle (delta% (delta% (delta% ρ.1).1).2).C (delta% (delta% ρ.1).2)) × Bundle
+      (delta% (delta% (delta% (delta% ρ.1).1).1).2).C (delta% (delta% ρ.1).2)) × Shape.Hom (delta% (delta% (delta% (delta% ρ.1).1).1).2) (delta% (delta% (delta% ρ.1).1).2)) (fun ρ => Projects (delta% (delta% (delta% ρ.1).1).2)
+      (delta% (delta% ρ.1).2) (delta% ρ.2)) (Transfer.Prog.push ((ρ : (ρ : (ρ : (ρ : (_ : PUnit.{1}) × Frame) × Shape (delta% ρ.2).g) × Shape (delta% (delta% ρ.1).2).g) × Bundle (delta% (delta% (delta% ρ.1).1).2).C
+      (delta% (delta% ρ.1).2)) × Bundle (delta% (delta% (delta% (delta% ρ.1).1).1).2).C (delta% (delta% ρ.1).2)) (fun ρ => Shape.Hom (delta% (delta% (delta% (delta% ρ.1).1).1).2) (delta% (delta% (delta% ρ.1).1).2)) (Input.Map z a b)
+      (Transfer.Prog.push ((ρ : (ρ : (ρ : (_ : PUnit.{1}) × Frame) × Shape (delta% ρ.2).g) × Shape (delta% (delta% ρ.1).2).g) × Bundle (delta% (delta% (delta% ρ.1).1).2).C (delta% (delta% ρ.1).2)) (fun ρ => Bundle
+      (delta% (delta% (delta% (delta% ρ.1).1).1).2).C (delta% (delta% ρ.1).2)) (Input.Ore z b) (Transfer.Prog.push ((ρ : (ρ : (_ : PUnit.{1}) × Frame) × Shape (delta% ρ.2).g) × Shape (delta% (delta% ρ.1).2).g) (fun ρ => Bundle
+      (delta% (delta% (delta% ρ.1).1).2).C (delta% (delta% ρ.1).2)) (Input.Ore z a) (Transfer.Prog.push ((ρ : (_ : PUnit.{1}) × Frame) × Shape (delta% ρ.2).g) (fun ρ => Shape (delta% (delta% ρ.1).2).g) (Input.shapes z) (Transfer.Prog.push
+      ((_ : PUnit.{1}) × Frame) (fun ρ => Shape (delta% ρ.2).g) (Input.shapes z) (Transfer.Prog.push PUnit.{1} (fun ρ => Frame) (fixed Frame) Transfer.Prog.empty (delta% z.2)) (delta% a.1)) (delta% b.1)) x) y) f))) :
     (ingot x).image f = ingot y
   prod_ingot {a b} {x : z.Ore a} {y : z.Ore b} (hx : z.Fine x) (hy : z.Fine y) :
     ingot (z.prodOre x y) = (ingot x).prod (ingot y)
@@ -69,22 +88,26 @@ structure Mill (z : Input) extends QGauge z.G z.P z.marks (z.G.res z.D) z.sig wh
     (lip * U.dim - 2 * lip * y - (1+δ) * ht U).val ≤ₐ[z.G.v] S
 
 namespace Mill
-attribute [legal] legal_browse
 
 variable {z : Input} (m : Mill z)
 
 /-- With eligibility proof (for the legality tactic). -/
 abbrev useOre {a} (x : z.Ore a) (_ : z.Fine x) := m.ingot x
 
-@[legal] theorem legal_useOre : Legal (@useOre z m) := m.legal_ingot
+theorem legal_useOre : Legal (@useOre z m) := m.legal_ingot
 
 end Mill
 
-@[legal] theorem Input.legal_meanRoll (z : Input) [z.G.Small z.Ω] : Legal z.meanRoll := by
+theorem Input.legal_meanRoll (z : Input) [z.G.Small z.Ω] : Legal z.meanRoll := by
   unfold meanRoll
   simp only [div_eq_mul_inv]
   have sumLegal : Legal (Scale.sum (G := z.G) (I := z.Ω)) := by
     let : HFinite z.Ω := z.G.small_hFinite z.Ω
-    legal_intro J f hf
-    exact plot_reval (K := fun _ : J => z.Ω) (by legal) (by legal) hf
-  legal
+    suffices h : ∀ (I : Probe) (x : NSA.Obj.El ↑I → NSA.Obj.El (Ω z) → Scale.R z.G), Plot x → Plot fun i => Scale.sum (x i) from fun I => plot_fun fun J r x a => h J x ‹Plot x›
+    refine fun J f hf => (?_ : Plot fun i => Scale.sum (f i))
+    exact plot_reval (K := fun _ : J => z.Ω) (by exact Transfer.Prog.plot_readType ((_ : PUnit.{1}) × Frame) (fun ρ => ρ.2.roll.Ω) (legal_auto (Transfer.Prog.push PUnit.{1} (fun ρ => Frame) (fixed Frame) Transfer.Prog.empty z.2) J))
+      (by exact legal_auto (HMeasure.count (HFinset.univ (Ω z))) J) hf
+  exact fun I =>
+          plot_fun fun J r x a =>
+            Plot.app (Plot.app (Scale.legal_mul J) (Plot.app (sumLegal J) ‹Plot x›))
+              (legal_auto (Scale.res z.G ↑(hcard (Ω z)))⁻¹ J)

@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Result
 
@@ -103,7 +104,28 @@ def sheets [Rooted z] : Sheets false where
     v := fun x => (b.U ⊓ z.v (min z.ledge (max 0 x))) ⊔ b.L
     legal_v := by
       change Legal (fun x => (b.U ⊓ z.v (min z.ledge (max 0 x))) ⊔ b.L)
-      legal
+      exact fun I =>
+              plot_fun fun J r x a =>
+                Plot.app
+                  (Plot.app (Plot.app (Zone.legal_sup J) (legal_auto (Chassis.w z.toChassis) J))
+                    (Plot.app
+                      (Plot.app (Plot.app (Zone.legal_inf J) (legal_auto (Chassis.w z.toChassis) J))
+                        (legal_auto b.U J))
+                      (Plot.app (Sheets.legal_v z.toSheets J)
+                        (Transfer.Prog.plot_read ((_ : (_ : PUnit.{1}) × ℝ) × ℝ) (fun ρ => ℝ)
+                          (fun ρ => min ρ.1.2 ρ.2)
+                          (Transfer.Prog.plot_push ((_ : PUnit.{1}) × ℝ) (fun ρ => ℝ)
+                            (legal_auto
+                              (Transfer.Prog.push PUnit.{1} (fun ρ => ℝ) (fixed ℝ) Transfer.Prog.empty
+                                (Params.ledge z.toParams))
+                              J)
+                            (Transfer.Prog.plot_read ((_ : (_ : PUnit.{1}) × ℝ) × ℝ) (fun ρ => ℝ)
+                              (fun ρ => max ρ.1.2 ρ.2)
+                              (Transfer.Prog.plot_push ((_ : PUnit.{1}) × ℝ) (fun ρ => ℝ)
+                                (legal_auto
+                                  (Transfer.Prog.push PUnit.{1} (fun ρ => ℝ) (fixed ℝ) Transfer.Prog.empty 0) J)
+                                ‹Plot x›)))))))
+                  (legal_auto b.L J)
     den := b.L
     le := fun _ => le_sup_right }
 

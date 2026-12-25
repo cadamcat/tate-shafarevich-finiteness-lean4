@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.Virtual.Band
@@ -85,7 +86,19 @@ lemma band_mul (hU : IsCell U) (hV : IsCell V) {D} (h : U + V ⊆ D) {a b : W.A 
   refine ⟨z*w,hz.mul hw,hz.val_mul hw,?_⟩
   intro f hf
   refine steep_mul (a := c ⟨f,hf⟩) (b := f.b - c ⟨f,hf⟩)
-    (gz _ ?_) (gw _ ?_) (by cash)
+    (gz _ ?_) (gw _ ?_) (by (set_option backward.isDefEq.respectTransparency false in
+                             let q2 : (Cash.Proof.Setup ℝ) := { f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }
+                             have q3 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre (c ⟨f, hf⟩) 1 Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+                             have q4 := Cash.Proof.normNeg _ _ _ (@Cash.Proof.normAtom ℝ q2 (c ⟨f, hf⟩)) q3
+                             have q5 := @Cash.Proof.ajs ℝ q2 (Cash.Proof.leaf ⟨1, 0, 0⟩ (Cash.Proof.pre f.b 1 Cash.Proof.eps)) (Cash.Proof.leaf ⟨0, 1, 0⟩ (Cash.Proof.pre (c ⟨f, hf⟩) 1 Cash.Proof.eps))
+                             have q6 := Cash.Proof.normSub _ _ _ _ _ (@Cash.Proof.normAtom ℝ q2 f.b) q4 q5
+                             have q7 := @Cash.Proof.azl ℝ q2 (Cash.Proof.leaf ⟨1, 0, 0⟩ (Cash.Proof.pre f.b 1 Cash.Proof.eps))
+                             have q8 := Cash.Proof.normAdd _ _ _ _ _ (@Cash.Proof.normAtom ℝ q2 (c ⟨f, hf⟩)) q6 (Cash.Proof.right0 _ _ _ _ _ q3 q7)
+                             have q9 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre f.b 1 Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+                             have q10 := Cash.Proof.normNeg _ _ _ (@Cash.Proof.normAtom ℝ q2 f.b) q9
+                             have q13 := fun (q1 : ¬c ⟨f, hf⟩ + (f.b - c ⟨f, hf⟩) ≤ f.b) => have q11 := (Cash.Proof.certify Cash.Proof.Kind.gt _ _ _ (Cash.Proof.normSub _ _ _ _ _ q8 q10 q9) (@Cash.Proof.negLE ℝ _ _ _ q1) :);
+                               have q12 := (Cash.Proof.hadd _ _ _ _ _ q11 (@Cash.Proof.hz ℝ q2) (@Cash.Proof.azl ℝ q2 Cash.Proof.z) :); (Cash.Proof.hfalse q12 :)
+                             exact Classical.byContradiction q13))
   all_goals exact Finset.mem_image.mpr ⟨⟨f,hf⟩,by simp,rfl⟩
 
 variable {G : Frame S}

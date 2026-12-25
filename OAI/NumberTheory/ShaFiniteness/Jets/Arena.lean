@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Base
@@ -22,14 +23,14 @@ def cap : ℕ := pow2Aux ((100 * A) * u.t)
 
 lemma cap_dyadic : u.cap = 2 ^ ((100 * A) * u.t) := (pow2Aux _).2
 
-@[money_add cap] lemma cap_real : (u.cap : ℝ) = u.X ^ (100 * A) := by
+lemma cap_real : (u.cap : ℝ) = u.X ^ (100 * A) := by
   rw [cap_dyadic, X, r_eq, Nat.cast_pow, Nat.cast_pow, ← pow_mul, Nat.mul_comm]
 
 /-- Index of terms in a switch; `none` is the Fekete term. -/
 abbrev Index := Option (Fin u.cap)
 
 /-- Fekete grid level. -/
-@[money_unfold] def dF : ℕ := u.r ^ 5
+def dF : ℕ := u.r ^ 5
 
 lemma dF_dyadic : u.dF = 2 ^ (u.t * 5) := by rw [dF, r_eq, ← pow_mul]
 

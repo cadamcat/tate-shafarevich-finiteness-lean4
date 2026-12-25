@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Oom
@@ -279,7 +280,7 @@ lemma Cost.eval {x : σ → ∀ i, A i} (h : Cost D x k) (i : ι) :
   h.makes.restrict (by rintro _ ⟨j, rfl⟩; exact ⟨⟨i, j⟩, rfl⟩)
 
 /-- Finite sum with only a Finite assumption. -/
-@[oom_hint] def tally [Finite ι] (f : ι → ℕ) : ℕ :=
+def tally [Finite ι] (f : ι → ℕ) : ℕ :=
   letI := Fintype.ofFinite ι
   ∑ i, f i
 
@@ -298,14 +299,14 @@ lemma Cost.pi' [Finite ι] (x : σ → ∀ i, A i) (ks : ι → ℕ)
   letI := Fintype.ofFinite ι
   pi h
 
-@[oom_hint] lemma width_pi [Finite ι] [∀ i, Finite (Pin (A i))] :
+lemma width_pi [Finite ι] [∀ i, Finite (Pin (A i))] :
     width (∀ i, A i) = tally fun i => width (A i) := by
   cases nonempty_fintype ι
   let := fun i => Fintype.ofFinite (Pin (A i))
   change Nat.card (Σ i, Pin (A i)) = _
   simp [tally_eq, width, Nat.card_eq_fintype_card]
 
-@[oom_hint] lemma width_fun [Finite ι] [Finite (Pin α)] :
+lemma width_fun [Finite ι] [Finite (Pin α)] :
     width (ι → α) = Nat.card ι * width α := by
   cases nonempty_fintype ι
   simp [width_pi, tally_eq, Nat.card_eq_fintype_card]
@@ -322,7 +323,7 @@ instance : Bus (α × β) where
 instance [Finite (Pin α)] [Finite (Pin β)] : Finite (Pin (α × β)) :=
   inferInstanceAs (Finite (Pin α ⊕ Pin β))
 
-@[oom_hint] lemma width_prod [Finite (Pin α)] [Finite (Pin β)] :
+lemma width_prod [Finite (Pin α)] [Finite (Pin β)] :
     width (α × β) = width α + width β :=
   Nat.card_sum
 

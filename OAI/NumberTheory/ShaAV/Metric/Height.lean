@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.ShaAV.Metric.Transport
 public import OAI.NumberTheory.ShaAV.Metric.Rat
@@ -57,7 +58,59 @@ lemma log_weight_para (w : World) (x y : X) :
   symm
   rw [← log_mul, ← X.weight_para, log_mul, log_mul, log_pow, log_pow]
   · push_cast; ring
-  all_goals mist only [hv]
+  all_goals (first
+             | (set_option backward.isDefEq.respectTransparency false in
+                let q2 := DFunLike.coe (World.v w) (para X x y)
+                have q4 := Tropic.Op.ltNot Mist.kit (Tropic.Step.zero Mist.kit) q2
+                have q6 := fun (q3 : Tropic.Good Mist.kit false false q2) => @Iff.mp (0 < q2) (¬Tropic.Good Mist.kit true true q2) q4 hv (Tropic.Step.of_zero Mist.kit q2 true q3)
+                have q7 := @Iff.mpr _ (¬Tropic.Good Mist.kit false false q2) (Iff.refl (¬q2 = 0)) q6
+                exact Classical.byContradiction (fun (q1 : ¬q2 ≠ 0) => q1 q7))
+             | (set_option backward.isDefEq.respectTransparency false in
+                rename_i qi1 qi2 qi3
+                let q2 := weight X w x
+                have q4 := Tropic.Op.ltNot Mist.kit (Tropic.Step.zero Mist.kit) q2
+                have q5 := Tropic.Step.pow_zero_link Mist.kit q2 (Tropic.Op.pow Mist.kit q2 2) 1 rfl
+                have q8 := fun (q3 : Tropic.Good Mist.kit false false (Tropic.Op.pow Mist.kit q2 2)) => have q6 := (@Iff.mp (Tropic.Good Mist.kit false false (Tropic.Op.pow Mist.kit q2 2)) (Tropic.Good Mist.kit false false q2) q5 q3 :);
+                  (@Iff.mp (0 < q2) (¬Tropic.Good Mist.kit true true q2) q4 (@weight_pos qi1 _ qi2 qi3 w x) (Tropic.Step.of_zero Mist.kit q2 true q6) :)
+                have q9 := @Iff.mpr _ (¬Tropic.Good Mist.kit false false (Tropic.Op.pow Mist.kit q2 2)) (Iff.refl (¬q2 ^ 2 = 0 :)) q8
+                exact Classical.byContradiction (fun (q1 : (¬q2 ^ 2 ≠ 0 :)) => q1 q9))
+             | (set_option backward.isDefEq.respectTransparency false in
+                rename_i qi1 qi2 qi3
+                let q2 := DFunLike.coe (World.v w) (para X x y)
+                let q3 := weight X w x
+                have q5 := Tropic.Op.ltNot Mist.kit (Tropic.Step.zero Mist.kit) q2
+                have q7 := fun (q4 : Tropic.Good Mist.kit false false q2) => @Iff.mp (0 < q2) (¬Tropic.Good Mist.kit true true q2) q5 hv (Tropic.Step.of_zero Mist.kit q2 true q4)
+                have q9 := Tropic.Op.ltNot Mist.kit (Tropic.Step.zero Mist.kit) q3
+                have q10 := Tropic.Step.pow_zero_link Mist.kit q3 (Tropic.Op.pow Mist.kit q3 2) 1 rfl
+                have q13 := fun (q8 : Tropic.Good Mist.kit false false (Tropic.Op.pow Mist.kit q3 2)) => have q11 := (@Iff.mp (Tropic.Good Mist.kit false false (Tropic.Op.pow Mist.kit q3 2)) (Tropic.Good Mist.kit false false q3) q10 q8 :);
+                  (@Iff.mp (0 < q3) (¬Tropic.Good Mist.kit true true q3) q9 (@weight_pos qi1 _ qi2 qi3 w x) (Tropic.Step.of_zero Mist.kit q3 true q11) :)
+                let q14 : ℝ := Tropic.Op.mul Mist.kit q2 (Tropic.Op.pow Mist.kit q3 2)
+                have q15 := Tropic.Step.prod_nz Mist.kit q2 (Tropic.Op.pow Mist.kit q3 2) q14 (@Eq.refl ℝ q14) q7 q13
+                have q16 := @Iff.mpr _ (¬Tropic.Good Mist.kit false false q14) (Iff.refl (¬q2 * q3 ^ 2 = 0 :)) q15
+                exact Classical.byContradiction (fun (q1 : (¬q2 * q3 ^ 2 ≠ 0 :)) => q1 q16))
+             | (set_option backward.isDefEq.respectTransparency false in
+                rename_i qi1 qi2 qi3
+                let q2 := weight X w y
+                have q4 := Tropic.Op.ltNot Mist.kit (Tropic.Step.zero Mist.kit) q2
+                have q5 := Tropic.Step.pow_zero_link Mist.kit q2 (Tropic.Op.pow Mist.kit q2 2) 1 rfl
+                have q8 := fun (q3 : Tropic.Good Mist.kit false false (Tropic.Op.pow Mist.kit q2 2)) => have q6 := (@Iff.mp (Tropic.Good Mist.kit false false (Tropic.Op.pow Mist.kit q2 2)) (Tropic.Good Mist.kit false false q2) q5 q3 :);
+                  (@Iff.mp (0 < q2) (¬Tropic.Good Mist.kit true true q2) q4 (@weight_pos qi1 _ qi2 qi3 w y) (Tropic.Step.of_zero Mist.kit q2 true q6) :)
+                have q9 := @Iff.mpr _ (¬Tropic.Good Mist.kit false false (Tropic.Op.pow Mist.kit q2 2)) (Iff.refl (¬q2 ^ 2 = 0 :)) q8
+                exact Classical.byContradiction (fun (q1 : (¬q2 ^ 2 ≠ 0 :)) => q1 q9))
+             | (set_option backward.isDefEq.respectTransparency false in
+                rename_i qi1 qi2 qi3
+                let q2 := weight X w (x + y)
+                have q4 := Tropic.Op.ltNot Mist.kit (Tropic.Step.zero Mist.kit) q2
+                have q6 := fun (q3 : Tropic.Good Mist.kit false false q2) => @Iff.mp (0 < q2) (¬Tropic.Good Mist.kit true true q2) q4 (@weight_pos qi1 _ qi2 qi3 w (x + y)) (Tropic.Step.of_zero Mist.kit q2 true q3)
+                have q7 := @Iff.mpr _ (¬Tropic.Good Mist.kit false false q2) (Iff.refl (¬q2 = 0)) q6
+                exact Classical.byContradiction (fun (q1 : ¬q2 ≠ 0) => q1 q7))
+             | (set_option backward.isDefEq.respectTransparency false in
+                rename_i qi1 qi2 qi3
+                let q2 := weight X w (x - y)
+                have q4 := Tropic.Op.ltNot Mist.kit (Tropic.Step.zero Mist.kit) q2
+                have q6 := fun (q3 : Tropic.Good Mist.kit false false q2) => @Iff.mp (0 < q2) (¬Tropic.Good Mist.kit true true q2) q4 (@weight_pos qi1 _ qi2 qi3 w (x - y)) (Tropic.Step.of_zero Mist.kit q2 true q3)
+                have q7 := @Iff.mpr _ (¬Tropic.Good Mist.kit false false q2) (Iff.refl (¬q2 = 0)) q6
+                exact Classical.byContradiction (fun (q1 : ¬q2 ≠ 0) => q1 q7)))
 
 lemma height_parallelogram (hx : X.Rat alg x) (hy : X.Rat alg y) :
     X.height (x+y) + X.height (x-y) = 2 * (X.height x + X.height y) := by
@@ -179,12 +232,39 @@ lemma abs_height_sub (hx : X.Rat alg x) :
     apply asum_mono X.slack.wFinite_log.neg
       ((X.wFinite_log_weight hx).add (X.wFinite_log_size hx))
     intro w
-    rw [← log_inv, ← log_mul (by mist only) (by mist only)]
+    rw [← log_inv, ← log_mul (by (set_option backward.isDefEq.respectTransparency false in
+                                  rename_i qi1 qi2 qi3
+                                  let q2 := weight X w x
+                                  have q4 := Tropic.Op.ltNot Mist.kit (Tropic.Step.zero Mist.kit) q2
+                                  have q6 := fun (q3 : Tropic.Good Mist.kit false false q2) => @Iff.mp (0 < q2) (¬Tropic.Good Mist.kit true true q2) q4 (@weight_pos qi1 _ qi2 qi3 w x) (Tropic.Step.of_zero Mist.kit q2 true q3)
+                                  have q7 := @Iff.mpr _ (¬Tropic.Good Mist.kit false false q2) (Iff.refl (¬q2 = 0)) q6
+                                  exact Classical.byContradiction (fun (q1 : ¬q2 ≠ 0) => q1 q7))) (by (set_option backward.isDefEq.respectTransparency false in
+                                                                                                       let q2 := PV.size X.toPV w x
+                                                                                                       have q6 := Tropic.Op.leSub Mist.kit (Tropic.Step.one Mist.kit) q2
+                                                                                                       have q7 := @Iff.mp (1 ≤ q2) (Tropic.Good Mist.kit true true (Tropic.Op.sub Mist.kit (Tropic.Step.one Mist.kit) q2)) q6
+                                                                                                         (PV.one_le_size X.toPV w x)
+                                                                                                       have q9 := fun (q1 : ¬q2 ≠ 0) => have q4 := (fun (q3 : ¬Tropic.Good Mist.kit false false q2) => q1 (@Iff.mpr _ _ (@Iff.refl _) q3) :);
+                                                                                                         have q5 := (Tropic.Step.of_zero Mist.kit q2 true (Classical.byContradiction q4) :); have q8 := (Mist.Rule.bridge_nn
+                                                                                                         (Tropic.Step.one Mist.kit) q2 true q7 q5 :); (Tropic.Step.pos_one _ q8 :)
+                                                                                                       exact Classical.byContradiction q9))]
     exact log_le_log (inv_pos.mpr (X.slack.pos w)) (X.weight_lower w x)
   · apply asum_mono ((X.wFinite_log_weight hx).add (X.wFinite_log_size hx))
       X.slack.wFinite_log
     intro w
-    rw [← log_mul (by mist only) (by mist only)]
+    rw [← log_mul (by (set_option backward.isDefEq.respectTransparency false in
+                       rename_i qi1 qi2 qi3
+                       let q2 := weight X w x
+                       have q4 := Tropic.Op.ltNot Mist.kit (Tropic.Step.zero Mist.kit) q2
+                       have q6 := fun (q3 : Tropic.Good Mist.kit false false q2) => @Iff.mp (0 < q2) (¬Tropic.Good Mist.kit true true q2) q4 (@weight_pos qi1 _ qi2 qi3 w x) (Tropic.Step.of_zero Mist.kit q2 true q3)
+                       have q7 := @Iff.mpr _ (¬Tropic.Good Mist.kit false false q2) (Iff.refl (¬q2 = 0)) q6
+                       exact Classical.byContradiction (fun (q1 : ¬q2 ≠ 0) => q1 q7))) (by (set_option backward.isDefEq.respectTransparency false in
+                                                                                            let q2 := PV.size X.toPV w x
+                                                                                            have q6 := Tropic.Op.leSub Mist.kit (Tropic.Step.one Mist.kit) q2
+                                                                                            have q7 := @Iff.mp (1 ≤ q2) (Tropic.Good Mist.kit true true (Tropic.Op.sub Mist.kit (Tropic.Step.one Mist.kit) q2)) q6 (PV.one_le_size X.toPV w x)
+                                                                                            have q9 := fun (q1 : ¬q2 ≠ 0) => have q4 := (fun (q3 : ¬Tropic.Good Mist.kit false false q2) => q1 (@Iff.mpr _ _ (@Iff.refl _) q3) :);
+                                                                                              have q5 := (Tropic.Step.of_zero Mist.kit q2 true (Classical.byContradiction q4) :); have q8 := (Mist.Rule.bridge_nn
+                                                                                              (Tropic.Step.one Mist.kit) q2 true q7 q5 :); (Tropic.Step.pos_one _ q8 :)
+                                                                                            exact Classical.byContradiction q9))]
     exact log_le_log (mul_pos (X.weight_pos ..) (X.size_pos ..)) (X.weight_upper ..)
 
 end AV

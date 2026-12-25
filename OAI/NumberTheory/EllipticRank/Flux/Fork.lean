@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Trace
 
@@ -45,7 +46,11 @@ variable {p}
 def fork (F : Pointer p A) (H : Pointer p B) : Pointer p (Little.prod A B) :=
   (run p (Little.inl ..)).comp F + (run p (Little.inr ..)).comp H
 
-@[legal] theorem legal_fork : Legal (fork (p:=p) (A:=A) (B:=B)) := by unfold fork; legal
+theorem legal_fork : Legal (fork (p:=p) (A:=A) (B:=B)) := by unfold fork; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_add J_1) (legal_auto p.V J_1)) (legal_auto
+                                                               (Little.on (high z) p.V (Little.prod A B)) J_1)) (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_comp J_1) (legal_auto p.V J_1)) (legal_auto (Little.on
+                                                               (high z) p.V A) J_1)) (legal_auto (Little.on (high z) p.V (Little.prod A B)) J_1)) (legal_auto (run p (Little.inl A B)) J_1)) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app
+                                                               (legal_ieval_const r J_1) (plot_id J_1))))) (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_comp J_1) (legal_auto p.V J_1)) (legal_auto (Little.on
+  (high z) p.V B) J_1)) (legal_auto (Little.on (high z) p.V (Little.prod A B)) J_1)) (legal_auto (run p (Little.inr A B)) J_1)) ‹Plot x_1›)
 
 theorem fork_passable {F : Pointer p A} {H : Pointer p B} (h : Passable F) (k : Passable H) :
     Passable (fork F H) :=

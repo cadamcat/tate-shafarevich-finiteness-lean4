@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Protocols.Parcel
@@ -115,7 +116,19 @@ theorem expense :
   have h : s.note.k.ht + g.postage * s.note.income ≤ s.sum.k.liquid t :=
     s.note.refund
   unfold shot
-  cash only [cap,s.sum.kernel.liquid' t,h,s.tape.cost,s.tape.k.ht_nonneg]
+  (set_option backward.isDefEq.respectTransparency false in
+   rename_i qi1 qi2 qi3 qi4 qi5
+   have q2 := @Laws.toGrading _ _ qi2 _ _ qi4
+   have q3 := @Desk.ht_nonneg _ _ qi2 _ _ (α × g.β) (@Grading.laws _ _ qi2 _ _ q2) s.tape.k
+   have q5 := @Tape.cost _ _ qi2 S P (α × g.β) I (fun i => V) s.note.k Finset.univ (fun i => g.sensor i ∘ Prod.snd) s.tape
+   have q8 := @Reveal.kernel _ _ qi2 S P (α × g.β) A (Desk.pair x g.y) (join X g.Y) s.sum
+   have q13 := fun (q1 : ¬s.sum.r + g.postage * s.note.income + ∑ i, Shot.r (s.tape.atIndex i) ≤ Desk.ht x + Desk.liquid g.y g.ticket) => have q4 : (0 : ℝ) ≤ (Desk.ht s.tape.k) := (q3 :);
+     have q6 : ((Desk.ht s.tape.k + ∑ i, Shot.r (s.tape.atIndex i)) : ℝ) ≤ (Desk.ht s.note.k) := (q5 :);
+     have q7 : ((Desk.ht x + Desk.liquid g.y g.ticket) : ℝ) < (s.sum.r + g.postage * s.note.income + ∑ i, Shot.r (s.tape.atIndex i)) := ((not_le.mp q1) :);
+     have q9 : ((Desk.liquid s.sum.k t + s.sum.r) : ℝ) ≤ (Desk.liquid (Desk.pair x g.y) (prior g.ticket Prod.snd)) := ((@Kernel.liquid' _ _ qi2 _ _ _ _ q2 _ _ _ _ q8 t) :);
+     have q10 : ((Desk.ht s.note.k + g.postage * s.note.income) : ℝ) ≤ (Desk.liquid s.sum.k (prior g.ticket Prod.snd)) := (h :);
+     have q11 : ((Desk.liquid (Desk.pair x g.y) (prior g.ticket Prod.snd)) : ℝ) ≤ (Desk.ht x + Desk.liquid g.y g.ticket) := (cap :); (lt_irrefl _ (by linear_combination q4 + q6 + q7 + q9 + q10 + q11 : (0 : ℝ) < 0) :)
+   exact Classical.byContradiction q13)
 
 theorem paid {D h : ℝ} {d : I → ℝ} (m : 0 ≤ h) (p : 0 ≤ D) (u : ∀ i, 0 ≤ d i) :
     h * combine x X g.y g.Y + D * s.note.income + ∑ i, d i * (s.shot i).e ≤

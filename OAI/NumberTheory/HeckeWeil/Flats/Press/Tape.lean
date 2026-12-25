@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Tree
 
@@ -14,13 +15,13 @@ namespace OAI.NumberTheory.HeckeWeil.Flats.Press
 open scoped Classical
 
 /-- Scratch bit index. -/
-@[oom_inline] abbrev SiteBit (c : Scale) := c.Inner × Fin c.q
+abbrev SiteBit (c : Scale) := c.Inner × Fin c.q
 
 /-- Scratch depth in page. -/
 def depth {c : Scale} (a : c.Inner) := a.2.val
 
 /-- All scratch bits (count). -/
-@[oom_hint] def volume (c : Scale) := Nat.card (SiteBit c)
+def volume (c : Scale) := Nat.card (SiteBit c)
 
 /-- Private guesses drawn from distinct scratch bits. -/
 structure Tape (c : Scale) (X : Type) where

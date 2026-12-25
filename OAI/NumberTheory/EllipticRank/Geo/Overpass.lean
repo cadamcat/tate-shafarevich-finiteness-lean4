@@ -17,7 +17,12 @@ variable {v q r : Momentum p.e.d}
 private theorem relax {c} (h : CellCone p.e c v p.e.guard) : CellCone p.e c v :=
   ⟨h.r0, fun i => (h.tags i).trans (by
     apply mul_le_mul_of_nonneg_left _ h.r0
-    cash only [p.valid.guard_pos,p.valid.eps_pos]),h.ball⟩
+    (set_option backward.isDefEq.respectTransparency false in
+     have q2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+     have q7 := fun (q1 : ¬(1 - Env.guard (Stage.e p)) * (Stage.e p).eps / 2 ≤ (1 - 0) * (Stage.e p).eps / 2) => have q3 : (0 : ℝ) < (Env.guard (Stage.e p)) := ((Env.Valid.guard_pos (Stage.valid p)) :);
+       have q4 : (0 : ℝ) < ((Stage.e p).eps) := ((Env.Valid.eps_pos (Stage.valid p)) :); have q5 : (((1 - 0) * (Stage.e p).eps / 2) : ℝ) < ((1 - Env.guard (Stage.e p)) * (Stage.e p).eps / 2) := ((not_le.mp q1) :);
+       (lt_irrefl _ (by linear_combination (mul_pos (sub_pos.mpr q3) (sub_pos.mpr q4)) + 2 * q5 : (0 : ℝ) < 0) :)
+     exact Classical.byContradiction q7)),h.ball⟩
 
 /-- Two-step path coverage with tag-trimmed endpoints. Pin fuel travels;
 each tag requirement transfers through a step inactive there, from the

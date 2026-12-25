@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Fold
 
@@ -17,7 +18,10 @@ variable {m : Mill z} {α : Type*} {X : m.C.Obj}
 def costOne (N U : X.Sub) :=
   charge m U + m.lip * U.travel N
 
-@[legal] theorem legal_costOne : Legal (@costOne z m) := by unfold costOne; legal
+theorem legal_costOne : Legal (@costOne z m) := by unfold costOne; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Scale.legal_add J_2) (Plot.app (Plot.app
+                                                     (legal_charge J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) ‹Plot x_2›)) (Plot.app (Plot.app
+  (Scale.legal_mul J_2) (legal_auto m.lip J_2)) (Plot.app (Plot.app (Plot.app (Obj.Sub.legal_travel J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2)
+  (plot_id J_2))))) ‹Plot x_2›) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))
 
 /-- Cost quote restricted to cuts of a given layout. -/
 structure Solo (a : Mold m α) (N : a.carrier.Sub) (v : z.G.R) : Prop where

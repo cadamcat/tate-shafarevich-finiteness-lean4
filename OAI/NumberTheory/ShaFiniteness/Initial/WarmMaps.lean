@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.ShaFiniteness.Initial.WarmRange
 
@@ -40,7 +41,13 @@ private theorem warm_maps {m : Mode} (hm : Plain m)
 theorem enf_maps {T : u.d.Bop} (h : T.Rat) (k : T.IntegralAt v.2) :
     (t.warm v T).Sends (t.enf v) (t.enf v) := by
   rw [←t.deep_base]
-  have ne : Mode.sep ≠ Mode.canon := by standardize; simp
+  have ne : Mode.sep ≠ Mode.canon := by (suffices q0 : @Not (@Eq Gauge (@Gauge.mk (@OfNat.ofNat (Fin 3) (nat_lit 1) (@Fin.instOfNat 3 Mode.canon._proof_1 (nat_lit 1))) 0) (@Gauge.mk (@OfNat.ofNat (Fin 3) (nat_lit 0)
+                                           (@Fin.instOfNat 3 Mode.canon._proof_1 (nat_lit 0))) 0)) from (by
+                                            set_option backward.isDefEq.respectTransparency false in
+                                            have q2 := @Transfer.tr_std ShelfModel.Stage.first Gauge (@Gauge.mk (@OfNat.ofNat (Fin 3) (nat_lit 1) _) 0)
+                                            have q3 := @Transfer.tr_std ShelfModel.Stage.first Gauge (@Gauge.mk (@OfNat.ofNat (Fin 3) (nat_lit 0) _) 0)
+                                            have q4 := Transfer.tr_not _ _ (Transfer.tr_eq _ _ Mode.sep Mode.canon _ _ q2 q3)
+                                            exact Transfer.finish _ _ q4 (fun (q1 : ShelfModel.Sample) => q0))); simp
   exact t.warm_maps v (.inr rfl) _ (t.agrees_sep v) h ⟨k,fun e => (ne e).elim⟩
 
 theorem base_maps {T : u.d.Bop} (h : T.Rat) (k : T.IntegralAt v.2) (m : T.BlockConst v.2) :

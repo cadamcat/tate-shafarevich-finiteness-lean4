@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Contract
@@ -91,11 +92,6 @@ theorem abs (hx : |x| ≤ u) (hy : |y| ≤ v) (h : m.Mix x y z) (g : m.Mix u v w
   abs_le.mpr ⟨m.le (abs_le.mp hx).1 (abs_le.mp hy).1 (neg g) h,
     m.le (abs_le.mp hx).2 (abs_le.mp hy).2 h g⟩
 
-macro "do_blend" : tactic =>
-  `(tactic| with_reducible_and_instances
-      repeat' first
-        | apply const | apply val | apply add | apply sub | apply mul
-        | apply div | apply neg | apply total | apply avg | intro)
 
 end Blend
 

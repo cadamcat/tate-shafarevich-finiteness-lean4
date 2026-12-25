@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.RankCircuits.NSA.Opack
 
@@ -30,13 +31,5 @@ theorem of_pred {p : I → Prop} (h : IsInternal (fun i => truthData (p i))) :
 
 end AutoInt
 
-/-- Prove `IsInternal` or `IsPredicate` when the pointwise expression is
-recognized by `standardize`. -/
-scoped macro &"is_internal" : tactic =>
-  `(tactic|
-    (try with_reducible apply AutoInt.of_pred
-     apply AutoInt.of_spec
-     standardize
-     exact AutoInt.solve _))
 
 end OAI.NumberTheory.RankCircuits.NSA

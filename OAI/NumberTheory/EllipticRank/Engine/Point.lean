@@ -33,7 +33,12 @@ def subgroup {P : Type 1} [AddCommGroup P] (p : P → Prop) (z : p 0)
     rw [← sub_eq_add_neg]; exact sub x y hx hy)
 
 def unseen (H : Motor b K) (o : Obs G) (A : K.Wire) : AddSubgroup (H.signals o A) :=
-  subgroup (fun x => H.Silent o {see (H.eye A) 0 x.1}) (.null (H.sense_eye _) (by trop))
+  subgroup (fun x => H.Silent o {see (H.eye A) 0 x.1}) (.null (H.sense_eye _) (by (set_option backward.isDefEq.respectTransparency false in
+                                                                                   have q2 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                                                                                   let q3 : Tropic.Kit := { K := Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 }
+                                                                                   have q4 := @Eq.refl (Obj.El (fixed ℝ)) (Tropic.Step.zero q3)
+                                                                                   have q6 := fun (q1 : ¬Scale.Mod G 0) => Tropic.Step.cmp_z q3 (Scale.v G) (Tropic.Step.zero q3) (Tropic.Step.one q3) q1 q4
+                                                                                   exact Classical.byContradiction q6)))
     (fun _ _ => Silent.sub)
 
 /-- Live wire expressions modulo silence as tested by eye. -/
@@ -124,7 +129,7 @@ instance : AllLegal (H.Point o A) where
   legal_all a I := by
     obtain ⟨x,h,rfl⟩ := a.rep
     exact (plot_present (fun _ => Depicts) _).mpr
-      ⟨fun _ => x,by legal,fun _ => ⟨h,rfl⟩⟩
+      ⟨fun _ => x,by exact legal_auto x I,fun _ => ⟨h,rfl⟩⟩
 
 section
 variable {I : NSA.Obj} {W : I → K.Wire}
@@ -137,30 +142,43 @@ theorem rep_point [Testable I] {a : ∀ i, H.Point o (W i)} (h : Legal a) :
 
 theorem legal_snap {x : ∀ i, H.Signal (W i)}
     (h : ∀ i, H.Live o (x i))
-    (lx : Legal x := by legal) :
+    (lx : Legal x) :
     Legal (fun i => H.snap o (x i)) :=
   legal_family_present (fun _ => Depicts) _ x lx
     (fun i => ⟨h i,rfl⟩)
 
 end
 
-@[legal] theorem Point.legal_zero : Legal (fun A => (0 : H.Point o A)) := by
-  legal_intro I W hW
+theorem Point.legal_zero : Legal (fun A => (0 : H.Point o A)) := by
+  suffices h : ∀ (I : Probe) (x : Obj.El ↑I → K.Wire), Plot (α := fun i => K.Wire) (S := internalSpace Dyn) x → Plot (α := fun i => Point H o (x i)) (S := pointSpace) fun i => 0 from fun I => plot_fun (α := fun i => K.Wire) (β := fun i =>
+    Point H o) fun J r x a => h J x a
+  refine fun I W hW => (?_ : Plot (α := fun i => Point H o (W i)) (S := pointSpace) fun i => 0)
   simp only [plot_iff_legal,← H.snap_zero]
-  exact legal_snap (x := fun i => (0 : H.Signal (W i))) (fun _ => Live.zero)
+  exact legal_snap (lx := by exact fun I_1 => plot_fun fun J r x a => Transfer.Prog.plot_read ((ρ : (_ : PUnit.{1}) × Alphabet) × ρ.2.Target) (fun ρ => Alphabet.Expr ρ.1.2 ρ.2) (fun ρ => 0) (Transfer.Prog.plot_push
+    ((_ : PUnit.{1}) × Alphabet) (fun ρ => ρ.2.Target) (legal_auto (Transfer.Prog.push PUnit.{1} (fun ρ => Alphabet) (fixed Alphabet) Transfer.Prog.empty s) J) (Plot.app (H.legal_port J) (Plot.app (Plot.asLegal hW J) a)))) (x := fun i =>
+    (0 : H.Signal (W i))) (fun _ => Live.zero)
 
-@[legal] theorem Point.legal_add :
+theorem Point.legal_add :
     Legal (fun A (a b : H.Point o A) => a+b) := by
-  legal_intro I A hA a ha b hb
+  suffices h : ∀ (I : Probe) (x : Obj.El ↑I → K.Wire), Plot x → ∀ (x_1 : (i : Obj.El ↑I) → Point H o (x i)), Plot x_1 → ∀ (x_2 : (i : Obj.El ↑I) → Point H o (x i)), Plot x_2 → Plot fun i => x_1 i + x_2 i from fun I => plot_fun
+    fun J r x a => plot_fun fun J_1 r x_1 a_1 => plot_fun fun J_2 r_1 x_2 a_2 => h J_2 (fun j => x (ieval r (ieval r_1 j))) (Plot.reindex (Plot.reindex a r) r_1) (fun j => x_1 (ieval r_1 j)) (Plot.reindex a_1 r_1) x_2 a_2
+  refine fun I A hA a ha b hb => (?_ : Plot fun i => a i + b i)
   rw [plot_iff_legal] at *
   obtain ⟨x,_,hx,rfl⟩ := rep_point ha
   obtain ⟨y,_,hy,rfl⟩ := rep_point hb
   simp only [← fun i => (hx i).snap_add (hy i)]
-  exact legal_snap (fun i => (hx i).add (hy i))
+  exact legal_snap (lx := by exact fun I_1 => plot_fun fun J r x_1 a => Transfer.Prog.plot_read ((ρ : (ρ : (ρ : (_ : PUnit.{1}) × Alphabet) × ρ.2.Target) × Alphabet.Expr ρ.1.2 ρ.2) × Alphabet.Expr ρ.1.1.2 ρ.1.2) (fun ρ =>
+                               Alphabet.Expr ρ.1.1.1.2 ρ.1.1.2) (fun ρ => ρ.1.2 + ρ.2) (Transfer.Prog.plot_push ((ρ : (ρ : (_ : PUnit.{1}) × Alphabet) × ρ.2.Target) × Alphabet.Expr ρ.1.2 ρ.2) (fun ρ => Alphabet.Expr ρ.1.1.2 ρ.1.2)
+    (Transfer.Prog.plot_push ((ρ : (_ : PUnit.{1}) × Alphabet) × ρ.2.Target) (fun ρ => Alphabet.Expr ρ.1.2 ρ.2) (Transfer.Prog.plot_push ((_ : PUnit.{1}) × Alphabet) (fun ρ => ρ.2.Target) (legal_auto (Transfer.Prog.push PUnit.{1} (fun ρ =>
+    Alphabet) (fixed Alphabet) Transfer.Prog.empty s) J) (Plot.app (H.legal_port J) (Plot.app (hA J) a))) (Plot.app (‹Legal x› J) a)) (Plot.app (‹Legal y› J) a))) (fun i => (hx i).add (hy i))
 
-@[legal] theorem legal_act : Legal (@act _ _ _ _ H o) := by
-  legal_intro I A hA B hB f hf a ha
+theorem legal_act : Legal (@act _ _ _ _ H o) := by
+  suffices h : ∀ (I : Probe) (x : Obj.El ↑I → K.Wire), Plot x → ∀ (x_1 : Obj.El ↑I → K.Wire), Plot x_1 → ∀ (x_2 : (i : Obj.El ↑I) → K.Arr (x i) (x_1 i)), Plot x_2 → ∀ (x_3 : (i : Obj.El ↑I) → Point H o (x i)), Plot x_3 → Plot fun i => act H
+    (x_2 i) (x_3 i) from fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a_1 => plot_fun fun J_2 r_1 x_2 a_2 => plot_fun fun J_3 r_2 x_3 a_3 => h J_3 (fun j => x (ieval r (ieval r_1 (ieval r_2 j)))) (Plot.reindex (Plot.reindex
+    (Plot.reindex a r) r_1) r_2) (fun j => x_1 (ieval r_1 (ieval r_2 j))) (Plot.reindex (Plot.reindex a_1 r_1) r_2) (fun j => x_2 (ieval r_2 j)) (Plot.reindex a_2 r_2) x_3 a_3
+  refine fun I A hA B hB f hf a ha => (?_ : Plot fun i => act H (f i) (a i))
   rw [plot_iff_legal] at *
   obtain ⟨x,_,hx,rfl⟩ := rep_point ha
   simp only [fun i => (hx i).act (f i)]
-  exact legal_snap (fun i => (hx i).send (f i))
+  exact legal_snap (lx := by exact fun I_1 => plot_fun fun J r x_1 a => Plot.app (Plot.app (Plot.app (Plot.app (legal_send H J) (Plot.app (hA J) a)) (Plot.app (hB J) a)) (Plot.app (hf J) a)) (Plot.app (‹Legal x› J) a)) (fun i => (hx i).send
+    (f i))

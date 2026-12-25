@@ -38,7 +38,9 @@ theorem rebate_one {p} (hp : p ∈ labels) (U : q.C.Zone A) (f : sigX.Arr A B) (
       (1+q.δ) * (q.ht U + q.ht V) := by
   refine le_trans ?_ (q.ht_whereIn U f V)
   refine le_trans ?_ (le_add_of_nonneg_left (add_nonneg (q.ht_nonneg _) (q.ht_nonneg _)))
-  exact Scale.single_le_sumOn (G := G) labels (by legal) (fun _ h => q.gap_one_nonneg h U f V) hp
+  exact Scale.single_le_sumOn (G := G) labels (by exact fun I => plot_fun fun J r x a => Plot.app (Plot.app (Scale.legal_sub J) (legal_auto (D * Zone.leak (Zone.image U f) V) J)) (Plot.app (Plot.app (Plot.app (Zone.legal_leak J)
+    (legal_auto B J)) (Plot.app (Plot.app (Plot.app (Plot.app (Zone.legal_image J) (legal_auto A J)) (legal_auto B J)) (Plot.app (Plot.app (Plot.app (q.legal_red J) ‹Plot x›) (legal_auto A J)) (legal_auto U J))) (legal_auto f J))) (Plot.app
+    (Plot.app (Plot.app (q.legal_red J) ‹Plot x›) (legal_auto B J)) (legal_auto V J)))) (fun _ h => q.gap_one_nonneg h U f V) hp
 
 section
 variable {U : q.C.Zone A} {V : q.C.Zone B}

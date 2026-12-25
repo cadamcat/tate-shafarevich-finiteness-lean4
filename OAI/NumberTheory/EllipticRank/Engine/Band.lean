@@ -49,12 +49,14 @@ theorem ext (h : U.pts ⊤ = V.pts ⊤) : U = V := by
 instance : Law (H.Band A) Card.space.witness :=
   Law.present (fun E U => U = H.band E)
 
-@[legal] theorem legal_band : Legal (@band _ _ _ _ H) := by
-  legal_intro I A hA E h
+theorem legal_band : Legal (@band _ _ _ _ H) := by
+  suffices h : ∀ (I : Probe) (x : Obj.El ↑I → K.Wire), Plot x → ∀ (x_1 : (i : Obj.El ↑I) → Ticket H (x i)), Plot x_1 → Plot fun i => band H (x_1 i) from fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => h J_1 (fun j => x
+    (ieval r j)) (Plot.reindex ‹Plot x› r) x_1 ‹Plot x_1›
+  refine fun I A hA E h => (?_ : Plot fun i => band H (E i))
   exact (plot_present (fun i E U => U = H.band E) _).mpr ⟨E,h,fun _ => rfl⟩
 
 instance : AllLegal (H.Band A) where
-  legal_all U := by obtain ⟨E,rfl⟩ := U.rep; legal
+  legal_all U := by obtain ⟨E,rfl⟩ := U.rep; exact fun I => Plot.app (Plot.app (legal_band I) (legal_auto A I)) (legal_auto E I)
 
 theorem present {I : NSA.Obj} [Testable I] {W : I → K.Wire} {U : ∀ i, H.Band (W i)}
     (h : Legal U) :
@@ -62,16 +64,22 @@ theorem present {I : NSA.Obj} [Testable I] {W : I → K.Wire} {U : ∀ i, H.Band
   obtain ⟨E,h,k⟩ := (legal_family_present_iff (fun _ E U => U = H.band E) _).mp h
   exact ⟨E,h,funext k⟩
 
-@[legal] theorem legal_dim : Legal (@dim _ _ _ _ H) := by
-  legal_intro I A hA U hU
+theorem legal_dim : Legal (@dim _ _ _ _ H) := by
+  suffices h : ∀ (I : Probe) (x : Obj.El ↑I → K.Wire), Plot x → ∀ (x_1 : (i : Obj.El ↑I) → Band H (x i)), Plot x_1 → Plot fun i => (x_1 i).dim from fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => h J_1 (fun j => x (ieval r j))
+    (Plot.reindex ‹Plot x› r) x_1 ‹Plot x_1›
+  refine fun I A hA U hU => (?_ : Plot fun i => (U i).dim)
   obtain ⟨E,h,rfl⟩ := present hU.asLegal
   simp only [band_dim]
-  legal
+  exact Plot.app (Plot.app (Motor.legal_dim H I) hA) (Plot.app (h I) (plot_id I))
 
 def bottom (H : Motor b K) (A : K.Wire) : H.Band A :=
   H.band ⟨⊥,0,b.ok_bot,b.good_zero⟩
 
-@[legal] theorem legal_bottom : Legal (bottom H) := by unfold bottom; legal
+theorem legal_bottom : Legal (bottom H) := by unfold bottom; exact fun (I : Probe) => plot_fun fun (J : Probe) (r : Obj.El (↑J ⟶ᵢ ↑I)) (x : Obj.El ↑J → K.Wire) (a : Plot x) => Plot.app (Plot.app (legal_band J) ‹Plot x›) (Plot.app (Plot.app
+  (Plot.app (Plot.app (Plot.app (Card.legal_mk J) (Plot.app (H.legal_port J) ‹Plot x›)) (legal_auto ⊥ J)) (Transfer.Prog.plot_read ((ρ : (_ : PUnit.{1}) × Alphabet) × ρ.2.Target) (fun (ρ : (ρ : (_ : PUnit.{1}) × Alphabet) × ρ.2.Target) =>
+  Alphabet.Expr ρ.1.2 ρ.2) (fun (ρ : (ρ : (_ : PUnit.{1}) × Alphabet) × ρ.2.Target) => 0) (Transfer.Prog.plot_push ((_ : PUnit.{1}) × Alphabet) (fun (ρ : (_ : PUnit.{1}) × Alphabet) => ρ.2.Target) (legal_auto
+  (Transfer.Prog.push PUnit.{1} (fun (ρ : PUnit.{1}) => Alphabet) (fixed Alphabet) Transfer.Prog.empty s) J) (Plot.app (H.legal_port J) ‹Plot x›)))) (@plot_proof J (fun (i : Obj.El ↑J) => Budget.Ok b ⊥) fun (i : Obj.El ↑J) =>
+  Budget.ok_bot b)) (@plot_proof J (fun (i : Obj.El ↑J) => Budget.Good b 0) fun (i : Obj.El ↑J) => (fun {s : AlphabetH} {G : Scale} {b : Budget G s} {K : Sig G} (H : Motor b K) (A : K.Wire) => @Budget.good_zero s (H.port A) G b) H (x i)))
 
 theorem pts_bottom (H : Motor b K) (A : K.Wire) (o) : (bottom H A).pts o = ⊥ := by
   apply le_bot_iff.mp

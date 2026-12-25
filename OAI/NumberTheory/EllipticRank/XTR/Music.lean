@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Music.Read
 public import OAI.NumberTheory.EllipticRank.XTR.Music.Stack
@@ -19,7 +20,8 @@ def transcript (C : HX G k) (p : Concert) : Flux.Template C where
   emit := emit
   penalty u := fine (decode u)
   legal_emit := legal_emit
-  legal_penalty := by legal
+  legal_penalty := by exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (Music.legal_fine J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app
+    (Plot.app (legal_decode J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›)
   stack := by
     intro _ _ _ h _ lu _ e
     exact ⟨emit_put h e lu, fine_put h e lu⟩

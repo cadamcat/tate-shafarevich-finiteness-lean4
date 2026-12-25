@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Tree
 
@@ -16,7 +17,7 @@ open scoped Classical
 variable {c : Scale} {S : Type}
 
 /-- Chunk reference. -/
-@[oom_inline] abbrev Ref (c : Scale) := c.Page × c.Addr
+abbrev Ref (c : Scale) := c.Page × c.Addr
 
 /-- Reference exterior. -/
 def outer (a : c.Outer) : Ref c := (a.1, a.2.castAdd _)

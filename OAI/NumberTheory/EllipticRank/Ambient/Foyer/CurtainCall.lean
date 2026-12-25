@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Ambient.Foyer.Engagement
 public import OAI.NumberTheory.EllipticRank.Ambient.Foyer.Refreshment
@@ -67,10 +68,12 @@ lemma chorus {x} (hx : (z.raw v).Width x) :
   · apply Zone.le_iff.mpr
     intro a ha
     have : (⊤ : Obs v.level).q.Small Chorus := inferInstanceAs (v.level.Small Chorus)
-    rw [Zone.mem_pi]
+    rw [Zone.mem_pi (hW := by exact fun I => plot_fun fun J r x a => legal_auto (Chassis.w (Showpiece.plates (piece d) v Rack.solo).toChassis) J)
+      (hU := by exact fun I => plot_fun fun J r x_1 a => legal_auto (Sheets.v (Showpiece.plates (piece d) v Rack.solo).toSheets x) J)]
     intro j
     exact (d.soloEar v hx j).le (Zone.act_mem_image _ ha)
-  · rw [Zone.dim_pi (fun _ : Chorus => (d.piece.plates v .solo).v x), Scale.sum_const,
+  · rw [Zone.dim_pi (hW := by exact fun I => plot_fun fun J r x a => legal_auto (Chassis.w (Showpiece.plates (piece d) v Rack.solo).toChassis) J)
+      (hU := by exact fun I => plot_fun fun J r x_1 a => legal_auto (Sheets.v (Showpiece.plates (piece d) v Rack.solo).toSheets x) J) (fun _ : Chorus => (d.piece.plates v .solo).v x), Scale.sum_const,
       d.v_dim v .solo hx, d.v_dim v .big hx]
     change v.level.res (hcard Chorus) * (1 * v.level.res x) ≤
       v.level.res (Ej 12) * v.level.res x

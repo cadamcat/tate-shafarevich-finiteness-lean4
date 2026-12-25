@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.EllipticRank.Ambient.Basin.Basin
@@ -31,7 +32,6 @@ structure Buoyant (z : Chassis) where
   legal_hotPair : Legal (@hotPair)
   germ (p o) : Filter (Pixel z p o)
 
-attribute [legal] Buoyant.legal_master Buoyant.legal_hot Buoyant.legal_hotPair
 
 /-- Plates plus hot realization data (including a color test).
 At the contract, only part of the printing has to be meaningful;
@@ -46,9 +46,9 @@ abbrev master := z.keelData.master
 abbrev hot {p} := @Buoyant.hot _ _ z.keelData p
 abbrev hotPair {p} := @Buoyant.hotPair _ _ z.keelData p
 
-@[legal] theorem legal_master : Legal z.master := z.keelData.legal_master
-@[legal] theorem legal_hot : Legal (@hot _ z) := z.keelData.legal_hot
-@[legal] theorem legal_hotPair : Legal (@hotPair _ z) := z.keelData.legal_hotPair
+theorem legal_master : Legal z.master := z.keelData.legal_master
+theorem legal_hot : Legal (@hot _ z) := z.keelData.legal_hot
+theorem legal_hotPair : Legal (@hotPair _ z) := z.keelData.legal_hotPair
 
 def Sample (p o) := Pixel z.toChassis p o
 

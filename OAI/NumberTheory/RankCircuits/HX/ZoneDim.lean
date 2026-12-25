@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Zone
@@ -23,7 +24,11 @@ variable {U V : C.Zone A}
 /-- Directed leak: cost to further restrict U to be in V. -/
 def leak (U V : C.Zone A) : G.R := U.dim - (U ⊓ V).dim
 
-@[legal] theorem legal_leak : Legal (@leak G kx C) := by unfold leak; legal
+theorem legal_leak : Legal (@leak G kx C) := by unfold leak; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Scale.legal_sub J_2) (Plot.app (Plot.app (legal_dim J_2)
+                                                  (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app
+                                                  (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.app (legal_dim J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app
+  (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.app (Plot.app (legal_inf J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app
+  (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) ‹Plot x_2›))
 
 theorem leAt_iff_vanish : U ⊆[s] V ↔ s.Vanish (U.leak V) := by
   have h : U ⊓ V ≤ U := inf_le_left
@@ -54,7 +59,7 @@ theorem dim_ker_add_image (U : C.Zone A) (f : kx.Arr A B) :
 
 @[simp] theorem image_bot (f : kx.Arr A B) : (⊥ : C.Zone A).image f = ⊥ := by
   ext
-  simp [hx_mem,eq_comm]
+  simp [_root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image,eq_comm]
 
 @[simp] theorem ker_bot (f : kx.Arr A B) : (⊥ : C.Zone A).ker f = ⊥ := by
   ext
@@ -75,7 +80,7 @@ theorem dim_image_le (U : C.Zone A) (f : kx.Arr A B) : (U.image f).dim ≤ U.dim
 
 theorem image_le_iff {f : kx.Arr A B} {V : C.Zone B} :
     U.image f ≤ V ↔ ∀ ⦃x : C.Pin ⊤ A⦄, x ∈ₕ U → C.act f x ∈ₕ V := by
-  simp [le_iff,hx_mem]
+  simp [le_iff,_root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image]
 
 theorem act_mem_image {x : C.Pin s A} (f : kx.Arr A B) (hx : x ∈ₕ U) :
     C.act f x ∈ₕ U.image f := mem_image.mpr ⟨_,hx,rfl⟩
@@ -103,19 +108,19 @@ theorem dim_eq_of_image (V : C.Zone B) (f : kx.Arr A B)
 @[simp] theorem prod_image_fst (U : C.Zone A) (V : C.Zone B) :
     (U.prod V).image (Knobs.fst ..) = U := by
   ext
-  simp [hx_mem, Pin.exists_pair]
+  simp [_root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, Pin.exists_pair]
 
 @[simp] theorem prod_image_snd (U : C.Zone A) (V : C.Zone B) :
     (U.prod V).image (Knobs.snd ..) = V := by
   ext
-  simp [hx_mem, Pin.exists_pair]
+  simp [_root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, Pin.exists_pair]
 
 @[simp] theorem dim_prod (U : C.Zone A) (V : C.Zone B) :
     (U.prod V).dim = U.dim + V.dim := by
   rw [← dim_ker_add_image _ (Knobs.snd ..), prod_image_snd, add_left_inj]
   apply dim_eq_of_image _ (Knobs.fst ..)
   · ext
-    simp [hx_mem, Pin.exists_pair]
+    simp [_root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, Pin.exists_pair]
   · simp +contextual [Pin.forall_pair]
 
 theorem dim_inf_add_sup (U V : C.Zone A) :
@@ -126,7 +131,7 @@ theorem dim_inf_add_sup (U V : C.Zone A) :
   symm
   apply dim_eq_of_image _ (Knobs.fst ..)
   · ext
-    simp [hx_mem, Pin.exists_pair, ← neg_eq_iff_add_eq_zero]
+    simp [_root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, Pin.exists_pair, ← neg_eq_iff_add_eq_zero]
   · simp +contextual [Pin.forall_pair]
     rintro _ y _ _ h rfl; simpa using h
 
@@ -146,7 +151,7 @@ theorem dim_whereIn (U : C.Zone A) (f : kx.Arr A B) (V : C.Zone B) :
     (U.whereIn f V).dim = U.dim - (U.image f).leak V := by
   have im : (U.whereIn f V).image f = U.image f ⊓ V := by
     ext
-    simp [hx_mem]
+    simp [_root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image]
     constructor
     · rintro ⟨x,⟨h,k⟩,rfl⟩
       exact ⟨⟨x,h,rfl⟩,k⟩

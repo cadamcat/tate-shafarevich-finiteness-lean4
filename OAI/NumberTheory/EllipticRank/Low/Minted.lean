@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Low.Cans
 public import OAI.NumberTheory.EllipticRank.Low.Wealth
@@ -21,10 +22,13 @@ private theorem clip {I : Obj.{3}} {g : I → P} (hg : IsInternal g) (hA : Legal
     {V W : ∀ p, C.Zone (A p)} (hV : Legal V) (hW : Legal W) :
     C.rplot (fun i => U i ⊓ V (g i) ⊔ W (g i)) := by
   have m := Wealth.prod g hg hA hA hU (Wealth.pull g hA.petit ((Wealth.probe hA).mpr hV) hg)
-  have k := (Wealth.imageKer g (fun _ => Knobs.sub _) hg (by legal) hA (by legal) m).2
-  have inf := (Wealth.imageKer g (fun _ => Knobs.fst _ _) hg (by legal) hA (by legal) k).1
+  have k := (Wealth.imageKer g (fun _ => Knobs.sub _) hg (by exact fun I => plot_fun fun J r x a => Plot.app (Plot.app (Knobs.Coherent.legal_prod J) (Plot.app (hA J) ‹Plot x›)) (Plot.app (hA J) ‹Plot x›)) hA
+    (by exact fun I => plot_fun fun J r x a => Plot.app (Knobs.legal_sub J) (Plot.app (hA J) ‹Plot x›)) m).2
+  have inf := (Wealth.imageKer g (fun _ => Knobs.fst _ _) hg (by exact fun I => plot_fun fun J r x a => Plot.app (Plot.app (Knobs.Coherent.legal_prod J) (Plot.app (hA J) ‹Plot x›)) (Plot.app (hA J) ‹Plot x›)) hA
+    (by exact fun I => plot_fun fun J r x a => Plot.app (Plot.app (Knobs.Coherent.legal_fst J) (Plot.app (hA J) ‹Plot x›)) (Plot.app (hA J) ‹Plot x›)) k).1
   have n := Wealth.prod g hg hA hA inf (Wealth.pull g hA.petit ((Wealth.probe hA).mpr hW) hg)
-  exact (Wealth.imageKer g (fun _ => Knobs.add _) hg (by legal) hA (by legal) n).1
+  exact (Wealth.imageKer g (fun _ => Knobs.add _) hg (by exact fun I => plot_fun fun J r x a => Plot.app (Plot.app (Knobs.Coherent.legal_prod J) (Plot.app (hA J) ‹Plot x›)) (Plot.app (hA J) ‹Plot x›)) hA
+    (by exact fun I => plot_fun fun J r x a => Plot.app (Knobs.legal_add J) (Plot.app (hA J) ‹Plot x›)) n).1
 
 theorem mint_sub (X : P → C.Obj) (hX : Legal X)
     (h : Minted (fun p => C.Zone (X p).wire)) :
@@ -44,7 +48,8 @@ theorem mint_sub (X : P → C.Obj) (hX : Legal X)
     rich := fun _ _ hg hk =>
       let ⟨a,b⟩ := rich_zone_iff.mp (m.rich _ _ hg hk)
       rich_sub_iff.mpr (rich_zone_iff.mpr ⟨a,clip (A := fun p => (X p).wire)
-        (V := fun p => (X p).num) (W := fun p => (X p).den) hg (by legal) b (by legal) (by legal)⟩)
+        (V := fun p => (X p).num) (W := fun p => (X p).den) hg (by exact fun I => plot_fun fun J r x a => Plot.app (legal_wire J) (Plot.app (hX J) ‹Plot x›)) b (by exact fun I => plot_fun fun J r x a => Plot.app (legal_num J) (Plot.app
+          (hX J) ‹Plot x›)) (by exact fun I => plot_fun fun J r x a => Plot.app (legal_den J) (Plot.app (hX J) ‹Plot x›))⟩)
     lift := fun _ _ hg hx =>
       let ⟨_,hk,w⟩ := m.lift _ _ hg (rich_sub_iff.mp hx)
       ⟨_,hk,funext fun i => e (congrFun w i)⟩
@@ -85,5 +90,5 @@ abbrev Shoot.ice := S.spool.low S.meter
 instance : S.ice.FullStock :=
   letI := S.spool.wealth S.meter S.low
   { minted := fun X hX =>
-      let ⟨m⟩ := S.shelf (A := fun p => (X p).wire) (by legal)
-      mint_sub _ hX (m.mint (by legal)) }
+      let ⟨m⟩ := S.shelf (A := fun p => (X p).wire) (by exact fun I => plot_fun fun J r_1 x a => Plot.app (legal_wire J) (Plot.app (hX J) ‹Plot x›))
+      mint_sub _ hX (m.mint (by exact fun I => plot_fun fun J r_1 x a => Plot.app (legal_wire J) (Plot.app (hX J) ‹Plot x›))) }

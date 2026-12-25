@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Gate.Trip.Lineup
 
@@ -79,7 +80,63 @@ lemma pay {fee}
   obtain ⟨p,l⟩ := Matched.obtain x
   have i := h p
   rw [Receipt.score,l.entropy] at i
-  exact settle (L := t.I.L) (by gpay t) i
+  exact settle (L := t.I.L) (by (set_option backward.isDefEq.respectTransparency false in
+                                 have qq2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+                                 let qq3 : (Cash.Proof.Setup ℝ) := { f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }
+                                 have qq4 := @Cash.L.linkAtom ℝ qq3 Cash.L.Rules.realLaw (Cash.Proof.leaf ⟨2, 0, 0⟩ Cash.Proof.eps)
+                                 have qq5 := Cash.Proof.mLeaf _ _ _ (⟨4, 0, 0⟩) (⟨2, 0, 0⟩) (⟨8, 0, 0⟩) (@Cash.Proof.epsL ℝ qq3 Cash.Proof.eps) rfl
+                                 have qq6 := @Cash.Proof.aLeaf ℝ qq3 (Cash.Proof.pre (Cash.L.Lg (Cash.Proof.leaf ⟨2, 0, 0⟩ Cash.Proof.eps)) 1 Cash.Proof.eps) (⟨2, 0, 0⟩) (⟨1, 0, 0⟩) (⟨3, 0, 0⟩) rfl
+                                 have qq7 := Cash.L.assemble _ _ _ _ _ _ (@Cash.L.assemble ℝ _ _ _ _ _ _ _ _ (@Cash.L.linkAtom ℝ _ _ _) (@Cash.L.linkAtom ℝ _ _ _) (@Cash.Proof.hpos ℝ _ _ rfl) (@Cash.Proof.hpos ℝ _ _ rfl)
+                                   (@Cash.Proof.mLeaf ℝ _ _ _ _ _ _ _ (@Cash.Proof.epsL ℝ _ _) rfl) (@Cash.Proof.aLeaf ℝ _ _ _ _ _ rfl)) qq4 (@Cash.Proof.hpos ℝ qq3 (⟨4, 0, 0⟩) rfl) (@Cash.Proof.hpos ℝ qq3 (⟨2, 0, 0⟩) rfl) qq5 qq6
+                                 have qq8 := Cash.Proof.mLeaf _ _ _ (⟨8, 0, 0⟩) (⟨8, 0, 0⟩) (⟨64, 0, 0⟩) (@Cash.Proof.epsL ℝ qq3 Cash.Proof.eps) rfl
+                                 have qq9 := @Cash.Proof.aLeaf ℝ qq3 (Cash.Proof.pre (Cash.L.Lg (Cash.Proof.leaf ⟨2, 0, 0⟩ Cash.Proof.eps)) 1 Cash.Proof.eps) (⟨3, 0, 0⟩) (⟨3, 0, 0⟩) (⟨6, 0, 0⟩) rfl
+                                 have qq10 := Cash.L.assemble _ _ _ _ _ _ qq7 qq7 (@Cash.Proof.hpos ℝ qq3 (⟨8, 0, 0⟩) rfl) (@Cash.Proof.hpos ℝ qq3 (⟨8, 0, 0⟩) rfl) qq8 qq9
+                                 have qq11 := @Cash.L.linkAtom ℝ qq3 Cash.L.Rules.realLaw (Cash.Proof.leaf ⟨15625, 0, 0⟩ Cash.Proof.eps)
+                                 have qq12 := Cash.Proof.mLeaf _ _ _ (⟨64, 0, 0⟩) (⟨15625, 0, 0⟩) (⟨1000000, 0, 0⟩) (@Cash.Proof.epsL ℝ qq3 Cash.Proof.eps) rfl
+                                 have qq13 := Cash.L.assemble _ _ _ _ _ _ qq10 qq11 (@Cash.Proof.hpos ℝ qq3 (⟨64, 0, 0⟩) rfl) (@Cash.Proof.hpos ℝ qq3 (⟨15625, 0, 0⟩) rfl) qq12 (@Cash.Proof.ajs ℝ _ _ _)
+                                 have qq14 := @Cash.Proof.epsL ℝ qq3 (Cash.Proof.pre t.I.L 1 Cash.Proof.eps)
+                                 have qq15 := Cash.Proof.mLeaf _ _ _ (⟨2, 0, 0⟩) (⟨1, 0, 0⟩) (⟨2, 0, 0⟩) qq14 (@Eq.refl Bool true)
+                                 have qq16 := Cash.Proof.normMul _ _ _ _ _ (@Cash.Proof.normNat ℝ qq3 2) (@Cash.Proof.normAtom ℝ qq3 t.I.L) qq15
+                                 have qq17 := @Cash.Proof.cLeaf ℝ qq3 (Cash.Proof.pre t.I.L 1 Cash.Proof.eps) (⟨2, 0, 0⟩) (⟨0, 2, 0⟩) rfl
+                                 have qq18 := Cash.Proof.normSub _ _ _ _ _ (@Cash.Proof.normZero ℝ qq3) (Cash.Proof.normNeg _ _ _ qq16 qq17) (@Cash.Proof.azl ℝ _ _)
+                                 have qq20 := @Cash.Proof.cLeaf ℝ qq3 (Cash.Proof.pre t.I.L 1 Cash.Proof.eps) (⟨0, 2, 0⟩) (⟨2, 0, 0⟩) rfl
+                                 have qq21 := @Cash.Proof.epsR ℝ qq3 (Cash.Proof.pre t.I.L 1 Cash.Proof.eps)
+                                 have qq22 := Cash.Proof.mLeaf _ _ _ (⟨2, 0, 0⟩) (⟨1, 0, 1⟩) (⟨1, 0, 0⟩) qq21 (@Eq.refl Bool true)
+                                 have qq24 := Cash.Proof.mLeaf _ _ _ (⟨1, 0, 0⟩) (⟨1000000, 0, 0⟩) (⟨1000000, 0, 0⟩) (@Cash.Proof.epsL ℝ qq3 Cash.Proof.eps) rfl
+                                 have qq25 := Cash.L.packD _ _ (@Cash.Proof.hpos ℝ qq3 (⟨1, 0, 0⟩) rfl)
+                                 have qq26 := Cash.L.posScaleD _ _ _ 1 (@Cash.Proof.hpos ℝ qq3 (⟨1000000, 0, 0⟩) rfl) qq24 qq25
+                                 have qq27 := @Cash.Proof.cLeaf ℝ qq3 Cash.Proof.eps (⟨1000000, 0, 0⟩) (⟨0, 1000000, 0⟩) rfl
+                                 have qq28 := Cash.Proof.normNeg _ _ _ (@Cash.Proof.normNat ℝ qq3 1000000) qq27
+                                 have qq29 := Cash.Proof.normSub _ _ _ _ _ (@Cash.Proof.normAtom ℝ qq3 t.I.L) qq28 (@Cash.Proof.ajs ℝ _ _ _)
+                                 have qq30 := Cash.Proof.certify Cash.Proof.Kind.ge _ _ _ qq29 (And.left (Dial.pay t.toDial))
+                                 have qq31 := @Cash.Proof.cLeaf ℝ qq3 Cash.Proof.eps (⟨0, 1000000, 0⟩) (⟨1000000, 0, 0⟩) rfl
+                                 have qq32 := @Cash.Proof.cLeaf ℝ qq3 (Cash.Proof.pre t.I.L 1 Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+                                 have qq33 := Cash.Proof.both _ _ _ _ _ _ _ qq31 qq32 (@Cash.Proof.azl ℝ qq3 Cash.Proof.z)
+                                 have qq34 := Cash.Proof.mLeaf _ _ _ (⟨1000000, 0, 0⟩) (⟨1, 0, 999999⟩) (⟨1, 0, 0⟩) (@Cash.Proof.epsL ℝ qq3 Cash.Proof.eps) rfl
+                                 have qq35 := Cash.Proof.mLeaf _ _ _ (⟨0, 1, 0⟩) (⟨1, 0, 999999⟩) (⟨0, 1, 999999⟩) qq21 rfl
+                                 have qq36 := @Cash.Proof.aj ℝ qq3 (Cash.Proof.leaf ⟨1, 0, 0⟩ Cash.Proof.eps) (Cash.Proof.leaf ⟨0, 1, 999999⟩ (Cash.Proof.pre t.I.L 1 Cash.Proof.eps))
+                                 have qq37 := Cash.L.posScaleD _ _ _ 6 (@Cash.Proof.hpos ℝ qq3 (⟨1, 0, 999999⟩) rfl) (Cash.Proof.mulL _ _ _ _ _ _ qq34 qq35 qq36) (Cash.L.negD _ _ 5 qq33 (Cash.L.packD _ _ qq30))
+                                 have qq38 := @Cash.Proof.cLeaf ℝ qq3 Cash.Proof.eps (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+                                 have qq39 := @Cash.Proof.cLeaf ℝ qq3 (Cash.Proof.pre t.I.L 1 Cash.Proof.eps) (⟨0, 1, 999999⟩) (⟨1, 0, 999999⟩) rfl
+                                 have qq40 := Cash.Proof.both _ _ _ _ _ _ _ qq38 qq39 (@Cash.Proof.azl ℝ qq3 Cash.Proof.z)
+                                 have qq41 := Cash.Proof.mLeaf _ _ _ (⟨0, 1, 0⟩) (⟨1000000, 0, 0⟩) (⟨0, 1000000, 0⟩) (@Cash.Proof.epsL ℝ qq3 Cash.Proof.eps) rfl
+                                 have qq42 := Cash.Proof.mLeaf _ _ _ (⟨1, 0, 999999⟩) (⟨1000000, 0, 0⟩) (⟨1, 0, 0⟩) qq21 rfl
+                                 have qq43 := @Cash.Proof.aj ℝ qq3 (Cash.Proof.leaf ⟨0, 1000000, 0⟩ Cash.Proof.eps) (Cash.Proof.leaf ⟨1, 0, 0⟩ (Cash.Proof.pre t.I.L 1 Cash.Proof.eps))
+                                 have qq44 := Cash.L.posScaleD _ _ _ 5 (@Cash.Proof.hpos ℝ qq3 (⟨1000000, 0, 0⟩) rfl) (Cash.Proof.mulL _ _ _ _ _ _ qq41 qq42 qq43) (Cash.L.negD _ _ _ qq40 qq37)
+                                 have qq45 := @Cash.Proof.cLeaf ℝ qq3 (Cash.Proof.pre (Cash.L.Lg (Cash.Proof.leaf ⟨15625, 0, 0⟩ Cash.Proof.eps)) 1 Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+                                 have qq46 := @Cash.Proof.cLeaf ℝ qq3 (Cash.Proof.pre (Cash.L.Lg (Cash.Proof.leaf ⟨2, 0, 0⟩ Cash.Proof.eps)) 1 Cash.Proof.eps) (⟨6, 0, 0⟩) (⟨0, 6, 0⟩) rfl
+                                 have qq47 := @Cash.Proof.cLeaf ℝ qq3 (Cash.Proof.pre (Cash.L.Lg (Cash.Proof.leaf ⟨1, 0, 0⟩ (Cash.Proof.pre t.I.L 1 Cash.Proof.eps))) 1 Cash.Proof.eps) (⟨0, 1, 0⟩) (⟨1, 0, 0⟩) rfl
+                                 have qq48 := Cash.Proof.both _ _ _ _ _ _ _ qq46 qq47 (@Cash.Proof.azl ℝ qq3 Cash.Proof.z)
+                                 have qq49 := Cash.Proof.both _ _ _ _ _ _ _ qq45 qq48 (@Cash.Proof.azl ℝ qq3 Cash.Proof.z)
+                                 have qq50 := @Cash.L.topD ℝ qq3 (Cash.Proof.node (Cash.Proof.leaf ⟨1, 0, 0⟩ (Cash.Proof.pre (Cash.L.Lg (Cash.Proof.leaf ⟨15625, 0, 0⟩ Cash.Proof.eps)) 1 Cash.Proof.eps)) (Cash.Proof.node (Cash.Proof.leaf
+                                   ⟨6, 0, 0⟩ (Cash.Proof.pre (Cash.L.Lg (Cash.Proof.leaf ⟨2, 0, 0⟩ Cash.Proof.eps)) 1 Cash.Proof.eps)) (Cash.Proof.leaf ⟨0, 1, 0⟩ (Cash.Proof.pre (Cash.L.Lg (Cash.Proof.leaf ⟨1, 0, 0⟩
+                                   (Cash.Proof.pre t.I.L 1 Cash.Proof.eps))) 1 Cash.Proof.eps))))
+                                 have qq52 := fun (qq1 : ¬0 ≤ 2 * t.I.L) => have qq19 := (Cash.Proof.certify Cash.Proof.Kind.gt _ _ _ qq18 (@Cash.Proof.negLE ℝ _ _ _ qq1) :); have qq23 := (Cash.L.posScaleD _ _ _ 2 (@Cash.Proof.hpos ℝ qq3
+                                   (⟨1, 0, 1⟩) rfl) qq22 (Cash.L.negD _ _ 1 qq20 (Cash.L.packD _ _ qq19)) :);
+                                   (Cash.L.OrderBox.conflict _ _ _ _ _ _ (@Cash.L.linkAtom ℝ _ _ _) qq13 (@Cash.Proof.left0 ℝ _ _ _ _ _ _ (@Cash.Proof.cLeaf ℝ _ _ _ _ rfl) (@Cash.Proof.azl ℝ _ _)) (@Cash.Proof.both ℝ _ _ _ _ _ _ _ _
+                                      (@Cash.Proof.cLeaf ℝ _ _ _ _ rfl) (@Cash.Proof.left0 ℝ _ _ _ _ _ _ (@Cash.Proof.cLeaf ℝ _ _ _ _ rfl) (@Cash.Proof.azl ℝ _ _)) (@Cash.Proof.azl ℝ _ _)) _ _ _ 7 qq23 qq26 qq44
+                                      (Cash.L.negD _ _ _ qq49 qq50) rfl :)
+                                 exact Classical.byContradiction qq52)) i
     (Finset.expect_le_expect fun _ _ => q.point_cash m d s x z fresh l _)
     (q.cost m l)
 

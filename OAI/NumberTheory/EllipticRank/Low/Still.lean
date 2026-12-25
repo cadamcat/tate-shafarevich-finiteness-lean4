@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Low.Stockroom
 public import OAI.NumberTheory.EllipticRank.Low.Shards
@@ -52,9 +53,27 @@ theorem maps_carry (k : a.swift a.grant F.graph.zone) :
 
 end
 
-@[legal] theorem legal_carry : Legal (@carry z r a) := by
-  legal_intro I x hx y hy F hF k hk
+theorem legal_carry : Legal (@carry z r a) := by
+  suffices h : ∀ (I : Probe) (x : NSA.Obj.El ↑I → NSA.Obj.El (fixed ℝ)), Plot x → ∀ (x_1 : NSA.Obj.El ↑I → NSA.Obj.El (fixed ℝ)), Plot x_1 → ∀ (x_2 : (i : NSA.Obj.El ↑I) → Sheets.V z.toSheets (x i) ⟶ₕ Sheets.V z.toSheets
+    (x_1 i)), Plot x_2 → ∀ (x_3 : ∀ (i : NSA.Obj.El ↑I), swift a (grant a) (x_2 i).graph.zone), Plot x_3 → Plot fun i => carry a (x_2 i) (x_3 i) from fun I => plot_fun fun J r_1 x a_1 => plot_fun fun J_1 r_2 x_1 a_2 => plot_fun
+    fun J_2 r_3 x_2 a_3 => plot_fun fun J_3 r_4 x_3 a_4 => h J_3 (fun j => x (ieval r_2 (ieval r_3 (ieval r_4 j)))) (Plot.reindex (Plot.reindex (Plot.reindex ‹Plot x› r_2) r_3) r_4) (fun j => x_1 (ieval r_3 (ieval r_4 j))) (Plot.reindex
+    (Plot.reindex ‹Plot x_1› r_3) r_4) (fun j => x_2 (ieval r_4 j)) (Plot.reindex ‹Plot x_2› r_4) x_3 ‹Plot x_3›
+  refine fun I x hx y hy F hF k hk => (?_ : Plot fun i => carry a (F i) (k i))
   change Plot (fun i => a.b.ice _ (a.fresh_graph (F i) (k i)))
-  legal
+  exact Plot.app
+          (Plot.app
+            (Plot.app (Booth.legal_ice (b a) I)
+              (Plot.app (legal_wire I)
+                (Plot.app (Plot.app (Obj.legal_prod I) (Plot.app (Sheets.legal_V (sheets a) I) hx))
+                  (Plot.app (Sheets.legal_V (sheets a) I) hy))))
+            (Plot.app
+              (Plot.app (Sub.legal_zone I)
+                (Plot.app (Plot.app (Obj.legal_prod I) (Plot.app (Sheets.legal_V z.toSheets I) hx))
+                  (Plot.app (Sheets.legal_V z.toSheets I) hy)))
+              (Plot.app
+                (Plot.app (Plot.app (Hom.legal_graph I) (Plot.app (Sheets.legal_V z.toSheets I) hx))
+                  (Plot.app (Sheets.legal_V z.toSheets I) hy))
+                hF)))
+          (plot_proof fun i => fresh_graph a (F i) (k i))
 
 end Ask

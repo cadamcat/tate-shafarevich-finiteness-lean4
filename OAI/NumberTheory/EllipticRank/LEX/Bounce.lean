@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.EllipticRank.LEX.Deploy
@@ -33,24 +34,132 @@ lemma joint (h : Trampoline f p x y yp m b cap loss ε) (z : E.Seat p)
     τ.Bid none
       (A + tap x 1 + tap f.sym m + tap z.sym 1 + tap (yp z) (2+b))
       (u + cap + ε + (v + ε)) := by
-  have i := l.use (h.copy z _) (Test.tap_add (by skim) (by skim))
-  have j := i.use (h.forward z _) (by skim)
+  have i := l.use (h.copy z _) (Test.tap_add (by (set_option backward.isDefEq.respectTransparency false in
+                                                  have q1 := Test.subright A (@le_refl (Exact (Ω E)) Test.instPreorder (tap x))
+                                                  have q2 := Test.subleft (tap y (1 + b)) (Test.subleft (tap (Seat.sym f) m) q1)
+                                                  exact Test.subleft (tap (Seat.sym z)) q2)) (by (set_option backward.isDefEq.respectTransparency false in
+                                                                                                  have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym z))
+                                                                                                  exact Test.subright (A + tap x + tap (Seat.sym f) m + tap y (1 + b)) q1)))
+  have j := i.use (h.forward z _) (by (set_option backward.isDefEq.respectTransparency false in
+                                       rename_i qi1 _
+                                       have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym f) m)
+                                       have q2 := Test.subleft (tap y (1 + b)) (Test.subright (A + tap x) q1)
+                                       have q3 := Test.subleft (tap (x + Seat.sym z) 1) (Test.subleft (tap (Seat.sym z)) q2)
+                                       exact Test.both (@Test.subright _ _ _ _ _ (@le_refl _ _ _)) q3))
   have left : τ.Bid none
       (A + tap (x + z.sym) 1 + tap f.sym m + tap z.sym + tap (yp z) (1+b))
       (u + cap + ε) :=
-    j.down (Test.both (by skim) (Test.tap_of_sum y (by skim) (by skim)))
+    j.down (Test.both (by (set_option backward.isDefEq.respectTransparency false in
+                           rename_i qi1 qi2
+                           have q1 := Test.subleft (tap x) (@le_refl (Exact (Ω E)) Test.instPreorder A)
+                           have q2 := Test.subleft (tap y (1 + b)) (Test.subleft (tap (Seat.sym f) m) q1)
+                           have q3 := Test.subleft (tap (x + Seat.sym z) 1) (Test.subleft (tap (Seat.sym z)) q2)
+                           let q4 := tap (y + yp z) (1 + b)
+                           have q5 := Test.both (Test.subleft q4 q3) (@Test.subleft _ _ _ _ q4 (@Test.subright _ _ _ _ _ (@le_refl _ _ _)))
+                           have q6 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym f) m)
+                           have q7 := Test.subleft (tap y (1 + b)) (Test.subright (A + tap x) q6)
+                           have q8 := Test.subleft (tap (x + Seat.sym z) 1) (Test.subleft (tap (Seat.sym z)) q7)
+                           have q9 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym z))
+                           have q10 := Test.subright (A + tap x + tap (Seat.sym f) m + tap y (1 + b)) q9
+                           have q11 := Test.subleft q4 (Test.subleft (tap (x + Seat.sym z) 1) q10)
+                           exact Test.both (Test.both q5 (Test.subleft q4 q8)) q11)) (Test.tap_of_sum y (by (set_option backward.isDefEq.respectTransparency false in
+                                                                                                             rename_i qi1 qi2
+                                                                                                             have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (y + yp z) (1 + b))
+                                                                                                             exact Test.subright (A + tap x + tap (Seat.sym f) m + tap y (1 + b) + tap (Seat.sym z) + tap (x + Seat.sym z) 1) q1)) (by 
+                                                                                      (set_option backward.isDefEq.respectTransparency false in
+                                                                                       rename_i qi1 qi2
+                                                                                       have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (tap y (1 + b))
+                                                                                       have q2 := Test.subright (A + tap x + tap (Seat.sym f) m) q1
+                                                                                       have q3 := Test.subleft (tap (x + Seat.sym z) 1) (Test.subleft (tap (Seat.sym z)) q2)
+                                                                                       exact Test.subleft (tap (y + yp z) (1 + b)) q3))))
 
-  have right := r.use (h.up z _) (by skim)
+  have right := r.use (h.up z _) (by (set_option backward.isDefEq.respectTransparency false in
+                                      have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym z) 1)
+                                      have q2 := Test.subright (Test.stamp A 0 + tap x + tap (Seat.sym f)) q1
+                                      have q3 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym f))
+                                      have q4 := Test.subleft (tap (Seat.sym z) 1) (Test.subright (Test.stamp A 0 + tap x) q3)
+                                      exact Test.both q2 q4))
   let B := A.stamp 0 + tap x + tap f.sym + tap z.sym 1 +
     tap (yp z) 1 + tap (x + z.sym)
   have right' : τ.Bid none B (v + ε) :=
-    right.down (Test.both le_rfl (Test.tap_add (by skim) (by skim; norm_num)))
+    right.down (Test.both le_rfl (Test.tap_add (by (set_option backward.isDefEq.respectTransparency false in
+                                                    have q1 := Test.subright (Test.stamp A 0) (@le_refl (Exact (Ω E)) Test.instPreorder (tap x))
+                                                    have q2 := Test.subleft (tap (Seat.sym z) 1) (Test.subleft (tap (Seat.sym f)) q1)
+                                                    exact Test.subleft (tap (yp z) 1) q2)) (by (suffices q0 : @LE.le ℝ _ 0 1 from (by
+                                                                                                   set_option backward.isDefEq.respectTransparency false in
+                                                                                                   have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym z) 1)
+                                                                                                   have q2 := Test.subright (Test.stamp A 0 + tap x + tap (Seat.sym f)) q1
+                                                                                                   exact Test.subtap (Test.subleft (tap (yp z) 1) q2) q0)); norm_num)))
   apply left.stitch right'
   refine Test.Stitch.down
     (T := A + tap f.sym m + tap z.sym 1 + tap (x + z.sym) 1 + tap (yp z) (2+b))
-    (by skim <;> linarith only) ?_
-  exact Test.both (Test.both (Test.both (Test.both (by skim)
-    (Test.tap_of_add z.sym (by skim) (by skim))) (by skim)) (by skim)) (by skim)
+    (by (focus (suffices q00 : (m ≤ m + 0) ∧ (@LE.le ℝ _ 1 (0 + 1)) ∧ (@LE.le ℝ _ 1 (1 + 0)) ∧ (2 + b ≤ 1 + b + 1) from (by
+            obtain ⟨q0, q01, q02, q03⟩ := q00
+            set_option backward.isDefEq.respectTransparency false in
+            rename_i qi1 _
+            have q1 := Test.subleft (tap (x + Seat.sym z) 1) (@le_refl (Exact (Ω E)) Test.instPreorder A)
+            have q2 := Test.subleft (tap (Seat.sym z)) (Test.subleft (tap (Seat.sym f) m) q1)
+            let q3 := tap (yp z) (1 + b)
+            have q4 := @le_refl (Test plain (Ω E)) Test.instPreorder (Test.stamp A 0)
+            have q5 := Test.subleft (tap (Seat.sym f)) (Test.subleft (tap x) q4)
+            have q6 := Test.subleft (tap (yp z) 1) (Test.subleft (tap (Seat.sym z) 1) q5)
+            let q7 := tap (x + Seat.sym z)
+            have q8 := Test.Stitch.retain_plain (Test.subleft q3 q2) (Test.subleft q7 q6)
+            have q9 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym f) m)
+            have q10 := Test.subleft (tap (Seat.sym z)) (Test.subright (A + tap (x + Seat.sym z) 1) q9)
+            have q11 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym f))
+            have q12 := Test.subleft (tap (Seat.sym z) 1) (Test.subright (Test.stamp A 0 + tap x) q11)
+            have q13 := Test.subleft q7 (Test.subleft (tap (yp z) 1) q12)
+            have q14 := Test.Stitch.add q8 (Test.Stitch.tap _ _ (Test.subleft q3 q10) q13 q0)
+            have q15 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym z) 1)
+            have q16 := Test.subright (Test.stamp A 0 + tap x + tap (Seat.sym f)) q15
+            have q17 := Test.subleft q7 (Test.subleft (tap (yp z) 1) q16)
+            have q18 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym z))
+            have q19 := Test.subright (A + tap (x + Seat.sym z) 1 + tap (Seat.sym f) m) q18
+            have q20 := Test.Stitch.tap _ _ (Test.subleft q3 q19) q17 q01
+            have q21 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (x + Seat.sym z) 1)
+            have q22 := Test.subleft (tap (Seat.sym f) m) (Test.subright A q21)
+            have q23 := Test.subleft q3 (Test.subleft (tap (Seat.sym z)) q22)
+            have q24 := Test.subright (Test.stamp A 0 + tap x + tap (Seat.sym f) + tap (Seat.sym z) 1 + tap (yp z) 1) (@le_refl (Exact (Ω E)) Test.instPreorder q7)
+            have q25 := Test.Stitch.add (Test.Stitch.add q14 q20) (Test.Stitch.tap _ _ q23 q24 q02)
+            have q26 := Test.subright (A + tap (x + Seat.sym z) 1 + tap (Seat.sym f) m + tap (Seat.sym z)) (@le_refl (Exact (Ω E)) Test.instPreorder q3)
+            have q27 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (yp z) 1)
+            have q28 := Test.subright (Test.stamp A 0 + tap x + tap (Seat.sym f) + tap (Seat.sym z) 1) q27
+            have q29 := Test.Stitch.tap _ _ q26 (Test.subleft q7 q28) q03
+            exact Test.Stitch.add q25 q29); refine ⟨?_, ?_, ?_, ?_⟩)) <;> linarith only) ?_
+  exact Test.both (Test.both (Test.both (Test.both (by (set_option backward.isDefEq.respectTransparency false in
+                                                        rename_i qi1 _
+                                                        have q1 := Test.subleft (tap (Seat.sym f) m) (@le_refl (Exact (Ω E)) Test.instPreorder A)
+                                                        have q2 := Test.subleft (tap (x + Seat.sym z) 1) (Test.subleft (tap (Seat.sym z) 1) q1)
+                                                        have q3 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+                                                        exact Test.subleft (tap (yp z) (2 + b)) q2))
+    (Test.tap_of_add z.sym (by (set_option backward.isDefEq.respectTransparency false in
+                                rename_i qi1 _
+                                have q1 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+                                have q2 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (x + Seat.sym z) 1)
+                                have q3 := Test.subright (A + tap (Seat.sym f) m + tap (Seat.sym z) 1) q2
+                                exact Test.subleft (tap (yp z) (2 + b)) q3)) (by (set_option backward.isDefEq.respectTransparency false in
+                                                                                  rename_i qi1 _
+                                                                                  have q1 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+                                                                                  have q2 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym z) 1)
+                                                                                  have q3 := Test.subleft (tap (x + Seat.sym z) 1) (Test.subright (A + tap (Seat.sym f) m) q2)
+                                                                                  exact Test.subleft (tap (yp z) (2 + b)) q3)))) (by 
+                                                     (set_option backward.isDefEq.respectTransparency false in
+                                                      rename_i qi1 _
+                                                      have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym f) m)
+                                                      have q2 := Test.subleft (tap (Seat.sym z) 1) (Test.subright A q1)
+                                                      have q3 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+                                                      exact Test.subleft (tap (yp z) (2 + b)) (Test.subleft (tap (x + Seat.sym z) 1) q2)))) (by 
+                                                                (set_option backward.isDefEq.respectTransparency false in
+                                                                 rename_i qi1 _
+                                                                 have q1 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+                                                                 have q2 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym z) 1)
+                                                                 have q3 := Test.subleft (tap (x + Seat.sym z) 1) (Test.subright (A + tap (Seat.sym f) m) q2)
+                                                                 exact Test.subleft (tap (yp z) (2 + b)) q3))) (by (set_option backward.isDefEq.respectTransparency false in
+                                                                                                                    rename_i qi1 _
+                                                                                                                    have q1 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+                                                                                                                    have q2 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (yp z) (2 + b))
+                                                                                                                    exact Test.subright (A + tap (Seat.sym f) m + tap (Seat.sym z) 1 + tap (x + Seat.sym z) 1) q2))
 
 lemma bounce (h : Trampoline f p x y yp m b cap loss ε) :
     Bounce f x y m b (loss + 3*ε) := by
@@ -60,7 +169,12 @@ lemma bounce (h : Trampoline f p x y yp m b cap loss ε) :
   let M := A + tap x + tap f.sym m + tap y (1+b)
   have base : ρ.Good M := by
     refine (f.add_good g fresh m).tap ((h.xknown _).trans ?_) _
-    exact .blind (by simp only [tap,Test.add_stamp,Test.exact_stamp]; skim)
+    exact .blind (by simp only [tap,Test.add_stamp,Test.exact_stamp]; (set_option backward.isDefEq.respectTransparency false in
+                                                                       have q1 := @le_refl (Test plain (Ω E)) Test.instPreorder (Test.exact 0 x)
+                                                                       have q2 := Test.subleft (Test.exact 0 (Seat.sym f)) (Test.subright (Test.stamp A 0) q1)
+                                                                       have q3 := @le_refl (Test plain (Ω E)) Test.instPreorder (Test.exact 0 (Seat.sym f))
+                                                                       have q4 := Test.subright (Test.stamp A 0 + Test.exact 0 x) q3
+                                                                       exact Test.both q2 q4))
   obtain ⟨z,out⟩ := Seat.exists_fresh p ρ.roots
   let σ := ρ.enlarge {z.root}
   let c := E.rate p
@@ -85,9 +199,42 @@ lemma bounce (h : Trampoline f p x y yp m b cap loss ε) :
   have finalBid : σ.Bid none ((A + tap x 1) + T)
       (ρ.p M + cap + 3*ε - m*e) := by
     have l := h.joint z startBid (shift 0 1)
-    have r := (shift (-m) (-1)).use (h.down z _) (by skim)
+    have r := (shift (-m) (-1)).use (h.down z _) (by (set_option backward.isDefEq.respectTransparency false in
+                                                      have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym z) (-1))
+                                                      have q2 := Test.subright (Test.stamp A 0 + tap x + tap (Seat.sym f) (-m)) q1
+                                                      have q3 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym f) (-m))
+                                                      have q4 := Test.subleft (tap (Seat.sym z) (-1)) (Test.subright (Test.stamp A 0 + tap x) q3)
+                                                      exact Test.both q2 q4))
     refine (l.stitch r ?_).mono (by linarith only)
-    skim <;> linarith only
+    (focus (suffices q00 : (@LE.le ℝ _ 1 (1 + 0)) ∧ (@LE.le ℝ _ 0 (1 + -1)) ∧ (0 ≤ m + -m) ∧ (1 ≤ 2 + b + -(1 + b)) from (by
+        obtain ⟨q0, q01, q02, q03⟩ := q00
+        set_option backward.isDefEq.respectTransparency false in
+        have q1 := Test.subleft (tap x 1) (@le_refl (Exact (Ω E)) Test.instPreorder A)
+        have q2 := Test.subleft (tap (Seat.sym z) 1) (Test.subleft (tap (Seat.sym f) m) q1)
+        have q3 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+        let q4 := tap (yp z) (2 + b)
+        have q5 := @le_refl (Test plain (Ω E)) Test.instPreorder (Test.stamp A 0)
+        have q6 := Test.subleft (tap (Seat.sym f) (-m)) (Test.subleft (tap x) q5)
+        let q7 := tap (yp z) (-(1 + b))
+        have q8 := Test.subleft q7 (Test.subleft (tap (Seat.sym z) (-1)) q6)
+        have q9 := @le_refl (Exact (Ω E)) Test.instPreorder (tap x 1)
+        have q10 := Test.subleft (tap (Seat.sym f) m) (Test.subright A q9)
+        have q11 := Test.subleft q4 (Test.subleft (tap (Seat.sym z) 1) q10)
+        have q12 := Test.subright (Test.stamp A 0) (@le_refl (Exact (Ω E)) Test.instPreorder (tap x))
+        have q13 := Test.subleft (tap (Seat.sym z) (-1)) (Test.subleft (tap (Seat.sym f) (-m)) q12)
+        have q14 := Test.Stitch.add (Test.Stitch.retain_plain (Test.subleft q4 q2) q8) (Test.Stitch.tap _ _ q11 (Test.subleft q7 q13) q0)
+        have q15 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym z) 1)
+        have q16 := Test.subright (A + tap x 1 + tap (Seat.sym f) m) q15
+        have q17 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym z) (-1))
+        have q18 := Test.subright (Test.stamp A 0 + tap x + tap (Seat.sym f) (-m)) q17
+        have q19 := Test.Stitch.tap _ _ (Test.subleft q4 q16) (Test.subleft q7 q18) q01
+        have q20 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym f) m)
+        have q21 := Test.subleft (tap (Seat.sym z) 1) (Test.subright (A + tap x 1) q20)
+        have q22 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (Seat.sym f) (-m))
+        have q23 := Test.subleft (tap (Seat.sym z) (-1)) (Test.subright (Test.stamp A 0 + tap x) q22)
+        have q24 := Test.Stitch.tap _ _ (Test.subleft q4 q21) (Test.subleft q7 q23) q02
+        have q25 := Test.Stitch.add (Test.Stitch.add q19 q24) (@Test.Stitch.tap _ _ _ Y _ _ _ _ _ _ (@Test.subright _ _ q4 q4 _ (@le_refl _ _ q4)) (@Test.subright _ _ q7 q7 _ (@le_refl _ _ q7)) q03)
+        exact Test.Stitch.add q14 q25); refine ⟨?_, ?_, ?_, ?_⟩)) <;> linarith only
 
   -- The spectator and fuel together recover the extra charge by activation.
   have zv : z.root ∉ τ.roots ∧ f.root ≠ z.root := by

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.EllipticRank.IPC.Slice
@@ -29,8 +30,20 @@ lemma Stage.pair_patch {T : D.Stage} {a b : D.Box} (ma : a ⊆ T.box) (mb : b �
     T.τ.Bid none (T.base (a ∪ b) + (X + Y)) (x+y) := by
   rw [← T.base_union mb d] at l
   rw [← T.base_union ma d.symm, Finset.union_comm] at r
-  exact l.stitch r (.add (.retain_plain (by skim) (by rw [T.base_stamp]; skim))
-    (.add (.retain_plain (by skim) (h.trans (by skim))) (retain_right (j.trans (by skim)) (by skim))))
+  exact l.stitch r (.add (.retain_plain (by (set_option backward.isDefEq.respectTransparency false in
+                                             have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (base T (a ∪ b))
+                                             exact Test.subleft X (Test.subleft (tray b) q1))) (by rw [T.base_stamp]; (set_option backward.isDefEq.respectTransparency false in
+                                                                                                                       have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (base T (a ∪ b))
+                                                                                                                       exact Test.subleft Y (Test.subleft (tray a) q1))))
+    (.add (.retain_plain (by (set_option backward.isDefEq.respectTransparency false in
+                              exact Test.subright (base T (a ∪ b) + tray b) (@le_refl (Exact (Ω E)) Test.instPreorder X))) (
+                                    h.trans (by (set_option backward.isDefEq.respectTransparency false in
+                                                 have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (tray a)
+                                                 exact Test.subleft Y (Test.subright (base T (a ∪ b)) q1))))) (retain_right (j.trans (by (set_option backward.isDefEq.respectTransparency false in
+                                                                                                                                          have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (tray b)
+                                                                                                                                          exact Test.subleft X (Test.subright (base T (a ∪ b)) q1)))) (by 
+                                                                                                               (set_option backward.isDefEq.respectTransparency false in
+                                                                                                                exact Test.subright (base T (a ∪ b) + tray a) (@le_refl (Exact (Ω E)) Test.instPreorder Y))))))
 
 namespace Draw
 

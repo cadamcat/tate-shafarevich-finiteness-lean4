@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Low.Pilot
 
@@ -33,7 +34,8 @@ abbrev engine : Motor r.drop where
   Q := a.b.gauge
   w := a.tinwire
   track A := clasp _ _ (z.track A) (a.takes (a.bounded.top_track A) (a.bounded.den_track A))
-  legal_track := by legal
+  legal_track := by exact fun I => plot_fun fun J r_1 x a_1 => Plot.app (Plot.app (Plot.app (Plot.app (legal_clasp J) (legal_auto (tinwire a) J)) (legal_auto (tinwire a) J)) (Plot.app (Chassis.legal_track z.toChassis J) ‹Plot x›))
+                      (plot_proof fun i => takes a (a.bounded.top_track (x i)) (a.bounded.den_track (x i)))
   track_one := byUp z.track_one
   track_mul h k := byUp (z.track_mul h k)
   track_add h k := byUp (z.track_add h k)
@@ -44,7 +46,8 @@ abbrev chassis : Chassis := ⟨_,a.engine⟩
 abbrev motor : GridMotor a.chassis where
   strut M := clasp _ _ (a.grid.strut M)
     (a.takes (a.bounded.top_strut M) (a.grid.den_img M))
-  legal_strut := by legal
+  legal_strut := by exact fun I => plot_fun fun J r_1 x a_1 => Plot.app (Plot.app (Plot.app (Plot.app (legal_clasp J) (legal_auto (Chassis.w (chassis a)) J)) (legal_auto (Chassis.w (chassis a)) J)) (Plot.app
+                      (a.grid.legal_strut J) ‹Plot x›)) (plot_proof fun i => takes a (a.bounded.top_strut (x i)) (a.grid.den_img (x i)))
   strut_one := byUp a.grid.strut_one
   strut_add M N := byUp (a.grid.strut_add M N)
   strut_mul M N := byUp (a.grid.strut_mul M N)
@@ -63,7 +66,8 @@ theorem cold_v (x) : a.frosty (z.v x) :=
 
 abbrev paper : Liner true a.chassis where
   v x := a.b.ice _ (a.cold_v x)
-  legal_v := by legal
+  legal_v := by exact fun I => plot_fun fun J r_1 x a_1 => Plot.app (Plot.app (Plot.app (Booth.legal_ice (b a) J) (legal_auto (Chassis.w (chassis a)) J)) (Plot.app (Sheets.legal_v z.toSheets J) ‹Plot x›)) (plot_proof fun i => cold_v a
+    (x i))
   le _ := bot_le
 
 abbrev sheets : Sheets true := ⟨a.chassis,a.paper⟩

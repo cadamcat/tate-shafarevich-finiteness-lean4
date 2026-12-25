@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Home
 public import OAI.NumberTheory.EllipticRank.Engine.Persist
@@ -73,7 +74,12 @@ theorem post (p : M.Ready o f) (md : G.Mod d) (l : 0 ≤ d) :
   let ⟨_,v,h⟩ := p
   ⟨_,v,(Action.posted f md l).mono h⟩
 
-theorem plays (p : M.Ready o f) : M.Plays o (plug f) := p.post (by trop) le_rfl
+theorem plays (p : M.Ready o f) : M.Plays o (plug f) := p.post (by (set_option backward.isDefEq.respectTransparency false in
+                                                                    have q2 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                                                                    let q3 : Tropic.Kit := { K := Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 }
+                                                                    have q4 := @Eq.refl (Obj.El (fixed ℝ)) (Tropic.Step.zero q3)
+                                                                    have q6 := fun (q1 : ¬Scale.Mod G 0) => Tropic.Step.cmp_z q3 (Scale.v G) (Tropic.Step.zero q3) (Tropic.Step.one q3) q1 q4
+                                                                    exact Classical.byContradiction q6)) le_rfl
 
 end Ready
 

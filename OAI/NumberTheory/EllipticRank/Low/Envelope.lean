@@ -56,13 +56,17 @@ def back (q : QBar G P s D K) (U : q.C.Zone A) (f : K.Arr A B) :=
 def factor (_q : QBar G P s D K) := Scale.sumOn s (fun _ => D)
 
 theorem factor_nonneg (q : QBar G P s D K) : 0 ≤ factor q :=
-  Scale.sumOn_nonneg s (by legal) fun _ _ => q.depth_nonneg
+  Scale.sumOn_nonneg s (by exact fun I => plot_fun fun J r x a => legal_auto D J) fun _ _ => q.depth_nonneg
 
 theorem back_lip (q : QBar G P s D K) (U V : q.C.Zone A) (f : K.Arr A B) :
     back q U f ≤ back q V f + factor q * rink U V := by
   unfold back factor
   rw [mul_comm (Scale.sumOn _ _), ← Scale.sumOn_mul, ← Scale.sumOn_add]
-  · refine Scale.sumOn_mono s (by legal) (by legal) fun p hp => ?_
+  · refine Scale.sumOn_mono s (by exact fun I => plot_fun fun J r x a => Plot.app (Plot.app (Scale.legal_sub J) (legal_auto (D * Zone.dim (Zone.image U f)) J)) (Plot.app (Plot.app (Zone.legal_dim J) (legal_auto B J)) (Plot.app (Plot.app
+      (Plot.app (Plot.app (Zone.legal_image J) (legal_auto A J)) (legal_auto B J)) (Plot.app (Plot.app (Plot.app (q.legal_red J) ‹Plot x›) (legal_auto A J)) (legal_auto U J))) (legal_auto f J))))
+      (by exact fun I => plot_fun fun J r x a => Plot.app (Plot.app (Scale.legal_add J) (Plot.app (Plot.app (Scale.legal_sub J) (legal_auto (D * Zone.dim (Zone.image V f)) J)) (Plot.app (Plot.app (Zone.legal_dim J) (legal_auto B J))
+            (Plot.app (Plot.app (Plot.app (Plot.app (Zone.legal_image J) (legal_auto A J)) (legal_auto B J)) (Plot.app (Plot.app (Plot.app (q.legal_red J) ‹Plot x›) (legal_auto A J)) (legal_auto V J))) (legal_auto f J))))) (legal_auto
+      (rink U V * D) J)) fun p hp => ?_
     have cold := ((U.image f).dim_le_add_leak (V.image f)).trans
       (add_le_add le_rfl (U.leak_image_le V f))
     have vc := q.leak_red_le p V U
@@ -71,7 +75,9 @@ theorem back_lip (q : QBar G P s D K) (U V : q.C.Zone A) (f : K.Arr A B) :
       (add_le_add le_rfl ((Zone.leak_image_le ..).trans vc))
     unfold rink
     linarith [mul_le_mul_of_nonneg_left cold q.depth_nonneg]
-  all_goals legal
+  exacts [fun I => plot_fun fun J r x a => Plot.app (Plot.app (Scale.legal_sub J) (legal_auto (D * Zone.dim (Zone.image V f)) J)) (Plot.app (Plot.app (Zone.legal_dim J) (legal_auto B J)) (Plot.app (Plot.app (Plot.app (Plot.app
+    (Zone.legal_image J) (legal_auto A J)) (legal_auto B J)) (Plot.app (Plot.app (Plot.app (q.legal_red J) ‹Plot x›) (legal_auto A J)) (legal_auto V J))) (legal_auto f J))), fun I => plot_fun fun J r x a => legal_auto
+    (rink U V * D) J, fun I => plot_fun fun J r x a => legal_auto D J]
 
 /-- Bid prices and their minimum. -/
 structure Pool (q : QBar G P s D K) (τ δ : G.R) where

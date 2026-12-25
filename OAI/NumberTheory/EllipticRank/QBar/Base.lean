@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.RankCircuits.HX.Bar
 public import OAI.NumberTheory.RankCircuits.HX.Weight
@@ -28,7 +29,6 @@ structure QBar (G : Scale) (P : NSA.Obj.{0}) (labels : HFinset P) (D : G.R) (sig
     U.image f ≤ V → (red p U).image f ≤ red p V
 
 attribute [instance] QBar.rolls
-attribute [legal] QBar.legal_red
 
 /-- Add a height theory on the cold side, also budgeting rebates at reductions:
 for a knob image, any lost length (reducing first, then taking image) can
@@ -50,7 +50,7 @@ structure QGauge (G : Scale) (P : NSA.Obj.{0}) (labels : HFinset P) [G.Light lab
       Scale.sumOn labels (fun p => D * (U.image f).dim - ((red p U).image f).dim) ≤
     (1 + δ) * ht U
 
-@[legal] theorem QGauge.legal_ht {G : Scale} {P : NSA.Obj.{0}} {labels : HFinset P} [G.Light labels] {D sigX} (q : QGauge G P labels D sigX) :
+theorem QGauge.legal_ht {G : Scale} {P : NSA.Obj.{0}} {labels : HFinset P} [G.Light labels] {D sigX} (q : QGauge G P labels D sigX) :
     Legal (@QGauge.ht _ _ _ _ _ _ q) := q.ht_isWeight.isLegal
 
 end OAI.NumberTheory.RankCircuits

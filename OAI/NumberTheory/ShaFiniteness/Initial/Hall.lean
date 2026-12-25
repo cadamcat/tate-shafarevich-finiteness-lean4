@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.RankCircuits.Grid.Index
 public import OAI.NumberTheory.RankCircuits.HPerm
@@ -22,8 +23,8 @@ structure Hall where
   [ne : Nonempty I]
   bound : (hcard I : ℝˢ) ≤ Q 100000000
   move : fixed Gate ⟶ᵢ HPerm I
-  move_one : move ★((1 : Gate)) = 1
-  move_mul (g h : Gate) : move ★(g*h) = move ★(g) * move ★(h)
+  move_one : move (std 1) = 1
+  move_mul (g h : Gate) : move (std (g * h)) = move (std g) * move (std h)
 
 attribute [instance] Hall.idx Hall.ne
 

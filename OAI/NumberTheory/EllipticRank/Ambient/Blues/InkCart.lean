@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Ambient.Blues.SoloLane
 public import OAI.NumberTheory.EllipticRank.Ambient.Blues.CoverCharge
@@ -36,7 +37,7 @@ lemma den_box (x y) : (z.castBox x ×ₕ z.V y).den = ⊥ := by
 omit [Spectrum.WAPI] in
 lemma box_dim (h : z.cfg.Strip x) : (z.castBox x).dim =
     z.G.res (hcard Quota) * (z.base.unit * z.G.res x) := by
-  rw [castBox,HX.Obj.dim_pi (fun _ : Quota => z.V x),Scale.sum_const,z.sheet_dim h]
+  rw [castBox,HX.Obj.dim_pi (hA := by exact fun I => plot_fun fun J r x_1 a => legal_auto (V z x) J) (fun _ : Quota => z.V x),Scale.sum_const,z.sheet_dim h]
 
 variable (sale : z.NilSale) {c : Quote} {f : z.cfg.Cart}
     (hc : z.cfg.Client c) (hf : z.cfg.Filled c f)
@@ -47,7 +48,7 @@ lemma castCart_zone : (z.castCart c f).zone = z.cartzone c f := by
   obtain ⟨x,y⟩ := hc.wide rfl
   apply hull_eq (z.den_box ..)
   have en : (z.castBox c.x).num = Zone.pi (fun _ : Quota => z.sheets.v c.x) :=
-    HX.Obj.pi_num
+    HX.Obj.pi_num (hX := by exact fun I => plot_fun fun J r x a => legal_auto (V z (Quote.x c)) J)
   refine (z.cartzone_le sale hc hf).trans (le_of_eq ?_)
   exact (congrArg₂ Zone.prod
     (en.trans (by rw [z.axis_width x.1]))

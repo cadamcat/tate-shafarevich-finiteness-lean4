@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.QBar.Reduction
 
@@ -27,9 +28,9 @@ theorem ht_prod (U : q.C.Zone A) (V : q.C.Zone B) :
   (q.ht_isWeight).prod U V
 
 theorem ht_pi {I : NSA.Obj.{0}} [G.Small I] {W : I → sigX.Wire}
-    (U : ∀ i, q.C.Zone (W i)) (hW : Legal W := by legal) (hU : Legal U := by legal) :
+    (U : ∀ i, q.C.Zone (W i)) (hW : Legal W) (hU : Legal U) :
     q.ht (Zone.pi U) = Scale.sum (fun i => q.ht (U i)) :=
-  (q.ht_isWeight).pi U
+  (q.ht_isWeight).pi (hW := by exact fun I => hW I) (hU := by exact fun I => hU I) U
 
 private theorem joint_image {G : Scale} {kx : Sig G} {C : HX G kx} {A B : kx.Wire}
     (U : C.Zone A) (V : C.Zone B) (f : kx.Arr A B) :
@@ -58,7 +59,12 @@ theorem ht_whereIn
   apply add_le_add
   · rw [← joint_kernel]
     exact add_le_add_left (q.ht_image_le ..) _
-  · refine Scale.sumOn_mono (G := G) labels (by legal) (by legal) fun p hp => ?_
+  · refine Scale.sumOn_mono (G := G) labels (by exact fun I => plot_fun fun J r x a => Plot.app (Plot.app (Scale.legal_sub J) (legal_auto (D * Zone.leak (Zone.image U f) V) J)) (Plot.app (Plot.app (Plot.app (Zone.legal_leak J)
+      (legal_auto B J)) (Plot.app (Plot.app (Plot.app (Plot.app (Zone.legal_image J) (legal_auto A J)) (legal_auto B J)) (Plot.app (Plot.app (Plot.app (q.legal_red J) ‹Plot x›) (legal_auto A J)) (legal_auto U J))) (legal_auto f J)))
+      (Plot.app (Plot.app (Plot.app (q.legal_red J) ‹Plot x›) (legal_auto B J)) (legal_auto V J))))
+      (by exact fun I => plot_fun fun J r x a => Plot.app (Plot.app (Scale.legal_sub J) (legal_auto (D * Zone.dim (Zone.image U f ⊔ V)) J)) (Plot.app (Plot.app (Zone.legal_dim J) (legal_auto B J)) (Plot.app (Plot.app (Plot.app
+      (Zone.legal_sup J) (legal_auto B J)) (Plot.app (Plot.app (Plot.app (Plot.app (Zone.legal_image J) (legal_auto A J)) (legal_auto B J)) (Plot.app (Plot.app (Plot.app (q.legal_red J) ‹Plot x›) (legal_auto A J)) (legal_auto U J)))
+      (legal_auto f J))) (Plot.app (Plot.app (Plot.app (q.legal_red J) ‹Plot x›) (legal_auto B J)) (legal_auto V J))))) fun p hp => ?_
     rw [Zone.leak_eq, Zone.leak_eq, q.dim_red_pos hp]
     exact le_of_eq (by ring)
 

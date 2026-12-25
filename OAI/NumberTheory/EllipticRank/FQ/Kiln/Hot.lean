@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Kiln.FastPi
 
@@ -27,7 +28,7 @@ abbrev hotCompiler (z : Input) : Low.Hot (H z) where
     apply plot_iff_legal.mp
     exact Plot.app (Plot.app ((ambient z).legal_zone _) (plot_iff_legal.mpr ha))
       (plot_iff_legal.mpr this)
-  bot ha := Flash.supply ha (by legal)
+  bot ha := Flash.supply ha (by exact fun I => plot_fun fun J r x a => Plot.app (HX.Zone.legal_bot J) (Plot.app (ha J) ‹Plot x›))
   prod _ _ _ hg ha hb := by
     rintro ⟨_,s,k⟩ ⟨_,t,l⟩
     exact ⟨_,Wide.pair ((local_frame ha).pull hg) ((local_frame hb).pull hg) s t,
@@ -50,7 +51,7 @@ abbrev hotCompiler (z : Input) : Low.Hot (H z) where
   roll g _ _ _ hg ha ht := by
     obtain ⟨d,hd,e⟩ := Motor.clock_lift ht
     have l : IsInternal (fun i => (d (g i)).val) :=
-      (Legal.internal (f := fun p => (d p).val) (by legal)).comp hg
+      (Legal.internal (f := fun p => (d p).val) (by exact fun I => plot_fun fun J r x a => plot_val (Plot.app (hd J) ‹Plot x›))).comp hg
     rintro ⟨_,s,k⟩ ⟨_,u,v⟩
     have a := (local_frame ha).pull hg
     refine ⟨⟨_,Wide.run a s l, fun i => ?_⟩,

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.RankCircuits.EC.Phase
 public import OAI.NumberTheory.Transcendence.MixedTate.Elliptic.Fay
@@ -85,8 +86,10 @@ def lin : Bichar Z ℂ where
 def frame : Bichar Z ℂ where
   toFun x y := T.q x y * T.q y x / T.lin x y
   nz := by simp
-  left := by intros; simp only [expand_bichar]; ring_nf
-  right := by intros; simp only [expand_bichar]; ring_nf
+  left := by intros; simp only [_root_.OAI.NumberTheory.RankCircuits.EC.Bichar.zero_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.zero_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.add_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.add_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.sub_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.sub_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.neg_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.neg_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.nsmul_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.nsmul_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.zsmul_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.zsmul_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.sum_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.sum_right];
+               ring_nf
+  right := by intros; simp only [_root_.OAI.NumberTheory.RankCircuits.EC.Bichar.zero_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.zero_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.add_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.add_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.sub_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.sub_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.neg_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.neg_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.nsmul_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.nsmul_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.zsmul_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.zsmul_right, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.sum_left, _root_.OAI.NumberTheory.RankCircuits.EC.Bichar.sum_right];
+                ring_nf
 
 lemma frame_def (x y) : T.frame x y = T.q x y * T.q y x / T.lin x y := rfl
 

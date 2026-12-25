@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Probe.Crate
 
@@ -9,7 +10,6 @@ open NumberField
 variable {K : Type} [Field K] [NumberField K] {p : Nat.Primes}
   {v : FinEmb K p} {J : ℤ} (P : WPrism v J)
 
-register_simp_attr lane_reduce
 
 variable {ι : Type} {P}
 variable (X Y : P.Lattice)

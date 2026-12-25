@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.API.Functor
@@ -25,7 +26,7 @@ def block (x : Tape c P) : Block α P := ⟨c,x.s,x.t⟩
 /-- Total reads requested (includes starts). -/
 def scene (x : Tape c P) : Test P c.Ω := c.reveals x.s + x.t
 
-@[slot_simp] theorem slots_block (x : Tape c P) :
+theorem slots_block (x : Tape c P) :
     x.block.slots = c.toSlotList := rfl
 
 def prod (x : Tape c P) (y : Tape d P) : Tape (c.prod d) P :=

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Box.Bill
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Box.Seal
@@ -22,17 +23,80 @@ def weld {I J : Type} (A : I ⊕ J → Type)
     (x : ∀ i, A (.inl i)) (y : ∀ j, A (.inr j)) : ∀ k, A k :=
   Sum.rec x y
 
-@[wire_rule] lemma weld_gates {I J : Type} [Finite I] [Finite J]
+lemma weld_gates {I J : Type} [Finite I] [Finite J]
     (A : I ⊕ J → Type) [∀ i, Bus (A i)] :
     Gates (fun p : _ × _ => weld A p.1 p.2) 0 := by
-  refine (Cost.pi' _ (fun _ => 0) ?_).le (by oom)
-  rintro (i | j) <;> dsimp [weld] <;> wire <;> oom
+  refine (Cost.pi' _ (fun _ => 0) ?_).le (by (set_option backward.isDefEq.respectTransparency false in
+                                              rename_i qi1 qi2 _
+                                              have q2 := @Finite.instSum _ _ qi1 qi2
+                                              have q3 := @Eq.refl ℕ (@Finset.sum (I ⊕ J) ℕ _ (@Finset.univ (I ⊕ J) (Fintype.ofFinite (I ⊕ J))) (fun i => 0))
+                                              have q4 := Oom.eq_le (tally fun (x : I ⊕ J) => OfNat.ofNat (nat_lit 0)) _ q3
+                                              have q5 := Oom.fuse_nil (Int.ofNat 1) (Int.negSucc 0) (Int.ofNat 1)
+                                              let q6 := @Oom.L (@Finset.sum (I ⊕ J) ℕ _ (@Finset.univ (I ⊕ J) (Fintype.ofFinite (I ⊕ J))) (fun i => 0))
+                                              have q7 := Oom.fuse_left _ _ _ _ _ _ q5 q6 (Int.ofNat 1) (Int.ofNat 1) rfl
+                                              let q8 := Oom.L (tally fun (x : I ⊕ J) => OfNat.ofNat (nat_lit 0))
+                                              have q9 := Oom.fuse_cancel _ _ _ _ _ _ q7 q8 (Int.negSucc 0) (Int.negSucc 0) rfl
+                                              have q10 := Oom.fuse_both _ _ _ _ _ _ q9 Oom.dotU (Int.ofNat 0) (Int.negSucc 0) (Int.ofNat 1) (@Eq.refl ℤ (Int.ofNat 1))
+                                              have q11 := @Eq.refl ℕ (Nat.card (I ⊕ J) * peak fun (x : I ⊕ J) => OfNat.ofNat (nat_lit 0))
+                                              have q12 := And.right (And.right (Oom.Laws.L_mulRow_up _ _ _ q11))
+                                              have q14 := Oom.Laws.L_leRow _ _ (peak_le (fun (q13 : I ⊕ J) => Nat.le_refl 0))
+                                              have q15 := Oom.fuse_nil (Int.ofNat 1) (Int.ofNat 1) (Int.ofNat 1)
+                                              have q16 := Oom.fuse_cancel _ _ _ _ _ _ q15 (Oom.L 0) (Int.ofNat 1) (Int.negSucc 0) rfl
+                                              have q17 := Oom.fuse_both _ _ _ _ _ _ q16 Oom.dotU (Int.ofNat 1) (Int.negSucc 0) (Int.ofNat 0) rfl
+                                              have q18 := Oom.fuse_pos _ _ _ _ _ _ q17 rfl rfl rfl true _ Oom.miss_zero (@Oom.FM.Forward.toHolds _ _ (@Oom.Laws.L_zeroRow _ rfl))
+                                              have q19 := Oom.fuse_left _ _ _ _ _ _ q5 (Oom.L 0) (Int.ofNat 1) (Int.ofNat 1) rfl
+                                              let q20 := Oom.L (peak fun (x : I ⊕ J) => OfNat.ofNat (nat_lit 0))
+                                              have q21 := Oom.fuse_cancel _ _ _ _ _ _ q19 q20 (Int.negSucc 0) (Int.negSucc 0) rfl
+                                              have q22 := Oom.fuse_both _ _ _ _ _ _ q21 Oom.dotU (Int.ofNat 0) (Int.negSucc 0) (Int.ofNat 1) rfl
+                                              have q23 := Oom.fuse_neg _ _ _ _ _ _ q22 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) false false q18
+                                              have q24 := Oom.FM.Forward.lift1 (Oom.Miss false (Oom.dot (Int.ofNat (nat_lit 0)) Oom.dotU (Oom.dot (Int.negSucc (nat_lit 0)) q20 (Oom.dot (Int.ofNat (nat_lit 1)) (Oom.L (OfNat.ofNat
+                                                (nat_lit 0))) Oom.dotZ)))) _ q14 q23
+                                              have q25 := Oom.fuse_cancel _ _ _ _ _ _ q15 q20 (Int.ofNat 1) (Int.negSucc 0) rfl
+                                              have q26 := Oom.fuse_both _ _ _ _ _ _ q25 Oom.dotU (Int.ofNat 0) (Int.negSucc 0) (Int.negSucc 0) rfl
+                                              have q27 := Oom.fuse_pos _ _ _ _ _ _ q26 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) false _ (Oom.miss_neg false (Int.negSucc 0) rfl) (Oom.FM.Forward.toHolds _ _ q24)
+                                              let q28 := Oom.L (Nat.card (I ⊕ J) * peak fun (x : I ⊕ J) => OfNat.ofNat (nat_lit 0))
+                                              let q29 := Oom.dot (Int.negSucc 0) Oom.dotU (Oom.dot (Int.negSucc 0) q28 Oom.dotZ)
+                                              have q30 := Oom.FM.Forward.constImp (Oom.Miss false q29) _ q27
+                                              have q31 := Oom.FM.Forward.lift2 (Oom.Miss false q29) _ _ q12 (@Oom.FM.Forward.trivialImp _) q30
+                                              have q32 := Oom.fuse_cancel _ _ _ _ _ _ q15 q28 (Int.ofNat 1) (Int.negSucc 0) rfl
+                                              have q33 := Oom.fuse_both _ _ _ _ _ _ q32 Oom.dotU (Int.ofNat 1) (Int.negSucc 0) (Int.ofNat 0) rfl
+                                              have q34 := Oom.fuse_pos _ _ _ _ _ _ q33 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) true _ Oom.miss_zero (Oom.FM.Forward.toHolds _ _ q31)
+                                              have q35 := Oom.fuse_left _ _ _ _ _ _ q5 q28 (Int.ofNat 1) (Int.ofNat 1) rfl
+                                              have q36 := Oom.fuse_cancel _ _ _ _ _ _ q35 q6 (Int.negSucc 0) (Int.negSucc 0) rfl
+                                              have q37 := Oom.fuse_both _ _ _ _ _ _ q36 Oom.dotU (Int.ofNat 0) (Int.negSucc 0) (Int.ofNat 1) (@Eq.refl ℤ (Int.ofNat 1))
+                                              have q38 := Oom.fuse_neg _ _ _ _ _ _ q37 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) false false q34
+                                              have q39 := @Oom.sum_bound (I ⊕ J) (Fintype.ofFinite (I ⊕ J)) (fun i => 0)
+                                              have q40 := Oom.FM.Forward.lift1 (Oom.Miss false (Oom.dot (Int.ofNat 0) Oom.dotU (Oom.dot (Int.negSucc 0) q6 (Oom.dot (Int.ofNat 1) q28 Oom.dotZ)))) _ (Oom.Laws.L_leRow _ _ q39) q38
+                                              have q41 := Oom.fuse_cancel _ _ _ _ _ _ q15 q6 (Int.ofNat 1) (Int.negSucc 0) rfl
+                                              have q42 := Oom.fuse_both _ _ _ _ _ _ q41 Oom.dotU (Int.ofNat 1) (Int.negSucc 0) (Int.ofNat 0) rfl
+                                              have q43 := Oom.fuse_pos _ _ _ _ _ _ q42 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) true _ Oom.miss_zero (Oom.FM.Forward.toHolds _ _ q40)
+                                              have q44 := Oom.fuse_neg _ _ _ _ _ _ q10 rfl rfl rfl false false q43
+                                              have q46 := Oom.fuse_cancel _ _ _ _ _ _ q15 q8 (Int.negSucc 0) (Int.ofNat 1) rfl
+                                              have q47 := Oom.fuse_both _ _ _ _ _ _ q46 Oom.dotU (Int.negSucc 0) (Int.ofNat 0) (Int.negSucc 0) rfl
+                                              have q50 := fun (q1 : Nat.lt (OfNat.ofNat (nat_lit 0)) (tally fun (x : I ⊕ J) => OfNat.ofNat (nat_lit 0))) => have q45 := (Oom.FM.Forward.toHolds _ _ (And.right (Oom.Laws.L_ltRow _ _ q1)) :);
+                                                have q48 := (Oom.fuse_pos _ _ _ _ _ _ q47 (@Eq.refl Bool true) (@Eq.refl Bool true) (@Eq.refl Bool true) false _ (Oom.miss_neg false (Int.negSucc 0) rfl) q45 :);
+                                                (Oom.FM.Forward.lift1 (Oom.Miss false (Oom.dot (Int.ofNat 0) Oom.dotU (Oom.dot (Int.negSucc 0) q8 (Oom.dot (Int.ofNat 1) q6 Oom.dotZ)))) _ (Oom.Laws.L_leRow _ _ q4) q44 q48 :)
+                                              exact Nat.le_of_not_gt q50))
+  rintro (i | j) <;> dsimp [weld] <;> (first
+                                       | (suffices q0 : 0 ≤ 0 from (by
+                                             set_option backward.isDefEq.respectTransparency false in
+                                             rename_i qi1
+                                             have q1 := @Cost.own (((i : I) → A (Sum.inl i)) × ((j : J) → A (Sum.inr j))) instBusProd
+                                             have q2 := Cost.eval (@Cost.fst _ _ _ _ _ _ _ (fun s => s) q1) i
+                                             exact Cost.le q2 q0))
+                                       | (suffices q0 : 0 ≤ 0 from (by
+                                             set_option backward.isDefEq.respectTransparency false in
+                                             rename_i qi1
+                                             have q1 := @Cost.own (((i : I) → A (Sum.inl i)) × ((j : J) → A (Sum.inr j))) instBusProd
+                                             have q2 := Cost.eval (@Cost.snd _ _ _ _ _ _ _ (fun s => s) q1) j
+                                             exact Cost.le q2 q0))) <;> (set_option backward.isDefEq.respectTransparency false in
+                                                                         exact Nat.le_refl 0)
 
 namespace Data
 
 variable {c : Scale} (g : Data c) (f : Focus c)
 
-@[oom_inline] abbrev Input := BoxInput g.layout f
+abbrev Input := BoxInput g.layout f
 
 /-- Reindex catalyst capacity over slots and roles. -/
 def port :
@@ -42,10 +106,10 @@ def port :
 
 variable (x : g.Input f)
 
-@[wire_rule] def cat₁ (s : Slot f) (a : Dir c.k) (t : Bool) : Bits (g.cap₁ f) :=
+def cat₁ (s : Slot f) (a : Dir c.k) (t : Bool) : Bits (g.cap₁ f) :=
   fun i => x.2 (!t, a.2) (g.port f (s, .inl (a.1, i)))
 
-@[wire_rule] def cat₂ (s : Slot f) (j : g.Rung) (a : Dir c.k) (t : Bool) : Bits (g.cap₂ f) :=
+def cat₂ (s : Slot f) (j : g.Rung) (a : Dir c.k) (t : Bool) : Bits (g.cap₂ f) :=
   fun i => x.2 (!t, a.2) (g.port f (s, .inr (j, a.1, i)))
 
 def Paired₁ := ∀ s a, g.cat₁ f x s a false = g.cat₁ f x s a true
@@ -72,13 +136,13 @@ lemma rail_eq :
   simp only [h]
 
 /-- Payload and catalysts kept together per side of a slot (Phase 1). -/
-@[oom_inline] abbrev Pocket :=
+abbrev Pocket :=
   Bits f.v × (Fin c.k → Bool → Bits (g.cap₁ f))
 
-@[wire_rule] def pocket (t : Bool) (s : Slot f) : g.Pocket f :=
+def pocket (t : Bool) (s : Slot f) : g.Pocket f :=
   (if t then x.1.tgt s else x.1.src s, fun i r => g.cat₁ f x s (t, i) r)
 
-@[wire_rule] def pack₁ (p : Bool → g.Pocket f) : Pins (g.order₁ f).width :=
+def pack₁ (p : Bool → g.Pocket f) : Pins (g.order₁ f).width :=
   weld (fun i => Bool → Bits ((g.order₁ f).width i))
     (fun _ t => (p t).1)
     (fun a => (p a.1).2 a.2)
@@ -115,18 +179,18 @@ lemma ask₁ (h : g.Matches f x π) :
     · exact (pay s).symm
     · exact cat _ _
 
-@[oom_inline] abbrev Board := Stack g.Edge (spool f)
-@[oom_inline] abbrev Rolls := Slot f → g.Board f
+abbrev Board := Stack g.Edge (spool f)
+abbrev Rolls := Slot f → g.Board f
 
 /-- Rung j gets the bits congruent to j mod m, padded. -/
-@[wire_rule] def frag (K : g.K₁ f) (a : Dir c.k) (j : g.Rung)
+def frag (K : g.K₁ f) (a : Dir c.k) (j : g.Rung)
     (z : Bits (spool f)) (i : ℕ) : Bool :=
   let w := j.val + g.F.m * i
   if h : w < spool f then
     if w < g.beam f K a then z ⟨w, h⟩ else false
   else false
 
-@[oom_inline] abbrev Keys (b : ℕ) := Slot f → Key g.Edge (spool f) b
+abbrev Keys (b : ℕ) := Slot f → Key g.Edge (spool f) b
 
 def Bridges {b : ℕ} (K : g.Keys f b) (Y : g.Rolls f) : Prop :=
   ∀ s a, Tied (K s) (Y s) (g.bridge a)

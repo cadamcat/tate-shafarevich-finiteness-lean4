@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Housing.Action
 public import OAI.NumberTheory.RankCircuits.HX.Factor
@@ -9,10 +10,16 @@ open OAI.NumberTheory.RankCircuits NSA HX HX.Obj
 set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : HX.Sig G} {C : HX G kx} {V : C.Obj}
-variable {e : ★(Env)} {S : ★(Stock e.d)} {U : C.Obj}
+variable {e : (fixed Env)} {S : (Transfer.Prog.readType ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e))} {U : C.Obj}
 
 /-- Index all action operators, including invalids. -/
-abbrev Key (e : ★(Env)) (S : ★(Stock e.d)) := (★(S.Scalar)) ⊕ (★(S.Table))
+abbrev Key (e : (fixed Env)) (S : (Transfer.Prog.readType ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e))) := (
+                                               (Transfer.Prog.readType ((ρ : (_ : PUnit.{1}) × Env) × Stock (delta% ρ.2).d) (fun ρ => Stock.Scalar (delta% ρ.2)) (Transfer.Prog.push ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d)
+                                                 (Transfer.Prog.readType ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e))
+                                                 (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e) S))) ⊕ (
+                                                               (Transfer.Prog.readType ((ρ : (_ : PUnit.{1}) × Env) × Stock (delta% ρ.2).d) (fun ρ => Stock.Table (delta% ρ.2)) (Transfer.Prog.push ((_ : PUnit.{1}) × Env) (fun ρ => Stock
+                                                                 (delta% ρ.2).d) (Transfer.Prog.readType ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.push PUnit.{1} (fun ρ => Env)
+                                                                 (fixed Env) Transfer.Prog.empty e)) (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e) S)))
 
 def atKey (a : Action e S V) : Key e S → (V ⟶ₕ V) := Sum.elim a.scalar a.gate
 
@@ -20,6 +27,7 @@ def Stable (a : Action e S V) (X : V.Sub) := ∀ k, (a.atKey k).image X ≤ X
 
 variable (a : Action e S V) (i : U ⟶ₕ V) (hi : i.Injective) (ha : a.Stable i.range)
 
+set_option maxHeartbeats 4000000 in
 /-- Action restricted along an injection with stable image. -/
 def pullback (hi : i.Injective) (ha : a.Stable i.range) : Action e S U where
   scalar t := i.monoLift ((a.scalar t).comp i) hi (by
@@ -28,8 +36,28 @@ def pullback (hi : i.Injective) (ha : a.Stable i.range) : Action e S U where
   gate t := i.monoLift ((a.gate t).comp i) hi (by
     unfold Hom.range
     rw [Hom.image_comp]; exact ha (.inr t))
-  legal_scalar := by legal
-  legal_gate := by legal
+  legal_scalar := by exact fun (I : Probe) => plot_fun fun (J : Probe) (r : NSA.Obj.El (Arr ↑J ↑I)) (x : NSA.Obj.El ↑J → NSA.Obj.El (Transfer.Prog.readType ((ρ : (_ : PUnit.{1}) × Env) × Stock ρ.2.d) (fun
+                       (ρ : (ρ : (_ : PUnit.{1}) × Env) × Stock ρ.2.d) => Stock.Scalar ρ.2) (Transfer.Prog.push ((_ : PUnit.{1}) × Env) (fun (ρ : (_ : PUnit.{1}) × Env) => Stock ρ.2.d) (Transfer.Prog.readType ((_ : PUnit.{1}) × Env) (fun
+                       (ρ : (_ : PUnit.{1}) × Env) => Stock ρ.2.d) (Transfer.Prog.push PUnit.{1} (fun (ρ : PUnit.{1}) => Env) (fixed Env) Transfer.Prog.empty e)) (Transfer.Prog.push PUnit.{1} (fun (ρ : PUnit.{1}) => Env)
+                       (fixed Env) Transfer.Prog.empty e) S))) (a_1 : Plot x) => Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_monoLift J) (legal_auto U J)) (legal_auto V J)) (legal_auto U J))
+                       (legal_auto i J)) (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_comp J) (legal_auto U J)) (legal_auto V J)) (legal_auto V J)) (Plot.app (a.legal_scalar J) a_1)) (legal_auto i J))) (plot_proof fun
+                       (i : NSA.Obj.El ↑J) => hi)) (plot_proof fun (i_1 : NSA.Obj.El ↑J) => (fun {G : Scale} {kx : Sig G} {C : HX G kx} {V : HX.Obj C} {e : NSA.Obj.El (fixed Env)} {S : NSA.Obj.El (Transfer.Prog.readType
+    ((_ : PUnit.{1}) × Env) (fun (ρ : (_ : PUnit.{1}) × Env) => Stock ρ.2.d) (Transfer.Prog.push PUnit.{1} (fun (ρ : PUnit.{1}) => Env) (fixed Env) Transfer.Prog.empty e))} {U : HX.Obj C} (a : Action e S V) (i : Hom U V) (ha : Stable a
+    (Hom.range i)) (t : NSA.Obj.El (Transfer.Prog.readType ((ρ : (_ : PUnit.{1}) × Env) × Stock ρ.2.d) (fun (ρ : (ρ : (_ : PUnit.{1}) × Env) × Stock ρ.2.d) => Stock.Scalar ρ.2) (Transfer.Prog.push ((_ : PUnit.{1}) × Env) (fun
+    (ρ : (_ : PUnit.{1}) × Env) => Stock ρ.2.d) (Transfer.Prog.readType ((_ : PUnit.{1}) × Env) (fun (ρ : (_ : PUnit.{1}) × Env) => Stock ρ.2.d) (Transfer.Prog.push PUnit.{1} (fun (ρ : PUnit.{1}) => Env) (fixed Env) Transfer.Prog.empty e))
+    (Transfer.Prog.push PUnit.{1} (fun (ρ : PUnit.{1}) => Env) (fixed Env) Transfer.Prog.empty e) S))) => id (Eq.mpr (id (congrArg (fun (_a : Obj.Sub V) => _a ≤ Hom.image i ⊤) (Hom.image_comp (a.scalar t) i ⊤))) (ha (Sum.inl t)))) a i ha
+    (x i_1))
+  legal_gate := by exact fun (I : Probe) => plot_fun fun (J : Probe) (r : NSA.Obj.El (Arr ↑J ↑I)) (x : NSA.Obj.El ↑J → NSA.Obj.El (Transfer.Prog.readType ((ρ : (_ : PUnit.{1}) × Env) × Stock ρ.2.d) (fun
+                     (ρ : (ρ : (_ : PUnit.{1}) × Env) × Stock ρ.2.d) => Stock.Table ρ.2) (Transfer.Prog.push ((_ : PUnit.{1}) × Env) (fun (ρ : (_ : PUnit.{1}) × Env) => Stock ρ.2.d) (Transfer.Prog.readType ((_ : PUnit.{1}) × Env) (fun
+                     (ρ : (_ : PUnit.{1}) × Env) => Stock ρ.2.d) (Transfer.Prog.push PUnit.{1} (fun (ρ : PUnit.{1}) => Env) (fixed Env) Transfer.Prog.empty e)) (Transfer.Prog.push PUnit.{1} (fun (ρ : PUnit.{1}) => Env)
+                     (fixed Env) Transfer.Prog.empty e) S))) (a_1 : Plot x) => Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_monoLift J) (legal_auto U J)) (legal_auto V J)) (legal_auto U J))
+                     (legal_auto i J)) (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_comp J) (legal_auto U J)) (legal_auto V J)) (legal_auto V J)) (Plot.app (a.legal_gate J) a_1)) (legal_auto i J))) (plot_proof fun
+                     (i : NSA.Obj.El ↑J) => hi)) (plot_proof fun (i_1 : NSA.Obj.El ↑J) => (fun {G : Scale} {kx : Sig G} {C : HX G kx} {V : HX.Obj C} {e : NSA.Obj.El (fixed Env)} {S : NSA.Obj.El (Transfer.Prog.readType
+    ((_ : PUnit.{1}) × Env) (fun (ρ : (_ : PUnit.{1}) × Env) => Stock ρ.2.d) (Transfer.Prog.push PUnit.{1} (fun (ρ : PUnit.{1}) => Env) (fixed Env) Transfer.Prog.empty e))} {U : HX.Obj C} (a : Action e S V) (i : Hom U V) (ha : Stable a
+    (Hom.range i)) (t : NSA.Obj.El (Transfer.Prog.readType ((ρ : (_ : PUnit.{1}) × Env) × Stock ρ.2.d) (fun (ρ : (ρ : (_ : PUnit.{1}) × Env) × Stock ρ.2.d) => Stock.Table ρ.2) (Transfer.Prog.push ((_ : PUnit.{1}) × Env) (fun
+    (ρ : (_ : PUnit.{1}) × Env) => Stock ρ.2.d) (Transfer.Prog.readType ((_ : PUnit.{1}) × Env) (fun (ρ : (_ : PUnit.{1}) × Env) => Stock ρ.2.d) (Transfer.Prog.push PUnit.{1} (fun (ρ : PUnit.{1}) => Env) (fixed Env) Transfer.Prog.empty e))
+    (Transfer.Prog.push PUnit.{1} (fun (ρ : PUnit.{1}) => Env) (fixed Env) Transfer.Prog.empty e) S))) => id (Eq.mpr (id (congrArg (fun (_a : Obj.Sub V) => _a ≤ Hom.image i ⊤) (Hom.image_comp (a.gate t) i ⊤))) (ha (Sum.inr t)))) a i ha
+    (x i_1))
   identity := by ext; apply hi; simp [a.identity]
   mul h0 h1 := by
     ext x

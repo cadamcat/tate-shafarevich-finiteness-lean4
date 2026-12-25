@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.PlateBuild.Currency
 public import OAI.NumberTheory.EllipticRank.Engine.ModelAPI
@@ -25,13 +26,20 @@ def noteSig (E : Pass p A) : Sigil p A := ⟨E.x,E.good⟩
 /-- Corresponding tight cut: scope of card. -/
 def flag (E : Pass p A) := scope (noteFile E) (noteSig E)
 
-@[legal] lemma legal_flag : Legal (@flag D G kx C h X p) := by
-  unfold flag noteFile noteSig; legal
+lemma legal_flag : Legal (@flag D G kx C h X p) := by
+  unfold flag noteFile noteSig; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (Plot.app (legal_scope J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))
+    (plot_subtype_mk (Plot.app (Plot.app (Card.legal_g J_1) (Plot.app (legal_port J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))) ‹Plot x_1›))) (plot_subtype_mk (Plot.app (Plot.app
+    (Card.legal_x J_1) (Plot.app (legal_port J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))) ‹Plot x_1›))
 
 lemma tight_flag (E : Pass p A) : p.Tight (flag E) := tight_scope ..
 
 lemma flag_into (E : Pass p A) (i) : flag (E.into i) = flag E :=
-  scope_post i (d := 0) (by trop) (noteFile E) (noteSig E)
+  scope_post i (d := 0) (by (set_option backward.isDefEq.respectTransparency false in
+                             have q2 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                             let q3 : Tropic.Kit := { K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 }
+                             have q4 := @Eq.refl (NSA.Obj.El (fixed ℝ)) (Tropic.Step.zero q3)
+                             have q6 := fun (q1 : ¬Scale.Mod D 0) => Tropic.Step.cmp_z q3 (v D) (Tropic.Step.zero q3) (Tropic.Step.one q3) q1 q4
+                             exact Classical.byContradiction q6)) (noteFile E) (noteSig E)
 
 lemma flag_image (E : Pass p A) (f : Arr A B) :
     flag ((motor p).image E f) = (run h X f).image (flag E) :=
@@ -42,7 +50,12 @@ lemma cost_file (g : File p) : (motor p).cost g.val = price g := checkout g
 lemma cost_eye (g : File p) (x : Sigil p A) :
     (motor p).cost (g.val ⊔ {see (eye A) 0 x.val}) =
     (motor p).cost g.val + p.length (scope g x) := by
-  let c := check (valid_eye p A) (d := 0) (by trop) x
+  let c := check (valid_eye p A) (d := 0) (by (set_option backward.isDefEq.respectTransparency false in
+                                               have q2 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                                               let q3 : Tropic.Kit := { K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := q2 }
+                                               have q4 := @Eq.refl (NSA.Obj.El (fixed ℝ)) (Tropic.Step.zero q3)
+                                               have q6 := fun (q1 : ¬Scale.Mod D 0) => Tropic.Step.cmp_z q3 (v D) (Tropic.Step.zero q3) (Tropic.Step.one q3) q1 q4
+                                               exact Classical.byContradiction q6)) x
   rw [cost_file]
   exact (cost_file (merge g (unit c))).trans (price_width _ c x rfl)
 

@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Low.Band
 public import OAI.NumberTheory.EllipticRank.Low.Pad
@@ -54,7 +55,7 @@ theorem Hit.span (e : ℓ.Hit U u) :
     b.tune.Span (U.dim - (ℓ.room a).d.dim) u.dim := by
   have hd := e.screens.dim
   rw [ℓ.montage e.has,(ℓ.mono _).dim_image,Tune.cell,
-    Sub.dim_pi (fun _ => Band.box e.has), b.s.sum_const] at hd
+    Sub.dim_pi (hA := by exact fun I => plot_fun fun J r x a_1 => legal_auto (Band.obj (ℓ.room a)) J) (hU := by exact fun I => plot_fun fun J r x a_1 => legal_auto (Band.box e.has) J) (fun _ => Band.box e.has), b.s.sum_const] at hd
   exact (b.s.meter_span ..).mp hd
 
 theorem has_prod {V : ℓ.H.Zone (core c)}

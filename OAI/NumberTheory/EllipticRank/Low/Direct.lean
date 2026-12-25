@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Low.Lit
 public import OAI.NumberTheory.EllipticRank.Low.Frames
@@ -27,14 +28,17 @@ variable {f : b.reel.sig.Arr a c}
 theorem shot_view (d : Descends X.obj Y.obj (up f)) (p : ℓ.Ray a)
     (hp : p ∈ₕ (ℓ.film X).num) :
     b.tune.shot d.hom ((ℓ.film X).view p hp) =
-      (ℓ.film Y).view (ℓ.beam f p) ((Descends.block (fun _ : b.J => d)).num hp) := by
-  rw [Tune.shot, ← Descends.hom_block (fun _ : b.J => d)]
+      (ℓ.film Y).view (ℓ.beam f p) ((Descends.block (hA := by exact fun I => plot_fun fun J r x a_1 => legal_auto (Band.obj X) J) (hB := by exact fun I => plot_fun fun J r x a => legal_auto (Band.obj Y) J)
+        (hf := by exact fun I => plot_fun fun J r x a_1 => legal_auto (up f) J) (fun _ : b.J => d)).num hp) := by
+  rw [Tune.shot, ← Descends.hom_block (hA := by exact fun I => plot_fun fun J r x a_1 => legal_auto (Band.obj X) J) (hB := by exact fun I => plot_fun fun J r x a => legal_auto (Band.obj Y) J)
+    (hf := by exact fun I => plot_fun fun J r x a_1 => legal_auto (up f) J) (fun _ : b.J => d)]
   exact Descends.hom_view ..
 
 theorem light_beam (f : b.reel.sig.Arr a c) (p : ℓ.Ray a)
     (hp : p ∈ₕ (ℓ.ambient a).num) :
     ℓ.L.act f (ℓ.light p) = ℓ.light (ℓ.beam f p) := by
-  have h : ℓ.beam f p ∈ₕ (ℓ.ambient c).num := (Descends.block (fun _ => ℓ.desc f)).num hp
+  have h : ℓ.beam f p ∈ₕ (ℓ.ambient c).num := (Descends.block (hA := by exact fun I => plot_fun fun J r x a_1 => legal_auto (Band.obj (ℓ.room a)) J) (hB := by exact fun I => plot_fun fun J r x a => legal_auto (Band.obj (ℓ.room c)) J)
+    (hf := by exact fun I => plot_fun fun J r x a_1 => legal_auto (up f) J) (fun _ => ℓ.desc f)).num hp
   rw [shines hp,shines h, ← shot_view (ℓ.desc f) p hp, ← Hom.comp_apply,
       ← ℓ.natural, Hom.comp_apply]
   try rfl
@@ -48,7 +52,8 @@ theorem Hit.carries (e : ℓ.Hit U u) (f : b.reel.sig.Arr a c) (g : ℓ.Hit V v)
   intro x hx
   obtain ⟨p,hp,rfl⟩ := e.lift hx
   rw [light_beam _ p (admitted e.has hp)]
-  exact g.light_mem ((Descends.block (fun _ => d)).den hp)
+  exact g.light_mem ((Descends.block (hA := by exact fun I => plot_fun fun J r x a_1 => legal_auto (Band.obj X) J) (hB := by exact fun I => plot_fun fun J r x a => legal_auto (Band.obj Y) J)
+    (hf := by exact fun I => plot_fun fun J r x a_1 => legal_auto (up f) J) (fun _ => d)).den hp)
 
 namespace Lit
 variable (i : ℓ.Lit X x) (j : ℓ.Lit Y y)

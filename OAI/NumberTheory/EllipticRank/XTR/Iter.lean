@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 
 public import OAI.NumberTheory.RankCircuits.HX.Join
@@ -52,33 +53,64 @@ theorem legal (h : Schematic f) : Legal f := by
       have hf : Legal f := by
         let g (z : P ×ᵢ J) := f (ifst z) (isnd z)
         have hg : Legal g := ih
-        have := show Legal (fun p j => g (ipair p j)) by legal
+        have := show Legal (fun p j => g (ipair p j)) by exact fun I_1 => plot_fun fun J_1 r x a => plot_fun fun J_2 r x_1 a => Plot.app (hg J_2) (Transfer.Prog.plot_read ((ρ : (ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2) × ρ.1.2)
+          (fun ρ => ρ.1.1.1.2 × ρ.1.1.2) (fun ρ => (ρ.1.2, ρ.2)) (Transfer.Prog.plot_push ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2) (fun ρ => ρ.1.2) (Transfer.Prog.plot_push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2)
+          (legal_auto (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty P) J) J_2) (Plot.app
+          (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (plot_id J_2)))) ‹Plot x_1›))
         simpa [g] using this
-      legal
+      exact fun I_1 =>
+              plot_fun fun J_1 r x a =>
+                plot_fun fun J_2 r x_1 a =>
+                  Plot.app
+                    (Plot.app
+                      (Plot.app (Plot.app (Sub.legal_join J_2) (legal_auto J J_2))
+                        (plot_proof fun i => ‹Scale.Small G J›))
+                      (legal_auto V J_2))
+                    (plot_fun fun J_3 r_1 x_2 a =>
+                      Plot.app
+                        (Plot.app
+                          (Plot.app (hf J_3)
+                            (Plot.app (Plot.asLegal ‹Plot x› J_3)
+                              (Plot.app (legal_ieval_const r J_3)
+                                (Plot.app (legal_ieval_const r_1 J_3) (plot_id J_3)))))
+                          ‹Plot x_2›)
+                        (Plot.app (Plot.asLegal ‹Plot x_1› J_3)
+                          (Plot.app (legal_ieval_const r_1 J_3) (plot_id J_3))))
   | @inf _ f g _ _ u w | @sup _ f g _ _ u w =>
       have hf : Legal f := u
       have hg : Legal g := w
-      legal
-  | _ => legal
+      first | (exact fun I_1 => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a_1 => (Plot.app (Plot.app (Plot.app (Sub.legal_inf J_1) (legal_auto V J_1) :) (Plot.app (Plot.app (hf J_1) (Plot.app (Plot.asLegal a J_1) (Plot.app
+                                                                                         (legal_ieval_const r J_1) (plot_id J_1) :) :) :) a_1 :) :) (Plot.app (Plot.app (hg J_1) (Plot.app (Plot.asLegal a J_1) (Plot.app
+                (legal_ieval_const r J_1) (plot_id J_1) :) :) :) a_1 :) :)) | (exact fun I_1 => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a_1 =>
+                                                                                 (Plot.app (Plot.app (Plot.app (Sub.legal_sup J_1) (legal_auto V J_1) :) (Plot.app (Plot.app (hf J_1) (Plot.app (Plot.asLegal a J_1) (Plot.app
+                                                                                    (legal_ieval_const r J_1) (plot_id J_1) :) :) :) a_1 :) :) (Plot.app (Plot.app (hg J_1) (Plot.app (Plot.asLegal a J_1) (Plot.app (legal_ieval_const r J_1)
+        (plot_id J_1) :) :) :) a_1 :) :))
+  | _ => first | (rename_i p4_1 p4_2 p4_3; exact fun I_1 => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a_1 => (Plot.app a_1 (Plot.app (‹Legal p4_2› J_1) (Plot.app (Plot.asLegal a J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1) :) :) :) :)) | (rename_i p4_1 p4_2 p4_3; exact fun I_1 => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a_1 => (Plot.app (‹Legal p4_2› J_1) (Plot.app (Plot.asLegal a J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1) :) :) :))
 
 theorem reindex {Q : NSA.Obj.{0}} {a : Q → P} (h : Schematic f) (k : Legal a) :
     Schematic (fun q => f (a q)) := by
   induction h generalizing Q with
-  | read => exact .read (by legal)
-  | const => exact .const (by legal)
+  | read => exact .read (by (rename_i p4_1 p4_2 p4_3; exact fun I_1 => plot_fun fun J r x a_1 => Plot.app (‹Legal p4_2› J) (Plot.app (k J) ‹Plot x›)))
+  | const => exact .const (by (rename_i p4_1 p4_2 p4_3; exact fun I => plot_fun fun J r x a_1 => Plot.app (‹Legal p4_2› J) (Plot.app (k J) ‹Plot x›)))
   | inf _ _ u w => exact .inf (u k) (w k)
   | sup _ _ u w => exact .sup (u k) (w k)
   | @join P J _ f _ u =>
       apply Schematic.join (f := fun q => f (a q))
       simpa only [ifst_ipair,isnd_ipair] using
-        u (a := fun p => ipair (a (ifst p)) (isnd p)) (by legal)
+        u (a := fun p => ipair (a (ifst p)) (isnd p)) (by exact fun I => plot_fun fun J_1 r x a_1 => Transfer.Prog.plot_read ((ρ : (ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2) × ρ.1.2) (fun ρ => ρ.1.1.1.2 × ρ.1.1.2) (fun ρ =>
+                                                            (ρ.1.2, ρ.2)) (Transfer.Prog.plot_push ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2) (fun ρ => ρ.1.2) (Transfer.Prog.plot_push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ =>
+          ρ.1.2) (legal_auto (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty P) J) J_1) (Plot.app (k J_1)
+          (Transfer.Prog.plot_read ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2 × ρ.2) (fun ρ => ρ.1.1.2) (fun ρ => ρ.2.1) (Transfer.Prog.plot_push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 × ρ.2) (legal_auto
+          (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty Q) J) J_1) ‹Plot x›)))) (Transfer.Prog.plot_read
+          ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2 × ρ.2) (fun ρ => ρ.1.2) (fun ρ => ρ.2.2) (Transfer.Prog.plot_push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 × ρ.2) (legal_auto (Transfer.Prog.push
+          ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty Q) J) J_1) ‹Plot x›))))
 
 theorem ite {g : P → (I → V.Sub) → V.Sub}
     {c : P → Prop} [DecidablePred c]
     (h : Schematic f) (k : Schematic g) (l : Legal c) :
     Schematic (fun p x => if c p then f p x else g p x) := by
-  have hf := h.inf (.const (c := fun p => if c p then ⊤ else ⊥) (by legal))
-  have hg := k.inf (.const (c := fun p => if c p then ⊥ else ⊤) (by legal))
+  have hf := h.inf (.const (c := fun p => if c p then ⊤ else ⊥) (by exact fun I => plot_fun fun J r x a => plot_ite (Plot.app (l J) ‹Plot x›) (legal_auto ⊤ J) (legal_auto ⊥ J)))
+  have hg := k.inf (.const (c := fun p => if c p then ⊥ else ⊤) (by exact fun I => plot_fun fun J r x a => plot_ite (Plot.app (l J) ‹Plot x›) (legal_auto ⊥ J) (legal_auto ⊤ J)))
   convert hf.sup hg using 1
   funext p x; split <;> simp
 
@@ -88,7 +120,10 @@ theorem subst {K : NSA.Obj.{0}} {F : P → I → (K → V.Sub) → V.Sub}
   induction h with
   | @read _ r l =>
     simpa only [ifst_ipair,isnd_ipair] using
-      k.reindex (a := fun p => ipair p (r p)) (by legal)
+      k.reindex (a := fun p => ipair p (r p)) (by (rename_i p4_1; exact fun I_1 => plot_fun fun J r_1 x a => Transfer.Prog.plot_read ((ρ : (ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2) × ρ.1.2) (fun ρ => ρ.1.1.1.2 × ρ.1.1.2) (fun ρ =>
+                                                     (ρ.1.2, ρ.2)) (Transfer.Prog.plot_push ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2) (fun ρ => ρ.1.2) (Transfer.Prog.plot_push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2)
+        (legal_auto (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty p4_1) I) J) ‹Plot x›) (Plot.app
+        (l J) ‹Plot x›))))
   | const l => exact .const l
   | inf _ _ u w => exact .inf (u k) (w k)
   | sup _ _ u w => exact .sup (u k) (w k)
@@ -96,7 +131,15 @@ theorem subst {K : NSA.Obj.{0}} {F : P → I → (K → V.Sub) → V.Sub}
     apply join (f := fun p j x => f p j (fun i => F p i x))
     apply u (F := fun z => F (ifst z))
     simpa only [ifst_ipair,isnd_ipair] using
-      k.reindex (a := fun z => ipair (ifst (ifst z)) (isnd z)) (by legal)
+      k.reindex (a := fun z => ipair (ifst (ifst z)) (isnd z)) (by exact fun I_1 => plot_fun fun J_1 r x a => Transfer.Prog.plot_read ((ρ : (ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2) × ρ.1.2) (fun ρ => ρ.1.1.1.2 × ρ.1.1.2) (fun ρ =>
+                                                                     (ρ.1.2, ρ.2)) (Transfer.Prog.plot_push ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2) (fun ρ => ρ.1.2) (Transfer.Prog.plot_push ((_ : (_ : PUnit.{1}) × Type) × Type)
+        (fun ρ => ρ.1.2) (legal_auto (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty P) I) J_1)
+        (Transfer.Prog.plot_read ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2 × ρ.2) (fun ρ => ρ.1.1.2) (fun ρ => ρ.2.1) (Transfer.Prog.plot_push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 × ρ.2) (legal_auto
+        (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty P) J) J_1) (Transfer.Prog.plot_read
+        ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2 × ρ.2) (fun ρ => ρ.1.1.2) (fun ρ => ρ.2.1) (Transfer.Prog.plot_push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 × ρ.2) (legal_auto (Transfer.Prog.push
+        ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty (P ×ᵢ J)) I) J_1) ‹Plot x›))))) (Transfer.Prog.plot_read
+        ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2 × ρ.2) (fun ρ => ρ.1.2) (fun ρ => ρ.2.2) (Transfer.Prog.plot_push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 × ρ.2) (legal_auto (Transfer.Prog.push
+        ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty (P ×ᵢ J)) I) J_1) ‹Plot x›))))
 
 end Schematic
 end OAI.NumberTheory.RankCircuits.HX.Obj

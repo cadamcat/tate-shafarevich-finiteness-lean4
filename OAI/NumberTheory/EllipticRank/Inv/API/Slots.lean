@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Contract
@@ -14,34 +15,34 @@ namespace SlotList
 
 variable {V : Type*} [AddCommMonoid V] (l l' : SlotList W)
 
-@[slot_simp] theorem size_ofFamily [Fintype ι] (f : ι → W) :
+theorem size_ofFamily [Fintype ι] (f : ι → W) :
     (ofFamily f).size = Fintype.card ι := rfl
 
-@[slot_simp] theorem size_nil : (nil W).size = 0 := Fintype.card_empty
-@[slot_simp] theorem size_single (w : W) : (single w).size = 1 := Fintype.card_unit
+theorem size_nil : (nil W).size = 0 := Fintype.card_empty
+theorem size_single (w : W) : (single w).size = 1 := Fintype.card_unit
 
-@[slot_simp] theorem size_prod : (l.prod l').size = l.size + l'.size := Fintype.card_sum
-@[slot_simp] theorem size_pi [Fintype ι] (d : ι → SlotList W) :
+theorem size_prod : (l.prod l').size = l.size + l'.size := Fintype.card_sum
+theorem size_pi [Fintype ι] (d : ι → SlotList W) :
     (pi d).size = ∑ i, (d i).size := Fintype.card_sigma
-@[slot_simp] theorem size_map (f : W → W') : (l.map f).size = l.size := rfl
+theorem size_map (f : W → W') : (l.map f).size = l.size := rfl
 
-@[slot_simp] theorem total_ofFamily [Fintype ι] (f : ι → W) (g : W → V) :
+theorem total_ofFamily [Fintype ι] (f : ι → W) (g : W → V) :
     (ofFamily f).total g = ∑ i, g (f i) := rfl
 
-@[slot_simp] theorem total_nil (g : W → V) : (nil W).total g = 0 :=
+theorem total_nil (g : W → V) : (nil W).total g = 0 :=
   Fintype.sum_empty (fun i : Empty => g (Empty.elim i))
 
-@[slot_simp] theorem total_single (w : W) (g : W → V) : (single w).total g = g w :=
+theorem total_single (w : W) (g : W → V) : (single w).total g = g w :=
   Fintype.sum_unique (fun _ : Unit => g w)
 
-@[slot_simp] theorem total_prod (g : W → V) : (l.prod l').total g = l.total g + l'.total g :=
+theorem total_prod (g : W → V) : (l.prod l').total g = l.total g + l'.total g :=
   Fintype.sum_sum_type _
 
-@[slot_simp] theorem total_pi [Fintype ι] (d : ι → SlotList W) (g : W → V) :
+theorem total_pi [Fintype ι] (d : ι → SlotList W) (g : W → V) :
     (pi d).total g = ∑ i, (d i).total g :=
   Fintype.sum_sigma _
 
-@[slot_simp] theorem total_map (f : W → W') (g : W' → V) :
+theorem total_map (f : W → W') (g : W' → V) :
     (l.map f).total g = l.total (fun w => g (f w)) := rfl
 
 theorem total_const (v : V) : l.total (fun _ => v) = l.size • v := by
@@ -51,34 +52,34 @@ theorem total_add (f g : W → V) :
     l.total (fun w => f w + g w) = l.total f + l.total g :=
   Finset.sum_add_distrib
 
-@[slot_simp] theorem all_ofFamily [Fintype ι] (f : ι → W) (p : W → Prop) :
+theorem all_ofFamily [Fintype ι] (f : ι → W) (p : W → Prop) :
     (ofFamily f).All p ↔ ∀ i, p (f i) := .rfl
 
-@[slot_simp] theorem all_nil {p : W → Prop} : (nil W).All p :=
+theorem all_nil {p : W → Prop} : (nil W).All p :=
   fun i => Empty.elim i
 
-@[slot_simp] theorem all_single (w : W) (p : W → Prop) :
+theorem all_single (w : W) (p : W → Prop) :
     (single w).All p ↔ p w :=
   ⟨fun h => h (), fun h _ => h⟩
 
-@[slot_simp] theorem all_prod (p : W → Prop) :
+theorem all_prod (p : W → Prop) :
     (l.prod l').All p ↔ l.All p ∧ l'.All p :=
   Sum.forall
 
-@[slot_simp] theorem all_pi [Fintype ι] (d : ι → SlotList W) (p : W → Prop) :
+theorem all_pi [Fintype ι] (d : ι → SlotList W) (p : W → Prop) :
     (pi d).All p ↔ ∀ i, (d i).All p :=
   Sigma.forall
 
-@[slot_simp] theorem all_map (f : W → W') (p : W' → Prop) :
+theorem all_map (f : W → W') (p : W' → Prop) :
     (l.map f).All p ↔ l.All (fun w => p (f w)) := .rfl
 
 /-- The multiset of slots. -/
 def bag : Multiset W := l.total fun w => {w}
 
-@[slot_simp] theorem bag_nil : (nil W).bag = 0 := total_nil _
-@[slot_simp] theorem bag_single (w : W) : (single w).bag = {w} := total_single _ _
-@[slot_simp] theorem bag_prod : (l.prod l').bag = l.bag + l'.bag := total_prod _ _ _
-@[slot_simp] theorem bag_pi [Fintype ι] (d : ι → SlotList W) :
+theorem bag_nil : (nil W).bag = 0 := total_nil _
+theorem bag_single (w : W) : (single w).bag = {w} := total_single _ _
+theorem bag_prod : (l.prod l').bag = l.bag + l'.bag := total_prod _ _ _
+theorem bag_pi [Fintype ι] (d : ι → SlotList W) :
     (pi d).bag = ∑ i, (d i).bag := total_pi _ _
 
 theorem bag_eq_map : l.bag = Finset.univ.val.map l.slot := by
@@ -86,10 +87,10 @@ theorem bag_eq_map : l.bag = Finset.univ.val.map l.slot := by
   rw [← Multiset.sum_map_singleton (Finset.univ.val.map l.slot), Multiset.map_map]
   rfl
 
-@[slot_simp] theorem bag_map (f : W → W') :
+theorem bag_map (f : W → W') :
     (l.map f).bag = l.bag.map f := by rw [bag_eq_map,bag_eq_map,Multiset.map_map]; rfl
 
-@[slot_simp] theorem card_bag : l.bag.card = l.size := by
+theorem card_bag : l.bag.card = l.size := by
   simp [bag_eq_map,size]
 
 theorem total_bag (f : W → V) : l.total f = (l.bag.map f).sum := by
@@ -125,12 +126,12 @@ theorem bag_onto : Function.Surjective (@bag W) := by
   | empty => exact ⟨_,bag_nil⟩
   | @cons w b ih =>
     obtain ⟨d,rfl⟩ := ih
-    exact ⟨(single w).prod d, by simp [slot_simp]⟩
+    exact ⟨(single w).prod d, by simp [_root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.card_bag, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.total_nil, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.total_pi, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.size_nil, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.bag_single, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.size_prod, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.size_map, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.all_nil, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.all_map, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.all_pi, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.bag_prod, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.bag_map, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.bag_nil, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.size_pi, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.size_single, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.bag_pi, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.total_ofFamily, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.all_single, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.total_map, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.total_prod, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.all_ofFamily, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.all_prod, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.size_ofFamily, _root_.OAI.NumberTheory.EllipticRank.Gems.SlotList.total_single]⟩
 
 /-- Present multiset as slot list. -/
 def ofBag (b : Multiset W) : SlotList W := (bag_onto b).choose
 
-@[slot_simp] theorem bag_ofBag (b : Multiset W) : (ofBag b).bag = b := (bag_onto b).choose_spec
+theorem bag_ofBag (b : Multiset W) : (ofBag b).bag = b := (bag_onto b).choose_spec
 
 variable {l l'}
 

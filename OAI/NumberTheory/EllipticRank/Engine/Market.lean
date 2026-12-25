@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Engine.Budget
 public import OAI.NumberTheory.RankCircuits.HX.Signature
@@ -66,7 +67,6 @@ structure Layout (B : Budget G s) (K : Sig G) where
     (h : Legal W) {k} (v : Coef k (port (Knobs.pi W))) :
     (∀ i, (route (Knobs.eval W i)).mapCoef v = 0) → v = 0
 
-attribute [legal] Layout.legal_port Layout.legal_eye Layout.legal_route
 
 /-- Input sufficient for the engine. -/
 structure Motor (B : Budget G s) (K : Sig G) extends Market B, Layout B K where

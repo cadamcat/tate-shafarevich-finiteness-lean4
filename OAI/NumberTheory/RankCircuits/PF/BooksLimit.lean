@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.PF.Fit
@@ -110,8 +111,82 @@ lemma limit_exists (hv : Valid a c) (l : Listing S K) :
   obtain ⟨d,hd⟩ := bound Listing.empty l
   have ev : ∀ᶠ i in M.f, record a c l i ∈ Set.Icc (-1-d) (b+1) := by
     filter_upwards [hb,hd,(M.empty hv).eventually (Icc_mem_nhds
-      (by cash : (-1:ℝ)<0) (by cash : (0:ℝ)<1))] with i hi hi' h
-    constructor <;> cash [h.1,h.2]
+      (by (set_option backward.isDefEq.respectTransparency false in
+           let q2 : (Cash.Proof.Setup ℝ) := { f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }
+           have q3 := @Cash.Proof.cLeaf ℝ q2 Cash.Proof.eps (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+           have q4 := Cash.Proof.normNeg _ _ _ (@Cash.Proof.normOne ℝ q2) q3
+           have q5 := Cash.Proof.normNeg _ _ _ (@Cash.Proof.normZero ℝ q2) (@Cash.Proof.azl ℝ q2 Cash.Proof.z)
+           have q6 := @Cash.Proof.azr ℝ q2 (Cash.Proof.leaf ⟨0, 1, 0⟩ Cash.Proof.eps)
+           have q8 := @Cash.Proof.cLeaf ℝ q2 Cash.Proof.eps (⟨0, 1, 0⟩) (⟨1, 0, 0⟩) rfl
+           have q10 := fun (q1 : @Not (@LT.lt ℝ _ (-1) 0)) => have q7 := (Cash.Proof.certify Cash.Proof.Kind.ge _ _ _ (Cash.Proof.normSub _ _ _ _ _ q4 q5 q6) (Cash.Proof.negLT _ _ _ q1) :); have q9 := (Cash.Proof.hadd _ _ _ _ _ q7
+             (@Cash.Proof.hpos ℝ q2 (⟨1, 0, 0⟩) rfl) q8 :); (Cash.Proof.hfalse q9 :)
+           exact Classical.byContradiction q10) : (-1:ℝ)<0) (by (set_option backward.isDefEq.respectTransparency false in
+                                                                 let q2 : (Cash.Proof.Setup ℝ) := { f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }
+                                                                 have q3 := @Cash.Proof.cLeaf ℝ q2 Cash.Proof.eps (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+                                                                 have q4 := Cash.Proof.normNeg _ _ _ (@Cash.Proof.normOne ℝ q2) q3
+                                                                 have q5 := @Cash.Proof.azl ℝ q2 (Cash.Proof.leaf ⟨0, 1, 0⟩ Cash.Proof.eps)
+                                                                 have q6 := Cash.Proof.normSub _ _ _ _ _ (@Cash.Proof.normZero ℝ q2) q4 q5
+                                                                 have q8 := @Cash.Proof.cLeaf ℝ q2 Cash.Proof.eps (⟨0, 1, 0⟩) (⟨1, 0, 0⟩) rfl
+                                                                 have q10 := fun (q1 : @Not (@LT.lt ℝ _ 0 1)) => have q7 := (Cash.Proof.certify Cash.Proof.Kind.ge _ _ _ q6 (Cash.Proof.negLT _ _ _ q1) :);
+                                                                   have q9 := (Cash.Proof.hadd _ _ _ _ _ q7 (@Cash.Proof.hpos ℝ q2 (⟨1, 0, 0⟩) rfl) q8 :); (Cash.Proof.hfalse q9 :)
+                                                                 exact Classical.byContradiction q10) : (0:ℝ)<1))] with i hi hi' h
+    constructor <;> (first
+                     | (set_option backward.isDefEq.respectTransparency false in
+                        rename_i qi1 qi2 _
+                        let q2 : (Cash.Proof.Setup ℝ) := { f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }
+                        have q3 := @Cash.Proof.normAtom ℝ q2 (record a c Listing.empty i)
+                        have q4 := @Cash.Proof.cLeaf ℝ q2 Cash.Proof.eps (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+                        have q5 := Cash.Proof.normNeg _ _ _ (@Cash.Proof.normOne ℝ q2) q4
+                        have q6 := @Cash.Proof.cLeaf ℝ q2 Cash.Proof.eps (⟨0, 1, 0⟩) (⟨1, 0, 0⟩) rfl
+                        have q7 := Cash.Proof.normSub _ _ _ _ _ q3 (Cash.Proof.normNeg _ _ _ q5 q6) (@Cash.Proof.ajs ℝ _ _ _)
+                        have q8 := Cash.Proof.certify Cash.Proof.Kind.ge _ _ _ q7 (@And.left _ _ h)
+                        have q9 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre (record a c l i) 1 Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+                        have q10 := Cash.Proof.normNeg _ _ _ (@Cash.Proof.normAtom ℝ q2 (record a c l i)) q9
+                        have q11 := @Cash.Proof.aj ℝ q2 (Cash.Proof.leaf ⟨1, 0, 0⟩ (Cash.Proof.pre (record a c Listing.empty i) 1 Cash.Proof.eps)) (Cash.Proof.leaf ⟨0, 1, 0⟩ (Cash.Proof.pre (record a c l i) 1 Cash.Proof.eps))
+                        have q12 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre (record a c Listing.empty i) 1 Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+                        have q13 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre (record a c l i) 1 Cash.Proof.eps) (⟨0, 1, 0⟩) (⟨1, 0, 0⟩) rfl
+                        have q14 := Cash.Proof.both _ _ _ _ _ _ _ q12 q13 (@Cash.Proof.azl ℝ q2 Cash.Proof.z)
+                        have q15 := Cash.Proof.normNeg _ _ _ (Cash.Proof.normSub _ _ _ _ _ q3 q10 q11) q14
+                        have q16 := Cash.Proof.normSub _ _ _ _ _ (@Cash.Proof.normAtom ℝ q2 d) q15 (@Cash.Proof.right0 ℝ _ _ _ _ _ _ (@Cash.Proof.ajs ℝ _ _ _) (@Cash.Proof.aj ℝ _ _ _))
+                        have q17 := Cash.Proof.certify Cash.Proof.Kind.ge _ _ _ q16 hi'
+                        have q18 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre d 1 Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+                        have q19 := Cash.Proof.normNeg _ _ _ (@Cash.Proof.normAtom ℝ q2 d) q18
+                        have q20 := @Cash.Proof.aj ℝ q2 (Cash.Proof.leaf ⟨0, 1, 0⟩ Cash.Proof.eps) (Cash.Proof.leaf ⟨0, 1, 0⟩ (Cash.Proof.pre d 1 Cash.Proof.eps))
+                        have q21 := @Cash.Proof.aj ℝ q2 (Cash.Proof.node (Cash.Proof.leaf ⟨0, 1, 0⟩ Cash.Proof.eps) (Cash.Proof.leaf ⟨0, 1, 0⟩ (Cash.Proof.pre d 1 Cash.Proof.eps))) (Cash.Proof.leaf ⟨0, 1, 0⟩ (Cash.Proof.pre
+                          (record a c l i) 1 Cash.Proof.eps))
+                        have q22 := Cash.Proof.normSub _ _ _ _ _ (Cash.Proof.normSub _ _ _ _ _ q5 q19 q20) q10 q21
+                        have q26 := fun (q1 : ¬-1 - d ≤ record a c l i) => have q23 := (Cash.Proof.certify Cash.Proof.Kind.gt _ _ _ q22 (Cash.Proof.negLE _ _ _ q1) :); have q24 := (Cash.Proof.hadd _ _ _ _ _ q17 q23
+                          (@Cash.Proof.both ℝ _ _ _ _ _ _ _ _ (@Cash.Proof.both ℝ _ _ _ _ _ _ _ _ (@Cash.Proof.ajs ℝ _ _ _) q18 (@Cash.Proof.azr ℝ _ _)) q9 (@Cash.Proof.azr ℝ _ _)) :);
+                          have q25 := (Cash.Proof.hadd _ Cash.Proof.Kind.gt _ _ _ q8 q24 (@Cash.Proof.both ℝ _ _ _ _ _ _ _ _ q4 q12 (@Cash.Proof.azl ℝ q2 Cash.Proof.z)) :); (Cash.Proof.hfalse q25 :)
+                        exact Classical.byContradiction q26)
+                     | (set_option backward.isDefEq.respectTransparency false in
+                        rename_i qi1 qi2 _
+                        let q2 : (Cash.Proof.Setup ℝ) := { f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }
+                        have q3 := @Cash.Proof.normAtom ℝ q2 (record a c Listing.empty i)
+                        have q4 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre (record a c Listing.empty i) 1 Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+                        have q5 := @Cash.Proof.aj ℝ q2 (Cash.Proof.leaf ⟨1, 0, 0⟩ Cash.Proof.eps) (Cash.Proof.leaf ⟨0, 1, 0⟩ (Cash.Proof.pre (record a c Listing.empty i) 1 Cash.Proof.eps))
+                        have q6 := Cash.Proof.normSub _ _ _ _ _ (@Cash.Proof.normOne ℝ q2) (Cash.Proof.normNeg _ _ _ q3 q4) q5
+                        have q7 := @Cash.Proof.certify _ q2 Cash.Proof.Kind.ge _ _ _ q6 (And.right h)
+                        have q8 := Cash.Proof.normSub _ _ _ _ _ (@Cash.Proof.normAtom ℝ q2 (record a c l i)) (Cash.Proof.normNeg _ _ _ q3 q4) (@Cash.Proof.ajs ℝ _ _ _)
+                        have q9 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre (record a c Listing.empty i) 1 Cash.Proof.eps) (⟨0, 1, 0⟩) (⟨1, 0, 0⟩) rfl
+                        have q10 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre (record a c l i) 1 Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+                        have q11 := Cash.Proof.both _ _ _ _ _ _ _ q9 q10 (@Cash.Proof.azl ℝ q2 Cash.Proof.z)
+                        have q12 := @Cash.Proof.ajs ℝ q2 (Cash.Proof.leaf ⟨1, 0, 0⟩ (Cash.Proof.pre b 1 Cash.Proof.eps)) (Cash.Proof.node (Cash.Proof.leaf ⟨1, 0, 0⟩ (Cash.Proof.pre (record a c Listing.empty i) 1 Cash.Proof.eps))
+                          (Cash.Proof.leaf ⟨0, 1, 0⟩ (Cash.Proof.pre (record a c l i) 1 Cash.Proof.eps)))
+                        have q13 := Cash.Proof.normSub _ _ _ _ _ (@Cash.Proof.normAtom ℝ q2 b) (Cash.Proof.normNeg _ _ _ q8 q11) q12
+                        have q14 := Cash.Proof.certify Cash.Proof.Kind.ge _ _ _ q13 hi
+                        have q15 := @Cash.Proof.cLeaf ℝ q2 Cash.Proof.eps (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+                        have q16 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre b 1 Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+                        have q17 := Cash.Proof.both _ _ _ _ _ _ _ q15 q16 (@Cash.Proof.azl ℝ q2 Cash.Proof.z)
+                        have q18 := Cash.Proof.normNeg _ _ _ (@Cash.Proof.normAdd ℝ _ b _ _ _ _ (@Cash.Proof.normAtom ℝ q2 b) (@Cash.Proof.normOne ℝ q2) (@Cash.Proof.ajs ℝ _ _ _)) q17
+                        have q19 := @Cash.Proof.ajs ℝ q2 (Cash.Proof.leaf ⟨1, 0, 0⟩ (Cash.Proof.pre (record a c l i) 1 Cash.Proof.eps)) (Cash.Proof.leaf ⟨0, 1, 0⟩ Cash.Proof.eps)
+                        have q20 := @Cash.Proof.aj ℝ q2 (Cash.Proof.node (Cash.Proof.leaf ⟨0, 1, 0⟩ Cash.Proof.eps) (Cash.Proof.leaf ⟨1, 0, 0⟩ (Cash.Proof.pre (record a c l i) 1 Cash.Proof.eps))) (Cash.Proof.leaf ⟨0, 1, 0⟩
+                          (Cash.Proof.pre b 1 Cash.Proof.eps))
+                        have q21 := Cash.Proof.normSub _ _ _ _ _ (@Cash.Proof.normAtom ℝ q2 (record a c l i)) q18 (Cash.Proof.right0 _ _ _ _ _ q19 q20)
+                        have q25 := fun (q1 : ¬record a c l i ≤ b + 1) => have q22 := (Cash.Proof.certify Cash.Proof.Kind.gt _ _ _ q21 (Cash.Proof.negLE _ _ _ q1) :); have q23 := (Cash.Proof.hadd _ _ _ _ _ q14 q22
+                          (@Cash.Proof.both ℝ _ _ _ _ _ _ _ _ (@Cash.Proof.both ℝ _ _ _ _ _ _ _ _ (@Cash.Proof.ajs ℝ _ _ _) (@Cash.Proof.cLeaf ℝ _ _ _ _ rfl) (@Cash.Proof.azr ℝ _ _)) q16 (@Cash.Proof.azr ℝ _ _)) :);
+                          have q24 := (Cash.Proof.hadd _ Cash.Proof.Kind.gt _ _ _ q7 q23 (@Cash.Proof.both ℝ _ _ _ _ _ _ _ _ q15 q9 (@Cash.Proof.azl ℝ q2 Cash.Proof.z)) :); (Cash.Proof.hfalse q24 :)
+                        exact Classical.byContradiction q25))
   obtain ⟨x,_,hx⟩ := isCompact_Icc.ultrafilter_le_nhds (M.double.map (record a c l))
     (le_principal_iff.mpr ev)
   exact tendsto_nhds_limUnder ⟨x,hx⟩

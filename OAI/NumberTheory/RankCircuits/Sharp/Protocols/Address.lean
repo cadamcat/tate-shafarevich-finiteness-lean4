@@ -41,7 +41,19 @@ theorem depth_pos : 0 < p.depth :=
 
 theorem postage_eq : p.h * p.rate = p.u * p.θ := by
   unfold h rate wt depth u θ
-  have a : 0 < p.t.a := by lcash only
+  have a : 0 < p.t.a := by (set_option backward.isDefEq.respectTransparency false in
+                            rename_i qi1 qi2
+                            let q2 : (Cash.Proof.Setup ℝ) := { f := instField, o := linearOrder, h := instIsStrictOrderedRing }
+                            have q3 := @Cash.Proof.certify _ q2 Cash.Proof.Kind.gt _ _ _ (@Cash.Proof.normSub ℝ _ _ _ _ _ _ (@Cash.Proof.normAtom ℝ _ _) (@Cash.Proof.normNeg ℝ _ _ _ _ (@Cash.Proof.normZero ℝ _) (@Cash.Proof.azl ℝ _ _))
+                              (@Cash.Proof.azr ℝ _ _)) (And.left (span p.t))
+                            have q4 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre p.t.a 1 Cash.Proof.eps) (⟨0, 1, 0⟩) (⟨1, 0, 0⟩) rfl
+                            have q5 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre p.t.a 1 Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+                            have q6 := Cash.Proof.normNeg _ _ _ (@Cash.Proof.normAtom ℝ q2 p.t.a) q5
+                            have q7 := @Cash.Proof.azl ℝ q2 (Cash.Proof.leaf ⟨0, 1, 0⟩ (Cash.Proof.pre p.t.a 1 Cash.Proof.eps))
+                            have q8 := Cash.Proof.normSub _ _ _ _ _ (@Cash.Proof.normZero ℝ q2) q6 q7
+                            have q11 := fun (q1 : ¬0 < p.t.a) => have q9 := (Cash.Proof.certify Cash.Proof.Kind.ge _ _ _ q8 (Cash.Proof.negLT _ _ _ q1) :); have q10 := (Cash.L.intersect _ 1 6 (Cash.L.packD _ _ q3) (Cash.L.negD _ _ 5 q4
+                              (Cash.L.packD _ _ q9)) :); (Cash.L.botD _ q10 :)
+                            exact Classical.byContradiction q11)
   field_simp
 
 theorem parcels : Function.Bijective (fun m : N → p.M => fun j => p.parcel j m) := by

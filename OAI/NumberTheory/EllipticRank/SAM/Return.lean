@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.XTR.Metric
 public import OAI.NumberTheory.RankCircuits.Flags.Score
@@ -37,13 +38,20 @@ theorem pair_CS : |X.pair Y| ≤ X.norm * Y.norm := by
 theorem pair_add : X.pair Y + X.pair Z ≤ X.pair (Y+Z) := by
   simpa only [pair_comm _ X] using Y.pair_superadd Z X
 
-theorem norm_box {X : V.Flag} {b} (h : X.box b) (m : G.Mod b := by score_mod) :
+theorem norm_box {X : V.Flag} {b} (h : X.box b) (m : G.Mod b) :
     X.norm ^ 2 ≤ (G.res b)^2 * V.dim :=
   by simpa using (h.finePt m).norm_sq
 
 theorem norm_unit {X : V.Flag} (h : X.Within 0 1) : X.norm ^ 2 ≤ V.dim := by
   have b : X.box 1 := h.mono (by norm_num) le_rfl
-  simpa using norm_box b
+  simpa using norm_box (m := by (set_option backward.isDefEq.respectTransparency false in
+                       have q2 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                       let q3 : Tropic.Kit := { K := Hy ℝ, field := instFieldHy, order := instLinearOrderHy, strict := q2 }
+                       let q4 := Tropic.Step.one q3
+                       let q5 : (Tropic.Basis q3) := { base := 3, env := fun h => q4 }
+                       have q7 := fun (q1 : ¬Scale.Mod G 1) => have q6 := (Tropic.Mag.forceOut _ _ _ _ _ _ (Tropic.spot_intro q3 q5 0 q4 3 rfl rfl) _ _ (Tropic.spot_intro q3 q5 0 q4 3 rfl rfl) q1 (Tropic.Step.cmp_z q3
+                         (Scale.v G) q4 q4 q1) _ (Tropic.Mag.zero q3 q5 (Scale.v G)) (@Tropic.checked q3 q5 _ 3 rfl rfl) :); (Tropic.Mag.finish _ _ q6 :)
+                       exact Classical.byContradiction q7)) b
 
 variable {X}
 /-- Return map, for an axis (p,m). -/
@@ -53,9 +61,20 @@ def energy (p m X : V.Flag) : G.R := X.d (ringBack p m X)^2
 see `Axis.energy_le` and `Axis.width_le`. -/
 def width (p m X : V.Flag) : G.R := - X.pair p - X.pair m
 
-@[legal] theorem legal_ringBack : Legal (@ringBack G kx C) := by unfold ringBack; legal
-@[legal] theorem legal_energy : Legal (@energy G kx C) := by unfold energy; legal
-@[legal] theorem legal_width : Legal (@width G kx C) := by unfold width; legal
+theorem legal_ringBack : Legal (@ringBack G kx C) := by unfold ringBack; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => plot_fun fun J_3 r_2 x_3 a => Plot.app (Plot.app (Plot.app
+                                                          (Flag.legal_add J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3)
+                                                          (plot_id J_3)))))) (Plot.app (Plot.app (Plot.app (Flag.legal_add J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3)
+                                                          (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) ‹Plot x_3›) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app
+                                                          (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))
+theorem legal_energy : Legal (@energy G kx C) := by unfold energy; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => plot_fun fun J_3 r_2 x_3 a => Plot.app (Scale.legal_pow 2 J_3) (Plot.app
+  (Plot.app (Plot.app (legal_d J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) ‹Plot x_3›) (Plot.app (Plot.app
+  (Plot.app (Plot.app (legal_ringBack J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app
+  (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))) ‹Plot x_3›))
+theorem legal_width : Legal (@width G kx C) := by unfold width; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => plot_fun fun J_3 r_2 x_3 a => Plot.app (Plot.app (Scale.legal_sub J_3)
+                                                    (Plot.app (Scale.legal_neg J_3) (Plot.app (Plot.app (Plot.app (legal_pair J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app
+                                                    (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) ‹Plot x_3›) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app
+                                                    (legal_ieval_const r_2 J_3) (plot_id J_3))))))) (Plot.app (Plot.app (Plot.app (legal_pair J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app
+  (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) ‹Plot x_3›) (Plot.app (Plot.asLegal ‹Plot x_2› J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))
 
 def Axis (p m : V.Flag) : Prop := p + m = 0
 
@@ -73,7 +92,19 @@ theorem return_const (a ma) : ringBack p m (V.const a ma) = V.const a ma := by
   rw [ringBack,plus_comm _ p,plus_const,shift_add,h.add,zero_shift]
 
 theorem within (w : X.Within 0 1) : (ringBack p m X).Within 0 1 := by
-  rw [within_iff (V:=V) _ 0 1] at w ⊢
+  rw [within_iff (V:=V)
+                                           (ma := by (set_option backward.isDefEq.respectTransparency false in
+                                           have q2 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                                           let q3 : Tropic.Kit := { K := Hy ℝ, field := instFieldHy, order := instLinearOrderHy, strict := q2 }
+                                           have q5 := fun (q1 : ¬Scale.Mod G 0) => Tropic.Step.cmp_z q3 (Scale.v G) (Tropic.Step.zero q3) (Tropic.Step.one q3) q1 (@Eq.refl (Hy ℝ) (Tropic.Step.zero q3))
+                                           exact Classical.byContradiction q5)) (mb := by (set_option backward.isDefEq.respectTransparency false in
+                                           have q2 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                                           let q3 : Tropic.Kit := { K := Hy ℝ, field := instFieldHy, order := instLinearOrderHy, strict := q2 }
+                                           let q4 := Tropic.Step.one q3
+                                           let q5 : (Tropic.Basis q3) := { base := 3, env := fun h => q4 }
+                                           have q7 := fun (q1 : ¬Scale.Mod G 1) => have q6 := (Tropic.Mag.forceOut _ _ _ _ _ _ (Tropic.spot_intro q3 q5 0 q4 3 rfl rfl) _ _ (Tropic.spot_intro q3 q5 0 q4 3 rfl rfl) q1 (Tropic.Step.cmp_z q3
+                                             (Scale.v G) q4 q4 q1) _ (Tropic.Mag.zero q3 q5 (Scale.v G)) (@Tropic.checked q3 q5 _ 3 rfl rfl) :); (Tropic.Mag.finish _ _ q6 :)
+                                           exact Classical.byContradiction q7)) _ 0 1] at w ⊢
   constructor
   · rw [←h.return_const]; exact add_mono (add_mono w.1 le_rfl) le_rfl
   · rw [←h.return_const]; exact add_mono (add_mono w.2 le_rfl) le_rfl

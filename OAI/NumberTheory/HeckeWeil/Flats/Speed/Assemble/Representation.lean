@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Level
 
@@ -14,7 +15,7 @@ open scoped Classical
 
 variable {c : Scale}
 
-@[oom_inline] abbrev Tape (c : Scale) := c.Tick → c.Input
+abbrev Tape (c : Scale) := c.Tick → c.Input
 
 /-- An instruction for single block -/
 @[ext] structure Command (l : Level c) (key : Bank) where
@@ -29,12 +30,69 @@ variable {c : Scale}
 
 section
 variable (l : Level c) (key : Bank)
-derive_bus Command l key
-derive_bus Ticket l key
+instance _root_.OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Command.bus : Bus (Command l key) := Bus.equiv
+  (Equiv.mk (fun p : Command l key => (p.knob, p.read)) (fun t : key.α × (l.Time → c.Tick) => (⟨t.1, t.2⟩ : Command l key)) (fun _ => rfl) (fun _ => rfl))
+
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Command.bus_width :
+    width (Command l key) = width (key.α × (l.Time → c.Tick)) := rfl
+
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Command.bus_mk :
+    Gates (fun t : key.α × (l.Time → c.Tick) => (⟨t.1, t.2⟩ : Command l key)) 0 := Cost.own (key.α × (l.Time → c.Tick))
+
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Command.bus_proj_knob :
+    Gates (fun p : Command l key => p.knob) 0 :=
+  let h : Cost (.own (Command l key)) (fun p : Command l key => (p.knob, p.read)) 0 := Cost.own (Command l key)
+  (Cost.fst h)
+
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Command.bus_proj_read :
+    Gates (fun p : Command l key => p.read) 0 :=
+  let h : Cost (.own (Command l key)) (fun p : Command l key => (p.knob, p.read)) 0 := Cost.own (Command l key)
+  (Cost.snd h)
+
+instance _root_.OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Command.bus_pin : Finite (Pin (Command l key)) :=
+  inferInstanceAs (Finite (Pin (key.α × (l.Time → c.Tick))))
+
+instance _root_.OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Command.bus_finite : Finite (Command l key) := Bus.finite (Command l key)
+
+instance _root_.OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Command.bus_ready : Ready (Command l key) :=
+  Ready.equiv
+    (Equiv.mk (fun p : Command l key => (p.knob, p.read)) (fun t : key.α × (l.Time → c.Tick) => (⟨t.1, t.2⟩ : Command l key)) (fun _ => rfl) (fun _ => rfl))
+instance _root_.OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Ticket.bus : Bus (Ticket l key) := Bus.equiv
+  (Equiv.mk (fun p : Ticket l key => (p.ok, (p.exp, p.cmd))) (fun t : Bool × Signed l.cap × (l.Block → Speed.Assemble.Command l key) => (⟨t.1, t.2.1, t.2.2⟩ : Ticket l key)) (fun _ => rfl) (fun _ => rfl))
+
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Ticket.bus_width :
+    width (Ticket l key) = width (Bool × Signed l.cap × (l.Block → Speed.Assemble.Command l key)) := rfl
+
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Ticket.bus_mk :
+    Gates (fun t : Bool × Signed l.cap × (l.Block → Speed.Assemble.Command l key) => (⟨t.1, t.2.1, t.2.2⟩ : Ticket l key)) 0 := Cost.own (Bool × Signed l.cap × (l.Block → Speed.Assemble.Command l key))
+
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Ticket.bus_proj_ok :
+    Gates (fun p : Ticket l key => p.ok) 0 :=
+  let h : Cost (.own (Ticket l key)) (fun p : Ticket l key => (p.ok, (p.exp, p.cmd))) 0 := Cost.own (Ticket l key)
+  (Cost.fst h)
+
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Ticket.bus_proj_exp :
+    Gates (fun p : Ticket l key => p.exp) 0 :=
+  let h : Cost (.own (Ticket l key)) (fun p : Ticket l key => (p.ok, (p.exp, p.cmd))) 0 := Cost.own (Ticket l key)
+  (Cost.fst (Cost.snd h))
+
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Ticket.bus_proj_cmd :
+    Gates (fun p : Ticket l key => p.cmd) 0 :=
+  let h : Cost (.own (Ticket l key)) (fun p : Ticket l key => (p.ok, (p.exp, p.cmd))) 0 := Cost.own (Ticket l key)
+  (Cost.snd (Cost.snd h))
+
+instance _root_.OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Ticket.bus_pin : Finite (Pin (Ticket l key)) :=
+  inferInstanceAs (Finite (Pin (Bool × Signed l.cap × (l.Block → Speed.Assemble.Command l key))))
+
+instance _root_.OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Ticket.bus_finite : Finite (Ticket l key) := Bus.finite (Ticket l key)
+
+instance _root_.OAI.NumberTheory.HeckeWeil.Flats.Speed.Assemble.Ticket.bus_ready : Ready (Ticket l key) :=
+  Ready.equiv
+    (Equiv.mk (fun p : Ticket l key => (p.ok, (p.exp, p.cmd))) (fun t : Bool × Signed l.cap × (l.Block → Speed.Assemble.Command l key) => (⟨t.1, t.2.1, t.2.2⟩ : Ticket l key)) (fun _ => rfl) (fun _ => rfl))
 end
 
 /-- Block input type -/
-@[oom_inline] abbrev Frame (l : Level c) (key : Bank) :=
+abbrev Frame (l : Level c) (key : Bank) :=
   key.α × (l.Time → c.Input)
 
 def Command.frame {l : Level c} {key : Bank}
@@ -58,8 +116,6 @@ structure Rep (l : Level c) where
   run : Frame l key × bank.α → Finish l.n l.w (Fin l.calls)
   gates : Gates run l.cost
 
-attribute [wire_rule] Rep.gates_issue Rep.gates
-attribute [oom_hint] Rep.small Rep.size_key Rep.size_bank
 
 variable {l : Level c} (r : Rep l)
 

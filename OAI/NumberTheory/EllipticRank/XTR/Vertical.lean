@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.EllipticRank.XTR.Sector
@@ -26,7 +27,6 @@ structure Band (G : Scale) (V : E.Obj) where
   sl_south : G.Tiny (slack south).val
   sl_north : G.Tiny (slack north).val
 
-attribute [legal] Band.legal_slack
 
 def Band.Tight (b : Band G V) (a : V.Sector) : Prop :=
   b.south ≤ a ∧ a ≤ b.north ∧ G.Tiny (b.slack a).val

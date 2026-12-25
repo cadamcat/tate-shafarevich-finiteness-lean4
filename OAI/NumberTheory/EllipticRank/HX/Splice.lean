@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.HX.Biprod
 public import OAI.NumberTheory.RankCircuits.HX.Join
@@ -24,14 +25,16 @@ theorem splice_dim (f : X ⟶ₕ Y) (U : X.Sub) (V : Y.Sub) :
   linarith
 
 theorem id_preimage (U : X.Sub) : (id X).preimage U = U := by ext; simp
-theorem id_image (U : X.Sub) : (id X).image U = U := by ext; simp [hx_mem]
+theorem id_image (U : X.Sub) : (id X).image U = U := by ext; simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_join, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom]
 
 end Hom
 namespace Obj.Sub
 variable {X : C.Obj} (U V : X.Sub) (I : NSA.Obj.{0}) [G.Small I]
 
 theorem pow_bot : (⊥ : X.Sub).pow I = ⊥ := pi_bot
-theorem pow_top : (⊤ : X.Sub).pow I = ⊤ := pi_top (by legal)
+theorem pow_top : (⊤ : X.Sub).pow I = ⊤ := pi_top (by exact fun I_1 => plot_fun fun J r x a => legal_auto X J)
 
-theorem pow_inf : (U ⊓ V).pow I = U.pow I ⊓ V.pow I := pi_inf
-theorem pow_sup : (U ⊔ V).pow I = U.pow I ⊔ V.pow I := pi_sup
+theorem pow_inf : (U ⊓ V).pow I = U.pow I ⊓ V.pow I := pi_inf (hA := by exact fun I_1 => plot_fun fun J r x a => legal_auto X J) (hU := by exact fun I_1 => plot_fun fun J r x a => legal_auto U J)
+  (hV := by exact fun I_1 => plot_fun fun J r x a => legal_auto V J)
+theorem pow_sup : (U ⊔ V).pow I = U.pow I ⊔ V.pow I := pi_sup (hA := by exact fun I_1 => plot_fun fun J r x a => legal_auto X J) (hU := by exact fun I_1 => plot_fun fun J r x a => legal_auto U J)
+  (hV := by exact fun I_1 => plot_fun fun J r x a => legal_auto V J)

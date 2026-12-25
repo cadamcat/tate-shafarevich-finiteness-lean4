@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.RankCircuits.HX.Weight
 
@@ -22,7 +23,7 @@ theorem grade_whereIn (U : C.Zone A) (f : kx.Arr A B) (V : C.Zone B) :
   let g := f.comp (Knobs.fst A B) - Knobs.snd A B
   have e : (U.prod V).image g = U.image f ⊔ V := by
     ext x
-    simp [g,hx_mem,Pin.exists_pair]
+    simp [g,_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom,Pin.exists_pair]
     constructor
     · rintro ⟨a,b,⟨ha,hb⟩,rfl⟩
       exact ⟨a, ha, _, V.neg_mem hb, (sub_eq_add_neg ..).symm⟩
@@ -41,7 +42,7 @@ theorem submod (U V : C.Zone A) :
     w (U ⊓ V) + w (U ⊔ V) ≤ w U + w V := by
   have e : U ⊓ V = U.whereIn (Knobs.id A) V := by ext; simp
   rw [e]
-  have j : U.image (Knobs.id A) = U := by ext; simp [hx_mem]
+  have j : U.image (Knobs.id A) = U := by ext; simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom]
   simpa only [j] using hw.grade_whereIn U (Knobs.id A) V
 
 theorem inf_le (U V : C.Zone A) : w (U ⊓ V) ≤ w U + w V :=
@@ -70,7 +71,7 @@ theorem sup_zero {U V : C.Zone A} (hu : w U = 0) (hv : w V = 0) : w (U ⊔ V) = 
 
 theorem pi_zero {I : NSA.Obj.{0}} [G.Small I] {W : I → kx.Wire}
     {U : ∀ i, C.Zone (W i)} (h : ∀ i, w (U i) = 0)
-    (hW : Legal W := by legal) (hU : Legal U := by legal) :
+    (hW : Legal W) (hU : Legal U) :
     w (Zone.pi U) = 0 := by rw [hw.pi U hW hU]; simp only [h]; simp
 
 end OAI.NumberTheory.RankCircuits.HX.IsWeight

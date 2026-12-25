@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Plate
 public import OAI.NumberTheory.EllipticRank.Flux.Width
@@ -40,7 +41,17 @@ theorem legal_read (A : Wire) :
   let k (A : Wire) (U : (b.slot A).Sub) (_ : b.Valid U) := w.pass (A := A) U
   have lk : Legal k := w.legal_pass
   change Legal (fun x (h : b.Tight x) => k A (b.wrap x) h.wrap_valid)
-  legal
+  exact fun I =>
+          plot_fun fun J r x a =>
+            plot_fun fun J_1 r x_1 a =>
+              Plot.app
+                (Plot.app (Plot.app (lk J_1) (legal_auto A J_1))
+                  (Plot.app
+                    (Plot.app (Plot.app (legal_wrap b J_1) (legal_auto A.ix J_1))
+                      (plot_proof fun i => Little.on._proof_1 (high z) A))
+                    (Plot.app (Plot.asLegal ‹Plot x› J_1)
+                      (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))))
+                (plot_proof fun i => Tight.wrap_valid (x_1 i))
 
 variable (A) {x y : (p.V.pow A.ix).Sector}
 
@@ -72,9 +83,10 @@ theorem read_sup (hx : b.Tight x) (hy : b.Tight y) :
 theorem read_onto {T : NSA.Obj.{0}} [Testable T] {U : T → w.K.Zone A} (l : Legal U) :
     ∃ x : T → (p.V.pow A.ix).Sector, Legal x ∧ (∀ t, b.Tight (x t)) ∧ ∀ t, w.read A (x t) = U t := by
   obtain ⟨P,r,s,g⟩ := Testable.exists_retract (A := T)
-  obtain ⟨y,ly,v,e⟩ := w.onto (A := fun _ : P => A) (by legal) (V := fun p => U (r p)) (by legal)
+  obtain ⟨y,ly,v,e⟩ := w.onto (A := fun _ : P => A) (by exact fun I => plot_fun fun J r x a => legal_auto A J) (V := fun p => U (r p)) (by exact fun I => plot_fun fun J r_1 x a => Plot.app (l J) (Plot.app (legal_ieval_const r J) ‹Plot x›))
   have h t : b.Valid (y (s t)) := v (s t)
-  exact ⟨fun t => b.release (y (s t)), by legal,fun t => (h t).2,
+  exact ⟨fun t => b.release (y (s t)), by exact fun I => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (legal_release b J) (legal_auto A.ix J)) (plot_proof fun i => wire_small A)) (Plot.app (ly J) (Plot.app
+                                            (legal_ieval_const s J) ‹Plot x›)),fun t => (h t).2,
     fun t => by rw [read,(h t).1.wrap,e,g]⟩
 
 /-- Whole room on a small wire. -/
@@ -86,7 +98,7 @@ instance whole : Whole (w.room A) where
   le U := by
     change w.K.Zone A at U
     change U ≤ w.read A (b.n.pow _)
-    obtain ⟨x,_,t,e⟩ := w.read_onto A (U := fun _ : fixed Unit => U) (by legal)
+    obtain ⟨x,_,t,e⟩ := w.read_onto A (U := fun _ : fixed Unit => U) (by exact fun I => plot_fun fun J r x a => legal_auto U J)
     exact (e (std ())).symm.le.trans (w.read_mono A (t _) b.tight_n (t _).2.1)
 
 theorem room_dim : (w.room A).dim = compileScale.res (hcard A.ix) := by
@@ -101,7 +113,17 @@ theorem legal_post :
   let k (x) (_ : b.Tight x) := w.read A x
   have lk : Legal k := w.legal_read A
   change Legal (fun x h => (w.room A).subzone (k x h))
-  legal
+  exact fun I =>
+          plot_fun fun J r x a =>
+            plot_fun fun J_1 r x_1 a =>
+              Plot.app
+                (Plot.app (Plot.app (legal_subzone J_1) (legal_auto (room w A) J_1))
+                  (plot_proof fun i => whole w A))
+                (Plot.app
+                  (Plot.app (lk J_1)
+                    (Plot.app (Plot.asLegal ‹Plot x› J_1)
+                      (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))
+                  (plot_proof fun i => x_1 i))
 
 theorem post_n : w.post A (b.n.pow _) = ⊤ := rfl
 

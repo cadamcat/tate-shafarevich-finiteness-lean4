@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.RankCircuits.Square.WC.Base
 public import OAI.NumberTheory.RankCircuits.Place
@@ -27,10 +28,10 @@ structure Panels (H : HX G κH) (I : Type) where
   total [Fintype I] (X) : ∑ i, proj i X = Hom.id X
 
 structure Venue (K : Type) [Field K] [NumberField K] (W : Curve C H t) where
-  has (p : Nat.Primes) : ★(p) ∈ t.primes
+  has (p : Nat.Primes) : (std p) ∈ t.primes
   panels (p : Nat.Primes) : Panels H (FinEmb K p)
   red {X X'} (a : W.Bundle X X') (p : Nat.Primes) (v : FinEmb K p) (U : X.Sub) :
-    (((panels p).proj v _).image (a.red ★(p) U)).dim * Module.finrank ℚ K =
+    (((panels p).proj v _).image (a.red (std p) U)).dim * Module.finrank ℚ K =
       G.res t.bar * U.dim
 
 end OAI.NumberTheory.ShaFiniteness

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Square.Roof
@@ -67,18 +68,18 @@ def Arrow (a : W.Bundle X X') (b : W.Bundle Y Y') :
 
 theorem legal_hot (a : W.Bundle X X') : Legal X' := W.legal_hot' a
 
-@[legal] theorem legal_mark : Legal (@mark G _ C _ H t W) := W.legal_mark'
-@[legal] theorem legal_red : Legal (@red G _ C _ H t W) := W.legal_red'
-@[legal] theorem legal_prod : Legal (@prod G _ C _ H t W) := W.legal_prod'
+theorem legal_mark : Legal (@mark G _ C _ H t W) := W.legal_mark'
+theorem legal_red : Legal (@red G _ C _ H t W) := W.legal_red'
+theorem legal_prod : Legal (@prod G _ C _ H t W) := W.legal_prod'
 
 variable {I : NSA.Obj.{3}} {A : I → C.Obj} {B : I → HPrime → H.Obj}
   {a : ∀ i, W.Bundle (A i) (B i)} {U : ∀ i, (A i).Sub}
 
-@[rich] theorem reward_mark : Petit A → Petit B → Petit a → Richly U →
+theorem reward_mark : Petit A → Petit B → Petit a → Richly U →
     Reward (fun i => (a i).mark (U i)) :=
   W.reward_mark'
 
-@[rich] theorem rich_red {p : I → HPrime} :
+theorem rich_red {p : I → HPrime} :
     Petit A → Petit B → Petit a → Petit p → Richly U →
     Richly (fun i => (a i).red (p i) (U i)) :=
   W.rich_red'

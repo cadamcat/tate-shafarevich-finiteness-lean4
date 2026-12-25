@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.RankCircuits.EC.Model
 public import OAI.NumberTheory.RankCircuits.EC.Addition
@@ -149,7 +150,12 @@ private lemma cross_mid (x y z : E.Match g) :
   unfold cross
   rw [div_mul_div_comm,←add_assoc,←add_sub_assoc,E.ratio_parallelogram,
     mul_mul_mul_comm (E.ratio x) _ (E.ratio x) _,E.ratio_parallelogram y z]
-  mon_eq
+  (apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.prove
+   case hx => (with_reducible repeat' first | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.one 1 | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.mul | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.div | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.inv | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.nat_pow | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.atom _)
+   case hy => (with_reducible repeat' first | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.one 1 | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.mul | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.div | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.inv | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.nat_pow | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.atom _)
+   · intro; ring1
+   simp [div_eq_zero_iff, pow_eq_zero_iff', _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow_eq_zero,
+     or_and_right, or_assoc, or_left_comm, or_comm])
 
 private lemma cross_twice (x y : E.Match g) : E.cross x (y+y) = E.cross x y ^ 2 := by
   rw [←E.cross_mid x y y,sub_self,cross_zero,mul_one]
@@ -166,13 +172,23 @@ private lemma cross_add_twice (x y z : E.Match g) :
 lemma cross_period (x : E.Match g) {l} (hl : E.point l = 0) :
     E.cross x l = g (phase (E.first l) (E.first x)) / phase (E.second l) (E.second x) := by
   rw [cross,E.ratio_period hl]
-  mon_eq
+  (apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.prove
+   case hx => (with_reducible repeat' first | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.one 1 | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.mul | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.div | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.inv | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.nat_pow | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.atom _)
+   case hy => (with_reducible repeat' first | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.one 1 | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.mul | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.div | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.inv | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.nat_pow | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.atom _)
+   · intro; ring1
+   simp [div_eq_zero_iff, pow_eq_zero_iff', _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow_eq_zero,
+     or_and_right, or_assoc, or_left_comm, or_comm])
 
 private lemma cross_add_period (x y : E.Match g) {l} (hl : E.point l = 0) :
     E.cross x (y+l) = E.cross x y * E.cross x l := by
   rw [E.cross_period x hl,cross,cross,←add_assoc,E.ratio_period hl,E.ratio_period hl y,
     map_add,map_add,phase.add_right,phase.add_right,map_mul]
-  mon_eq
+  (apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.prove
+   case hx => (with_reducible repeat' first | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.one 1 | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.mul | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.div | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.inv | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.nat_pow | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.atom _)
+   case hy => (with_reducible repeat' first | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.one 1 | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.mul | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.div | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.inv | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.nat_pow | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.atom _)
+   · intro; ring1
+   simp [div_eq_zero_iff, pow_eq_zero_iff', _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow_eq_zero,
+     or_and_right, or_assoc, or_left_comm, or_comm])
 
 def transport (g : ℂ ≃+* ℂ) (x : Z) : E.Match g :=
   ⟨(x, (E.auto g (pr x)).up), (pr_up _).symm⟩
@@ -198,12 +214,22 @@ def polar (g : ℂ ≃+* ℂ) : Bichar (E.Match g) ℂ where
 lemma ratio_add (x y : E.Match g) :
     E.ratio (x+y) = E.ratio x * E.ratio y * E.polar g x y := by
   change _ = _ * E.cross x y
-  unfold cross; mon_eq
+  unfold cross; (apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.prove
+                 case hx => (with_reducible repeat' first | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.one 1 | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.mul | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.div | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.inv | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.nat_pow | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.atom _)
+                 case hy => (with_reducible repeat' first | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.one 1 | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.mul | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.div | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.inv | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.nat_pow | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.atom _)
+                 · intro; ring1
+                 simp [div_eq_zero_iff, pow_eq_zero_iff', _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow_eq_zero,
+                   or_and_right, or_assoc, or_left_comm, or_comm])
 
 lemma polar_self (x : E.Match g) : E.polar g x x = E.ratio x ^ 2 := by
   change E.cross _ _ = _
   rw [cross,ratio_double]
-  mon_eq
+  (apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.prove
+   case hx => (with_reducible repeat' first | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.one 1 | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.mul | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.div | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.inv | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.nat_pow | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.atom _)
+   case hy => (with_reducible repeat' first | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.one 1 | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.mul | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.div | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.inv | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.nat_pow | apply _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow | exact _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.atom _)
+   · intro; ring1
+   simp [div_eq_zero_iff, pow_eq_zero_iff', _root_.OAI.NumberTheory.RankCircuits.EC.Monomial.int_pow_eq_zero,
+     or_and_right, or_assoc, or_left_comm, or_comm])
 
 lemma ratio_nsmul (n : ℕ) (x : E.Match g) : E.ratio (n • x) = E.ratio x ^ (n^2) := by
   induction n with

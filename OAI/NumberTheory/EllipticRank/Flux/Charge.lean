@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Request
 public import OAI.NumberTheory.EllipticRank.HX.Fares
@@ -32,24 +33,27 @@ theorem charge_prod (U : X.Sub) (V : Y.Sub) :
     charge m (U.prod V) = charge m U + charge m V :=
   m.ht_isWeight.prod U.zone V.zone
 
-theorem charge_pi (U : ∀ i, (A i).Sub) (hA : Legal A := by legal) (hU : Legal U := by legal) :
+theorem charge_pi (U : ∀ i, (A i).Sub) (hA : Legal A) (hU : Legal U) :
     charge m (HX.Obj.Sub.pi U) = Scale.sum (fun i => charge m (U i)) := by
-  rw [charge, HX.Obj.Sub.zone_pi]
-  exact m.ht_isWeight.pi (fun i => (U i).zone)
+  rw [charge, HX.Obj.Sub.zone_pi (hA := by exact fun I => hA I) (hU := by exact fun I => hU I)]
+  exact m.ht_isWeight.pi (hW := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Obj.legal_wire J) (Plot.app (hA J) ‹Plot x›))
+    (hU := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Obj.Sub.legal_zone J) (Plot.app (hA J) ‹Plot x›)) (Plot.app (hU J) ‹Plot x›)) (fun i => (U i).zone)
 
 theorem charge_pow (U : X.Sub) (I : NSA.Obj.{0}) [z.G.Small I] :
     charge m (U.pow I) = z.G.res (hcard I) * charge m U := by
-  rw [HX.Obj.Sub.pow, charge_pi (fun _ => U), Scale.sum_const]
+  rw [HX.Obj.Sub.pow, charge_pi (hA := by exact fun I_1 => plot_fun fun J r x a => legal_auto X J) (hU := by exact fun I_1 => plot_fun fun J r x a => legal_auto U J) (fun _ => U), Scale.sum_const]
 
 theorem Bare.prod (h : Bare X) (k : Bare Y) : Bare (X ×ₕ Y) :=
   ⟨m.ht_isWeight.prod_zero h.1 k.1, m.ht_isWeight.prod_zero h.2 k.2⟩
 
-theorem Bare.pi (h : ∀ i, Bare (A i)) (hA : Legal A := by legal) : Bare (Πₕ i, A i) := by
+theorem Bare.pi (h : ∀ i, Bare (A i)) (hA : Legal A) : Bare (Πₕ i, A i) := by
   rw [Bare,HX.Obj.pi_num hA,HX.Obj.pi_den]
-  exact ⟨m.ht_isWeight.pi_zero (fun i => (h i).1), m.ht_isWeight.pi_zero (fun i => (h i).2)⟩
+  exact ⟨m.ht_isWeight.pi_zero (hW := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Obj.legal_wire J) (Plot.app (hA J) ‹Plot x›)) (hU := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Obj.legal_num J) (Plot.app
+    (hA J) ‹Plot x›)) (fun i => (h i).1), m.ht_isWeight.pi_zero (hW := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Obj.legal_wire J) (Plot.app (hA J) ‹Plot x›))
+    (hU := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Obj.legal_den J) (Plot.app (hA J) ‹Plot x›)) (fun i => (h i).2)⟩
 
 theorem Bare.pow (h : Bare X) (I : NSA.Obj.{0}) [z.G.Small I] : Bare (X.pow I) :=
-  Bare.pi (fun _ => h)
+  Bare.pi (hA := by exact fun I_1 => plot_fun fun J r x a => legal_auto X J) (fun _ => h)
 
 theorem Bare.charge_bot (h : Bare X) : charge m (⊥ : X.Sub) = 0 := h.2
 
@@ -90,9 +94,9 @@ theorem Clean.splice (h : Clean f) (U : X.Sub) (V : Y.Sub) :
   let H := G ⊓ (Hom.snd X Y).preimage V
   have e : (Hom.snd X Y).image G = f.image U := by
     ext
-    simp [G,hx_mem,HX.Obj.El.exists_pair,and_assoc]
+    simp [G,_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_rollIm, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_join, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom,HX.Obj.El.exists_pair,and_assoc]
   have d : (Hom.fst X Y).image H = U ⊓ f.preimage V := by
-    ext; simp [H,G,hx_mem,HX.Obj.El.exists_pair,and_assoc]
+    ext; simp [H,G,_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_rollIm, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_join, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom,HX.Obj.El.exists_pair,and_assoc]
   rw [←d, ←e]
   have s := charge_spell (Spell.fst X Y) f.graph U
   rw [show charge m f.graph = 0 from h, zero_add] at s
@@ -102,7 +106,7 @@ theorem Clean.splice (h : Clean f) (U : X.Sub) (V : Y.Sub) :
 
 theorem Clean.zero_num (h : Clean f) : charge m (⊤ : X.Sub) = 0 := by
   have e : (Hom.fst X Y).image f.graph = ⊤ := by
-    ext; simp [hx_mem,HX.Obj.El.exists_pair]
+    ext; simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_rollIm, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_join, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom,HX.Obj.El.exists_pair]
   rw [←e]
   exact le_antisymm ((charge_image_fst_le _).trans_eq h) (charge_nonneg _)
 
@@ -128,7 +132,7 @@ theorem Clean.charge_preimage_le (h : Clean f) (V : Y.Sub) :
 /-- Spelled maps between bare objects are clean. -/
 theorem Clean.spell (p : Spell f) (x : Bare X) (y : Bare Y) : Clean f := by
   have g : ((Hom.id X).pair f).image ⊤ = f.graph := by
-    ext a; simp [hx_mem]
+    ext a; simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_rollIm, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_roll, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_join, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom]
     constructor
     · rintro ⟨_,rfl⟩; simp
     · intro h
@@ -180,8 +184,8 @@ theorem sup {T : X.Sub} (hu : Washed U) (ht : Washed T) : Washed (U ⊔ T) :=
   m.ht_isWeight.sup_zero hu ht
 
 theorem pi {T : ∀ i, (A i).Sub} (h : ∀ i, Washed (T i))
-    (hA : Legal A := by legal) (hT : Legal T := by legal) : Washed (HX.Obj.Sub.pi T) := by
-  rw [Washed,charge_pi T]
+    (hA : Legal A) (hT : Legal T) : Washed (HX.Obj.Sub.pi T) := by
+  rw [Washed,charge_pi (hA := by exact fun I => hA I) (hU := by exact fun I => hT I) T]
   unfold Washed at h
   simp [h]
 

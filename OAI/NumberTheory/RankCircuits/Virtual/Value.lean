@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.Virtual.Execute
@@ -133,7 +134,24 @@ lemma profile_wall (x) (u : F.M) (g : α → L)
   refine (W.tap_leaf (a := 0) hu' (by simpa)).lower_bound h (W.eval_leaf hx) b ?_
   intro k hk
   rw [inner_add_left, real_inner_smul_left,Frame.inner_H]
-  cash [hb k hk]
+  (set_option backward.isDefEq.respectTransparency false in
+   let q2 : (Cash.Proof.Setup ℝ) := { f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }
+   have q3 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre b 1 Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+   have q4 := Cash.Proof.normNeg _ _ _ (@Cash.Proof.normAtom ℝ q2 b) q3
+   have q5 := Cash.Proof.normSub _ _ _ _ _ (@Cash.Proof.normAtom ℝ q2 (⟪u, k⟫)) q4 (@Cash.Proof.aj ℝ _ _ _)
+   have q6 := @Cash.Proof.certify _ q2 Cash.Proof.Kind.ge _ _ _ q5 (hb _ hk)
+   have q7 := @Cash.Proof.epsL ℝ q2 (Cash.Proof.pre (WithLp.fst k) 1 Cash.Proof.eps)
+   have q8 := Cash.Proof.mLeaf _ _ _ (⟨1, 0, 0⟩) (⟨1, 0, 0⟩) (⟨1, 0, 0⟩) (Cash.Proof.preL x _ _ _ 1 q7) rfl
+   have q9 := Cash.Proof.normMul _ _ _ _ _ (@Cash.Proof.normAtom ℝ q2 x) (@Cash.Proof.normAtom ℝ q2 (WithLp.fst k)) q8
+   have q10 := Cash.Proof.normAdd _ _ _ _ _ (@Cash.Proof.normAtom ℝ q2 b) q9 (@Cash.Proof.ajs ℝ _ _ _)
+   have q11 := Cash.Proof.normAdd _ _ _ _ _ (@Cash.Proof.normZero ℝ q2) (@Cash.Proof.normAdd ℝ _ _ _ _ _ _ (@Cash.Proof.normAtom ℝ q2 (⟪u, k⟫)) q9 (@Cash.Proof.ajs ℝ _ _ _)) (@Cash.Proof.azl ℝ _ _)
+   have q12 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre x 1 (Cash.Proof.pre (WithLp.fst k) 1 Cash.Proof.eps)) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+   have q13 := @Cash.Proof.cLeaf ℝ q2 (Cash.Proof.pre ⟪u, k⟫ 1 Cash.Proof.eps) (⟨1, 0, 0⟩) (⟨0, 1, 0⟩) rfl
+   have q14 := Cash.Proof.both _ _ _ _ _ _ _ q12 q13 (@Cash.Proof.azl ℝ q2 Cash.Proof.z)
+   have q15 := Cash.Proof.normSub _ _ _ _ _ q10 (Cash.Proof.normNeg _ _ _ q11 q14) (@Cash.Proof.both ℝ _ _ _ _ _ _ _ _ q12 (@Cash.Proof.ajs ℝ _ _ _) (@Cash.Proof.azl ℝ _ _))
+   have q18 := fun (q1 : ¬b + x * WithLp.fst k ≤ 0 + (⟪u, k⟫ + x * WithLp.fst k)) => have q16 := (Cash.Proof.certify Cash.Proof.Kind.gt _ _ _ q15 (@Cash.Proof.negLE ℝ _ _ _ q1) :); have q17 := (Cash.Proof.hadd _ _ _ _ _ q6 q16
+     (@Cash.Proof.both ℝ _ _ _ _ _ _ _ _ q13 (@Cash.Proof.cLeaf ℝ _ _ _ _ rfl) (@Cash.Proof.azl ℝ q2 Cash.Proof.z)) :); (Cash.Proof.hfalse q17 :)
+   exact Classical.byContradiction q18)
 
 end World
 end OAI.NumberTheory.RankCircuits.Virtual

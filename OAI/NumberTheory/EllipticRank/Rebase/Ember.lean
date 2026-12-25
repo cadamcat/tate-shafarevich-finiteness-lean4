@@ -32,7 +32,8 @@ instance ember : HotPage b.paper where
       ((b.syncU.hot hs hp (b.valid hm)).image ⟨i,j,thick⟩)
   resY_ey hs ht hp hx := ((b.sends_resY hs hp ht b.paper.valid_canon).comp
     (b.sends_ey hs hp hx)).eq (b.sends_ey (hs.mono ht) hp hx) (z.resY_ey hs ht hp (b.width hx))
-  radY_on hs hp hm := fan (z.radY_on hs hp (b.valid hm)) (b.sends_radY hs hp hm)
+  radY_on hs hp hm := fan (leg := by rename_i p4_1 p4_2 p4_3 p4_4; exact fun I => Plot.app (Plot.app (Plot.app (Plates.legal_radY (paper b) I) (legal_auto p4_2 I)) (legal_auto p4_3 I)) (legal_auto p4_4 I)) (z.radY_on hs hp (b.valid hm))
+    (b.sends_radY hs hp hm)
   resY_radY hs ht hp hm a := ((b.sends_resY hs hp ht hm).comp (b.sends_radY hs hp hm a)).eq
     ((b.sends_radY (hs.mono ht) hp hm a).comp (b.sends_resY hs hp ht hm))
     (z.resY_radY hs ht hp (b.valid hm) a)

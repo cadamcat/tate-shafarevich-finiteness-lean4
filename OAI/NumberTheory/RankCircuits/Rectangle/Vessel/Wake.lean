@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 /- Changed for OAI.NumberTheory.EllipticRank: fair boat, sparse, mass scaling -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Vessel.Port
@@ -24,7 +25,7 @@ set_option linter.unusedSectionVars false
 variable [PrismAPI] (z : Boat) [Fair z] {p : HPrime}
 variable {s t : Slot} {a b : Mode}
 
-@[internal] abbrev wake (s : Slot) (a : Mode) (w : z.Wind p) :=
+abbrev wake (s : Slot) (a : Mode) (w : z.Wind p) :=
   z.stroke 2 ◃ (z.stroke 4 ◃ z.berth s a ⊔ w ◃ z.berth s a)
 
 lemma wake_eq (s a) (w : z.Wind p) :

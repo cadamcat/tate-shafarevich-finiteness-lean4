@@ -1,5 +1,22 @@
 # Verification record
 
+## Release v1.1.0
+
+Checks run on 25 December 2026 on an Apple Mac (macOS, 6 parallel processes) with Lean 4.33.1, Mathlib v4.33.1 (`0df444a360eaa60ab8c11dca51a86af692955474`) and formal-conjectures `e04cc601840dd7a37f89b821a67f3a9e3c38d9c3`, against MathDB's unmodified frozen module (mathdb-lean/problems `a112aa3920fb2ca51721c59b0fb85732c340fe72`, `problems/355259`).
+
+| Check | Result |
+| --- | --- |
+| `lake build Submission` in one project with MathDB's genuine module (the port's working tree, identical sources) | exit 0, 14,553 Lake jobs |
+| `#print axioms Submission.solution` | `[propext, Classical.choice, Quot.sound]` |
+| Control: MathDB's `Challenge.lean` (the statement proved by `sorry`) | reports `sorryAx` |
+| Source scan of the 5,608 OpenAI files, the bridge and `Submission.lean`, comments and strings removed | no `syntax`, `macro`, `macro_rules`, `elab`, `elab_rules`, `initialize`, `register_*`, `meta`, `partial def`, `import Lean`, `#eval`/`run_cmd`-style command, `implemented_by`, `native_decide`, `sorry`, `axiom`, `opaque`, or line beginning with `constant` |
+| Compiled scan | no axiom and no opaque constant in the closure |
+| Statements against the v1.0.0 build | 48 constants differ in form (7 types, 41 values); the kernel checks each definitionally equal to its v1.0.0 form; no theorem missing |
+
+Not run: Comparator, `leanchecker --fresh`, and a from-scratch build of the published tree with [scripts/verify.sh](../scripts/verify.sh). MathDB builds the submission itself.
+
+## Release v1.0.0
+
 Checks for release v1.0.0, run on 23 December 2026 on an Intel Core i7-12700K desktop (Linux under WSL 2, 18 threads) with Lean 4.33.1, Mathlib v4.33.1 (`0df444a360eaa60ab8c11dca51a86af692955474`) and formal-conjectures `e04cc601840dd7a37f89b821a67f3a9e3c38d9c3`. MathDB's frozen module is from mathdb-lean/problems `a112aa3920fb2ca51721c59b0fb85732c340fe72`, `problems/355259`.
 
 | Check | Result |
@@ -12,10 +29,10 @@ Checks for release v1.0.0, run on 23 December 2026 on an Intel Core i7-12700K de
 
 Not run: Comparator, `leanchecker --fresh`.
 
-## Controls
+### Controls
 
 - MathDB's `Challenge.lean`, the statement proved by `sorry`, reports `sorryAx` for `Submission.solution`.
 
-## Not checked by MathDB's rules as published
+### Not checked by MathDB's rules as published
 
-The library still defines custom syntax and tactics (55 declarations) and registers trace classes with `initialize`; two definitions carry `implemented_by` (compiled code for the sealed constants `pow2Aux` and `sealImpl`, which do not affect the kernel). MathDB's published rules do not mention these.
+In v1.0.0 the library still defined custom syntax and tactics (55 declarations), registered trace classes with `initialize`, and two definitions carried `implemented_by`. MathDB refused v1.0.0 for its metaprogramming and `partial def`; release v1.1.0 removes all of these.

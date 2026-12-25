@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.EllipticRank.IPC.Mist
@@ -41,8 +42,18 @@ lemma triangle {τ : E.Trace} {F : Type} [AddCommGroup F] {x y z : E.Ω → F}
       le_rfl).trans Test.fst_le)
   let J := A + tap (x-y) 1 + tap (z-x) 0
   have B := L.stitch (E := E) (v := none) (T := J) N (by
-    refine Test.Stitch.add (.add (.retain_plain (by skim) (by rw [s]; skim)) ?_) ?_
-    · refine Test.Stitch.tap 1 0 ?_ (by skim) (by norm_num)
+    refine Test.Stitch.add (.add (.retain_plain (by (set_option backward.isDefEq.respectTransparency false in
+                                                     rename_i qqi1 _ _
+                                                     have qq1 := Test.subleft (Test.stamp (tap z) 0) (@le_refl (Exact (Ω E)) Test.instPreorder A)
+                                                     exact Test.subleft (tap (fun x_1 => ((z - x) x_1, (z - y) x_1)) 1) qq1)) (by
+                                                              rw [s]; (set_option backward.isDefEq.respectTransparency false in
+                                                                       rename_i qqi1 _ _
+                                                                       have qq1 := Test.subleft (tap z (-1)) (@le_refl (Exact (Ω E)) Test.instPreorder A)
+                                                                       exact Test.subleft (tap (z - x) (-1)) (Test.subleft (tap (x - y)) qq1)))) ?_) ?_
+    · refine Test.Stitch.tap 1 0 ?_ (by (set_option backward.isDefEq.respectTransparency false in
+                                         rename_i qqi1 _ _
+                                         have qq1 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (x - y))
+                                         exact Test.subleft (tap (z - x) (-1)) (Test.subright (A + tap z (-1)) qq1))) (by norm_num)
       apply le_trans _ Test.snd_le
       refine Test.exact_le.mpr (fun _ _ t => ?_)
       rw [show x-y = (z-y) - (z-x) by abel]
@@ -50,11 +61,27 @@ lemma triangle {τ : E.Trace} {F : Type} [AddCommGroup F] {x y z : E.Ω → F}
     · refine Test.Stitch.tap 1 (-1) ?_ Test.snd_le (by norm_num)
       apply le_trans _ Test.snd_le
       exact Test.exact_le.mpr (fun _ _ t => congrArg Prod.fst (t.eq le_rfl)))
-  have B := B.free (Live.at_depth lx 0) (by rw [s]; unfold J; skim)
+  have B := B.free (Live.at_depth lx 0) (by rw [s]; unfold J; (set_option backward.isDefEq.respectTransparency false in
+                                                               rename_i qqi1 _ _
+                                                               have qq1 := Test.subleft (tap (x - y) 1) (@le_refl (Exact (Ω E)) Test.instPreorder A)
+                                                               exact Test.subleft (tap (z - x)) qq1))
   refine (B.down ?_).boundH g (r.up Test.fst_le)
   rw [Test.add_stamp,s,Test.exact_stamp]
   unfold J
-  exact Test.both (Test.both (by skim) (Test.tap_of_sub x (by skim) (by skim))) (by skim)
+  exact Test.both (Test.both (by (set_option backward.isDefEq.respectTransparency false in
+                                  rename_i qqi1 _ _ _
+                                  have qq1 := Test.subleft (tap (x - y) 1) (@le_refl (Exact (Ω E)) Test.instPreorder A)
+                                  exact Test.subleft (tap x) (Test.subleft (tap (z - x)) qq1))) (Test.tap_of_sub x (by (set_option backward.isDefEq.respectTransparency false in
+                                                                                                                        rename_i qqi1 _ _ _
+                                                                                                                        have qq1 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (z - x))
+                                                                                                                        exact Test.subleft (tap x) (Test.subright (A + tap (x - y) 1) qq1))) (by 
+                                                                                                 (set_option backward.isDefEq.respectTransparency false in
+                                                                                                  rename_i qqi1 _ _ _
+                                                                                                  exact Test.subright (A + tap (x - y) 1 + tap (z - x)) (@le_refl (Exact (Ω E)) Test.instPreorder (tap x)))))) (by 
+                                                                                    (set_option backward.isDefEq.respectTransparency false in
+                                                                                     rename_i qqi1 _ _ _
+                                                                                     have qq1 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (x - y) 1)
+                                                                                     exact Test.subleft (tap x) (Test.subleft (tap (z - x)) (Test.subright A qq1))))
 
 end Expedition
 end OAI.NumberTheory.EllipticRank.IPC

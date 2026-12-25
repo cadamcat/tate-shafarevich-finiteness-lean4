@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Object
@@ -36,12 +37,22 @@ instance : Law X.Sub C.zoneSpace := Law.pull zone
 
 instance : AllLegal X.Sub := ⟨fun U => legal_all U.zone⟩
 
-@[legal] theorem legal_mk : Legal (@Obj.Sub.mk G kx C) := by
-  legal_intro I X hX U hU lo hlo hi hhi
+theorem legal_mk : Legal (@Obj.Sub.mk G kx C) := by
+  suffices h : ∀ (I : Probe) (x : NSA.Obj.El ↑I → HX.Obj C), Plot (α := fun i => HX.Obj C) (S := Space.prod (internalSpace Dyn) (Space.prod C.zoneSpace C.zoneSpace)) x → ∀ (x_1 : (i : NSA.Obj.El ↑I) → C.Zone (x i).wire), Plot (α := fun i =>
+    C.Zone (x i).wire) (S := C.zoneSpace) x_1 → ∀ (x_2 : ∀ (i : NSA.Obj.El ↑I), (x i).den ≤ x_1 i), Plot (α := fun i => (x i).den ≤ x_1 i) (S := trivialSpace Unit) x_2 → ∀ (x_3 : ∀ (i : NSA.Obj.El ↑I), x_1 i ≤ (x i).num), Plot
+    (α := fun i => x_1 i ≤ (x i).num) (S := trivialSpace Unit) x_3 → Plot (α := fun i => Obj.Sub (x i)) (S := C.zoneSpace) fun i => { zone := x_1 i, lo := x_2 i, hi := x_3 i } from fun I => plot_fun (α := fun i => HX.Obj C) (β := fun i x =>
+    (zone : C.Zone x.wire) → x.den ≤ zone → zone ≤ x.num → Obj.Sub x) fun J r x a => plot_fun (α := fun i => C.Zone (x i).wire) (β := fun i x_1 => (x i).den ≤ x_1 → x_1 ≤ (x i).num → Obj.Sub (x i)) fun J_1 r x_1 a_1 => plot_fun
+    (α := fun i => (x (ieval r i)).den ≤ x_1 i) (β := fun i x_2 => x_1 i ≤ (x (ieval r i)).num → Obj.Sub (x (ieval r i))) fun J_2 r_1 x_2 a_2 => plot_fun (α := fun i => x_1 (ieval r_1 i) ≤ (x (ieval r (ieval r_1 i))).num) (β := fun i x_3 =>
+    Obj.Sub (x (ieval r (ieval r_1 i)))) fun J_3 r_2 x_3 a_3 => h J_3 (fun j => x (ieval r (ieval r_1 (ieval r_2 j)))) (Plot.reindex (α := fun j => HX.Obj C) (Plot.reindex (α := fun j => HX.Obj C) (Plot.reindex (α := fun i =>
+    HX.Obj C) a r) r_1) r_2) (fun j => x_1 (ieval r_1 (ieval r_2 j))) (Plot.reindex (α := fun j => C.Zone (x (ieval r (ieval r_1 j))).wire) (Plot.reindex (α := fun i => C.Zone (x (ieval r i)).wire) a_1 r_1) r_2) (fun j => x_2 (ieval r_2 j))
+    (Plot.reindex (α := fun i => (x (ieval r (ieval r_1 i))).den ≤ x_1 (ieval r_1 i)) a_2 r_2) x_3 a_3
+  refine fun I X hX U hU lo hlo hi hhi => (?_ : Plot (α := fun i => Obj.Sub (X i)) (S := C.zoneSpace) fun i => { zone := U i, lo := lo i, hi := hi i })
   exact hU
 
-@[legal] theorem legal_zone : Legal (@zone G kx C) := by
-  legal_intro I X hX U hU
+theorem legal_zone : Legal (@zone G kx C) := by
+  suffices h : ∀ (I : Probe) (x : NSA.Obj.El ↑I → HX.Obj C), Plot x → ∀ (x_1 : (i : NSA.Obj.El ↑I) → Obj.Sub (x i)), Plot x_1 → Plot fun i => (x_1 i).zone from fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a_1 => h J_1 (fun j => x
+    (ieval r j)) (Plot.reindex a r) x_1 a_1
+  refine fun I X hX U hU => (?_ : Plot fun i => (U i).zone)
   exact hU
 
 theorem zone_injective : Function.Injective (@zone G kx C X) := by
@@ -117,8 +128,8 @@ instance : Max X.Sub := ⟨fun U V =>
 @[simp] theorem mem_inf : x ∈ₕ U ⊓ V ↔ x ∈ₕ U ∧ x ∈ₕ V := by
   induction x using El.ind; simp
 
-@[hx_mem] theorem mem_sup :
-    x ∈ₕ U ⊔ V ↔ ∃ y ∈ₕ U, ∃ z ∈ₕ V, y + z = x := by
+theorem mem_sup :
+    x ∈ₕ U ⊔ V ↔ ∃ y, y ∈ₕ U ∧ ∃ z, z ∈ₕ V ∧ y + z = x := by
   constructor
   · rintro ⟨p,h,rfl⟩
     obtain ⟨q,hq,r,hr,rfl⟩ := Zone.mem_sup.mp (show p ∈ₕ U.zone ⊔ V.zone from h)
@@ -128,8 +139,10 @@ instance : Max X.Sub := ⟨fun U V =>
     rw [add_view, view_mem, zone_sup]
     exact Zone.mem_sup.mpr ⟨q,hq,r,hr,rfl⟩
 
-@[legal] theorem legal_bot : Legal (fun X : C.Obj => (⊥ : X.Sub)) := by legal
-@[legal] theorem legal_top : Legal (fun X : C.Obj => (⊤ : X.Sub)) := by legal
+theorem legal_bot : Legal (fun X : C.Obj => (⊥ : X.Sub)) := by exact fun I => plot_fun fun J r x a => (Plot.app (Plot.app (Plot.app (Plot.app (legal_mk J) a :) (Plot.app (legal_den J) a :) :) (plot_proof fun i => instBot._proof_1) :)
+                                                                                                         (plot_proof fun i => (x i).le) :)
+theorem legal_top : Legal (fun X : C.Obj => (⊤ : X.Sub)) := by exact fun I => plot_fun fun J r x a => (Plot.app (Plot.app (Plot.app (Plot.app (legal_mk J) a :) (Plot.app (legal_num J) a :) :) (plot_proof fun i => (x i).le) :) (plot_proof
+  fun i => instTop._proof_1) :)
 
 instance : Lattice X.Sub where
   sup := (· ⊔ ·)
@@ -144,8 +157,22 @@ instance : Lattice X.Sub where
     obtain ⟨_,hy,_,hz,rfl⟩ := mem_sup.mp hx
     exact W.add_mem (h hy) (g hz)
 
-@[legal] theorem legal_inf : Legal (fun (X : C.Obj) (U V : X.Sub) => U ⊓ V) := by legal
-@[legal] theorem legal_sup : Legal (fun (X : C.Obj) (U V : X.Sub) => U ⊔ V) := by legal
+theorem legal_inf : Legal (fun (X : C.Obj) (U V : X.Sub) => U ⊓ V) := by exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a_1 => plot_fun fun J_2 r_1 x_2 a_2 =>
+                                                                           (Plot.app (Plot.app (Plot.app (Plot.app (legal_mk J_2) (Plot.app (Plot.asLegal a J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2)
+                                                                              (plot_id J_2) :) :) :) :) (Plot.app (Plot.app (Plot.app (Zone.legal_inf J_2) (Plot.app (legal_wire J_2) (Plot.app (Plot.asLegal a J_2) (Plot.app
+                                                                              (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2) :) :) :) :) :) (Plot.app (Plot.app (legal_zone J_2) (Plot.app (Plot.asLegal a J_2)
+                                                                              (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2) :) :) :) :) (Plot.app (Plot.asLegal a_1 J_2) (Plot.app
+                                                                              (legal_ieval_const r_1 J_2) (plot_id J_2) :) :) :) :) (Plot.app (Plot.app (legal_zone J_2) (Plot.app (Plot.asLegal a J_2) (Plot.app (legal_ieval_const r J_2)
+                                                                              (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2) :) :) :) :) a_2 :) :) :) (plot_proof fun i => instMin._proof_1 (x_1 (ieval r_1 i)) (x_2 i)) :) (plot_proof
+  fun i => instMin._proof_2 (x_1 (ieval r_1 i)) (x_2 i)) :)
+theorem legal_sup : Legal (fun (X : C.Obj) (U V : X.Sub) => U ⊔ V) := by exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a_1 => plot_fun fun J_2 r_1 x_2 a_2 =>
+                                                                           (Plot.app (Plot.app (Plot.app (Plot.app (legal_mk J_2) (Plot.app (Plot.asLegal a J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2)
+                                                                              (plot_id J_2) :) :) :) :) (Plot.app (Plot.app (Plot.app (Zone.legal_sup J_2) (Plot.app (legal_wire J_2) (Plot.app (Plot.asLegal a J_2) (Plot.app
+                                                                              (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2) :) :) :) :) :) (Plot.app (Plot.app (legal_zone J_2) (Plot.app (Plot.asLegal a J_2)
+                                                                              (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2) :) :) :) :) (Plot.app (Plot.asLegal a_1 J_2) (Plot.app
+                                                                              (legal_ieval_const r_1 J_2) (plot_id J_2) :) :) :) :) (Plot.app (Plot.app (legal_zone J_2) (Plot.app (Plot.asLegal a J_2) (Plot.app (legal_ieval_const r J_2)
+                                                                              (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2) :) :) :) :) a_2 :) :) :) (plot_proof fun i => instMax._proof_1 (x_1 (ieval r_1 i)) (x_2 i)) :) (plot_proof
+  fun i => instMax._proof_2 (x_1 (ieval r_1 i)) (x_2 i)) :)
 
 theorem le_iff : U ≤ V ↔ ∀ ⦃x : X.El ⊤⦄, x ∈ₕ U → x ∈ₕ V := by
   refine ⟨fun h _ hx => h hx, fun h => inf_eq_left.mp (ext fun x => ?_)⟩
@@ -175,13 +202,20 @@ theorem leAt_zone : U.zone ⊆[s] V.zone ↔ U ⊆[s] V := by
 
 def dim (U : X.Sub) : G.R := U.zone.dim - X.den.dim
 
-@[legal] theorem legal_dim : Legal (@dim G kx C) := by unfold dim; legal
+theorem legal_dim : Legal (@dim G kx C) := by unfold dim; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a_1 => Plot.app (Plot.app (Scale.legal_sub J_1) (Plot.app (Plot.app (Zone.legal_dim J_1) (Plot.app (legal_wire J_1)
+                                                (Plot.app (Plot.asLegal a J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))) (Plot.app (Plot.app (legal_zone J_1) (Plot.app (Plot.asLegal a J_1) (Plot.app (legal_ieval_const r J_1)
+                                                (plot_id J_1)))) a_1))) (Plot.app (Plot.app (Zone.legal_dim J_1) (Plot.app (legal_wire J_1) (Plot.app (Plot.asLegal a J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1))))) (Plot.app
+  (legal_den J_1) (Plot.app (Plot.asLegal a J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))))
 
 @[simp] theorem dim_bot : (⊥ : X.Sub).dim = 0 := by simp [dim]
 
 def leak (U V : X.Sub) : G.R := U.dim - (U ⊓ V).dim
 
-@[legal] theorem legal_leak : Legal (@leak G kx C) := by unfold leak; legal
+theorem legal_leak : Legal (@leak G kx C) := by unfold leak; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a_1 => plot_fun fun J_2 r_1 x_2 a_2 => Plot.app (Plot.app (Scale.legal_sub J_2) (Plot.app (Plot.app (legal_dim J_2)
+                                                  (Plot.app (Plot.asLegal a J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal a_1 J_2) (Plot.app
+                                                  (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.app (legal_dim J_2) (Plot.app (Plot.asLegal a J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2)
+  (plot_id J_2))))) (Plot.app (Plot.app (Plot.app (legal_inf J_2) (Plot.app (Plot.asLegal a J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal a_1 J_2) (Plot.app
+  (legal_ieval_const r_1 J_2) (plot_id J_2)))) a_2))
 
 @[simp] theorem leak_zone (U V : X.Sub) : U.zone.leak V.zone = U.leak V := by
   simp [Zone.leak, leak, dim]
@@ -232,7 +266,7 @@ end Sub
 /-- Length of an object. -/
 def dim (X : C.Obj) : G.R := (⊤ : X.Sub).dim
 
-@[legal] theorem legal_dim : Legal (@dim G kx C) := by unfold dim; legal
+theorem legal_dim : Legal (@dim G kx C) := by unfold dim; exact fun I => plot_fun fun J r x a => Plot.app (Plot.app (Sub.legal_dim J) a) (Plot.app (Sub.legal_top J) a)
 @[simp] theorem Sub.dim_top : (⊤ : X.Sub).dim = X.dim := rfl
 
 theorem dim_nonneg (X : C.Obj) : 0 ≤ X.dim := Sub.dim_nonneg _
@@ -242,10 +276,15 @@ theorem Sub.dim_le (U : X.Sub) : U.dim ≤ X.dim := Sub.dim_mono le_top
 def hull (X : C.Obj) (U : C.Zone X.wire) : X.Sub :=
   ⟨U ⊓ X.num ⊔ X.den, le_sup_right, sup_le inf_le_right X.le⟩
 
-@[legal] theorem legal_hull : Legal (@hull G kx C) := by unfold hull; legal
+theorem legal_hull : Legal (@hull G kx C) := by unfold hull; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a_1 =>
+                                                  (Plot.app (Plot.app (Plot.app (Plot.app (Sub.legal_mk J_1) (Plot.app (Plot.asLegal a J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1) :) :) :) (Plot.app (Plot.app (Plot.app
+                                                     (Zone.legal_sup J_1) (Plot.app (legal_wire J_1) (Plot.app (Plot.asLegal a J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1) :) :) :) :) (Plot.app (Plot.app (Plot.app
+                                                     (Zone.legal_inf J_1) (Plot.app (legal_wire J_1) (Plot.app (Plot.asLegal a J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1) :) :) :) :) a_1 :) (Plot.app (legal_num J_1) (Plot.app
+                                                     (Plot.asLegal a J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1) :) :) :) :) :) (Plot.app (legal_den J_1) (Plot.app (Plot.asLegal a J_1) (Plot.app (legal_ieval_const r J_1)
+                                                     (plot_id J_1) :) :) :) :) :) (plot_proof fun i => hull._proof_1 (x (ieval r i)) (x_1 i)) :) (plot_proof fun i => hull._proof_2 (x (ieval r i)) (x_1 i)) :)
 
-@[hx_mem] theorem mem_hull {U : C.Zone X.wire} {x : X.El s} :
-    x ∈ₕ X.hull U ↔ ∃ p ∈ₕ U, ∃ h, X.view p h = x := by
+theorem mem_hull {U : C.Zone X.wire} {x : X.El s} :
+    x ∈ₕ X.hull U ↔ ∃ p, p ∈ₕ U ∧ ∃ h, X.view p h = x := by
   constructor
   · rintro ⟨p,h,rfl⟩
     change p ∈ₕ U ⊓ X.num ⊔ X.den at h

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Arch.Candidate
@@ -23,8 +24,8 @@ open OAI.NumberTheory.RankCircuits Jets OAI.NumberTheory.HeckeWeil.AR ParamV
 
 variable (u : ParamV)
 
-@[money_unfold] def mistV := 1 / u.L ^ (1/4 : ℝ)
-@[money_unfold] def tolV := 1 / u.P ^ (20 * A)
+def mistV := 1 / u.L ^ (1/4 : ℝ)
+def tolV := 1 / u.P ^ (20 * A)
 
 def fullV := tilt (rowsV u)
 def halfV : Fin (rowsV u) → ℝ := (1/2 : ℝ) • fullV u

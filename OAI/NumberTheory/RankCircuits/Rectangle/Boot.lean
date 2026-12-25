@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 /- Changed for OAI.NumberTheory.EllipticRank: station trial signatures. -/
 module
 public import OAI.NumberTheory.EllipticRank.QBar.Reduction
@@ -51,7 +52,7 @@ theorem track_mul {A A'} : z.OK A → z.OK A' →
 theorem track_add {A A'} : z.OK A → z.OK A' →
     z.track (A+A') = z.track A + z.track A' := z.motor.track_add
 
-@[legal] theorem legal_track : Legal z.track := z.motor.legal_track
+theorem legal_track : Legal z.track := z.motor.legal_track
 
 /-- Cold. -/
 abbrev C : HX z.G z.sigX := z.Q.C
@@ -65,9 +66,12 @@ abbrev height {A} (U : z.C.Zone A) : z.G.R := z.Q.ht U
 abbrev red₂ (p : HPrime) {A} (U : z.C.Zone A) : z.H.Zone A :=
   z.Q.red p U
 
-@[legal] theorem legal_height : Legal (@height z) := by unfold height; legal
+theorem legal_height : Legal (@height z) := by unfold height; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (QGauge.legal_ht (Q z) J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app
+                                                 (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›
 
-@[legal] theorem legal_red₂ : Legal (@red₂ z) := by unfold red₂; legal
+theorem legal_red₂ : Legal (@red₂ z) := by unfold red₂; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Plot.app ((Q z).legal_red J_2) (Plot.app
+                                             (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app
+                                             (legal_ieval_const r_1 J_2) (plot_id J_2)))) ‹Plot x_2›
 
 end Chassis
 end OAI.NumberTheory.RankCircuits.Square

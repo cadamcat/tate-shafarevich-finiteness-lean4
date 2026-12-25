@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Apex.Bank.Rig
 
@@ -104,13 +105,33 @@ switch to kept terms for free. -/
 lemma opening (A : N.Focus L.d δ) (g : J.Good) (fit : J.Fits L) :
     r.Ticket Fleet.kept ((q+L.cap+p)/2) A.a (fun z => A.b z + J.h z.1.1/2 - δ) := by
   have b : r.Ticket J.has p (fun s => 2*A.a s) (fun z => 2*A.b z-2*δ) := by
-    refine r.bid fit (fun s => by cash [A.lo s,fit.pos]) (fun z s t hit has => ?_)
+    refine r.bid fit (fun s => by (set_option backward.isDefEq.respectTransparency false in
+                                   have qq2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+                                   have qq7 := fun (qq1 : ¬L.d ≤ 2 * A.a s) => have qq3 : (0 : ℝ) < L.d := ((Stencil.Fits.pos fit) :); have qq4 : ((2 * A.a s) : ℝ) < L.d := ((not_le.mp qq1) :);
+                                     have qq5 : (L.d : ℝ) ≤ (A.a s) := ((@Lens.Focus.lo S C F G J N L.d δ A s) :); (lt_irrefl _ (by linear_combination qq3 + qq4 + 2 * qq5 : (0 : ℝ) < 0) :)
+                                   exact Classical.byContradiction qq7)) (fun z s t hit has => ?_)
     by_cases h : Fleet.kept z.1 s.1 t.1
-    · cash [A.equal _ _ _ hit h]
-    cash [A.high _ _ _ hit has h,fit.pos]
+    · (set_option backward.isDefEq.respectTransparency false in
+       have qq2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+       have qq3 := @Lens.Focus.equal _ _ _ _ _ _ L.d δ A _ _ _ hit h
+       have qq6 := @Cash.Rules.abs_rule ℝ ({ f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }) (A.a s + A.a t - A.b z)
+       have qq9 := fun (qq1 : ¬2 * A.b z - 2 * δ ≤ 2 * A.a s + 2 * A.a t) => have qq4 : ((|A.a s + A.a t - A.b z|) : ℝ) ≤ δ := (qq3 :); have qq5 : ((2 * A.a s + 2 * A.a t) : ℝ) < (2 * A.b z - 2 * δ) := ((not_le.mp qq1) :);
+         have qq7 : ((-(A.a s + A.a t - A.b z)) : ℝ) ≤ (|A.a s + A.a t - A.b z|) := ((And.left (And.right (And.right qq6))) :); (lt_irrefl _ (by linear_combination qq4 + (1 / 2) * qq5 + qq7 : (0 : ℝ) < 0) :)
+       exact Classical.byContradiction qq9)
+    (set_option backward.isDefEq.respectTransparency false in
+     have qq2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+     have qq5 := @Lens.Focus.high _ _ _ _ _ _ L.d δ A _ _ _ hit has h
+     have qq8 := fun (qq1 : ¬2 * A.b z - 2 * δ ≤ 2 * A.a s + 2 * A.a t) => have qq3 : (0 : ℝ) < L.d := ((Stencil.Fits.pos fit) :); have qq4 : ((2 * A.a s + 2 * A.a t) : ℝ) < (2 * A.b z - 2 * δ) := ((not_le.mp qq1) :);
+       have qq6 : ((A.b z + L.d - δ) : ℝ) ≤ (A.a s + A.a t) := (qq5 :); (lt_irrefl _ (by linear_combination qq3 + (1 / 2) * qq4 + qq6 : (0 : ℝ) < 0) :)
+     exact Classical.byContradiction qq8)
   refine Ticket.swap ((r.call fit).mid b (fun _ => by ring) (fun _ => by ring))
     g (fun z s t hit has off => ?_)
-  cash [A.high _ _ _ hit has off,fit.pos,fit.low z.1.1]
+  (set_option backward.isDefEq.respectTransparency false in
+   have qq2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+   have qq4 := @Lens.Focus.high _ _ _ _ _ _ L.d δ A _ _ _ hit has off
+   have qq9 := fun (qq1 : ¬A.b z + J.h z.fst.fst / 2 - δ ≤ A.a s + A.a t) => have qq3 : ((J.h z.fst.fst) : ℝ) ≤ L.d := ((Stencil.Fits.low fit z.fst.fst) :); have qq5 : ((A.b z + L.d - δ) : ℝ) ≤ (A.a s + A.a t) := (qq4 :);
+     have qq6 : ((A.a s + A.a t) : ℝ) < (A.b z + J.h z.fst.fst / 2 - δ) := ((not_le.mp qq1) :); have qq7 : (0 : ℝ) < L.d := ((Stencil.Fits.pos fit) :); (lt_irrefl _ (by linear_combination qq3 + 2 * qq5 + 2 * qq6 + qq7 : (0 : ℝ) < 0) :)
+   exact Classical.byContradiction qq9)
 
 include r in
 /-- Second midpoint. Near equality on kept terms lets us use negated
@@ -127,7 +148,14 @@ lemma settle (A : N.Focus L.d δ) (g : J.Good) (fit : J.Fits L)
   have b : r.Ticket Fleet.kept p (fun s => 2*d-A.a s) (fun z => 4*d-A.b z-δ) := by
     refine r.bid fit (fun s => ?_) (fun z s t hit kept => ?_)
     · linarith only [show A.a s ≤ m from h ⟨s,rfl⟩,big,le]
-    cash -zeta [A.equal _ _ _ hit kept]
+    (set_option backward.isDefEq.respectTransparency false in
+     have qq2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 2)
+     have qq3 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+     have qq4 := @Lens.Focus.equal _ _ _ _ _ _ L.d δ A _ _ _ hit kept
+     have qq6 := @Cash.Rules.abs_rule ℝ ({ f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }) (A.a s + A.a t - A.b z)
+     have qq10 := fun (qq1 : ¬4 * d - A.b z - δ ≤ 2 * d - A.a s + (2 * d - A.a t)) => have qq5 : ((|A.a s + A.a t - A.b z|) : ℝ) ≤ δ := (qq4 :); have qq7 : ((A.a s + A.a t - A.b z) : ℝ) ≤ (|A.a s + A.a t - A.b z|) := ((And.left
+       (And.right qq6)) :); have qq8 : ((2 * d - A.a s + (2 * d - A.a t)) : ℝ) < (4 * d - A.b z - δ) := ((not_le.mp qq1) :); (lt_irrefl _ (by linear_combination qq5 + qq7 + qq8 : (0 : ℝ) < 0) :)
+     exact Classical.byContradiction qq10)
   have earned := Ticket.redeem ((r.opening A g fit).mid b
     (fun _ => by ring) (fun _ => by ring)) g one le ok
   linarith only [earned]

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 /- Changed for OAI.NumberTheory.EllipticRank: station trial signatures. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Mode
@@ -15,9 +16,10 @@ open HX
 set_option synthInstance.maxSize 4096
 
 /-- Internal flight predicates. -/
-@[internal] def Params.Passports (z : Params) : NSA.Obj :=
-  ★[k := z.k, L := z.L](Stamp → (p : Nat.Primes) → Gauge → Gauge →
-    (FinEmb k.K p → (k.K ≃ₐ[ℚ] k.K) → Matrix L L k.K) → Prop)
+def Params.Passports (z : Params) : NSA.Obj :=
+  Transfer.Prog.readType ((_ : (_ : PUnit.{1}) × StationField) × Type) (fun ρ => Stamp → (p : Nat.Primes) → Gauge → Gauge → (FinEmb (delta% (delta% ρ.1).2).K p → Gal((delta% (delta% ρ.1).2).K/ℚ) → Matrix (delta% ρ.2) (delta% ρ.2)
+    (delta% (delta% ρ.1).2).K) → Prop) (Transfer.Prog.push ((_ : PUnit.{1}) × StationField) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => StationField) (fixed StationField) Transfer.Prog.empty
+    (delta% z.toAmbient.1)) (delta% z.toSettings.12))
 
 variable {plain : Bool}
 
@@ -93,33 +95,6 @@ structure Printing (z : Sheets plain) where
   legal_cut : Legal cut
   legal_arc : Legal arc
 
-attribute [legal]
-  Printing.legal_vx
-  Printing.legal_vy
-  Printing.legal_vy₂
-  Printing.legal_ev
-  Printing.legal_br
-  Printing.legal_res
-  Printing.legal_rad
-  Printing.legal_Y
-  Printing.legal_ey
-  Printing.legal_resY
-  Printing.legal_radY
-  Printing.legal_fly
-  Printing.legal_cost
-  Printing.legal_Y₂
-  Printing.legal_ey₂
-  Printing.legal_ver₂
-  Printing.legal_res₂
-  Printing.legal_tray
-  Printing.legal_pour
-  Printing.legal_Lens
-  Printing.legal_lo
-  Printing.legal_hi
-  Printing.legal_focus
-  Printing.legal_beam
-  Printing.legal_cut
-  Printing.legal_arc
 
 /-- Full arithmetic operations; intended semantics on validity domains,
 formalized in separate `Pages`. -/
@@ -241,36 +216,54 @@ abbrev cut := z.printing.cut
 /-- Radial projectors at a chosen starting frequency. -/
 abbrev arc := z.printing.arc
 
-@[legal] theorem legal_vx : Legal z.vx := z.printing.legal_vx
-@[legal] theorem legal_vy : Legal z.vy := z.printing.legal_vy
-@[legal] theorem legal_vy₂ : Legal z.vy₂ := z.printing.legal_vy₂
-@[legal] theorem legal_ev : Legal z.ev := z.printing.legal_ev
-@[legal] theorem legal_br : Legal z.br := z.printing.legal_br
-@[legal] theorem legal_res : Legal z.res := z.printing.legal_res
-@[legal] theorem legal_rad : Legal z.rad := z.printing.legal_rad
-@[legal] theorem legal_Y : Legal z.Y := z.printing.legal_Y
-@[legal] theorem legal_ey : Legal z.ey := z.printing.legal_ey
-@[legal] theorem legal_resY : Legal z.resY := z.printing.legal_resY
-@[legal] theorem legal_radY : Legal z.radY := z.printing.legal_radY
-@[legal] theorem legal_fly : Legal z.fly := z.printing.legal_fly
-@[legal] theorem legal_cost : Legal z.cost := z.printing.legal_cost
-@[legal] theorem legal_Y₂ : Legal z.Y₂ := z.printing.legal_Y₂
-@[legal] theorem legal_ey₂ : Legal z.ey₂ := z.printing.legal_ey₂
-@[legal] theorem legal_ver₂ : Legal z.ver₂ := z.printing.legal_ver₂
-@[legal] theorem legal_res₂ : Legal z.res₂ := z.printing.legal_res₂
-@[legal] theorem legal_tray : Legal z.tray := z.printing.legal_tray
-@[legal] theorem legal_pour : Legal z.pour := z.printing.legal_pour
-@[legal] theorem legal_Lens : Legal z.Lens := z.printing.legal_Lens
-@[legal] theorem legal_lo : Legal z.lo := z.printing.legal_lo
-@[legal] theorem legal_hi : Legal z.hi := z.printing.legal_hi
-@[legal] theorem legal_focus : Legal z.focus := z.printing.legal_focus
-@[legal] theorem legal_beam : Legal z.beam := z.printing.legal_beam
-@[legal] theorem legal_cut : Legal z.cut := z.printing.legal_cut
-@[legal] theorem legal_arc : Legal z.arc := z.printing.legal_arc
+theorem legal_vx : Legal z.vx := z.printing.legal_vx
+theorem legal_vy : Legal z.vy := z.printing.legal_vy
+theorem legal_vy₂ : Legal z.vy₂ := z.printing.legal_vy₂
+theorem legal_ev : Legal z.ev := z.printing.legal_ev
+theorem legal_br : Legal z.br := z.printing.legal_br
+theorem legal_res : Legal z.res := z.printing.legal_res
+theorem legal_rad : Legal z.rad := z.printing.legal_rad
+theorem legal_Y : Legal z.Y := z.printing.legal_Y
+theorem legal_ey : Legal z.ey := z.printing.legal_ey
+theorem legal_resY : Legal z.resY := z.printing.legal_resY
+theorem legal_radY : Legal z.radY := z.printing.legal_radY
+theorem legal_fly : Legal z.fly := z.printing.legal_fly
+theorem legal_cost : Legal z.cost := z.printing.legal_cost
+theorem legal_Y₂ : Legal z.Y₂ := z.printing.legal_Y₂
+theorem legal_ey₂ : Legal z.ey₂ := z.printing.legal_ey₂
+theorem legal_ver₂ : Legal z.ver₂ := z.printing.legal_ver₂
+theorem legal_res₂ : Legal z.res₂ := z.printing.legal_res₂
+theorem legal_tray : Legal z.tray := z.printing.legal_tray
+theorem legal_pour : Legal z.pour := z.printing.legal_pour
+theorem legal_Lens : Legal z.Lens := z.printing.legal_Lens
+theorem legal_lo : Legal z.lo := z.printing.legal_lo
+theorem legal_hi : Legal z.hi := z.printing.legal_hi
+theorem legal_focus : Legal z.focus := z.printing.legal_focus
+theorem legal_beam : Legal z.beam := z.printing.legal_beam
+theorem legal_cut : Legal z.cut := z.printing.legal_cut
+theorem legal_arc : Legal z.arc := z.printing.legal_arc
 
+set_option maxHeartbeats 4000000 in
 /-- Flight criterion. -/
-@[internal] def Flies (s : Slot) (p : HPrime) (m n : Mode) (A : z.localMat p) : Prop :=
-  ★[P := z.permit](P s p m n A)
+def Flies (s : Slot) (p : HPrime) (m n : Mode) (A : z.localMat p) : Prop :=
+  Transfer.Prog.readProp ((ρ : (_ : (_ : (_ : (_ : (ρ : (_ : (_ : PUnit.{1}) × StationField) × Type) × (Stamp → (p : Nat.Primes) → Gauge → Gauge → (FinEmb (delta% (delta% ρ.1).2).K p → Gal((delta% (delta% ρ.1).2).K/ℚ) → Matrix (delta% ρ.2)
+    (delta% ρ.2) (delta% (delta% ρ.1).2).K) → Prop)) × Stamp) × Nat.Primes) × Gauge) × Gauge) × (FinEmb (delta% (delta% (delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).1).1).2).K
+    (delta% (delta% (delta% ρ.1).1).2) → Gal((delta% (delta% (delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).1).1).2).K/ℚ) → Matrix (delta% (delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).1).2)
+    (delta% (delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).1).2) (delta% (delta% (delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).1).1).2).K)) (fun ρ => (delta% (delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).1).2)
+    (delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).2) (delta% (delta% (delta% (delta% ρ.1).1).1).2) (delta% (delta% (delta% ρ.1).1).2) (delta% (delta% ρ.1).2) (delta% ρ.2)) (Transfer.Prog.push
+    ((_ : (_ : (_ : (_ : (ρ : (_ : (_ : PUnit.{1}) × StationField) × Type) × (Stamp → (p : Nat.Primes) → Gauge → Gauge → (FinEmb (delta% (delta% ρ.1).2).K p → Gal((delta% (delta% ρ.1).2).K/ℚ) → Matrix (delta% ρ.2) (delta% ρ.2)
+    (delta% (delta% ρ.1).2).K) → Prop)) × Stamp) × Nat.Primes) × Gauge) × Gauge) (fun ρ => FinEmb (delta% (delta% (delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).1).1).2).K
+    (delta% (delta% (delta% ρ.1).1).2) → Gal((delta% (delta% (delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).1).1).2).K/ℚ) → Matrix (delta% (delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).1).2)
+    (delta% (delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).1).2) (delta% (delta% (delta% (delta% (delta% (delta% (delta% ρ.1).1).1).1).1).1).2).K) (Params.localMat z.toParams p) (Transfer.Prog.push
+    ((_ : (_ : (_ : (ρ : (_ : (_ : PUnit.{1}) × StationField) × Type) × (Stamp → (p : Nat.Primes) → Gauge → Gauge → (FinEmb (delta% (delta% ρ.1).2).K p → Gal((delta% (delta% ρ.1).2).K/ℚ) → Matrix (delta% ρ.2) (delta% ρ.2)
+    (delta% (delta% ρ.1).2).K) → Prop)) × Stamp) × Nat.Primes) × Gauge) (fun ρ => Gauge) (fixed Gauge) (Transfer.Prog.push ((_ : (_ : (ρ : (_ : (_ : PUnit.{1}) × StationField) × Type) × (Stamp → (p : Nat.Primes) → Gauge → Gauge → (FinEmb
+    (delta% (delta% ρ.1).2).K p → Gal((delta% (delta% ρ.1).2).K/ℚ) → Matrix (delta% ρ.2) (delta% ρ.2) (delta% (delta% ρ.1).2).K) → Prop)) × Stamp) × Nat.Primes) (fun ρ => Gauge) (fixed Gauge) (Transfer.Prog.push
+    ((_ : (ρ : (_ : (_ : PUnit.{1}) × StationField) × Type) × (Stamp → (p : Nat.Primes) → Gauge → Gauge → (FinEmb (delta% (delta% ρ.1).2).K p → Gal((delta% (delta% ρ.1).2).K/ℚ) → Matrix (delta% ρ.2) (delta% ρ.2)
+    (delta% (delta% ρ.1).2).K) → Prop)) × Stamp) (fun ρ => Nat.Primes) hPrimes (Transfer.Prog.push ((ρ : (_ : (_ : PUnit.{1}) × StationField) × Type) × (Stamp → (p : Nat.Primes) → Gauge → Gauge → (FinEmb
+    (delta% (delta% ρ.1).2).K p → Gal((delta% (delta% ρ.1).2).K/ℚ) → Matrix (delta% ρ.2) (delta% ρ.2) (delta% (delta% ρ.1).2).K) → Prop)) (fun ρ => Stamp) (fixed Stamp) (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × StationField) × Type)
+    (fun ρ => Stamp → (p : Nat.Primes) → Gauge → Gauge → (FinEmb (delta% (delta% ρ.1).2).K p → Gal((delta% (delta% ρ.1).2).K/ℚ) → Matrix (delta% ρ.2) (delta% ρ.2) (delta% (delta% ρ.1).2).K) → Prop) (Params.Passports z.toParams)
+    (Transfer.Prog.push ((_ : PUnit.{1}) × StationField) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => StationField) (fixed StationField) Transfer.Prog.empty (delta% z.toAmbient.1))
+    (delta% z.toSettings.12)) (delta% z.printing.12)) s) p) m) n) A)
 
 end Plates
 end OAI.NumberTheory.RankCircuits.Square

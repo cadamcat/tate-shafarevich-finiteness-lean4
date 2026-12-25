@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Base
@@ -13,9 +14,9 @@ open OAI.NumberTheory.RankCircuits NSA
 
 namespace Param
 /-- Clip radius in descent. -/
-@[money_unfold] def C0 : ℝ := 1e20
+def C0 : ℝ := 1e20
 /-- Offset range. -/
-@[money_unfold] def r0 : ℝ := 64 * C0
+def r0 : ℝ := 64 * C0
 end Param
 
 open Param
@@ -29,9 +30,17 @@ def bucketStd (N : ℕ) [NeZero N] (k : ℕ) (j : Fin k) : Fin N :=
     rw [Nat.div_lt_iff_lt_mul hk, Nat.mul_comm N k]
     exact Nat.mul_lt_mul_of_pos_right j.isLt (NeZero.pos _)⟩
 
-@[internal] def bucket (N : ℕ) [NeZero N] (k : ℕˢ) :
+def bucket (N : ℕ) [NeZero N] (k : ℕˢ) :
     HFin k ⟶ᵢ fixed (Fin N) :=
-  ★(bucketStd N k)
+  Transfer.Prog.read ((_ : PUnit.{1}) × ℕ) (fun ρ => Fin (delta% ρ.2) → Fin N) (fun ρ => bucketStd N (delta% ρ.2)) (Transfer.Prog.push PUnit.{1} (fun ρ => ℕ) (fixed ℕ) Transfer.Prog.empty k) (Arr (HFin k) (fixed (Fin N))) (by
+      (set_option backward.isDefEq.respectTransparency false in
+       rename_i qi1
+       have q12 := fun (q1 : ShelfModel.Stage) => have q10 := (fun (q2 : ShelfModel.Sample → ℕ) (q3 : Rep q1 k q2) => have q4 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ k _ q2 (@Transfer.Prog.models_empty q1) q3 :);
+         have q5 := (Transfer.Prog.rep_readType _ (fun ρ => Fin ρ.2) _ _ q4 :); have q6 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ (HFin k) _ (fun i => Fin (q2 i)) (@Transfer.Prog.models_empty q1) q5 :);
+         have q7 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ (fixed (Fin N)) _ (fun i => Fin N) q6 (@Transfer.tr_std q1 Type (Fin N)) :); have q8 := (Transfer.Prog.rep_readType _ (fun ρ =>
+         ρ.1.2 → ρ.2) _ _ q7 :); have q9 := (@Transfer.Prog.fits q1 ((_ : PUnit.{1}) × ℕ) (fun ρ => Fin ρ.2 → Fin N) (fun ρ => bucketStd N ρ.2) (Transfer.Prog.push PUnit.{1} (fun ρ => ℕ) (fixed ℕ) Transfer.Prog.empty k) (Arr (HFin k) (fixed
+         (Fin N))) (fun i => ⟨PUnit.unit, q2 i⟩) q4 q8 :); (Transfer.doneBase q1 _ q9 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 Type ℕ) q10 :)
+       exact Transfer.doneClose _ _ q12))
 
 variable {N : ℕ}
 

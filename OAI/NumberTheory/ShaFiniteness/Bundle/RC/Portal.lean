@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Bundle.RC.Heat
@@ -58,7 +59,7 @@ structure Deck (V : Venue K R) (D : Stage) {hotStage : FinPlace K → Stage}
   panel (v) {X x} (l : (hot v).Link X x) : l.map l (V.panel v X) = x.id
   deep : 1 ≺ G.res t.bar
   deep_pos : 0 < G.res t.bar
-  pays (p : Nat.Primes) : ★(p) ∈ t.pays
+  pays (p : Nat.Primes) : (std p) ∈ t.pays
 
 section
 variable {V : Venue K R} {D : Stage} {hotStage : FinPlace K → Stage}
@@ -138,7 +139,7 @@ class RCPortalTheory : Prop where
     {K : Type} [Field K] [NumberField K]
     (V : Venue K R) (wt : FinPlace K → ℝ)
     (weight : ∀ v, wt v = (Module.finrank ℚ K : ℝ)⁻¹)
-    (deep : 1 ≺ t.bar) (pays : ∀ p : Nat.Primes, ★(p) ∈ t.pays)
+    (deep : 1 ≺ t.bar) (pays : ∀ p : Nat.Primes, (std p) ∈ t.pays)
     (any : ∃ X X', ∃ a : R.Bundle X X', RC.Fits a) :
     ∃ W : WC wt, W.Sound ∧ Nonempty (RCPortal V W)
 

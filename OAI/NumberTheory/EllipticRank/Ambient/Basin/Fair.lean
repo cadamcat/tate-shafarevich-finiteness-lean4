@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 
 public import OAI.NumberTheory.EllipticRank.Ambient.Basin.Boat
@@ -69,7 +70,7 @@ class Fair (z : Boat) : Prop extends
 
   color_prune {p o} {U : z.H.Zone z.w} {i : z.Bit o} :
     z.Has p → U ≤ z.master p → i ∈ₕ U →
-    ∀ f : IPred (z.k.fin p), ∃ j ∈ₕ U,
+    ∀ f : IPred (z.k.fin p), ∃ j, j ∈ₕ U ∧
       ∀ᶠ ω in z.germ p o, (z.prune (z.placeFlag f)).hit (ω.color i) - ω.color j ∈ₗ z.sea
 
   monochrome {p s x} :
@@ -131,7 +132,67 @@ lemma gap_hot (hp : z.Has p) {X Y : z.soil p}
   rw [← z.vol_add (link_ground le_rfl (le_inf (h.trans l) Land.sea_earth)
       (inf_le_right.trans le_sup_right)) (le_inf h Land.sea_earth) (inf_le_inf_right _ l),
       vol_trim l k] at t
-  rtrop only [t, z.dim_hot hp h]
+  (set_option backward.isDefEq.respectTransparency false in
+   rename_i qi1 qi2
+   let q2 := z.toChassis
+   let q3 := q2.toParams
+   let q4 := q3.toSettings
+   let q5 := Scale.v q4.G
+   let q6 := Chassis.unit q2
+   let q7 := Zone.dim (hot z Y) / q6
+   let q8 := Zone.dim (hot z X) / q6
+   let q9 := Scale.R.val (q7 - q8)
+   let q10 := vol q3 X Y
+   have q12 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+   let q13 : Tropic.Kit := { K := Hy ℝ, field := instFieldHy, order := instLinearOrderHy, strict := q12 }
+   let q14 := Tropic.Step.two q13
+   let q15 := q9 - q10
+   let q16 := Scale.R.val q8
+   let q17 : (Land q3 p q4.L) := sea q3
+   let q18 : (Land q3 p q4.L) := earth q3
+   let q19 := q16 - vol q3 q17 (X ⊓ q18)
+   let q20 := Tropic.Step.one q13
+   let q21 := Scale.R.val q7
+   let q22 := Scale.R.val (Zone.dim (hot z X)) / Scale.R.val q6
+   let q23 := Scale.R.val (Zone.dim (hot z Y)) / Scale.R.val q6
+   let q24 := q21 - (vol q3 q17 (X ⊓ q18) + q10)
+   let q25 : (Tropic.Basis q13) := { base := 19, env := Tropic.fork q13 4 (Tropic.fork q13 1 (Tropic.fork q13 0 (fun h => q19) fun h => q20) (Tropic.fork q13 2 (fun h => q15) (Tropic.fork q13 3 (fun h => q21 - q16) fun h => q22)))
+                                       (Tropic.fork q13 6 (Tropic.fork q13 5 (fun h => q23) fun h => q10) (Tropic.fork q13 7 (fun h => vol q3 q17 (X ⊓ q18)) (Tropic.fork q13 8 (fun h => vol q3 q17 (X ⊓ q18) + q10) fun h => q24))) }
+   have q26 := Tropic.spot_intro q13 q25 3 (q21 - q16) 19 rfl rfl
+   have q27 := Tropic.Lin.radd _ _ _ _ q26 _ _ (Tropic.spot_intro q13 q25 4 q22 19 rfl rfl) _ _ (Tropic.spot_intro q13 q25 5 q23 19 rfl rfl) (Tropic.Op.subRow q13 q23 q22)
+   have q28 := Tropic.Lin.rzNeg _ _ _ (@Tropic.Lin.radd q13 q25 q15 _ (@Tropic.spot_intro q13 q25 2 q15 19 rfl rfl) q10 _ (@Tropic.spot_intro q13 q25 6 q10 19 rfl rfl) _ _ q26 (@Tropic.Op.subRow q13 _ q10))
+   have q29 := Tropic.Lin.rzPlus _ _ _ (Tropic.Lin.rzNeg _ _ _ q27) _ q28
+   have q30 := Tropic.Lin.rzPlus _ _ _ (@Tropic.Lin.radd q13 q25 q24 _ (@Tropic.spot_intro q13 q25 9 q24 19 rfl rfl) _ _ (@Tropic.spot_intro q13 q25 8 _ 19 rfl rfl) q23 _ (Tropic.spot_intro q13 q25 5 q23 19 rfl rfl)
+     (@Tropic.Op.subRow q13 q23 _)) _ (@Tropic.Lin.rzNeg q13 q25 _ (@Tropic.Lin.radd q13 q25 q19 _ (@Tropic.spot_intro q13 q25 0 q19 19 rfl rfl) _ _ (@Tropic.spot_intro q13 q25 7 _ 19 rfl rfl) q22 _
+     (Tropic.spot_intro q13 q25 4 q22 19 rfl rfl) (@Tropic.Op.subRow q13 q22 _)))
+   have q31 := Tropic.Lin.rzPlus _ _ _ (@Tropic.Lin.radd q13 q25 _ _ (@Tropic.spot_intro q13 q25 7 _ 19 rfl rfl) q10 _ (@Tropic.spot_intro q13 q25 6 q10 19 rfl rfl) _ _ (@Tropic.spot_intro q13 q25 8 _ 19 rfl rfl) rfl) _ q30
+   have q32 := Tropic.Lin.ofZero _ _ false q15 _ (Tropic.Lin.rzPlus _ _ _ q29 _ q31)
+   have q36 := And.right (@And.right _ _ (@And.right _ _ (@Settings.gaps q4)))
+   let q37 := q4.bar
+   have q38 := @Iff.mp _ (¬Tropic.Cmp q13 (Scale.v q4.u) q37 q20) (@Iff.refl _) (@And.left _ _ (@And.right _ _ (@Settings.gaps q4)))
+   have q39 := Tropic.Step.cmp_link q13 (Scale.v q4.r) q37 q20 (And.left q36) (Tropic.Step.cmp_z _ _ _ _ q38)
+   have q41 := @Iff.mp _ (¬Tropic.Cmp q13 q5 q20 q24) (@Iff.refl _) t
+   have q44 := Tropic.checked q13 q25 (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 19 1)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 19 9)))) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 19 2))
+     (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 19 1)))) (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 19 9)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 19 2)))))) 19 rfl rfl
+   have q53 := @Iff.mp _ (¬Tropic.Cmp q13 q5 q20 q19) (@Iff.refl _) (@dim_hot qi1 _ qi2 _ hp _ h)
+   have q55 := Tropic.checked q13 q25 (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 19 1)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 19 0)))) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 19 2))
+     (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 19 1)))) (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 19 0)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 19 2)))))) 19 rfl rfl
+   have q57 := fun (q1 : ¬AlmostEq q5 q9 q10) => have q35 := (fun (q34 : ¬Tropic.Cmp q13 q5 q20 q15) => q1 (@Iff.mpr _ _ (@Iff.refl _) q34) :); have q40 := (Tropic.Step.cmp_link _ _ _ _ (Classical.byContradiction q35) q39 :);
+     have q42 := (Tropic.Mag.weak _ _ _ _ _ _ (Tropic.spot_intro q13 q25 1 q20 19 rfl rfl) _ _ (Tropic.spot_intro q13 q25 2 q15 19 rfl rfl) (Classical.byContradiction q35) q39 (Tropic.Mag.rootMark q13 q5) :); have q46 := (fun
+     (q33 : Tropic.Cmp q13 q14 q15 q24) => have q43 := (Tropic.Mag.weak _ _ _ _ _ _ (Tropic.spot_intro q13 q25 2 q15 19 rfl rfl) _ _ (Tropic.spot_intro q13 q25 9 q24 19 rfl rfl) q33 q40 (Tropic.Mag.twoMark q13 q5) :);
+     have q45 := (Tropic.Mag.forceOut _ _ _ _ _ _ (Tropic.spot_intro q13 q25 9 q24 19 rfl rfl) _ _ (Tropic.spot_intro q13 q25 1 q20 19 rfl rfl) q41 (Tropic.Step.cmp_link _ _ _ _ q33 q40) _ (Tropic.Mag.plus _ _ _ _ q42 _ q43) q44 :);
+     (Tropic.Mag.finish _ _ q45 :) :); have q47 := (Tropic.Lin.ofSmall q13 q25 false q15 true q24 (Tropic.Pack.spot (Nat.pow 19 9)) (Tropic.spot_intro q13 q25 9 q24 19 rfl rfl) q46 :); have q51 := (fun (q11 : ¬Tropic.Cmp q13 q14 q15 q19) =>
+     have q48 := (Tropic.Lin.ofSmall q13 q25 false q15 false q19 (Tropic.Pack.spot (Nat.pow 19 0)) (Tropic.spot_intro q13 q25 0 q19 19 rfl rfl) q11 :); have q49 := (Tropic.Lin.plus q13 q25 false q15 (Tropic.Pack.swap (Tropic.Pack.spot
+     (Nat.pow 19 9))) q47 (Tropic.Pack.spot (Nat.pow 19 0)) q48 :); (Tropic.Lin.finish q13 q25 false q15 true (Tropic.Pack.spot (Nat.pow 19 2)) (@Tropic.spot_intro q13 _ 2 q15 19 rfl rfl) (Tropic.Pack.plus (Tropic.Pack.plus
+     (Tropic.Pack.plus (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 19 3)) (Tropic.Pack.spot (Nat.pow 19 4))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 19 5))))) (Tropic.Pack.swap (Tropic.Pack.plus
+     (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 19 2)) (Tropic.Pack.spot (Nat.pow 19 6))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 19 3)))))) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 19 7))
+     (Tropic.Pack.spot (Nat.pow 19 6))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 19 8)))) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 19 9)) (Tropic.Pack.spot (Nat.pow 19 8))) (Tropic.Pack.swap
+     (Tropic.Pack.spot (Nat.pow 19 5)))) (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 19 0)) (Tropic.Pack.spot (Nat.pow 19 7))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 19 4)))))))) (Tropic.Pack.plus
+     (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 19 9))) (Tropic.Pack.spot (Nat.pow 19 0)))) (Tropic.Lin.plus _ _ _ _ _ q32 _ q49) 0 (@Tropic.checked q13 q25 _ 19 rfl rfl) q40 :) :); have q52 := (Tropic.Step.cmp_link _ _ _ _
+     (Classical.byContradiction q51) q40 :); have q54 := (Tropic.Mag.weak _ _ _ _ _ _ (Tropic.spot_intro q13 q25 2 q15 19 rfl rfl) _ _ (Tropic.spot_intro q13 q25 0 q19 19 rfl rfl) (Classical.byContradiction q51) q40
+     (Tropic.Mag.twoMark q13 q5) :); have q56 := (Tropic.Mag.forceOut _ _ _ _ _ _ (Tropic.spot_intro q13 q25 0 q19 19 rfl rfl) _ _ (Tropic.spot_intro q13 q25 1 q20 19 rfl rfl) q53 q52 _ (Tropic.Mag.plus _ _ _ _ q42 _ q54) q55 :);
+     (Tropic.Mag.finish _ _ q56 :)
+   exact Classical.byContradiction q57)
 
 end Boat
 end OAI.NumberTheory.RankCircuits.Square

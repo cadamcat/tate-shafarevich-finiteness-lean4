@@ -15,7 +15,7 @@ open Scale
 open scoped Classical
 
 /-- Two operands and a truth table. -/
-@[oom_inline] abbrev Eqn (V : Type) := (V × V) × (Bool → Bool → Bool)
+abbrev Eqn (V : Type) := (V × V) × (Bool → Bool → Bool)
 
 /-- One equation per bit position, imposing that position's value. -/
 def Sat {V : Type} (p : V → Eqn V) (d : V → Bool) : Prop :=

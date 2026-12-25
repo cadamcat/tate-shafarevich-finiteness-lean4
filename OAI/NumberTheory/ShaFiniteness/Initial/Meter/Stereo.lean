@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.HX.Tel
 public import OAI.NumberTheory.RankCircuits.HX.DimPi
@@ -30,10 +31,11 @@ theorem image_mux_le {p : I → (X ⟶ₕ X)} {q : I → (Y ⟶ₕ Y)}
     (f : X ⟶ₕ Y) (g : I → I)
     (inter : ∀ i, f.comp (p i) = (q (g i)).comp f)
     (acts : ∀ i, f.image (U i) ≤ V (g i))
-    (lp : Legal p := by legal) (lu : Legal U := by legal) :
+    (lp : Legal p) (lu : Legal U) :
     f.image (mux p U) ≤ mux q V := by
-  rw [mux, mux, f.image_join]
-  refine Sub.join_le fun i => ?_
+  rw [mux, mux, f.image_join (hU := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_image J) (legal_auto X J)) (legal_auto X J)) (Plot.app (lp J) ‹Plot x›)) (Plot.app (lu J) ‹Plot x›))]
+  refine Sub.join_le (hU := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_image J) (legal_auto X J)) (legal_auto Y J)) (legal_auto f J)) (Plot.app (Plot.app (Plot.app (Plot.app
+    (Hom.legal_image J) (legal_auto X J)) (legal_auto X J)) (Plot.app (lp J) ‹Plot x›)) (Plot.app (lu J) ‹Plot x›))) fun i => ?_
   rw [← Hom.image_comp, inter, Hom.image_comp]
   exact ((q _).image_mono (acts i)).trans <| Sub.le_join (fun i => (q i).image (V i)) (g i)
 
@@ -65,33 +67,38 @@ theorem parts_inj : (Hom.pi p).Injective := by
   intro s x y e
   simpa [← Hom.comp_apply, full] using congrArg (fun z => Hom.codiag I X z) e
 
-theorem dim_mux (lu : Legal U := by legal) :
+theorem dim_mux (lu : Legal U) :
     (mux p U).dim = Scale.sum fun i => ((p i).image (U i)).dim := by
   have lp := h.legal_p
   have sing (i) :
       (Hom.pi p).comp (p i) = (Hom.single (fun _ : I => X) i).comp (p i) := by
     ext x j
-    rw [Hom.comp_apply, Hom.comp_apply, Hom.eval_pi, ← Hom.comp_apply]
+    rw [Hom.comp_apply, Hom.comp_apply, Hom.eval_pi (hA := by exact fun I_1 => plot_fun fun J r x a => legal_auto X J) (hf := by exact fun I => lp I), ← Hom.comp_apply]
     by_cases e : j = i
-    · subst j; rw [h.square, Hom.eval_single_self]
-    · rw [h.disj e, Hom.zero_apply, Hom.eval_single_of_ne e]
-  rw [← h.parts_inj.dim_image, mux, (Hom.pi p).image_join, ← Sub.dim_pi (fun i => (p i).image (U i)), Sub.pi_eq_join]
+    · subst j; rw [h.square, Hom.eval_single_self (hA := by exact fun I_1 => plot_fun fun J r x a => legal_auto X J)]
+    · rw [h.disj e, Hom.zero_apply, Hom.eval_single_of_ne (hA := by exact fun I_1 => plot_fun fun J r x a => legal_auto X J) e]
+  rw [← h.parts_inj.dim_image, mux, (Hom.pi p).image_join (hU := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_image J) (legal_auto X J)) (legal_auto X J)) (Plot.app (lp J) ‹Plot x›))
+                                                                      (Plot.app (lu J) ‹Plot x›)), ← Sub.dim_pi (hA := by exact fun I_1 => plot_fun fun J r x a => legal_auto X J)
+    (hU := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_image J) (legal_auto X J)) (legal_auto X J)) (Plot.app (lp J) ‹Plot x›)) (Plot.app (lu J) ‹Plot x›)) (fun i => (p i).image
+    (U i)), Sub.pi_eq_join (hA := by exact fun I_1 => plot_fun fun J r x a => legal_auto X J)
+    (hU := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_image J) (legal_auto X J)) (legal_auto X J)) (Plot.app (lp J) ‹Plot x›)) (Plot.app (lu J) ‹Plot x›))]
   simp only [← Hom.image_comp, sing]
 
 theorem mux_const (k : MonoTrack p g W) : mux p (fun _ => W) = W := by
   have lp := h.legal_p
-  apply le_antisymm (Sub.join_le k.lane)
+  apply le_antisymm (Sub.join_le (hU := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_image J) (legal_auto X J)) (legal_auto X J)) (Plot.app (lp J) ‹Plot x›)) (legal_auto W J)) k.lane)
   rw [Sub.le_iff]
   intro x hx
-  rw [← Hom.id_apply x, ← h.full, Hom.sum_apply]
-  exact Sub.sum_mem_join fun i => (p i).mem_image_of_mem hx
+  rw [← Hom.id_apply x, ← h.full, Hom.sum_apply (hf := by exact fun I => lp I)]
+  exact Sub.sum_mem_join (hx := by exact fun I_1 => plot_fun fun J r x_1 a => Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_apply J) (legal_auto X J)) (legal_auto X J)) (Plot.app (lp J) ‹Plot x_1›)) (legal_auto x J)) fun i =>
+    (p i).mem_image_of_mem hx
 
 theorem dim_lanes (k : MonoTrack p g W) (i : I) :
     W.dim = G.res (hcard I) * ((p i).image W).dim := by
   have le i j : ((p i).image W).dim ≤ ((p j).image W).dim := by
     rw [← (h.inj i j).dim_image, ← Hom.image_comp, h.move, Hom.image_comp]
     exact Sub.dim_mono ((p j).image_mono (k.stable i j))
-  conv_lhs => rw [← h.mux_const k, h.dim_mux]
+  conv_lhs => rw [← h.mux_const k, h.dim_mux (lu := by exact fun I_1 => plot_fun fun J r x a => legal_auto W J)]
   rw [← Scale.sum_const]
   congr 1
   funext j
@@ -99,28 +106,36 @@ theorem dim_lanes (k : MonoTrack p g W) (i : I) :
 
 variable [HFinite I] [Nonempty I]
 
-theorem dim_avg (k : ∀ i, MonoTrack p g (U i)) (lu : Legal U := by legal) :
+theorem dim_avg (k : ∀ i, MonoTrack p g (U i)) (lu : Legal U) :
     (mux p U).dim = ravg fun i => (U i).dim := by
   have lp := h.legal_p
   have n : G.res (hcard I) ≠ 0 := by
     intro e
     have t := ravg_const (I:=I) (1:G.R)
-    rw [ravg, rexpect_unif (by legal), e, div_zero] at t
+    rw [ravg, rexpect_unif (by exact fun I_1 => plot_fun fun J r x a => legal_auto 1 J), e, div_zero] at t
     exact zero_ne_one t
-  rw [h.dim_mux, ravg, rexpect_unif (by legal), eq_div_iff n, mul_comm, ← Scale.sum_mul _ (by legal)]
+  rw [h.dim_mux (lu := by exact fun I => lu I), ravg, rexpect_unif (by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Sub.legal_dim J) (legal_auto X J)) (Plot.app (lu J) ‹Plot x›)), eq_div_iff n, mul_comm, ← Scale.sum_mul _
+    (by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Sub.legal_dim J) (legal_auto X J)) (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_image J) (legal_auto X J)) (legal_auto X J)) (Plot.app (lp J) ‹Plot x›)) (Plot.app
+    (lu J) ‹Plot x›)))]
   congr 1
   exact funext fun i => (h.dim_lanes (k i) i).symm
 
 theorem dim_inf (k : ∀ i, MonoTrack p g (U i)) (l : ∀ i, MonoTrack p g (V i))
-    (lu : Legal U := by legal) (lv : Legal V := by legal) :
+    (lu : Legal U) (lv : Legal V) :
     (mux p U ⊓ mux p V).dim = ravg fun i => (U i ⊓ V i).dim := by
   have lp := h.legal_p
   have s : mux p U ⊔ mux p V = mux p (fun i => U i ⊔ V i) := by
-    unfold mux; simp only [Hom.image_sup]; rw [Sub.join_sup]
+    unfold mux; simp only [Hom.image_sup]; rw [Sub.join_sup (hU := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_image J) (legal_auto X J)) (legal_auto X J)) (Plot.app (lp J) ‹Plot x›))
+                                                                        (Plot.app (lu J) ‹Plot x›))
+      (hV := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_image J) (legal_auto X J)) (legal_auto X J)) (Plot.app (lp J) ‹Plot x›)) (Plot.app (lv J) ‹Plot x›))]
   apply add_right_cancel (b := (mux p U ⊔ mux p V).dim)
   rw [Sub.dim_inf_add_sup, s,
-    h.dim_avg k, h.dim_avg l, h.dim_avg (U:=fun i => U i ⊔ V i) (fun i => (k i).sup (l i)),
-    ← ravg_add (by legal) (by legal), ← ravg_add (by legal) (by legal)]
+    h.dim_avg (lu := by exact fun I => lu I) k, h.dim_avg (lu := by exact fun I => lv I) l, h.dim_avg
+      (lu := by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (Sub.legal_sup J) (legal_auto X J)) (Plot.app (lu J) ‹Plot x›)) (Plot.app (lv J) ‹Plot x›)) (U:=fun i => U i ⊔ V i) (fun i => (k i).sup (l i)),
+    ← ravg_add (by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Sub.legal_dim J) (legal_auto X J)) (Plot.app (lu J) ‹Plot x›))
+      (by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Sub.legal_dim J) (legal_auto X J)) (Plot.app (lv J) ‹Plot x›)), ← ravg_add
+      (by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Sub.legal_dim J) (legal_auto X J)) (Plot.app (Plot.app (Plot.app (Sub.legal_inf J) (legal_auto X J)) (Plot.app (lu J) ‹Plot x›)) (Plot.app (lv J) ‹Plot x›)))
+      (by exact fun I_1 => plot_fun fun J r x a => Plot.app (Plot.app (Sub.legal_dim J) (legal_auto X J)) (Plot.app (Plot.app (Plot.app (Sub.legal_sup J) (legal_auto X J)) (Plot.app (lu J) ‹Plot x›)) (Plot.app (lv J) ‹Plot x›)))]
   simp only [Sub.dim_inf_add_sup]
 
 end Stereo

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.ShaAV.MX.Loc.Hermitian
 public import OAI.NumberTheory.ShaAV.MX.Loc.Padding
@@ -44,7 +45,6 @@ namespace ArrayData
 
 variable {X : PV} {S : Type} [Fintype S] {n : ℕ} (G : ArrayData X S n)
 
-attribute [money_add L] large
 
 abbrev w := World.inf G.e
 

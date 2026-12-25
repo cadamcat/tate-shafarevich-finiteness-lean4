@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Press.Lane
 public import Mathlib.Analysis.Real.Sqrt
@@ -25,7 +26,7 @@ instance : CoeSort Alphabet Type := ⟨Alphabet.ty⟩
 abbrev alphabet (α : Type) [Fintype α] : Alphabet := ⟨α⟩
 
 /-- Signed direction at a position: `false` outgoing. -/
-@[oom_inline] abbrev Port (D : Type) := D × Bool
+abbrev Port (D : Type) := D × Bool
 
 /-- Opposite port. -/
 def rev {D : Type} (p : Port D) : Port D := (p.1, !p.2)

@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.Virtual.Implement
@@ -31,13 +32,26 @@ lemma can_pay (v : K →+* L) (c : Config S K α) (ts) (t : Test S L α) :
   obtain ⟨u,bound⟩ := exp_bound ‖x.eval t.word‖
   refine ⟨max (t.h-u) (|t.d| *i.b), ?_, ?_⟩
   · intro k g
-    cash [(h g).1,(h g).2,i.pos]
+    (set_option backward.isDefEq.respectTransparency false in
+     have q2 := @Cash.Rules.abs_rule ℝ ({ f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }) t.d
+     have q11 := @Cash.Rules.max_rule ℝ ({ f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }) (t.h - u) (|t.d| * i.b)
+     have q14 := fun (q1 : ¬0 ≤ max (t.h - u) (|t.d| * i.b) + t.d * WithLp.fst k) => have q3 : ((-t.d) : ℝ) ≤ (|t.d|) := ((And.left (And.right (And.right q2))) :); have q4 : ((WithLp.fst k) : ℝ) < i.b := ((And.right (@h _ g)) :);
+       have q5 : ((max (t.h - u) (|t.d| * i.b) + t.d * WithLp.fst k) : ℝ) < 0 := ((not_le.mp q1) :); have q6 : ((-t.d) : ℝ) ≤ (|t.d|) := ((And.left (And.right (And.right q2))) :); have q7 : (0 : ℝ) < i.a := ((Band.pos i) :);
+       have q8 : (i.a : ℝ) < (WithLp.fst k) := ((And.left (@h _ g)) :); have q9 : (t.d : ℝ) ≤ (|t.d|) := ((And.left (And.right q2)) :); have q10 : ((WithLp.fst k) : ℝ) < i.b := ((And.right (@h _ g)) :);
+       have q12 : ((|t.d| * i.b) : ℝ) ≤ (max (t.h - u) (|t.d| * i.b)) := ((And.left (And.right q11)) :);
+       (lt_irrefl _ (by linear_combination (mul_nonneg (sub_nonneg.mpr q3) (le_of_lt (sub_pos.mpr q4))) + 2 * q5 + 2 * (mul_nonneg (sub_nonneg.mpr q6) (le_of_lt (add_pos (sub_pos.mpr q7) (sub_pos.mpr q8)))) + (mul_nonneg (sub_nonneg.mpr q9)
+                          (le_of_lt (sub_pos.mpr q10))) + 2 * q12 : (0 : ℝ) < 0) :)
+     exact Classical.byContradiction q14)
   intro V _ v r hr
   rw [← n, Model.Symbol.eval]
   rcases V.eq_empty_or_nonempty with rfl|⟨k,hk⟩
   · rw [M.act.empty,norm_zero]; exact Real.exp_nonneg _
   · exact (M.contraction _ v _).trans
-      (bound.trans (Real.exp_le_exp.mpr (by cash [hr k hk] unfold [depth])))
+      (bound.trans (Real.exp_le_exp.mpr (by (set_option backward.isDefEq.respectTransparency false in
+                                             have q4 := @Cash.Rules.max_rule ℝ ({ f := Real.instField, o := Real.linearOrder, h := Real.instIsStrictOrderedRing }) (t.h - u) (|t.d| * i.b)
+                                             have q7 := fun (q1 : ¬-u ≤ -r) => have q2 : (r : ℝ) ≤ (t.h - max (t.h - u) (|t.d| * i.b) + (t.d - t.d) * WithLp.fst k) := ((hr _ hk) :); have q3 : ((-r) : ℝ) < (-u) := ((not_le.mp q1) :);
+                                               have q5 : ((t.h - u) : ℝ) ≤ (max (t.h - u) (|t.d| * i.b)) := ((And.left q4) :); (lt_irrefl _ (by linear_combination q2 + q3 + q5 : (0 : ℝ) < 0) :)
+                                             exact Classical.byContradiction q7))))
 
 variable (E : Eng S v)
 

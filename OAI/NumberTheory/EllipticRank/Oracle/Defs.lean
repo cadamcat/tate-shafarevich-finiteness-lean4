@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Oracle.Fallback
 
@@ -40,7 +41,7 @@ def Site.inter (S T : Site) : Site :=
 
 /-- Allowed score window (at low scales), asymmetric to allow large
 penalties. -/
-@[trop_unfold] def Guarded (x : ℝˢ) :=
+def Guarded (x : ℝˢ) :=
   Thin x ∧ 1 ≺ₐ[max x 0] precision
 
 structure Safe (S : Site) (G : Scale) (f : Read) : Prop where

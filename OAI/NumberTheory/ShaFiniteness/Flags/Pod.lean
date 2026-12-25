@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Initial.Hall
@@ -37,7 +38,7 @@ variable (d : Pod)
 abbrev Index := d.hall.I
 
 def gate : Gate →* (HPerm d.Index) where
-  toFun g := d.hall.move ★(g)
+  toFun g := d.hall.move (std g)
   map_one' := d.hall.move_one
   map_mul' := d.hall.move_mul
 
@@ -50,8 +51,18 @@ variable {G : Scale} {κ : HX.Sig G} {C : HX G κ} {V : C.Obj}
 abbrev sub (c : d.p.Book V) (a : d.Letter) : V.Sub :=
   (c.flag (ifst a) (ifst (isnd a))).cut (isnd (isnd a))
 
-@[legal] theorem legal_sub (c : d.p.Book V) : Legal (d.sub c) := by
-  unfold sub; legal
+theorem legal_sub (c : d.p.Book V) : Legal (d.sub c) := by
+  unfold sub; exact fun I => plot_fun fun J r x a => Plot.app (Plot.app (Plot.app (HX.Obj.Flag.legal_cut J) (legal_auto V J)) (Plot.app (Plot.app (c.legal J) (Transfer.Prog.plot_read ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2 × ρ.2)
+    (fun ρ => ρ.1.1.2) (fun ρ => ρ.2.1) (Transfer.Prog.plot_push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 × ρ.2) (legal_auto (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type)
+    (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty (Temp d.p.I)) (Lane d.p.I lanes ×ᵢ fixed ℝ)) J) ‹Plot x›))) (Transfer.Prog.plot_read ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2 × ρ.2)
+    (fun ρ => ρ.1.1.2) (fun ρ => ρ.2.1) (Transfer.Prog.plot_push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 × ρ.2) (legal_auto (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type)
+    (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty (Lane d.p.I lanes)) (fixed ℝ)) J) (Transfer.Prog.plot_read ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2 × ρ.2) (fun ρ => ρ.1.2) (fun ρ =>
+    ρ.2.2) (Transfer.Prog.plot_push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 × ρ.2) (legal_auto (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ =>
+    Type) (GermKit.U.standard Type) Transfer.Prog.empty (Temp d.p.I)) (Lane d.p.I lanes ×ᵢ fixed ℝ)) J) ‹Plot x›)))))) (Transfer.Prog.plot_read ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2 × ρ.2) (fun ρ => ρ.1.2) (fun ρ => ρ.2.2)
+    (Transfer.Prog.plot_push ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 × ρ.2) (legal_auto (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type)
+    (GermKit.U.standard Type) Transfer.Prog.empty (Lane d.p.I lanes)) (fixed ℝ)) J) (Transfer.Prog.plot_read ((ρ : (_ : (_ : PUnit.{1}) × Type) × Type) × ρ.1.2 × ρ.2) (fun ρ => ρ.1.2) (fun ρ => ρ.2.2) (Transfer.Prog.plot_push
+    ((_ : (_ : PUnit.{1}) × Type) × Type) (fun ρ => ρ.1.2 × ρ.2) (legal_auto (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => Type) (GermKit.U.standard Type) (Transfer.Prog.push PUnit.{1} (fun ρ => Type)
+    (GermKit.U.standard Type) Transfer.Prog.empty (Temp d.p.I)) (Lane d.p.I lanes ×ᵢ fixed ℝ)) J) ‹Plot x›))))
 
 
 

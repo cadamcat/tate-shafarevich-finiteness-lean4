@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Compact
 
@@ -7,11 +8,11 @@ public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Compact
 noncomputable section
 namespace OAI.NumberTheory.HeckeWeil.Flats.Speed
 
-@[oom_inline] abbrev Query (n w : ℕ) := Option (Call n w)
+abbrev Query (n w : ℕ) := Option (Call n w)
 
 variable {n w : ℕ}
 
-@[wire_rule] def called (q : Query n w) : Call n w :=
+def called (q : Query n w) : Call n w :=
   q.getD (Call.idle ..)
 
 /-- Tag validity on a possible call, crediting disabled calls. -/
@@ -22,7 +23,7 @@ def valid (q : Query n w) : ℚ := (called q).eval
 
 @[simp] lemma valid_some (c : Call n w) : valid (some c) = c.eval := rfl
 
-@[oom_inline] abbrev Finish (n w : ℕ) (I : Type) := SignType × (I → Query n w)
+abbrev Finish (n w : ℕ) (I : Type) := SignType × (I → Query n w)
 
 def weight {I : Type} [Fintype I] (x : Finish n w I) : ℚ :=
   x.1 * ∏ i, valid (x.2 i)

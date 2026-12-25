@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 /- Changed for OAI.NumberTheory.EllipticRank: fair boat, sparse, mass scaling -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Lens.Sight
@@ -32,7 +33,17 @@ variable [PrismAPI] (z : Boat) [Fair z] {p : HPrime}
 /-- Restriction by identity pen. -/
 def shrinkGlass (s t r u p) := z.refract s t r u p 1
 
-@[legal] theorem legal_shrinkGlass : Legal z.shrinkGlass := by unfold shrinkGlass; legal
+theorem legal_shrinkGlass : Legal z.shrinkGlass := by unfold shrinkGlass; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => plot_fun fun J_3 r_2 x_3 a => plot_fun fun J_4 r_3 x_4 a => Plot.app
+                                                        (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (legal_refract z J_4) (Plot.app (Plot.asLegal ‹NSA.Plot x› J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app
+                                                        (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal ‹NSA.Plot x_1› J_4) (Plot.app
+                                                        (legal_ieval_const r_1 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (Plot.app (Plot.asLegal ‹NSA.Plot x_2› J_4) (Plot.app
+                                                        (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))) (Plot.app (Plot.asLegal ‹NSA.Plot x_3› J_4) (Plot.app (legal_ieval_const r_3 J_4)
+                                                        (plot_id J_4)))) ‹NSA.Plot x_4›) (Transfer.Prog.plot_read
+  ((_ : (ρ : (_ : (_ : (_ : (_ : PUnit.{1}) × StationField) × Nat.Primes) × ℕ) × ℝ) × ((p : Nat.Primes) → Atlas ρ.1.1.1.2 p ρ.1.2 ρ.2)) × Type) (fun ρ => Atlas.Rod (ρ.1.2 ρ.1.1.1.1.2) ρ.2 ρ.2) (fun ρ => Atlas.Rod.id)
+  (Transfer.Prog.plot_push ((ρ : (_ : (_ : (_ : (_ : PUnit.{1}) × StationField) × Nat.Primes) × ℕ) × ℝ) × ((p : Nat.Primes) → Atlas ρ.1.1.1.2 p ρ.1.2 ρ.2)) (fun ρ => Type) (Transfer.Prog.plot_push
+  ((_ : (_ : (_ : (_ : PUnit.{1}) × StationField) × Nat.Primes) × ℕ) × ℝ) (fun ρ => (p : Nat.Primes) → Atlas ρ.1.1.1.2 p ρ.1.2 ρ.2) (Transfer.Prog.plot_push ((_ : (_ : (_ : PUnit.{1}) × StationField) × Nat.Primes) × ℕ) (fun ρ => ℝ)
+  (Transfer.Prog.plot_push ((_ : (_ : PUnit.{1}) × StationField) × Nat.Primes) (fun ρ => ℕ) (Transfer.Prog.plot_push ((_ : PUnit.{1}) × StationField) (fun ρ => Nat.Primes) (legal_auto (Transfer.Prog.push PUnit.{1} (fun ρ => StationField)
+  (fixed StationField) Transfer.Prog.empty z.toAmbient.1) J_4) ‹NSA.Plot x_4›) (legal_auto z.n J_4)) (legal_auto z.bar J_4)) (legal_auto (maps z.toParams) J_4)) (legal_auto z.L J_4)))
 
 variable {z} {s t : Slot} {k : ℕˢ}
 

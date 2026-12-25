@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Tokens
 public import OAI.NumberTheory.RankCircuits.HX.Sub
@@ -82,11 +83,11 @@ class FullStock (C : HX G κ) : Prop extends C.Wealth where
   minted {P : Probe} (X : P → C.Obj) : Legal X → Minted (fun i => (X i).Sub)
 
 theorem minted_sub [C.FullStock] {I : NSA.Obj} [Testable I] (X : I → C.Obj)
-    (h : Legal X := by legal) : Minted (fun i => (X i).Sub) :=
-  Minted.of_probe fun _ _ => FullStock.minted _ (by legal)
+    (h : Legal X) : Minted (fun i => (X i).Sub) :=
+  Minted.of_probe fun _ _ => FullStock.minted _ (by (rename_i p4_1 p4_2 p4_3 p4_4; exact fun I_1 => plot_fun fun J r x a => Plot.app (h J) (Plot.app (legal_ieval_const p4_4 J) ‹Plot x›)))
 
 theorem stocked_sub [C.FullStock] {I : NSA.Obj} [Testable I] (X : I → C.Obj)
-    (h : Legal X := by legal) : Stocked (fun i => (X i).Sub) :=
+    (h : Legal X) : Stocked (fun i => (X i).Sub) :=
   (minted_sub X h).stocked
 
 end OAI.NumberTheory.RankCircuits.HX

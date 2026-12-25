@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.ShaFiniteness.Gauge.Buckets
 public import OAI.NumberTheory.ShaFiniteness.Gauge.Ramp
@@ -37,16 +38,70 @@ theorem even_bands (h : r.Eligible) : Cabinet.Even r.bands := by
 theorem delta_pos : 0 < r.delta :=
   mul_pos (mul_pos (by norm_num) (slack_pos D)) r.slot.t_pos
 
+set_option maxHeartbeats 4000000 in
 theorem fits_slot (h : r.Eligible) : r.slot.t ≤ sts ((g.J : ℝˢ) / D.n) := by
   have hn : 0 < (D.n : ℝˢ) := Op.cast_pos (Fits.large D.S)
   have l : std r.slot.t ≤ ((g.J : ℝˢ) / D.n) := by
     rw [le_div_iff₀ hn, mul_comm]
     have a := h.padding
     unfold order at a
-    standardize with a
+    (suffices q0 : ∀ (capture : ℕ), ∀ (x8 : ℕ), (Nat.cast (nat_lit 2) * Stamp.m r.slot capture ≤ x8) → @LE.le ℝ Real.partialOrder.toLE (@HMul.hMul ℝ ℝ ℝ (@instHMul ℝ Real.commRing.toMonoidWithZero.toMulOneClass.toMul)
+       (Nat.cast capture) r.slot.t) (Nat.cast x8) from (by
+        set_option backward.isDefEq.respectTransparency false in
+        have q6 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+        let q7 := Square.Slot.m (std r.slot) D.n
+        have q17 := @instMulHy._proof_1 ℝ Real.commRing.toMonoidWithZero.toMulOneClass.toMul (hnatCast D.n) (std r.slot.t)
+        have q35 := fun (q1 : ShelfModel.Stage) => have q8 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ 2 _ (fun i => Nat.cast 2) (@Transfer.Prog.models_empty q1) (@Transfer.tr_std q1 ℕ (Nat.cast 2)) :); have q33 := (fun
+          (q2 : ShelfModel.Sample → ℕ) (q3 : Rep q1 D.n q2) => have q9 := (Transfer.Prog.rep_read _ _ _ _ _ (Square.Slot.m._proof_1 (std r.slot) D.n) _ (@Transfer.Prog.models_push q1 _ _ _ _ _ _ q2 (@Transfer.Prog.models_push q1
+          (PUnit.{1}) _ _ _ _ _ _ (@Transfer.Prog.models_empty q1) (@Transfer.tr_std q1 _ _)) q3) :); have q10 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ q7 _ (fun i => Stamp.m r.slot (q2 i)) q8 q9 :);
+          have q11 := (Transfer.Prog.rep_read _ _ _ _ _ (@instMulHy._proof_1 ℕ instMulNat 2 q7) _ q10 :); have q12 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ (2 * q7) _ (fun i => Nat.cast 2 * Stamp.m r.slot (q2 i))
+          (@Transfer.Prog.models_empty q1) q11 :); have q31 := (fun (q4 : ShelfModel.Sample → ℕ) (q5 : Rep q1 g.J q4) => have q13 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ g.J _ q4 q12 q5 :);
+          have q14 := (Transfer.Prog.tr_readProp _ (fun ρ => ρ.1.2 ≤ ρ.2) _ _ q13 :); have q30 := (fun (q15 : Reidx q1) (q16 : ∀ (i : ShelfModel.Sample), Nat.cast 2 * Stamp.m r.slot (q2 (q15.run i)) ≤ q4 (q15.run i)) =>
+          have q18 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ D.n _ (fun i => q2 (q15.run i)) (@Transfer.Prog.models_empty q15.stage) (Rep.reidx q3 q15) :); have q19 := (Transfer.Prog.rep_read _ _ _ _ _
+          (@hnatCast._proof_1 ℝ Real.instNatCast D.n) _ q18 :); have q20 := (Transfer.Prog.models_push _ (fun ρ => ℝ) (fixed ℝ) _ (hnatCast D.n) _ (fun i => Nat.cast (q2 (q15.run i))) (@Transfer.Prog.models_empty q15.stage) q19 :);
+          have q21 := (Transfer.Prog.models_push _ (fun ρ => ℝ) (fixed ℝ) _ (std r.slot.t) _ (fun i => r.slot.t) q20 (@Transfer.tr_std q15.stage ℝ r.slot.t) :); have q22 := (Transfer.Prog.models_push _ (fun ρ => ℝ) (fixed ℝ) _
+          (hnatCast D.n * std r.slot.t) _ (fun i => Nat.cast (q2 (q15.run i)) * r.slot.t) (@Transfer.Prog.models_empty q15.stage) (Transfer.Prog.rep_read _ _ _ _ _ q17 _ q21) :); have q23 := (Transfer.Prog.models_push _ (fun ρ => ℕ)
+          (fixed ℕ) _ g.J _ (fun i => q4 (q15.run i)) (@Transfer.Prog.models_empty q15.stage) (Rep.reidx q5 q15) :); have q24 := (Transfer.Prog.rep_read _ _ _ _ _ (@hnatCast._proof_1 ℝ Real.instNatCast g.J) _ q23 :);
+          have q25 := (Transfer.Prog.models_push _ (fun ρ => ℝ) (fixed ℝ) _ (hnatCast g.J) _ (fun i => Nat.cast (q4 (q15.run i))) q22 q24 :); have q26 := (Transfer.Prog.tr_readProp _ (fun ρ => ρ.1.2 ≤ ρ.2) _ _ q25 :); have q28 := (fun
+          (q27 : ShelfModel.Sample) => q0 _ _ (q16 q27) :); (Transfer.doneBase q15.stage _ (Transfer.finish _ _ q26 q28) :) :); (Transfer.dischargeProof _ _ _ a _ q14 q30 :) :); (Transfer.dischargeFixed _ _ _ _ _
+          (@Transfer.tr_std q1 Type ℕ) q31 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std q1 Type ℕ) q33 :)
+        exact Transfer.doneClose _ _ q35); clear a; intro capture capture a)
     apply (Nat.le_ceil _).trans
     exact_mod_cast (le_trans (Nat.le_mul_of_pos_left _ (by decide)) a)
-  exact ((HasSt.of_std _).le (has_sts (by trop [g.fits]))).mpr (.of_le l)
+  exact ((HasSt.of_std _).le (has_sts (by (set_option backward.isDefEq.respectTransparency false in
+                                           have q2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 0)
+                                           let q3 : (Hy ℝ) := hnatCast D.n
+                                           let q4 := hnatCast g.J / q3
+                                           have q6 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                                           let q7 : Tropic.Kit := { K := Hy ℝ, field := instFieldHy, order := instLinearOrderHy, strict := q6 }
+                                           let q8 := Tropic.Step.one q7
+                                           have q10 := fun (q5 : Tropic.Good q7 false false q8) => Tropic.Step.pos_one _ (Tropic.Step.of_zero _ _ true q5)
+                                           let q12 := Tropic.Op.inv q7 q3
+                                           have q16 := fun (q11 : Tropic.Good q7 false false q3) => have q13 := (Iff.mpr (Tropic.Step.inv_good q7 q3 q12 rfl false false) q11 :); have q14 := (Iff.mp
+                                             (Tropic.Step.inv_good q7 q3 q12 rfl true true) (Tropic.Step.of_zero _ _ true q13) :); (@Iff.mp (0 < q3) (¬Tropic.Good q7 true true q3) (Tropic.Op.ltNot q7 (Tropic.Step.zero q7) q3) hn q14 :)
+                                           have q17 := Tropic.spot_intro q7 ({ base := 11, env := Tropic.fork q7 1 (Tropic.fork q7 0 (fun h => q8) fun h => q4) (Tropic.fork q7 2 (fun h => q3) (Tropic.fork q7 3 (fun h => q12) fun h =>
+                                             hnatCast g.J)) }) 2 q3 11 rfl rfl
+                                           have q18 := Tropic.spot_intro q7 ({ base := 11, env := Tropic.fork q7 1 (Tropic.fork q7 0 (fun h => q8) fun h => q4) (Tropic.fork q7 2 (fun h => q3) (Tropic.fork q7 3 (fun h => q12) fun h =>
+                                             hnatCast g.J)) }) 3 q12 11 rfl rfl
+                                           have q19 := Tropic.Mag.ofInv _ _ _ _ q17 _ _ q18 (@Eq.refl (Hy ℝ) q12) q16
+                                           let q20 := Tropic.Step.two q7
+                                           have q21 := Tropic.Mag.ofUnit _ _ q20 _ (Tropic.Mag.negUnit _ _ _ q19)
+                                           have q22 := Tropic.Mag.plus _ _ _ _ (@Tropic.Mag.ofUnit q7 _ _ _ (@Tropic.Mag.ofOne q7 _ _ (@Tropic.spot_intro q7 _ 0 q8 11 rfl rfl))) _ q21
+                                           have q28 := Tropic.spot_intro q7 ({ base := 11, env := Tropic.fork q7 1 (Tropic.fork q7 0 (fun h => q8) fun h => q4) (Tropic.fork q7 2 (fun h => q3) (Tropic.fork q7 3 (fun h => q12) fun h =>
+                                             hnatCast g.J)) }) 0 q8 11 rfl rfl
+                                           have q29 := Tropic.spot_intro q7 ({ base := 11, env := Tropic.fork q7 1 (Tropic.fork q7 0 (fun h => q8) fun h => q4) (Tropic.fork q7 2 (fun h => q3) (Tropic.fork q7 3 (fun h => q12) fun h =>
+                                             hnatCast g.J)) }) 1 q4 11 rfl rfl
+                                           have q30 := Tropic.checked q7 ({ base := 11, env := Tropic.fork q7 1 (Tropic.fork q7 0 (fun h => q8) fun h => q4) (Tropic.fork q7 2 (fun h => q3) (Tropic.fork q7 3 (fun h => q12) fun h =>
+                                             hnatCast g.J)) }) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 11 1)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 11 0)))) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot
+                                             (Nat.pow 11 0)) (Tropic.Pack.swap (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 11 2)) (Tropic.Pack.spot (Nat.pow 11 3))))) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot
+                                             (Nat.pow 11 4)) (Tropic.Pack.spot (Nat.pow 11 3))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 11 1)))) (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 11 2)) (Tropic.Pack.swap (Tropic.Pack.spot
+                                             (Nat.pow 11 4))))))) 11 rfl rfl
+                                           have q32 := fun (q1 : ¬Growth.Grow 2 q4 1) => have q25 := (fun (q23 : Tropic.Good q7 false false (hnatCast g.J)) => have q24 := (Tropic.Step.prod_left q7 (hnatCast g.J) q12 q4 (Tropic.Op.divRow q7
+                                             (hnatCast g.J) q3) q23 :); (Tropic.Step.cmp_z q7 q20 q4 q8 q1 q24 :) :); have q26 := (Tropic.Mag.weak _ _ _ q20 _ _ (@Tropic.spot_intro q7 _ 4 _ 11 rfl rfl) _ _ q17 (@fits D g) q25
+                                             (Tropic.Mag.rootMark q7 q20) :); have q27 := (Tropic.Mag.plus _ _ _ _ (@Tropic.Mag.ofUnit q7 _ q20 _ (@Tropic.Mag.ofMul q7 _ _ _ (@Tropic.spot_intro q7 _ 4 _ 11 rfl rfl) q12 _ q18 q4 _
+                                             (@Tropic.spot_intro q7 _ 1 q4 11 rfl rfl) (@Tropic.Op.divRow q7 _ q3) (@Tropic.Step.cmp_z q7 q20 q4 q8 q1))) _ q26 :); have q31 := (Tropic.Mag.forceOut _ _ _ q20 _ _ q28 _ _ q29 q1 q10 _
+                                             (Tropic.Mag.plus _ _ _ _ q22 _ q27) q30 :); (Tropic.Mag.finish _ _ q31 :)
+                                           exact Classical.byContradiction q32)))).mpr (.of_le l)
 
 end Gauge.Ramp
 

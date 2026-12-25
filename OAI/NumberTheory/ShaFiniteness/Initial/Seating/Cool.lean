@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.ShaFiniteness.Initial.Seating.Film
 public import OAI.NumberTheory.ShaFiniteness.Initial.Seating.Seated
@@ -34,8 +35,11 @@ theorem cool_red {n : ℕ}
   obtain ⟨U,e⟩ := Screens.exists_rep u
   have r := b.red_screen p e
   apply ((screenCool P s r).dim.times_nat n).eq r.dim
-  rw [Film.montage, Sub.dim_pi ((b.dye p U).painted P s).still,
-    Film.montage, Sub.dim_pi (b.dye p U).still, mul_comm, ← Scale.sum_mul _ (by legal)]
+  rw [Film.montage, Sub.dim_pi (hA := by exact fun I => Plot.app (Hall.legal_room (hot b) I) (legal_auto a I)) (hU := by exact fun I_1 => Plot.app (Plot.app (Film.legal_still_fn I_1) (legal_auto a I_1)) (legal_auto (Film.painted P s
+    (dye b p U)) I_1)) ((b.dye p U).painted P s).still,
+    Film.montage, Sub.dim_pi (hA := by exact fun I => Plot.app (Hall.legal_room (hot b) I) (legal_auto a I)) (hU := by exact fun I => Plot.app (Plot.app (Film.legal_still_fn I) (legal_auto a I)) (legal_auto (dye b p U) I))
+      (b.dye p U).still, mul_comm, ← Scale.sum_mul _ (by exact fun I_1 => plot_fun fun J r x a_1 => Plot.app (Plot.app (Sub.legal_dim J) (Plot.app (Plot.app (Hall.legal_room (hot b) J) (legal_auto a J)) ‹Plot x›)) (Plot.app (Plot.app
+      (Plot.app (Film.legal_still_fn J) (legal_auto a J)) (legal_auto (Film.painted P s (dye b p U)) J)) ‹Plot x›))]
   congr 1; funext j
   rw [Film.still_painted,P.part_dim,Sub.dim,mul_comm,← Film.frame,b.frame_dye]
   split

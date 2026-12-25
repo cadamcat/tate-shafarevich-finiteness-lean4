@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Image
@@ -59,7 +60,7 @@ theorem injective_iff :
 
 theorem surjective_iff : f.Surjective ↔ ∀ y : Y.El ⊤, ∃ x, f x = y := by
   rw [← range_eq_top_iff, eq_top_iff, Sub.le_iff]
-  simp [hx_mem]
+  simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom]
 
 theorem Injective.ker (h : f.Injective) : f.ker = ⊥ := ker_eq_bot_iff.mpr h
 theorem Surjective.range (h : f.Surjective) : f.range = ⊤ := range_eq_top_iff.mpr h
@@ -119,8 +120,9 @@ def monoLift (f : X ⟶ₕ Y) (g : Z ⟶ₕ Y) (hf : f.Injective)
   isGraph := by
     constructor
     · intro z
-      simpa [hx_mem] using h (g.apply_mem_range z)
-    · simp [hx_mem]
+      simpa [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom] using h
+        (g.apply_mem_range z)
+    · simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom]
       exact fun _ _ _ a b => hf (a.trans b.symm)
 
 /-- Descend g along f. -/
@@ -133,17 +135,63 @@ def epiDesc (f : X ⟶ₕ Y) (g : X ⟶ₕ Z) (hf : f.Surjective)
       obtain ⟨x,rfl⟩ := hf y
       exact ⟨g x, Sub.mem_after.mpr ⟨x,by simp⟩⟩
     · intro y z z'
-      simp [hx_mem]
+      simp [_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom]
       rintro x e rfl x' e' rfl
       rw [← sub_eq_zero, ← apply_sub, ← mem_ker]
       exact h (by simp [e,e'])
 
-@[legal] theorem legal_monoLift : Legal (@monoLift G kx C) := by unfold monoLift; legal
-@[legal] theorem legal_epiDesc : Legal (@epiDesc G kx C) := by unfold epiDesc; legal
+theorem legal_monoLift : Legal (@monoLift G kx C) := by unfold monoLift; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a_1 => plot_fun fun J_2 r_1 x_2 a_2 => plot_fun fun J_3 r_2 x_3 a_3 => plot_fun fun J_4 r_3 x_4 a_4 =>
+                                                          plot_fun fun J_5 r_4 x_5 a_5 => plot_fun fun J_6 r_5 x_6 a_6 =>
+                                                          (Plot.app (Plot.app (Plot.app (Plot.app (legal_mk J_6) (Plot.app (Plot.asLegal a_2 J_6) (Plot.app (legal_ieval_const r_2 J_6) (Plot.app (legal_ieval_const r_3 J_6) (Plot.app
+                                                             (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6) (plot_id J_6) :) :) :) :) :) :) (Plot.app (Plot.asLegal a J_6) (Plot.app (legal_ieval_const r J_6) (Plot.app
+                                                             (legal_ieval_const r_1 J_6) (Plot.app (legal_ieval_const r_2 J_6) (Plot.app (legal_ieval_const r_3 J_6) (Plot.app (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6)
+                                                             (plot_id J_6) :) :) :) :) :) :) :) :) (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Sub.legal_after J_6) (Plot.app (Plot.asLegal a_2 J_6) (Plot.app
+                                                             (legal_ieval_const r_2 J_6) (Plot.app (legal_ieval_const r_3 J_6) (Plot.app (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6) (plot_id J_6) :) :) :) :) :) :)
+                                                             (Plot.app (Plot.asLegal a_1 J_6) (Plot.app (legal_ieval_const r_1 J_6) (Plot.app (legal_ieval_const r_2 J_6) (Plot.app (legal_ieval_const r_3 J_6) (Plot.app
+                                                             (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6) (plot_id J_6) :) :) :) :) :) :) :) (Plot.app (Plot.asLegal a J_6) (Plot.app (legal_ieval_const r J_6) (Plot.app
+                                                             (legal_ieval_const r_1 J_6) (Plot.app (legal_ieval_const r_2 J_6) (Plot.app (legal_ieval_const r_3 J_6) (Plot.app (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6)
+                                                             (plot_id J_6) :) :) :) :) :) :) :) :) (Plot.app (Plot.app (Plot.app (Sub.legal_inv J_6) (Plot.app (Plot.asLegal a J_6) (Plot.app (legal_ieval_const r J_6) (Plot.app
+                                                             (legal_ieval_const r_1 J_6) (Plot.app (legal_ieval_const r_2 J_6) (Plot.app (legal_ieval_const r_3 J_6) (Plot.app (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6)
+                                                             (plot_id J_6) :) :) :) :) :) :) :) :) (Plot.app (Plot.asLegal a_1 J_6) (Plot.app (legal_ieval_const r_1 J_6) (Plot.app (legal_ieval_const r_2 J_6) (Plot.app
+                                                             (legal_ieval_const r_3 J_6) (Plot.app (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6) (plot_id J_6) :) :) :) :) :) :) :) (Plot.app (Plot.app (Plot.app
+                                                             (legal_graph J_6) (Plot.app (Plot.asLegal a J_6) (Plot.app (legal_ieval_const r J_6) (Plot.app (legal_ieval_const r_1 J_6) (Plot.app (legal_ieval_const r_2 J_6) (Plot.app
+                                                             (legal_ieval_const r_3 J_6) (Plot.app (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6) (plot_id J_6) :) :) :) :) :) :) :) :) (Plot.app (Plot.asLegal a_1 J_6)
+                                                             (Plot.app (legal_ieval_const r_1 J_6) (Plot.app (legal_ieval_const r_2 J_6) (Plot.app (legal_ieval_const r_3 J_6) (Plot.app (legal_ieval_const r_4 J_6) (Plot.app
+                                                             (legal_ieval_const r_5 J_6) (plot_id J_6) :) :) :) :) :) :) :) (Plot.app (Plot.asLegal a_3 J_6) (Plot.app (legal_ieval_const r_3 J_6) (Plot.app (legal_ieval_const r_4 J_6)
+                                                             (Plot.app (legal_ieval_const r_5 J_6) (plot_id J_6) :) :) :) :) :) :) :) (Plot.app (Plot.app (Plot.app (legal_graph J_6) (Plot.app (Plot.asLegal a_2 J_6) (Plot.app
+                                                             (legal_ieval_const r_2 J_6) (Plot.app (legal_ieval_const r_3 J_6) (Plot.app (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6) (plot_id J_6) :) :) :) :) :) :)
+                                                             (Plot.app (Plot.asLegal a_1 J_6) (Plot.app (legal_ieval_const r_1 J_6) (Plot.app (legal_ieval_const r_2 J_6) (Plot.app (legal_ieval_const r_3 J_6) (Plot.app
+                                                             (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6) (plot_id J_6) :) :) :) :) :) :) :) (Plot.app (Plot.asLegal a_4 J_6) (Plot.app (legal_ieval_const r_4 J_6)
+                                                             (Plot.app (legal_ieval_const r_5 J_6) (plot_id J_6) :) :) :) :) :) :) (plot_proof fun i => monoLift._proof_13 (x_3 (ieval r_3 (ieval r_4 (ieval r_5 i)))) (x_4 (ieval r_4
+  (ieval r_5 i))) (x_5 (ieval r_5 i)) (x_6 i)) :)
+theorem legal_epiDesc : Legal (@epiDesc G kx C) := by unfold epiDesc; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a_1 => plot_fun fun J_2 r_1 x_2 a_2 => plot_fun fun J_3 r_2 x_3 a_3 => plot_fun fun J_4 r_3 x_4 a_4 =>
+                                                        plot_fun fun J_5 r_4 x_5 a_5 => plot_fun fun J_6 r_5 x_6 a_6 =>
+                                                        (Plot.app (Plot.app (Plot.app (Plot.app (legal_mk J_6) (Plot.app (Plot.asLegal a_1 J_6) (Plot.app (legal_ieval_const r_1 J_6) (Plot.app (legal_ieval_const r_2 J_6) (Plot.app
+                                                           (legal_ieval_const r_3 J_6) (Plot.app (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6) (plot_id J_6) :) :) :) :) :) :) :) (Plot.app (Plot.asLegal a_2 J_6) (Plot.app
+                                                           (legal_ieval_const r_2 J_6) (Plot.app (legal_ieval_const r_3 J_6) (Plot.app (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6) (plot_id J_6) :) :) :) :) :) :)
+                                                           (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Sub.legal_after J_6) (Plot.app (Plot.asLegal a_1 J_6) (Plot.app (legal_ieval_const r_1 J_6) (Plot.app (legal_ieval_const r_2 J_6)
+                                                           (Plot.app (legal_ieval_const r_3 J_6) (Plot.app (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6) (plot_id J_6) :) :) :) :) :) :) :) (Plot.app (Plot.asLegal a J_6)
+                                                           (Plot.app (legal_ieval_const r J_6) (Plot.app (legal_ieval_const r_1 J_6) (Plot.app (legal_ieval_const r_2 J_6) (Plot.app (legal_ieval_const r_3 J_6) (Plot.app
+                                                           (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6) (plot_id J_6) :) :) :) :) :) :) :) :) (Plot.app (Plot.asLegal a_2 J_6) (Plot.app (legal_ieval_const r_2 J_6)
+                                                           (Plot.app (legal_ieval_const r_3 J_6) (Plot.app (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6) (plot_id J_6) :) :) :) :) :) :) (Plot.app (Plot.app (Plot.app
+                                                           (legal_graph J_6) (Plot.app (Plot.asLegal a J_6) (Plot.app (legal_ieval_const r J_6) (Plot.app (legal_ieval_const r_1 J_6) (Plot.app (legal_ieval_const r_2 J_6) (Plot.app
+                                                           (legal_ieval_const r_3 J_6) (Plot.app (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6) (plot_id J_6) :) :) :) :) :) :) :) :) (Plot.app (Plot.asLegal a_2 J_6)
+                                                           (Plot.app (legal_ieval_const r_2 J_6) (Plot.app (legal_ieval_const r_3 J_6) (Plot.app (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6)
+                                                           (plot_id J_6) :) :) :) :) :) :) (Plot.app (Plot.asLegal a_4 J_6) (Plot.app (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6) (plot_id J_6) :) :) :) :) :) (Plot.app
+                                                           (Plot.app (Plot.app (Sub.legal_inv J_6) (Plot.app (Plot.asLegal a J_6) (Plot.app (legal_ieval_const r J_6) (Plot.app (legal_ieval_const r_1 J_6) (Plot.app
+                                                           (legal_ieval_const r_2 J_6) (Plot.app (legal_ieval_const r_3 J_6) (Plot.app (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6) (plot_id J_6) :) :) :) :) :) :) :) :)
+                                                           (Plot.app (Plot.asLegal a_1 J_6) (Plot.app (legal_ieval_const r_1 J_6) (Plot.app (legal_ieval_const r_2 J_6) (Plot.app (legal_ieval_const r_3 J_6) (Plot.app
+                                                           (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6) (plot_id J_6) :) :) :) :) :) :) :) (Plot.app (Plot.app (Plot.app (legal_graph J_6) (Plot.app (Plot.asLegal a J_6)
+                                                           (Plot.app (legal_ieval_const r J_6) (Plot.app (legal_ieval_const r_1 J_6) (Plot.app (legal_ieval_const r_2 J_6) (Plot.app (legal_ieval_const r_3 J_6) (Plot.app
+                                                           (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6) (plot_id J_6) :) :) :) :) :) :) :) :) (Plot.app (Plot.asLegal a_1 J_6) (Plot.app (legal_ieval_const r_1 J_6)
+                                                           (Plot.app (legal_ieval_const r_2 J_6) (Plot.app (legal_ieval_const r_3 J_6) (Plot.app (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6)
+                                                           (plot_id J_6) :) :) :) :) :) :) :) (Plot.app (Plot.asLegal a_3 J_6) (Plot.app (legal_ieval_const r_3 J_6) (Plot.app (legal_ieval_const r_4 J_6) (Plot.app (legal_ieval_const r_5 J_6)
+                                                           (plot_id J_6) :) :) :) :) :) :) :) :) (plot_proof fun i => epiDesc._proof_1 (x_3 (ieval r_3 (ieval r_4 (ieval r_5 i)))) (x_4 (ieval r_4 (ieval r_5 i))) (x_5 (ieval r_5 i))
+  (x_6 i)) :)
 
 @[simp] theorem monoLift_spec {g : Z ⟶ₕ Y} (hf h) (z : Z.El s) :
     f (f.monoLift g hf h z) = g z := by
-  simpa [monoLift,hx_mem] using
+  simpa [monoLift,_root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relImage, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.mem_hull, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Descends.mem_push, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_sup, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_relPreimage, _root_.OAI.NumberTheory.RankCircuits.HX.Hom.mem_range, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_after, _root_.OAI.NumberTheory.RankCircuits.HX.Zone.mem_image, _root_.OAI.NumberTheory.RankCircuits.HX.Obj.Sub.mem_dom] using
     (pair_mem_graph.mpr (rfl : f.monoLift g hf h z = _))
 
 @[simp] theorem epiDesc_spec {g : X ⟶ₕ Z} (hf h) (x : X.El s) :
@@ -154,7 +202,17 @@ def epiDesc (f : X ⟶ₕ Y) (g : X ⟶ₕ Z) (hf : f.Surjective)
 def inv (f : X ⟶ₕ Y) (h : f.Bijective) : Y ⟶ₕ X :=
   f.monoLift (id Y) h.1 (by rw [h.2.range]; exact le_top)
 
-@[legal] theorem legal_inv : Legal (@inv G kx C) := by unfold inv; legal
+set_option maxHeartbeats 4000000 in
+theorem legal_inv : Legal (@inv G kx C) := by unfold inv; exact fun (I : Probe) => plot_fun fun (J : Probe) (r : NSA.Obj.El (↑J ⟶ᵢ ↑I)) (x : NSA.Obj.El ↑J → HX.Obj C) (a : Plot x) => plot_fun fun (J_1 : Probe) (r : NSA.Obj.El (↑J_1 ⟶ᵢ ↑J))
+                                                (x_1 : NSA.Obj.El ↑J_1 → HX.Obj C) (a : Plot x_1) => plot_fun fun (J_2 : Probe) (r_1 : NSA.Obj.El (↑J_2 ⟶ᵢ ↑J_1)) (x_2 : (j : NSA.Obj.El ↑J_2) → x (ieval r (ieval r_1 j)) ⟶ₕ x_1 (ieval r_1 j))
+                                                (a : Plot x_2) => plot_fun fun (J_3 : Probe) (r_2 : NSA.Obj.El (↑J_3 ⟶ᵢ ↑J_2)) (x_3 : ∀ (j : NSA.Obj.El ↑J_3), Bijective (x_2 (ieval r_2 j))) (a : Plot x_3) => Plot.app (Plot.app (Plot.app
+                                                (Plot.app (Plot.app (Plot.app (Plot.app (legal_monoLift J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app
+                                                (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))) (Plot.app
+                                                (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_3) (Plot.app
+                                                (legal_ieval_const r_2 J_3) (plot_id J_3)))) (Plot.app (legal_id J_3) (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3)
+                                                (plot_id J_3)))))) (plot_proof fun (i : NSA.Obj.El ↑J_3) => (fun {G : Scale} {kx : Sig G} {C : HX G kx} {X Y : HX.Obj C} (f : X ⟶ₕ Y) (h : Bijective f) => h.left) (x_2 (ieval r_2 i)) (x_3 i)))
+                                                (plot_proof fun (i : NSA.Obj.El ↑J_3) => (fun {G : Scale} {kx : Sig G} {C : HX G kx} {X Y : HX.Obj C} (f : X ⟶ₕ Y) (h : Bijective f) => Eq.mpr (_root_.id (congrArg (fun (_a : Obj.Sub Y) =>
+  range (id Y) ≤ _a) (Surjective.range h.right))) le_top) (x_2 (ieval r_2 i)) (x_3 i))
 
 @[simp] theorem apply_inv (h : f.Bijective) (y : Y.El s) :
     f (f.inv h y) = y := by simp [inv]

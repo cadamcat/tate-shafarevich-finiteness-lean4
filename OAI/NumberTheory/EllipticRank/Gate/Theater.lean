@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Gate.Stage
 public import OAI.NumberTheory.EllipticRank.Apex.Wind.Chart
@@ -20,7 +21,11 @@ def E := t.n * Nat.card (t.RowLabel r) * t.W
 /-- Price unit. -/
 def Z := t.E r * t.n
 
-theorem n_pos : 0 < (t.n : ℝ) := by cash [t.n_large]
+theorem n_pos : 0 < (t.n : ℝ) := by (set_option backward.isDefEq.respectTransparency false in
+                                     have q3 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 999998)
+                                     have q6 := fun (q1 : @Not (@LT.lt ℝ _ 0 (Nat.cast t.n))) => have q2 : ((Nat.cast t.n) : ℝ) ≤ 0 := ((not_lt.mp q1) :); have q4 : (1000000 : ℝ) ≤ (Nat.cast t.n) := ((Dial.n_large t.toDial) :);
+                                       (lt_irrefl _ (by linear_combination q2 + q4 : (0 : ℝ) < 0) :)
+                                     exact Classical.byContradiction q6)
 
 theorem E_pos : 0 < t.E r :=
   mul_pos (mul_pos t.n_pos (Nat.cast_pos.mpr Nat.card_pos)) t.W_pos

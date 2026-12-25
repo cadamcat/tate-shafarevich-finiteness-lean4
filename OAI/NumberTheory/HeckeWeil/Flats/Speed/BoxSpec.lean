@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.HeckeWeil.Flats.Speed.Common
 public import OAI.NumberTheory.HeckeWeil.Flats.Goal
@@ -20,9 +21,9 @@ lemma Layout.contact_norm (t : Tip c.k) : ‖l.contact t‖ = l.M := by
 def Layout.portView (A : Type) : View (Point c.k) (Tip c.k → A) :=
   View.pi fun t => View.atom (l.contact t) A
 
-@[oom_inline] abbrev Catalyst := Tip c.k → Bits (l.capacity f)
+abbrev Catalyst := Tip c.k → Bits (l.capacity f)
 
-@[oom_inline] abbrev BoxInput := Call f.b f.v × Catalyst l f
+abbrev BoxInput := Call f.b f.v × Catalyst l f
 
 def boxView : View (Point c.k) (BoxInput l f) :=
   (View.atom 0 _).prod (l.portView _)

@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Flux.Score
 
@@ -31,9 +32,30 @@ def test (j : p.tests) (U : a.X.Sub) : (a.src j).Sub :=
 def price (j : p.tests) (U : a.X.Sub) : z.G.R :=
   charge m (a.test j ⊥) - charge m (a.test j U) - p.rate j * U.dim
 
-@[legal] theorem legal_leak : Legal (@leak z _ m p) := by unfold leak; legal
-@[legal] theorem legal_test : Legal (@test z _ m p) := by unfold test; legal
-@[legal] theorem legal_price : Legal (@price z _ m p) := by unfold price; legal
+theorem legal_leak : Legal (@leak z _ m p) := by unfold leak; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Plot.app (legal_spill J_2) (Plot.app (legal_X p J_2)
+                                                   (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))) (Plot.app (Plot.app (legal_guardMap p J_2) (Plot.app
+                                                   (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app
+                                                   (legal_ieval_const r_1 J_2) (plot_id J_2))))) ‹Plot x_2›
+theorem legal_test : Legal (@test z _ m p) := by unfold test; exact fun (I : Probe) => plot_fun fun (J : Probe) (r : NSA.Obj.El (↑J ⟶ᵢ ↑I)) (x : NSA.Obj.El ↑J → Seat p) (a : Plot x) => plot_fun fun (J_1 : Probe) (r : NSA.Obj.El
+                                                   (↑J_1 ⟶ᵢ ↑J)) (x_1 : NSA.Obj.El ↑J_1 → NSA.Obj.El p.tests) (a : Plot x_1) => plot_fun fun (J_2 : Probe) (r_1 : NSA.Obj.El (↑J_2 ⟶ᵢ ↑J_1)) (x_2 : (j : NSA.Obj.El ↑J_2) → Obj.Sub (x (ieval r
+                                                   (ieval r_1 j))).X) (a : Plot x_2) => Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_preimage J_2) (Plot.app (Plot.app (legal_src p J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app
+                                                   (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app
+                                                   (Plot.app (Plot.app (Obj.legal_pow J_2) (Plot.app (legal_X p J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2)
+                                                   (plot_id J_2)))))) (legal_auto p.K J_2)) (plot_proof fun (i : NSA.Obj.El ↑J_2) {z : Input} [Regime z] {m : Mill z} {p : Job m} => p.small))) (Plot.app (Plot.app (legal_tube p J_2) (Plot.app
+                                                   (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app
+                                                   (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.app (Plot.app (Plot.app (Obj.Sub.legal_pow J_2) (Plot.app (legal_X p J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app
+  (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))) ‹Plot x_2›) (legal_auto p.K J_2)) (plot_proof fun (i : NSA.Obj.El ↑J_2) {z : Input} [Regime z] {m : Mill z} {p : Job m} => p.small))
+theorem legal_price : Legal (@price z _ m p) := by unfold price; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Scale.legal_sub J_2) (Plot.app (Plot.app
+                                                     (Scale.legal_sub J_2) (Plot.app (Plot.app (legal_charge J_2) (Plot.app (Plot.app (legal_src p J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app
+                                                     (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.app (Plot.app
+                                                     (legal_test J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2)
+                                                     (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) (Plot.app (Obj.Sub.legal_bot J_2) (Plot.app (legal_X p J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app
+                                                     (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))))))) (Plot.app (Plot.app (legal_charge J_2) (Plot.app (Plot.app (legal_src p J_2) (Plot.app
+                                                     (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app
+                                                     (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.app (Plot.app (legal_test J_2) (Plot.app (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app
+                                                     (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) ‹Plot x_2›)))) (Plot.app (Plot.app
+  (Scale.legal_mul J_2) (Plot.app (legal_rate p J_2) (Plot.app (Plot.asLegal ‹Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.app (Obj.Sub.legal_dim J_2) (Plot.app (legal_X p J_2) (Plot.app
+  (Plot.asLegal ‹Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))))) ‹Plot x_2›))
 
 @[simp] theorem leak_bot (i) : a.leak i ⊥ = 0 := by simp [leak,spill]
 @[simp] theorem leak_top (i) : a.leak i ⊤ = 0 := by simp [leak,spill]
@@ -55,7 +77,7 @@ end Seat
 /-- The pullbacks of `test` carry splices to splices along a clean lift,
   using tube surjectivity. -/
 theorem score_price (j : p.tests) : Score (p := p) fun a => a.price j where
-  legal := by legal
+  legal := by exact fun I => plot_fun fun J r x a => Plot.app (Plot.app (Seat.legal_price J) ‹Plot x›) (legal_auto j J)
   bot a := a.price_bot j
   splice {a b f} h U V := by
     obtain ⟨g,hg,e⟩ := h.lift j
@@ -98,7 +120,8 @@ end Seat
 /-- Negative spill is a score: widening after splicing is contained
   in splicing after widening. -/
 theorem score_leak (i : p.guards) : Score (p := p) fun a U => -a.leak i U where
-  legal := by legal
+  legal := by exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Scale.legal_neg J_1) (Plot.app (Plot.app (Plot.app (Seat.legal_leak J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1)
+    (plot_id J_1)))) (legal_auto i J_1)) ‹Plot x_1›)
   bot _ := by simp
   splice {a b f} h U V := by
     have e (T) : f.image (a.widen i T) = b.widen i (f.image T) := by

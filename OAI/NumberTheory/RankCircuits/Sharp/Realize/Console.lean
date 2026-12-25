@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.Sharp.Realize.Cabins
@@ -67,7 +68,19 @@ instance runs (Ω : Type) : (machine K T P Ω).Live where
     intro U sub
     have hu := Pad.integer (K := K) d'
     refine ⟨Pad.read K ∘ d', Pad.read K ∘ d - Pad.read K ∘ d', add_sub_cancel ..,
-      hu.mono (by cash),((hx.mono (by cash)).sub hu).mono (by cash),?_⟩
+      hu.mono (by (set_option backward.isDefEq.respectTransparency false in
+                   have q2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 6)
+                   have q3 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 30)
+                   have q6 := fun (q1 : ¬8 * g ≤ 32 * g) => have q4 : ((32 * g) : ℝ) < (8 * g) := ((not_le.mp q1) :); (lt_irrefl _ (by linear_combination hg + (1 / 24) * q4 : (0 : ℝ) < 0) :)
+                   exact Classical.byContradiction q6)),((hx.mono (by (set_option backward.isDefEq.respectTransparency false in
+                                                                       have q2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 6)
+                                                                       have q5 := fun (q1 : ¬g ≤ 8 * g) => have q3 : ((8 * g) : ℝ) < g := ((not_le.mp q1) :); (lt_irrefl _ (by linear_combination hg + (1 / 7) * q3 : (0 : ℝ) < 0) :)
+                                                                       exact Classical.byContradiction q5))).sub hu).mono (by 
+                                                              (set_option backward.isDefEq.respectTransparency false in
+                                                               have q2 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 6)
+                                                               have q3 := @Nat.instAtLeastTwoHAddOfNat _ (@Nat.instNeZeroSucc 30)
+                                                               have q6 := fun (q1 : ¬8 * g + 1 ≤ 32 * g) => have q4 : ((32 * g) : ℝ) < (8 * g + 1) := ((not_le.mp q1) :); (lt_irrefl _ (by linear_combination q4 + 24 * hg : (0 : ℝ) < 0) :)
+                                                               exact Classical.byContradiction q6)),?_⟩
     intro w hw
     obtain ⟨v,s,r,h,rfl,pick⟩ := sub hw
     have pad : d' ∘ r = Prod.fst ∘ s.sym := funext fun a => eq' _ _ (pick a)
@@ -98,7 +111,9 @@ theorem supply : Games K T P := by
     funext i
     obtain ⟨_,h⟩ := e i (pick i)
     exact congrArg Prod.fst h.symm
-  refine ⟨β,y,r,_,by rw [base]; exact (k.trans m).mono (by cash),
+  refine ⟨β,y,r,_,by rw [base]; exact (k.trans m).mono (by (set_option backward.isDefEq.respectTransparency false in
+                                                            have q4 := fun (q1 : ¬a + (b - a) ≤ b) => have q2 : (b : ℝ) < (a + (b - a)) := ((not_le.mp q1) :); (lt_irrefl _ (by linear_combination q2 : (0 : ℝ) < 0) :)
+                                                            exact Classical.byContradiction q4)),
     done _ Set.Subset.rfl, ?_⟩
   intro v s
   have h : s.Safe (r ∘ s.sym) := fun f => safe v s (f ∘ r)

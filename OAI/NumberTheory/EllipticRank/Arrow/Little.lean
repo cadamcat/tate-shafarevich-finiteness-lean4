@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Arrow.Legato
 public import OAI.NumberTheory.EllipticRank.Arrow.Subaction
@@ -12,7 +13,7 @@ set_option synthInstance.maxSize 4096
 
 variable {G : Scale} {kx : HX.Sig G} {C : HX G kx} {V : C.Obj}
 
-variable {e : ★(Env)} {S : ★(Stock e.d)}
+variable {e : (fixed Env)} {S : (Transfer.Prog.readType ((_ : PUnit.{1}) × Env) (fun ρ => Stock (delta% ρ.2).d) (Transfer.Prog.push PUnit.{1} (fun ρ => Env) (fixed Env) Transfer.Prog.empty e))}
 variable (a : Action e S V) (U W : V.Sub)
 
 /-- Restriction action on a stable subobject. -/
@@ -40,7 +41,8 @@ theorem legal_atSub :
     ext x
     apply T.inc_injective
     simp [(a.inc_links T k h).app]
-  rw [q]; legal
+  rw [q]; exact fun I => plot_fun fun J r x a_1 => plot_fun fun J_1 r x_1 a_2 => Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_subMap J_1) (legal_auto V J_1)) (legal_auto V J_1)) (legal_auto (atKey a k) J_1))
+    (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) (plot_proof fun i => x_1 i k)
 
 /-- Graph still of weight zero under weight-zero restriction, by intersection. -/
 theorem sub_weight {w : ∀ {A}, C.Zone A → G.R} (hw : IsWeight (@w))

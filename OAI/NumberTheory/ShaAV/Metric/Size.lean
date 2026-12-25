@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.ShaAV.Metric.Sup
 public import OAI.NumberTheory.ShaAV.PV.Basic
@@ -42,7 +43,6 @@ def chord (w : World) (x y : X) : ℝ :=
 lemma le_size (w : World) (x : X) (i : X.ι) : w.v (X.coord x i) ≤ X.size w x :=
   w.le_sup (X.coord x) i
 
-@[mist_rule rhs]
 lemma one_le_size (w : World) (x : X) : 1 ≤ X.size w x := by
   obtain ⟨i, hi, _⟩ := X.normalized x
   simpa [hi] using X.le_size w x i
@@ -55,7 +55,6 @@ lemma exists_peak (w : World) (x : X) : ∃ i, X.Peak w x i :=
   have : Nonempty X.ι := ⟨X.lead x⟩
   w.exists_eq_sup (X.coord x)
 
-@[mist_rule]
 lemma le_size' (w : World) (x : X) (i : X.ι) :
     w.v (X.coord x i) ≤ X.size w x ∧
     (w.v (X.coord x i) = X.size w x ↔ X.Peak w x i) :=
@@ -65,6 +64,13 @@ variable {X} {w : World} {x : X} {i : X.ι}
 
 lemma Peak.eq (h : X.Peak w x i) : w.v (X.coord x i) = X.size w x := h
 
-lemma Peak.ne (h : X.Peak w x i) : X.coord x i ≠ 0 := by mist +canonProp only [h.eq]
+lemma Peak.ne (h : X.Peak w x i) : X.coord x i ≠ 0 := by (set_option backward.isDefEq.respectTransparency false in
+                                                          let q2 := X.coord x i
+                                                          have q5 := @Mist.Abs.basic ℂ Complex.instField (World.v w) q2
+                                                          have q10 := fun (q1 : ¬q2 ≠ 0) => have q4 := (fun (q3 : ¬q2 = 0) => q1 (Iff.mpr (Iff.refl (¬q2 = 0)) q3) :); have q6 := (Iff.mpr (And.right q5) (Classical.byContradiction q4) :);
+                                                            have q7 := (Tropic.Step.of_zero Mist.kit (DFunLike.coe (World.v w) q2) true q6 :); have q8 := (@Iff.mp (Tropic.Good Mist.kit true true (DFunLike.coe (World.v w) q2))
+                                                            (Tropic.Good Mist.kit true true (size X w x)) (Mist.Rule.eq_sign _ _ true (eq h)) q7 :); have q9 := (Mist.Rule.bridge_nn (Tropic.Step.one Mist.kit) (size X w x) true (@Iff.mp _ _
+                                                            (@Tropic.Op.leSub _ _ _) (@one_le_size X w x)) q8 :); (Tropic.Step.pos_one _ q9 :)
+                                                          exact Classical.byContradiction q10)
 
 end SAV.PV

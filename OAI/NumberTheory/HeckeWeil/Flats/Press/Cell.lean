@@ -77,7 +77,7 @@ structure Batch (g : Shape) (k : ℕ) (D D' J : Type) where
   node : g.C → Node g k D D' J
 
 /-- New socket names. -/
-@[oom_inline] abbrev More (g : Shape) (k : ℕ) (J : Type) := g.C.ty × Vec k × J
+abbrev More (g : Shape) (k : ℕ) (J : Type) := g.C.ty × Vec k × J
 
 namespace Batch
 

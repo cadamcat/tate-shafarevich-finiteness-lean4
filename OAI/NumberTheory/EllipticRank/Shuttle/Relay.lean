@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Shuttle.Fold
 public import OAI.NumberTheory.EllipticRank.Shuttle.Run
@@ -30,7 +31,8 @@ variable (p : Relay c N X x) (q : Relay c N Y y) (k : Relay c N Z v)
 /-- Transfer cuts (in a power upstairs). -/
 def send (U : (X.pow N).Sub) := p.h.send (p.e.iso.image U)
 
-@[legal] theorem legal_send : Legal p.send := by unfold send; legal
+theorem legal_send : Legal p.send := by unfold send; exact fun I => plot_fun fun J r_1 x_1 a => Plot.app (Shuttle.legal_send p.h J) (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_image J) (legal_auto (Obj.pow X N) J))
+  (legal_auto p.D J)) (legal_auto p.e.iso.hom J)) a)
 
 theorem ht_send (U : (X.pow N).Sub) :
     letI : r.high.G.Light r.high.marks := r.high.marks_light
@@ -197,11 +199,13 @@ theorem send_probe (f : X ⟶ₕ Y.pow I) (V : (Y.pow N).Sub) :
   rw [←run_comp]
   have hh : (Hom.eval (fun _ => X) j).comp (Hom.single _ i) = if j = i then Hom.id X else 0 := by
     split
-    · subst j; exact Hom.ext fun _ => by simp (disch := licit)
-    · next h => exact Hom.ext fun _ => by simp; rw [Hom.eval_single_of_ne h]
+    · subst j; exact Hom.ext fun _ => by (rename_i p4_1 p4_2 p4_3; exact of_eq_true (Eq.trans (congr (congrArg Eq (Eq.trans (Hom.comp_apply (Hom.eval (fun x => X) i) (Hom.single (fun i => X) i) p4_3) (Hom.eval_single_self (id fun I_1 =>
+      plot_fun fun J r_1 x a => legal_auto X J)))) (Hom.id_apply p4_3)) (eq_self p4_3)))
+    · next h => exact Hom.ext fun _ => by simp; rw [Hom.eval_single_of_ne (hA := by exact fun I_1 => plot_fun fun J r_1 x a => legal_auto X J) h]
   rw [hh]; split
-  · subst j; exact Hom.ext fun _ => by simp (disch := licit)
-  · next h => exact Hom.ext fun _ => by simp; rw [Hom.eval_single_of_ne h]
+  · subst j; exact Hom.ext fun _ => by (rename_i p4_1 p4_2 p4_3; exact of_eq_true (Eq.trans (congr (congrArg Eq (Eq.trans (congrFun' (congrFun (congrArg Hom.apply (run_id p)) ⊤) p4_3) (Hom.id_apply p4_3))) (Eq.trans (Hom.comp_apply
+    (Hom.eval (fun x_1 => x) i) (Hom.single (fun i => x) i) p4_3) (Hom.eval_single_self (id fun I_1 => plot_fun fun J r x_1 a => legal_auto x J)))) (eq_self p4_3)))
+  · next h => exact Hom.ext fun _ => by simp; rw [Hom.eval_single_of_ne (hA := by exact fun I_1 => plot_fun fun J r x_1 a => legal_auto x J) h]
 
 /-- Predicate for checking maps agree across systems; see constructors below. -/
 def Runs (f : X ⟶ₕ Y) (g : x ⟶ₕ y) : Prop := p.run q f = g
@@ -235,11 +239,12 @@ theorem copair {f' : Z ⟶ₕ Y} {g' : v ⟶ₕ y}
   rw [run_add, (p.prod k).run_comp p,(p.prod k).run_comp k, run_fst,run_snd,h,h']
 
 theorem copi {a : I → X ⟶ₕ Y} {b : I → x ⟶ₕ y}
-    (h : ∀ i, p.Runs q (a i) (b i)) (ha : Legal a := by legal) (hb : Legal b := by legal) :
+    (h : ∀ i, p.Runs q (a i) (b i)) (ha : Legal a) (hb : Legal b) :
     (p.pow I).Runs q (Hom.copi a) (Hom.copi b) := by
   unfold Runs
-  refine Hom.pi_left_ext (fun i => ?_)
-  rw [Hom.copi_comp_single, ←p.run_single, ←run_comp, Hom.copi_comp_single]
+  refine Hom.pi_left_ext (hA := by exact fun I_1 => plot_fun fun J r x_1 a => legal_auto x J) (fun i => ?_)
+  rw [Hom.copi_comp_single (hA := by exact fun I_1 => plot_fun fun J r x_1 a => legal_auto x J) (hf := by exact fun I => hb I), ←p.run_single, ←run_comp, Hom.copi_comp_single
+    (hA := by exact fun I_1 => plot_fun fun J r_1 x a => legal_auto X J) (hf := by exact fun I => ha I)]
   exact h i
 
 theorem inverse {f' : Y ⟶ₕ X} {g' : y ⟶ₕ x}

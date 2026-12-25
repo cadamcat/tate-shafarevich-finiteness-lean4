@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.RankCircuits.PF.Rate
@@ -21,8 +22,12 @@ lemma limit_between {I : Type*} {u : Ultrafilter I} {a b f : I → ℝ} {x y : �
     (h : ∀ᶠ i in (u : Filter I), a i ≤ f i ∧ f i ≤ b i) :
     ∃ z, Tendsto f u (𝓝 z) := by
   have hk : ∀ᶠ i in (u : Filter I), f i ∈ Set.Icc (x-1) (y+1) := by
-    filter_upwards [h, ha.eventually (lt_mem_nhds (show x-1 < x from by cash)),
-      hb.eventually (gt_mem_nhds (show y < y+1 from by cash))]
+    filter_upwards [h, ha.eventually (lt_mem_nhds (show x-1 < x from by (set_option backward.isDefEq.respectTransparency false in
+                                                                         have q4 := fun (q1 : ¬x - 1 < x) => have q2 : (x : ℝ) ≤ (x - 1) := ((not_lt.mp q1) :); (lt_irrefl _ (by linear_combination q2 : (0 : ℝ) < 0) :)
+                                                                         exact Classical.byContradiction q4))),
+      hb.eventually (gt_mem_nhds (show y < y+1 from by (set_option backward.isDefEq.respectTransparency false in
+                                                        have q4 := fun (q1 : ¬y < y + 1) => have q2 : ((y + 1) : ℝ) ≤ y := ((not_lt.mp q1) :); (lt_irrefl _ (by linear_combination q2 : (0 : ℝ) < 0) :)
+                                                        exact Classical.byContradiction q4)))]
     exact fun i h a b => ⟨a.le.trans h.1, h.2.trans b.le⟩
 
   obtain ⟨z,_,hz⟩ := (isCompact_Icc (a := x-1) (b := y+1)).ultrafilter_le_nhds
@@ -47,7 +52,22 @@ private lemma inc_limit (a : ℕ → Goods S K) (h : Rate P b y) :
       let f := P.ρ n * (s.raw (a n * b n) - s.raw (a n))
       lo ≤ f ∧ f ≤ lo + P.spread * (P.ρ n * size (b n)) := by
     dsimp
-    constructor <;> cash [P.ρpos n, s.raw_inc (a n) (b n)]
+    constructor <;> (first
+                     | (set_option backward.isDefEq.respectTransparency false in
+                        rename_i qi1 qi2 qi3
+                        have q3 := And.left (@raw_inc _ S K qi1 P s _ qi3 (a n) (b n))
+                        have q7 := fun (q1 : ¬s.k * (P.ρ n * high s (b n)) ≤ P.ρ n * (raw s (a n * b n) - raw s (a n))) => have q2 : (0 : ℝ) < (P.ρ n) := ((@Market.ρpos V S P n) :);
+                          have q4 : ((s.k * high s (b n)) : ℝ) ≤ (raw s (a n * b n) - raw s (a n)) := (q3 :); have q5 : ((P.ρ n * (raw s (a n * b n) - raw s (a n))) : ℝ) < (s.k * (P.ρ n * high s (b n))) := ((not_le.mp q1) :);
+                          (lt_irrefl _ (by linear_combination (mul_nonneg (le_of_lt (sub_pos.mpr q2)) (sub_nonneg.mpr q4)) + q5 : (0 : ℝ) < 0) :)
+                        exact Classical.byContradiction q7)
+                     | (set_option backward.isDefEq.respectTransparency false in
+                        rename_i qi1 qi2 qi3
+                        have q3 := And.right (@raw_inc _ S K qi1 P s _ qi3 (a n) (b n))
+                        have q7 := fun (q1 : ¬P.ρ n * (raw s (a n * b n) - raw s (a n)) ≤ s.k * (P.ρ n * high s (b n)) + Market.spread P * (P.ρ n * size (b n))) => have q2 : (0 : ℝ) < (P.ρ n) := ((@Market.ρpos V S P n) :);
+                          have q4 : ((raw s (a n * b n) - raw s (a n)) : ℝ) ≤ (s.k * high s (b n) + Market.spread P * size (b n)) := (q3 :);
+                          have q5 : ((s.k * (P.ρ n * high s (b n)) + Market.spread P * (P.ρ n * size (b n))) : ℝ) < (P.ρ n * (raw s (a n * b n) - raw s (a n))) := ((not_le.mp q1) :);
+                          (lt_irrefl _ (by linear_combination (mul_nonneg (le_of_lt (sub_pos.mpr q2)) (sub_nonneg.mpr q4)) + q5 : (0 : ℝ) < 0) :)
+                        exact Classical.byContradiction q7))
   obtain ⟨z,t⟩ := limit_between hl hu (Eventually.of_forall hz)
   exact ⟨z,t, le_of_tendsto_of_tendsto' hl t (fun n => (hz n).1),
     le_of_tendsto_of_tendsto' t hu (fun n => (hz n).2)⟩
@@ -99,7 +119,12 @@ lemma Q_diff (hx : 0 ≤ x) (hy : 0 ≤ y) :
   have g := (s.Q_inc hy (sub_nonneg.mpr (le_sup_right (b := y) (a := x)))).2
   rw [add_sub_cancel, map_sub] at h g
   rw [modulus, map_sub]
-  cash
+  (set_option backward.isDefEq.respectTransparency false in
+   rename_i qi1 _ _
+   have q4 := fun (q1 : ¬Q s x - Q s y ≤ s.k * (DFunLike.coe (bill (high s)) x - DFunLike.coe (bill (high s)) y) + Market.spread P * DFunLike.coe (bill size) (x ⊔ y - y)) =>
+     have q2 : ((s.k * (DFunLike.coe (bill (high s)) x - DFunLike.coe (bill (high s)) y) + Market.spread P * DFunLike.coe (bill size) (x ⊔ y - y)) : ℝ) < (Q s x - Q s y) := ((not_le.mp q1) :);
+     (lt_irrefl _ (by linear_combination g + q2 + h : (0 : ℝ) < 0) :)
+   exact Classical.byContradiction q4)
 
 end Session
 
@@ -135,7 +160,11 @@ lemma cont [Fintype V] [Nonempty V] (h : Offers f) (hp : ∀ a, 0 ≤ f a) :
   have hz : s.modulus (f a) (f a) = 0 := by simp [modulus]
   simp only [hz, neg_zero] at lo hi
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le lo hi
-    (fun b => by cash [s.Q_diff (hp a) (hp b)])
+    (fun b => by (set_option backward.isDefEq.respectTransparency false in
+                  rename_i qi1 _ qi2 qi3
+                  have q5 := fun (q1 : ¬-modulus s (f a) (f b) ≤ Q s (f b) - Q s (f a)) => have q2 : ((Q s (f a) - Q s (f b)) : ℝ) ≤ (modulus s (f a) (f b)) := ((@Q_diff _ _ _ _ P s _ _ _ qi3 (hp a) (hp b)) :);
+                    have q3 : ((Q s (f b) - Q s (f a)) : ℝ) < (-modulus s (f a) (f b)) := ((not_le.mp q1) :); (lt_irrefl _ (by linear_combination q2 + q3 : (0 : ℝ) < 0) :)
+                  exact Classical.byContradiction q5))
     (fun b => s.Q_diff (hp b) (hp a))
 
 end Session

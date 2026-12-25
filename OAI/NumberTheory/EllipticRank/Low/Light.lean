@@ -29,10 +29,10 @@ abbrev Ray (ℓ : Lamp b) (a : b.W) := ℓ.H.Pin b.tune.obs (ℓ.ambient a).wire
 abbrev rays (ℓ : Lamp b) (U : ℓ.H.Zone (core a)) :=
   Zone.pi fun _ : b.J => U
 
-theorem num : (ℓ.film X).num = ℓ.rays X.n := Obj.pi_num ..
+theorem num : (ℓ.film X).num = ℓ.rays X.n := Obj.pi_num (hX := by exact fun I => plot_fun fun J r x a_1 => legal_auto (Band.obj X) J) ..
 theorem rays_mono {U V : ℓ.H.Zone (core a)} (k : U ≤ V) : ℓ.rays U ≤ ℓ.rays V :=
-  Zone.pi_mono (fun _ => k)
-theorem cell (W : X.obj.Sub) : (b.tune.cell W).zone = ℓ.rays W.zone := Sub.zone_pi (by legal) (by legal)
+  Zone.pi_mono (hW := by exact fun I => plot_fun fun J r x a_1 => legal_auto (core a) J) (hV := by exact fun I => plot_fun fun J r x a_1 => legal_auto V J) (fun _ => k)
+theorem cell (W : X.obj.Sub) : (b.tune.cell W).zone = ℓ.rays W.zone := Sub.zone_pi (by exact fun I => plot_fun fun J r x a_1 => legal_auto (Band.obj X) J) (by exact fun I => plot_fun fun J r x a_1 => legal_auto W J)
 
 open Classical in
 def light (ℓ : Lamp b) (p : ℓ.Ray a) : ℓ.L.Pin ⊤ a :=

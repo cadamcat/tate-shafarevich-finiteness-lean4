@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaFiniteness.ActData
@@ -57,7 +58,7 @@ def marker (v : VPlace d.K d.arena.p) : c.S.State := c.S.meter.f u (c.tag v ∘ 
 /-- Tag charge target, without cash. -/
 def target (v : VPlace d.K d.arena.p) : c.S.State := dil (scale c.q * u.P * u.L) (c.marker v)
 
-@[money_unfold] def cash : ℝ := scale c.q * u.P ^ 2 * u.L
+def cash : ℝ := scale c.q * u.P ^ 2 * u.L
 
 def signal : c.S.State := dil (√u.g)⁻¹ (c.S.meter.read c.l.y)
 

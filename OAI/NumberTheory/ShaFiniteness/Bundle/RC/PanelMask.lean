@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Bundle.RC.PanelBar
@@ -123,6 +124,30 @@ theorem bar_mask {B : G.R} (b : 0 < B) (h : Bar B X) :
   have le : (P.part i X).dim / B ≤ m := by
     rw [div_le_iff₀ b,mul_comm, ← hf.dim]
     exact Sub.dim_le _
-  trop only [k.mass_nonneg b,hb,le]
+  (set_option backward.isDefEq.respectTransparency false in
+   rename_i qi1
+   let q2 := Sub.dim (part P i X) / B
+   have q4 := @Scale.instIsStrictOrderedRingR G
+   let q5 : Tropic.Kit := { K := Scale.R G, field := Scale.instFieldR, order := Scale.instLinearOrderR, strict := q4 }
+   let q6 := Tropic.Step.one q5
+   have q8 := fun (q3 : Tropic.Good q5 false false q6) => Tropic.Step.pos_one _ (Tropic.Step.of_zero _ _ true q3)
+   let q10 := Tropic.Op.sub q5 q2 m
+   let q11 : (Tropic.Basis q5) := { base := 7, env := Tropic.fork q5 1 (Tropic.fork q5 0 (fun h => q6) fun h => q2) (Tropic.fork q5 2 (fun h => m) fun h => q10) }
+   have q13 := @Iff.mp _ (Tropic.Good q5 true true q10) (Tropic.Op.leSub q5 q2 m) le
+   have q14 := Tropic.Lin.ofGood _ _ _ q2 _ _ _ (Tropic.spot_intro q5 q11 3 q10 7 rfl rfl) q13
+   let q19 := Tropic.Step.two q5
+   have q27 := Tropic.checked q5 q11 (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 7 1)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 7 0)))) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 7 0))
+     (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 7 2)))) (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 7 2)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 7 1)))))) 7 rfl rfl
+   have q29 := fun (q1 : ¬Grow 2 q2 1) => have q20 := (fun (q17 : Tropic.Good q5 true true q2) => have q18 := (Tropic.Step.sign_zero q5 q2 (Sub.Free.mass_nonneg k b) q17 :); (Tropic.Step.cmp_z q5 q19 q2 q6 q1 q18 :) :); have q22 := (fun
+     (q9 : ¬Tropic.Promo q5 true q2 m) => have q12 := (Tropic.Lin.ofNotPromo _ _ _ _ _ _ (Tropic.spot_intro q5 q11 2 m 7 rfl rfl) q9 :); have q15 := (Tropic.Lin.plus _ _ _ _ (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 7 2))) q12
+     (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 7 3))) q14 :); have q16 := (Tropic.Lin.plus _ _ _ _ _ (@Tropic.Lin.ofZero q5 _ _ q2 _ (@Tropic.Lin.radd q5 _ _ _ (@Tropic.spot_intro q5 _ 3 _ 7 rfl rfl) m _
+     (@Tropic.spot_intro q5 _ 2 m 7 rfl rfl) q2 _ (@Tropic.spot_intro q5 _ 1 q2 7 rfl rfl) (@Tropic.Op.subRow q5 q2 m))) _ q15 :); (Tropic.Lin.finish q5 q11 true q2 true (Tropic.Pack.spot (Nat.pow 7 1))
+     (@Tropic.spot_intro q5 _ 1 q2 7 rfl rfl) (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 7 3)) (Tropic.Pack.spot (Nat.pow 7 2))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 7 1)))) (Tropic.Pack.plus
+     (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 7 2))) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 7 3))))) q16 0 (@Tropic.checked q5 q11 _ 7 rfl rfl) q20 :) :); have q23 := (Tropic.Step.promo_cmp _ _ _ _
+     (Classical.byContradiction q22) :); have q24 := (Tropic.Step.cmp_link _ q19 _ _ q23 (Tropic.Step.cmp_z q5 q19 q2 q6 q1) :); have q25 := (Tropic.Mag.weak _ _ _ q19 _ _ (Tropic.spot_intro q5 q11 2 m 7 rfl rfl) _ _
+     (Tropic.spot_intro q5 q11 0 q6 7 rfl rfl) hb q24 (Tropic.Mag.rootMark q5 q19) :); have q26 := (Tropic.Mag.weak _ _ _ q19 _ _ (Tropic.spot_intro q5 q11 1 q2 7 rfl rfl) _ _ (Tropic.spot_intro q5 q11 2 m 7 rfl rfl) q23
+     (Tropic.Step.cmp_z q5 q19 q2 q6 q1) (Tropic.Mag.rootMark q5 q19) :); have q28 := (Tropic.Mag.forceOut _ _ _ q19 _ _ (Tropic.spot_intro q5 q11 0 q6 7 rfl rfl) _ _ (Tropic.spot_intro q5 q11 1 q2 7 rfl rfl) q1 q8 _
+     (Tropic.Mag.plus _ _ _ _ q25 _ q26) q27 :); (Tropic.Mag.finish _ _ q28 :)
+   exact Classical.byContradiction q29)
 
 end OAI.NumberTheory.ShaFiniteness.Panels

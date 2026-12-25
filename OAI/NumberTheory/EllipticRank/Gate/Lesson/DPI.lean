@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Gate.Lesson.Wings
 
@@ -97,17 +98,64 @@ lemma dpi [AddCommGroup A] [AddCommGroup B] {y : E.Ω → A} (l : L₀ t y)
     (T := tap (f ∘ (x+y)) 1 + tap (x+y) + rootsTest t 0 + tap y) (by
       refine Test.Stitch.add (.add (.add ?_ ?_) ?_) ?_
       · refine .tap 1 0 ?_ ?_ (by norm_num)
-        · exact Test.exact_le.mpr fun _ _ e => congrArg f (e.eq (by skim))
+        · exact Test.exact_le.mpr fun _ _ e => congrArg f (e.eq (by (set_option backward.isDefEq.respectTransparency false in
+                                                                     rename_i qi1 _ _ _
+                                                                     have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (x + y) 1)
+                                                                     exact Test.subleft (tap y) (Test.subright (rootsTest s 0 + rootsTest t 0) q1))))
         · refine Test.exact_le.mpr fun _ _ e => ?_
           simp only [Function.comp_apply, Pi.add_apply, map_add]
-          exact congrArg₂ (·+·) (e.eq (f := f ∘ x) (by skim))
+          exact congrArg₂ (·+·) (e.eq (f := f ∘ x) (by (set_option backward.isDefEq.respectTransparency false in
+                                                        rename_i qi1 qi2 _ _
+                                                        have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (DFunLike.coe f ∘ x))
+                                                        have q2 := Test.subleft (rootsTest t 0) (Test.subright (tap x (-1)) q1)
+                                                        exact Test.subleft (tap y) q2)))
             (congrArg f (e.eq Test.snd_le))
-      · exact .tap 1 (-1) (by skim) (Test.tap_add (by skim) (by skim; norm_num)) (by norm_num)
-      · exact .retain_plain (by skim) (by rw [rootsTest_stamp]; skim)
-      · skim; norm_num)
+      · exact .tap 1 (-1) (by (set_option backward.isDefEq.respectTransparency false in
+                               rename_i qi1 _
+                               have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (x + y) 1)
+                               exact Test.subleft (tap y) (Test.subright (rootsTest s 0 + rootsTest t 0) q1))) (
+                                     Test.tap_add (by (set_option backward.isDefEq.respectTransparency false in
+                                                       rename_i qi1 qi2
+                                                       have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (tap x (-1))
+                                                       have q2 := Test.subleft (rootsTest t 0) (Test.subleft (tap (DFunLike.coe f ∘ x)) q1)
+                                                       exact Test.subleft (tap y) q2)) (by (suffices q0 : @LE.le ℝ _ (-1) 0 from (by
+                                                                                               set_option backward.isDefEq.respectTransparency false in
+                                                                                               rename_i qi1 qi2
+                                                                                               have q1 := Test.subright (tap x (-1) + tap (DFunLike.coe f ∘ x) + rootsTest t 0) (@le_refl (Exact (Ω E)) Test.instPreorder (tap y))
+                                                                                               exact Test.subtap q1 q0)); norm_num)) (by norm_num)
+      · exact .retain_plain (by (set_option backward.isDefEq.respectTransparency false in
+                                 rename_i qi1 _
+                                 have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (rootsTest t 0)
+                                 have q2 := Test.subleft (tap (x + y) 1) (Test.subright (rootsTest s 0) q1)
+                                 exact Test.subleft (tap y) q2)) (by rw [rootsTest_stamp]; (set_option backward.isDefEq.respectTransparency false in
+                                                                                            rename_i qi1 qi2
+                                                                                            have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (rootsTest t 0)
+                                                                                            have q2 := Test.subright (tap x (-1) + tap (DFunLike.coe f ∘ x)) q1
+                                                                                            exact Test.subleft (tap y) q2))
+      · (suffices q0 : @LE.le ℝ _ 0 (0 + 0) from (by
+            set_option backward.isDefEq.respectTransparency false in
+            rename_i qi1 qi2
+            have q1 := Test.subright (rootsTest s 0 + rootsTest t 0 + tap (x + y) 1) (@le_refl (Exact (Ω E)) Test.instPreorder (tap y))
+            have q2 := Test.subright (tap x (-1) + tap (DFunLike.coe f ∘ x) + rootsTest t 0) (@le_refl (Exact (Ω E)) Test.instPreorder (tap y))
+            exact Test.Stitch.tap _ _ q1 q2 q0)); norm_num)
 
   rw [sub_eq_add_neg,add_assoc]
   refine (c.down ?_).boundH (good_roots ..) (Live.map j f)
   rw [rootsTest_stamp,rootsTest_union d]
-  exact Test.both (Test.both ((h.covers 0).trans (Test.tap_of_add y (by skim) (by skim)))
-    (by skim)) (by skim)
+  exact Test.both (Test.both ((h.covers 0).trans (Test.tap_of_add y (by (set_option backward.isDefEq.respectTransparency false in
+                                                                         rename_i qi1 qi2
+                                                                         have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (x + y))
+                                                                         have q2 := Test.subright (tap (DFunLike.coe f ∘ (x + y)) 1) q1
+                                                                         exact Test.subleft (tap y) (Test.subleft (rootsTest t 0) q2))) (by (set_option backward.isDefEq.respectTransparency false in
+                                                                                                                                             rename_i qi1 qi2
+                                                                                                                                             exact Test.subright (tap (DFunLike.coe f ∘ (x + y)) 1 + tap (x + y) + rootsTest t 0) (@le_refl
+                                                                                                                                               (Exact (Ω E)) Test.instPreorder (tap y))))))
+    (by (set_option backward.isDefEq.respectTransparency false in
+         rename_i qi1 qi2
+         have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (rootsTest t 0)
+         have q2 := Test.subright (tap (DFunLike.coe f ∘ (x + y)) 1 + tap (x + y)) q1
+         exact Test.subleft (tap y) q2))) (by (set_option backward.isDefEq.respectTransparency false in
+                                               rename_i qi1 qi2
+                                               have q1 := @le_refl (Exact (Ω E)) Test.instPreorder (tap (DFunLike.coe f ∘ (x + y)) 1)
+                                               have q2 := Test.subleft (rootsTest t 0) (Test.subleft (tap (x + y)) q1)
+                                               exact Test.subleft (tap y) q2))

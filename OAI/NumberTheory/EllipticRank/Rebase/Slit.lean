@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Hatch
 public import OAI.NumberTheory.EllipticRank.Rebase.Port
@@ -31,9 +32,30 @@ def rf₂ (x p) : Trace (z.V₂ x p) (b.sheets.V₂ x p) :=
 def rf (x p) : Trace (z.Vy x p) (b.sheets.Vy x p) :=
   ((b.rf₂ x p).on (z.film x p) (b.sheets.film x p)).off (z.slice x p) (b.sheets.slice x p)
 
-@[legal] theorem legal_rx : Legal b.rx := by unfold rx; legal
-@[legal] theorem legal_rf₂ : Legal b.rf₂ := by unfold rf₂; legal
-@[legal] theorem legal_rf : Legal b.rf := by unfold rf; legal
+theorem legal_rx : Legal b.rx := by unfold rx; exact fun (I : Probe) => plot_fun fun (J : Probe) (r : NSA.Obj.El (↑J ⟶ᵢ ↑I)) (x : NSA.Obj.El ↑J → NSA.Obj.El (fixed ℝ)) (a : Plot x) => Plot.app (Plot.app (Plot.app (Plot.app (Plot.app
+                                      (legal_stitch J) (Plot.app (Sheets.legal_V z.toSheets J) ‹Plot x›)) (Plot.app (Sheets.legal_v (sheets b) J) ‹Plot x›)) (legal_auto (Sheets.den (sheets b)) J)) (Plot.app (Plot.app
+                                      (Sheets.legal_restrict z.toSheets J) (legal_auto b.U J)) ‹Plot x›)) (plot_proof fun (i : NSA.Obj.El ↑J) => (fun {z : Plates true} [Rooted z] (b : Span z) (x : NSA.Obj.El (fixed ℝ)) => Sheets.den_le
+  (sheets b) x) b (x i))
+theorem legal_rf₂ : Legal b.rf₂ := by unfold rf₂; exact fun (I : Probe) => plot_fun fun (J : Probe) (r : NSA.Obj.El (↑J ⟶ᵢ ↑I)) (x : NSA.Obj.El ↑J → NSA.Obj.El (fixed ℝ)) (a : Plot x) => plot_fun fun (J_1 : Probe) (r : NSA.Obj.El
+                                        (↑J_1 ⟶ᵢ ↑J)) (x_1 : NSA.Obj.El ↑J_1 → HPrime) (a : Plot x_1) => Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (legal_stitch J_1) (Plot.app (Plot.app (Sheets.legal_V₂ z.toSheets J_1) (Plot.app
+                                        (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›)) (Plot.app (Plot.app (Plot.app (Chassis.legal_red₂ (sheets b).toChassis J_1) ‹Plot x_1›) (legal_auto
+                                        (Chassis.w (sheets b).toChassis) J_1)) (Plot.app (Sheets.legal_v (sheets b) J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))))) (Plot.app
+                                        (Sheets.legal_den₂ (sheets b) J_1) ‹Plot x_1›)) (Plot.app (Plot.app (Plot.app (Plates.legal_bind₂ z J_1) (legal_auto b.U J_1)) ‹Plot x_1›) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app
+                                        (legal_ieval_const r J_1) (plot_id J_1))))) (plot_proof fun (i : NSA.Obj.El ↑J_1) => (fun {z : Plates true} [Rooted z] (b : Span z) (x : NSA.Obj.El (fixed ℝ)) (p : HPrime) => Sheets.den₂_le
+  (sheets b) p x) b (x (ieval r i)) (x_1 i))
+theorem legal_rf : Legal b.rf := by unfold rf; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Trace.legal_off J_1) (Plot.app (Plot.app
+                                      (Sub.legal_obj J_1) (Plot.app (Plot.app (Sheets.legal_V₂ z.toSheets J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›)) (Plot.app (Plot.app
+                                      (Sheets.legal_film z.toSheets J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›))) (Plot.app (Plot.app (Sheets.legal_Vy z.toSheets J_1) (Plot.app
+                                      (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›)) (Plot.app (Plot.app (Sub.legal_obj J_1) (Plot.app (Plot.app (Sheets.legal_V₂ (sheets b) J_1) (Plot.app
+                                      (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›)) (Plot.app (Plot.app (Sheets.legal_film (sheets b) J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app
+                                      (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›))) (Plot.app (Plot.app (Sheets.legal_Vy (sheets b) J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1)
+                                      (plot_id J_1)))) ‹Plot x_1›)) (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Trace.legal_on J_1) (Plot.app (Plot.app (Sheets.legal_V₂ z.toSheets J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app
+                                      (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›)) (Plot.app (Plot.app (Sheets.legal_V₂ (sheets b) J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1)
+                                      (plot_id J_1)))) ‹Plot x_1›)) (Plot.app (Plot.app (legal_rf₂ b J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›)) (Plot.app (Plot.app
+                                      (Sheets.legal_film z.toSheets J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›)) (Plot.app (Plot.app (Sheets.legal_film (sheets b) J_1)
+                                      (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›))) (Plot.app (Plot.app (Sheets.legal_slice z.toSheets J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1)
+                                      (Plot.app (legal_ieval_const r J_1) (plot_id J_1)))) ‹Plot x_1›)) (Plot.app (Plot.app (Sheets.legal_slice (sheets b) J_1) (Plot.app (Plot.asLegal ‹Plot x› J_1) (Plot.app (legal_ieval_const r J_1)
+  (plot_id J_1)))) ‹Plot x_1›)
 
 variable {x} (hx : z.Slim x)
 include hx

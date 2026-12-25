@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Sync
 public import OAI.NumberTheory.EllipticRank.Rebase.Offer
@@ -53,7 +54,7 @@ structure Bounded (z : Plates plain) (g : GridAction z.toSheets) (W : ℕˢ)
 
 namespace Params
 
-@[internal] def limit (z : Params) (c : Quote) :=
+def limit (z : Params) (c : Quote) :=
   c.y*c.s.nu + z.K0*c.s.self
 
 end Params

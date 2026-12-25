@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 /- Changed for OAI.NumberTheory.EllipticRank: install on a fair Boat. -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Vessel.Port
@@ -49,25 +50,30 @@ abbrev stencil : Printing z.toSheets :=
     cut := z.snip
     arc := z.lunar
 
-    legal_Y := by legal
-    legal_ey := by legal
-    legal_resY := by legal
-    legal_radY := by legal
-    legal_fly := by legal
-    legal_cost := by legal
-    legal_Y₂ := by legal
-    legal_ey₂ := by legal
-    legal_ver₂ := by legal
-    legal_res₂ := by legal
-    legal_tray := by legal
-    legal_pour := by legal
-    legal_Lens := by legal
-    legal_lo := by legal
-    legal_hi := by legal
-    legal_focus := by legal
-    legal_beam := by legal
-    legal_cut := by legal
-    legal_arc := by legal
+    legal_Y := by exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Stage.legal_obj J_2) (Plot.app (Plot.app (Plot.app (legal_hull z J_2) (Plot.app (Plot.asLegal ‹NSA.Plot x› J_2)
+      (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹NSA.Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) ‹NSA.Plot x_2›)
+    legal_ey := by exact fun I => legal_launch z I
+    legal_resY := by exact fun I => legal_clipHull z I
+    legal_radY := by exact fun I => legal_radar z I
+    legal_fly := by exact fun I => legal_carry z I
+    legal_cost := by exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Plot.app (Scale.legal_mul J_2) (legal_auto (Chassis.unit z.toChassis) J_2)) (Plot.app (Plot.app (Plot.app
+      (Params.legal_wharf z.toParams J_2) (Plot.app (Plot.asLegal ‹NSA.Plot x› J_2) (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹NSA.Plot x_1› J_2) (Plot.app
+      (legal_ieval_const r_1 J_2) (plot_id J_2)))) ‹NSA.Plot x_2›)
+    legal_Y₂ := by exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => Plot.app (Stage.legal_obj J_1) (Plot.app (Plot.app (legal_hull₂ z J_1) (Plot.app (Plot.asLegal ‹NSA.Plot x› J_1) (Plot.app (legal_ieval_const r J_1)
+      (plot_id J_1)))) ‹NSA.Plot x_1›)
+    legal_ey₂ := by exact fun I => legal_launch₂ z I
+    legal_ver₂ := by exact fun I => legal_upright₂ z I
+    legal_res₂ := by exact fun I => legal_clipHull₂ z I
+    legal_tray := by exact fun I => legal_basket z I
+    legal_pour := by exact fun I => legal_drain z I
+    legal_Lens := by exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => Plot.app (Stage.legal_obj J_2) (Plot.app (Plot.app (Plot.app (legal_glass z J_2) (Plot.app (Plot.asLegal ‹NSA.Plot x› J_2)
+      (Plot.app (legal_ieval_const r J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2))))) (Plot.app (Plot.asLegal ‹NSA.Plot x_1› J_2) (Plot.app (legal_ieval_const r_1 J_2) (plot_id J_2)))) ‹NSA.Plot x_2›)
+    legal_lo := by exact fun I => legal_sightLo z I
+    legal_hi := by exact fun I => legal_sightHi z I
+    legal_focus := by exact fun I => legal_shrinkGlass z I
+    legal_beam := by exact fun I => legal_shine z I
+    legal_cut := by exact fun I => legal_snip z I
+    legal_arc := by exact fun I => legal_lunar z I
 
   }
 

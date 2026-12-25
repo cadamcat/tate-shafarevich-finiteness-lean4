@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.RankCircuits.EC.Bichar
 public import OAI.NumberTheory.RankCircuits.EC.Monomial
@@ -14,9 +15,6 @@ noncomputable section
 
 namespace OAI.NumberTheory.RankCircuits.EC
 
-attribute [scoped expand_bichar] Bichar.zero_left Bichar.zero_right Bichar.add_left Bichar.add_right
-  Bichar.sub_left Bichar.sub_right Bichar.neg_left Bichar.neg_right Bichar.nsmul_left Bichar.nsmul_right
-  Bichar.zsmul_left Bichar.zsmul_right Bichar.sum_left Bichar.sum_right
 
 /-- A Hamel projection onto rational vectors. -/
 structure Hamel where

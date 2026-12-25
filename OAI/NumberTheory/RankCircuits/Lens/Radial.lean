@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.Lens.Projector
@@ -24,8 +25,18 @@ def slice (P : RadialView X) (l r : ℝˢ) : X ⟶ₕ X := P r - P l
 def prod (P : RadialView X) (Q : RadialView Y) : RadialView (X ×ₕ Y) :=
   fun y => (P y).prod (Q y)
 
-@[legal] theorem legal_slice : Legal (@slice G kx C) := by unfold slice; legal
-@[legal] theorem legal_prod : Legal (@prod G kx C) := by unfold prod; legal
+theorem legal_slice : Legal (@slice G kx C) := by unfold slice; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a_1 => plot_fun fun J_2 r_1 x_2 a_2 => plot_fun fun J_3 r_2 x_3 a_3 => Plot.app (Plot.app (Plot.app (Plot.app
+                                                    (Hom.legal_sub J_3) (Plot.app (Plot.asLegal a J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))))
+                                                    (Plot.app (Plot.asLegal a J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.app
+                                                    (Plot.asLegal a_1 J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))) a_3)) (Plot.app (Plot.app (Plot.asLegal a_1 J_3) (Plot.app
+  (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))) (Plot.app (Plot.asLegal a_2 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))
+theorem legal_prod : Legal (@prod G kx C) := by unfold prod; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a_1 => plot_fun fun J_2 r_1 x_2 a_2 => plot_fun fun J_3 r_2 x_3 a_3 => plot_fun fun J_4 r_3 x_4 a_4 => Plot.app
+                                                  (Plot.app (Plot.app (Plot.app (Plot.app (Plot.app (Hom.legal_prod J_4) (Plot.app (Plot.asLegal a J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app
+                                                  (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal a J_4) (Plot.app (legal_ieval_const r J_4) (Plot.app (legal_ieval_const r_1 J_4)
+                                                  (Plot.app (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))))))) (Plot.app (Plot.asLegal a_1 J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app
+                                                  (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (Plot.app (Plot.asLegal a_1 J_4) (Plot.app (legal_ieval_const r_1 J_4) (Plot.app
+                                                  (legal_ieval_const r_2 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4)))))) (Plot.app (Plot.app (Plot.asLegal a_2 J_4) (Plot.app (legal_ieval_const r_2 J_4) (Plot.app
+                                                  (legal_ieval_const r_3 J_4) (plot_id J_4)))) a_4)) (Plot.app (Plot.app (Plot.asLegal a_3 J_4) (Plot.app (legal_ieval_const r_3 J_4) (plot_id J_4))) a_4)
 
 structure On (P : RadialView X) (a b : ℝˢ) : Prop where
   legal : Legal P
@@ -49,8 +60,8 @@ theorem of_ge (h : P.On a b) (e : b ≤ r) : P r = Hom.id X := by
   simpa [h.right,min_eq_right e] using h.comp r b
 
 theorem prod (h : P.On a b) (g : Q.On a b) : (P.prod Q).On a b := by
-  have := h.legal; have := g.legal
-  refine ⟨by legal, ?_, ?_, ?_⟩
+  have hP := h.legal; have := g.legal
+  refine ⟨by exact fun I => (Plot.app (Plot.app (Plot.app (Plot.app (legal_prod I) (legal_auto X I) :) (legal_auto Y I) :) (hP I) :) (this I) :), ?_, ?_, ?_⟩
   · intro x y; ext <;> simp [RadialView.prod,h.comp_apply,g.comp_apply]
   · ext <;> simp [RadialView.prod,h.left,g.left]
   · ext <;> simp [RadialView.prod,h.right,g.right]

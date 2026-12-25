@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.RankCircuits.EC.World
 public import OAI.NumberTheory.ShaFiniteness.Green.Asum
@@ -34,7 +35,7 @@ lemma ext {c d : Slack} (h : ∀ w, c w = d w) : c = d := by
 
 variable (c d : Slack)
 
-@[mist_rule rhs] lemma one_le (w : World) : 1 ≤ c w := c.one_le' w
+lemma one_le (w : World) : 1 ≤ c w := c.one_le' w
 
 lemma pos (w : World) : 0 < c w := zero_lt_one.trans_le (c.one_le w)
 
@@ -110,15 +111,15 @@ instance : SemilatticeSup Slack where
   le_sup_right _ _ _ := le_max_right ..
   sup_le _ _ _ hc hd w := max_le (hc w) (hd w)
 
-@[simp, mist_rule] lemma one_apply (w : World) : (1 : Slack) w = 1 := rfl
+@[simp] lemma one_apply (w : World) : (1 : Slack) w = 1 := rfl
 
-@[simp, mist_rule] lemma mul_apply (w : World) : (c * d) w = c w * d w := rfl
+@[simp] lemma mul_apply (w : World) : (c * d) w = c w * d w := rfl
 
-@[simp, mist_rule] lemma pow_apply (n : ℕ) (w : World) : (c ^ n) w = (c w) ^ n := rfl
+@[simp] lemma pow_apply (n : ℕ) (w : World) : (c ^ n) w = (c w) ^ n := rfl
 
-@[simp, mist_rule] lemma sup_apply (w : World) : (c ⊔ d) w = max (c w) (d w) := rfl
+@[simp] lemma sup_apply (w : World) : (c ⊔ d) w = max (c w) (d w) := rfl
 
-@[simp, mist_rule] lemma bot_apply (w : World) : (⊥ : Slack) w = 1 := rfl
+@[simp] lemma bot_apply (w : World) : (⊥ : Slack) w = 1 := rfl
 
 
 @[simp] lemma prod_apply {ι : Type*} (s : Finset ι) (f : ι → Slack) (w : World) :
@@ -132,7 +133,7 @@ def arch (r : ℝ) : Slack where
   wact' w g := by cases w <;> rfl
   cofinite' := .of_forall fun _ _ => max_self 1
 
-@[simp, mist_rule] lemma arch_apply (r : ℝ) (w : World) :
+@[simp] lemma arch_apply (r : ℝ) (w : World) :
     arch r w = max 1 (w.loss r) := rfl
 
 lemma loss_le_arch (w : World) (r : ℝ) : w.loss r ≤ arch r w := le_max_right ..
@@ -160,7 +161,7 @@ def bound : ℝ := ⨆ w, c w
 lemma le_bound (w : World) : c w ≤ c.bound :=
   le_ciSup c.finite_range.bddAbove w
 
-@[mist_rule rhs] lemma one_le_bound : 1 ≤ c.bound :=
+lemma one_le_bound : 1 ≤ c.bound :=
   (c.one_le (.inf 1)).trans (c.le_bound _)
 
 lemma bound_pos : 0 < c.bound := zero_lt_one.trans_le c.one_le_bound

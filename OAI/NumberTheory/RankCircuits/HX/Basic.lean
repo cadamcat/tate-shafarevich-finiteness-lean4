@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Wire
@@ -102,8 +103,6 @@ structure HX (G : Scale) (kx : Sig G := ordinarySig G) where
 namespace HX
 
 attribute [instance] group pinLaw zoneLaw pinAll zoneAll
-attribute [legal] legal_zero legal_add legal_act legal_length
-  legal_botZone legal_imageZone legal_cutZone legal_prodZone legal_tuple legal_piZone
 
 end HX
 end OAI.NumberTheory.RankCircuits

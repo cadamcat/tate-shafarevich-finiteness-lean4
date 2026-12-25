@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 /- Changed for OAI.NumberTheory.EllipticRank: wire signature. -/
 module
 public import OAI.NumberTheory.RankCircuits.HX.Rel
@@ -70,9 +71,15 @@ theorem mem_iff {x : X.El s} {y} : x.pair y ∈ₕ R ↔ h.run x = y :=
 @[simp] theorem run_sub (x y : X.El s) : h.run (x-y) = h.run x - h.run y := by
   simp [sub_eq_add_neg]
 
-@[legal] theorem legal_run : Legal (@run G kx C s) := by
-  legal_intro I X hX Y hY R hR h hh x hx
-  obtain ⟨y,hy,m⟩ := Sub.lift_dom R x (fun i => mem_dom.mpr ((h i).total _))
+theorem legal_run : Legal (@run G kx C s) := by
+  suffices h : ∀ (I : Probe) (x : NSA.Obj.El ↑I → HX.Obj C), Plot x → ∀ (x_1 : NSA.Obj.El ↑I → HX.Obj C), Plot x_1 → ∀ (x_2 : (i : NSA.Obj.El ↑I) → Obj.Sub (x i ×ₕ x_1 i)), Plot x_2 → ∀ (x_3 : ∀ (i : NSA.Obj.El ↑I), IsGraph
+    (x_2 i) s), Plot x_3 → ∀ (x_4 : (i : NSA.Obj.El ↑I) → El (x i) s), Plot x_4 → Plot fun i => run (x_3 i) (x_4 i) from fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => plot_fun
+    fun J_3 r_2 x_3 a => plot_fun fun J_4 r_3 x_4 a => h J_4 (fun j => x (ieval r (ieval r_1 (ieval r_2 (ieval r_3 j))))) (Plot.reindex (Plot.reindex (Plot.reindex (Plot.reindex ‹Plot x› r) r_1) r_2) r_3) (fun j => x_1 (ieval r_1 (ieval r_2
+    (ieval r_3 j)))) (Plot.reindex (Plot.reindex (Plot.reindex ‹Plot x_1› r_1) r_2) r_3) (fun j => x_2 (ieval r_2 (ieval r_3 j))) (Plot.reindex (Plot.reindex ‹Plot x_2› r_2) r_3) (fun j => x_3 (ieval r_3 j))
+    (Plot.reindex ‹Plot x_3› r_3) x_4 ‹Plot x_4›
+  refine fun I X hX Y hY R hR h hh x hx => (?_ : Plot fun i => run (h i) (x i))
+  obtain ⟨y,hy,m⟩ := Sub.lift_dom (hX := by exact fun I_1 => Plot.asLegal hX I_1) (hY := by exact fun I_1 => Plot.asLegal hY I_1) (hR := by exact fun I_1 => Plot.asLegal hR I_1) (hx := by exact fun I_1 => Plot.asLegal hx I_1) R x (fun i =>
+    mem_dom.mpr ((h i).total _))
   have e : (fun i => (h i).run (x i)) = y :=
     funext fun i => (h i).mem_iff.mp (m i)
   rw [e]

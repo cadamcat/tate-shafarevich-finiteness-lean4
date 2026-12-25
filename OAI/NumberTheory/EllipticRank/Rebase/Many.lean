@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.Rebase.Send
 public import OAI.NumberTheory.RankCircuits.HX.DimPi
@@ -22,23 +23,23 @@ theorem Frames.pi_inj
     (send : ∀ i {x : X.El ⊤} {x'}, Match r x x' → (f i x ∈ₕ K i ↔ f' i x' = 0))
     (inj : (Hom.pi f).Injective)
     (dim : (Sub.pi K).dim = L.dim)
-    (y : Legal Y := by legal) (y' : Legal Y' := by legal)
-    (k : Legal K := by legal) (g : Legal f := by legal) (g' : Legal f' := by legal) :
+    (y : Legal Y) (y' : Legal Y')
+    (k : Legal K) (g : Legal f) (g' : Legal f') :
     (Hom.pi f').Injective := by
   have e : (Hom.pi f).image L = Sub.pi K := by
     apply Sub.eq_of_le_of_dim_ge _ (by rw [dim,inj.dim_image])
     rw [Hom.image_le,Sub.le_iff]
     intro x a
-    rw [Hom.mem_preimage,Sub.mem_pi]
+    rw [Hom.mem_preimage,Sub.mem_pi (hA := by exact fun I => y I) (hU := by exact fun I => k I)]
     intro i
-    rw [Hom.eval_pi]
+    rw [Hom.eval_pi (hA := by exact fun I => y I) (hf := by exact fun I => g I)]
     exact (send i (hr.lower.mpr a)).mpr (by simp)
   rw [Hom.injective_iff]
   intro x' h
   obtain ⟨x,m⟩ := hr.lift x'
-  rw [← hr.lower_iff m,← inj.apply_mem_image,e,Sub.mem_pi]
+  rw [← hr.lower_iff m,← inj.apply_mem_image,e,Sub.mem_pi (hA := by exact fun I => y I) (hU := by exact fun I => k I)]
   intro i
-  rw [Hom.eval_pi,send i m,← Hom.eval_pi,h]
+  rw [Hom.eval_pi (hA := by exact fun I => y I) (hf := by exact fun I => g I),send i m,← Hom.eval_pi (hA := by exact fun I => y' I) (hf := by exact fun I => g' I),h]
   simp
 
 end OAI.NumberTheory.RankCircuits.Square

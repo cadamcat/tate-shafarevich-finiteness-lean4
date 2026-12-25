@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.EllipticRank.Apex.Leak.Exchange
 
@@ -92,12 +93,31 @@ lemma carry (h : Tray τ G f V p₁ q₁ x) (k : Tray τ G f V p₂ q₂ 0)
   simp only [Tray,finsum_eq_sum_of_fintype] at *
   rw [show cost E p = cost E p₁ + (0 + cost E p₂) by
     simp [cost,finsum_eq_sum_of_fintype,e,add_mul,Finset.sum_add_distrib], ← add_assoc]
-  refine h.stitch k (.add (.add (.retain_plain (by skim) (by rw [Test.stamp_stamp]; skim))
+  refine h.stitch k (.add (.add (.retain_plain (by (set_option backward.isDefEq.respectTransparency false in
+                                                    rename_i qqi1 qqi2
+                                                    have qq1 := @le_refl (Test plain (Studio.Ω E)) Test.instPreorder (Test.stamp G 0)
+                                                    exact Test.subleft (∑ z, tap (V z) (q₁ z)) (Test.subleft (∑ i, tap (f i) (p₁ i)) qq1))) (by
+                                                             rw [Test.stamp_stamp]; (set_option backward.isDefEq.respectTransparency false in
+                                                                                     rename_i qqi1 qqi2
+                                                                                     have qq1 := @le_refl (Test plain (Studio.Ω E)) Test.instPreorder (Test.stamp G 0)
+                                                                                     exact Test.subleft (∑ z, tap (V z) (q₂ z)) (Test.subleft (∑ i, tap (f i) (p₂ i)) qq1))))
     (.sum fun i _ => .tap _ _ ?_ ?_ (e i).le)) (.sum fun z _ => .tap _ _ ?_ ?_ (l z)))
-  · exact (Test.le_total (fun i => tap (f i) (p₁ i)) i).trans (by skim)
-  · exact (Test.le_total (fun i => tap (f i) (p₂ i)) i).trans (by skim)
-  · exact (Test.le_total (fun z => tap (V z) (q₁ z)) z).trans (by skim)
-  · exact (Test.le_total (fun z => tap (V z) (q₂ z)) z).trans (by skim)
+  · exact (Test.le_total (fun i => tap (f i) (p₁ i)) i).trans (by (set_option backward.isDefEq.respectTransparency false in
+                                                                   rename_i qqi1 qqi2 _
+                                                                   have qq1 := @le_refl (Exact (Ω (Studio.lex E))) Test.instPreorder (∑ i, tap (f i) (p₁ i))
+                                                                   exact Test.subleft (∑ z, tap (V z) (q₁ z)) (Test.subright (Test.stamp G 0) qq1)))
+  · exact (Test.le_total (fun i => tap (f i) (p₂ i)) i).trans (by (set_option backward.isDefEq.respectTransparency false in
+                                                                   rename_i qqi1 qqi2 _
+                                                                   have qq1 := @le_refl (Exact (Ω (Studio.lex E))) Test.instPreorder (∑ i, tap (f i) (p₂ i))
+                                                                   exact Test.subleft (∑ z, tap (V z) (q₂ z)) (Test.subright (Test.stamp G 0) qq1)))
+  · exact (Test.le_total (fun z => tap (V z) (q₁ z)) z).trans (by (set_option backward.isDefEq.respectTransparency false in
+                                                                   rename_i qqi1 qqi2 _
+                                                                   have qq1 := @le_refl (Exact (Ω (Studio.lex E))) Test.instPreorder (∑ z, tap (V z) (q₁ z))
+                                                                   exact Test.subright (Test.stamp G 0 + ∑ i, tap (f i) (p₁ i)) qq1))
+  · exact (Test.le_total (fun z => tap (V z) (q₂ z)) z).trans (by (set_option backward.isDefEq.respectTransparency false in
+                                                                   rename_i qqi1 qqi2 _
+                                                                   have qq1 := @le_refl (Exact (Ω (Studio.lex E))) Test.instPreorder (∑ z, tap (V z) (q₂ z))
+                                                                   exact Test.subright (Test.stamp G 0 + ∑ i, tap (f i) (p₂ i)) qq1))
 
 lemma settle (h : Tray τ G f (sum f) (fun _ => d) (fun _ => d+ρ) x) :
     τ.Bid none (strike G f d ρ) (x + d * cap E A) := by

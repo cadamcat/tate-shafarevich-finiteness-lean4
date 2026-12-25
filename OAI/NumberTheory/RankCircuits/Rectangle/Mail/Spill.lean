@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 /- Changed for OAI.NumberTheory.EllipticRank: fair boat, sparse, mass scaling -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Mail.Double
@@ -38,7 +39,54 @@ include hp hs hq
 lemma draft_into (hb : z.Valid b) :
     (z.winch (p := p) q)⁻¹.pen.Sends (z.draft s) (z.stern s b) := by
   rw [← Rod.pull_iff,Wind.pull,inv_inv,winch_stern,draft_eq]
-  exact z.stroke_inward hp hs (by trop) (z.light_rewind hq (by trop)) (by norm_num)
+  exact z.stroke_inward hp hs (by (set_option backward.isDefEq.respectTransparency false in
+                                   rename_i qqi1 _
+                                   let qq2 := z.toParams
+                                   have qq4 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                                   let qq5 : Tropic.Kit := { K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := qq4 }
+                                   have qq7 := fun (qq3 : ¬Tropic.Cmp qq5 (Scale.v (buoy qq2)) (hintCast (Mode.shift Mode.canon) / hnatCast qq2.n) (Tropic.Step.one qq5)) => Tropic.Step.cmp_z _ _ _ _ qq3 (@Tropic.Step.prod_left qq5 _ _ _
+                                     (@Tropic.Op.divRow qq5 _ _) cast_shift_canon)
+                                   have qq8 := fun (qq1 : ¬Light qq2 Mode.canon) => qq1 (Classical.byContradiction qq7)
+                                   exact Classical.byContradiction qq8)) (z.light_rewind hq (by (set_option backward.isDefEq.respectTransparency false in
+                                                                                                 rename_i qqi1 _
+                                                                                                 let qq2 := z.toParams
+                                                                                                 have qq3 := @instIsStrictOrderedRingHy _ _ _ Real.instIsStrictOrderedRing
+                                                                                                 let qq4 : Tropic.Kit := { K := NSA.Obj.El (fixed ℝ), field := instFieldHy, order := instLinearOrderHy, strict := qq3 }
+                                                                                                 let qq5 := Tropic.Step.two qq4
+                                                                                                 let qq6 := qq2.toSettings
+                                                                                                 let qq7 := Scale.v qq6.G
+                                                                                                 let qq8 := Tropic.Step.one qq4
+                                                                                                 have qq9 := @Iff.mp _ (¬Tropic.Cmp qq4 qq5 qq7 qq8) (@Iff.refl _) (@And.left _ _ (@Settings.on_G _))
+                                                                                                 have qq10 := Tropic.Step.cmp_link qq4 (Scale.v qq6.sharp) qq7 qq8 (@And.right _ _ (@And.right _ _ (@Settings.on_G _)))
+                                                                                                   (Tropic.Step.cmp_z _ _ _ _ qq9)
+                                                                                                 let qq11 := Scale.v (d qq2)
+                                                                                                 let qq12 := Scale.v (buoy qq2)
+                                                                                                 have qq13 := @Iff.mp _ (¬Tropic.Cmp qq4 qq11 qq12 qq8) (@Iff.refl _) (@And.left _ _ (@gaps_buoy qq2))
+                                                                                                 let qq14 : (Hy ℝ) := hintCast (Mode.shift b) / hnatCast qq6.n
+                                                                                                 let qq15 : (Tropic.Basis qq4) := { base := 7, env := Tropic.fork qq4 1 (Tropic.fork qq4 0 (fun h => qq8) fun h => qq12) (Tropic.fork qq4 2
+                                                                                                   (fun h => Tropic.Step.cost qq4 qq12) fun h => qq14) }
+                                                                                                 have qq16 := Tropic.spot_intro qq4 qq15 2 (Tropic.Step.cost qq4 qq12) 7 rfl rfl
+                                                                                                 let qq17 := Tropic.Mag.join qq4 qq11 qq12
+                                                                                                 have qq18 := Tropic.Mag.weak _ _ _ qq5 _ _ (Tropic.spot_intro qq4 qq15 1 qq12 7 rfl rfl) _ _ qq16 (Tropic.Step.cost_lb qq4 qq12)
+                                                                                                   (Tropic.Step.cmp_z _ _ _ _ qq13) (Tropic.Mag.twoMark qq4 qq17)
+                                                                                                 have qq19 := Tropic.Mag.plus _ _ _ _ (@Tropic.Mag.marked qq4 _ _ _ _ (@Tropic.spot_intro qq4 _ 2 _ 7 rfl rfl) (@Tropic.Mag.rightMark qq4 _ _ _
+                                                                                                   (@Tropic.Mag.rootMark qq4 _))) _ qq18
+                                                                                                 have qq20 := Tropic.Mag.plus _ _ _ _ (@Tropic.Mag.ofUnit qq4 _ _ _ (@Tropic.Mag.ofOne qq4 _ _
+                                                                                                   (@Tropic.spot_intro qq4 _ 0 qq8 7 rfl rfl))) _ qq19
+                                                                                                 have qq21 := Tropic.checked qq4 qq15 (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 7 1)) (Tropic.Pack.swap (Tropic.Pack.spot
+                                                                                                   (Nat.pow 7 0)))) (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 7 0)) (Tropic.Pack.plus (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 7 2)))
+                                                                                                   (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 7 2)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 7 1))))))) 7 rfl rfl
+                                                                                                 have qq22 := Tropic.Mag.forceOut _ _ _ _ _ _ (Tropic.spot_intro qq4 qq15 0 qq8 7 rfl rfl) _ _
+                                                                                                   (Tropic.spot_intro qq4 qq15 1 qq12 7 rfl rfl) qq13 qq10 _ qq20 qq21
+                                                                                                 have qq23 := Tropic.Mag.leftMark qq4 qq17 qq11 qq12 (Tropic.Mag.rootMark qq4 qq17)
+                                                                                                 have qq25 := Tropic.checked qq4 qq15 (Tropic.Pack.plus (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 7 3)) (Tropic.Pack.swap (Tropic.Pack.spot
+                                                                                                   (Nat.pow 7 0)))) (Tropic.Pack.plus (Tropic.Pack.spot (Nat.pow 7 0)) (Tropic.Pack.swap (Tropic.Pack.spot (Nat.pow 7 3))))) 7 rfl rfl
+                                                                                                 have qq28 := fun (qq1 : ¬Light qq2 b) => have qq24 := (Tropic.Mag.weak qq4 qq15 qq17 qq11 qq14 (Tropic.Pack.spot (Nat.pow 7 3))
+                                                                                                   (Tropic.spot_intro qq4 qq15 3 qq14 7 rfl rfl) qq8 (Tropic.Pack.spot (Nat.pow 7 0)) (Tropic.spot_intro qq4 qq15 0 qq8 7 rfl rfl) hb
+                                                                                                   (Tropic.Step.cmp_z qq4 qq12 qq14 qq8 qq1) qq23 :); have qq26 := (Tropic.Mag.forceOut _ _ _ _ _ _
+                                                                                                   (Tropic.spot_intro qq4 qq15 0 qq8 7 rfl rfl) _ _ (Tropic.spot_intro qq4 qq15 3 qq14 7 rfl rfl) qq1 qq10 _ qq24 qq25 :);
+                                                                                                   (Tropic.Mag.finish _ _ (Tropic.Mag.joinOut _ _ _ _ qq22 qq26) :)
+                                                                                                 exact Classical.byContradiction qq28))) (by norm_num)
 
 include ha hb
 

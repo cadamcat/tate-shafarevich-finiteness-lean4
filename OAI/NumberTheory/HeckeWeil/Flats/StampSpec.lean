@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.HeckeWeil.Flats.Balance
@@ -42,7 +43,7 @@ variable {S D : Type}
 def Request.mass [Fintype D] (r : Request S D) := (∑ i, r.width i) + r.mark
 
 /-- Pins at both endpoints of each demand wire. -/
-@[oom_inline] abbrev Pins (w : D → ℕ) := ∀ i, Bool → Bits (w i)
+abbrev Pins (w : D → ℕ) := ∀ i, Bool → Bits (w i)
 
 def ask {w : D → ℕ} (x : Pins w) : ℚ :=
   if ∀ i, x i false = x i true then 1 else 0
@@ -65,13 +66,55 @@ def Quote (M : Market) [Fintype D] (r : Request M.S D) (z : ℝ) : Prop :=
 
 section
 variable (A : Type) [Finite A] (w b : ℕ)
-derive_bus Key A w b
+instance _root_.OAI.NumberTheory.HeckeWeil.Flats.Stamp.Key.bus : Bus (Key A w b) := Bus.equiv
+  (Equiv.mk (fun p : Key A w b => ((p.width, p.exponent), (p.lo, p.hi))) (fun t : ((A → Fin (w + 1)) × Signed b) × Fin (b + 1) × Fin (b + 1) => (⟨t.1.1, t.1.2, t.2.1, t.2.2⟩ : Key A w b)) (fun _ => rfl) (fun _ => rfl))
+
+omit [Finite A] in
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Stamp.Key.bus_width :
+    width (Key A w b) = width (((A → Fin (w + 1)) × Signed b) × Fin (b + 1) × Fin (b + 1)) := rfl
+
+omit [Finite A] in
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Stamp.Key.bus_mk :
+    Gates (fun t : ((A → Fin (w + 1)) × Signed b) × Fin (b + 1) × Fin (b + 1) => (⟨t.1.1, t.1.2, t.2.1, t.2.2⟩ : Key A w b)) 0 := Cost.own (((A → Fin (w + 1)) × Signed b) × Fin (b + 1) × Fin (b + 1))
+
+omit [Finite A] in
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Stamp.Key.bus_proj_width :
+    Gates (fun p : Key A w b => p.width) 0 :=
+  let h : Cost (.own (Key A w b)) (fun p : Key A w b => ((p.width, p.exponent), (p.lo, p.hi))) 0 := Cost.own (Key A w b)
+  (Cost.fst (Cost.fst h))
+
+omit [Finite A] in
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Stamp.Key.bus_proj_exponent :
+    Gates (fun p : Key A w b => p.exponent) 0 :=
+  let h : Cost (.own (Key A w b)) (fun p : Key A w b => ((p.width, p.exponent), (p.lo, p.hi))) 0 := Cost.own (Key A w b)
+  (Cost.snd (Cost.fst h))
+
+omit [Finite A] in
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Stamp.Key.bus_proj_lo :
+    Gates (fun p : Key A w b => p.lo) 0 :=
+  let h : Cost (.own (Key A w b)) (fun p : Key A w b => ((p.width, p.exponent), (p.lo, p.hi))) 0 := Cost.own (Key A w b)
+  (Cost.fst (Cost.snd h))
+
+omit [Finite A] in
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Stamp.Key.bus_proj_hi :
+    Gates (fun p : Key A w b => p.hi) 0 :=
+  let h : Cost (.own (Key A w b)) (fun p : Key A w b => ((p.width, p.exponent), (p.lo, p.hi))) 0 := Cost.own (Key A w b)
+  (Cost.snd (Cost.snd h))
+
+instance _root_.OAI.NumberTheory.HeckeWeil.Flats.Stamp.Key.bus_pin : Finite (Pin (Key A w b)) :=
+  inferInstanceAs (Finite (Pin (((A → Fin (w + 1)) × Signed b) × Fin (b + 1) × Fin (b + 1))))
+
+instance _root_.OAI.NumberTheory.HeckeWeil.Flats.Stamp.Key.bus_finite : Finite (Key A w b) := Bus.finite (Key A w b)
+
+instance _root_.OAI.NumberTheory.HeckeWeil.Flats.Stamp.Key.bus_ready : Ready (Key A w b) :=
+  Ready.equiv
+    (Equiv.mk (fun p : Key A w b => ((p.width, p.exponent), (p.lo, p.hi))) (fun t : ((A → Fin (w + 1)) × Signed b) × Fin (b + 1) × Fin (b + 1) => (⟨t.1.1, t.1.2, t.2.1, t.2.2⟩ : Key A w b)) (fun _ => rfl) (fun _ => rfl))
 instance : Fintype (Key A w b) := .ofFinite _
 end
 
 variable {A : Type} {w b : ℕ}
 
-@[oom_inline] abbrev Load (k : Key A w b) := ∀ a, Bits (k.width a).val
+abbrev Load (k : Key A w b) := ∀ a, Bits (k.width a).val
 
 def pad {k : Key A w b} (y : Load k) : A → Bits w :=
   fun a i => if h : i.val < (k.width a).val then y a ⟨_, h⟩ else false
@@ -93,7 +136,7 @@ def digit (k : Key A w b) (x : Pins d) (y : Load k) (s : S) : SignType :=
 def ticket [Fintype S] [Fintype A] (k : Key A w b) (x : Pins d) : ℚ :=
   2 ^ k.exponent.val * ∑ y : Load k, ∏ s, (F.digit k x y s : ℚ)
 
-@[oom_inline] abbrev Choice := {k // F.valid k}
+abbrev Choice := {k // F.valid k}
 
 end Form
 
@@ -103,7 +146,7 @@ def marked (M : Market) (k : Key M.A w b) : ℕ :=
 def charges (M : Market) (k : Key M.A w b) : ℝ :=
   ∑ a, (k.width a).val * (M.cost a : ℝ)
 
-@[oom_hint] def hardware (w b B : ℕ) :=
+def hardware (w b B : ℕ) :=
   B * (1 + w + b) * (1 + Nat.clog 2 (w + b)) ^ shield 100
 
 /-- Implementation is exact as a sum, and has provisions for cutting

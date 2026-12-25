@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 
 public import OAI.NumberTheory.ShaFiniteness.Bundle.RC.Heating.Vessel
@@ -73,7 +74,7 @@ def pull (V : w.cell.Sub) : X.Sub :=
   (w.p.preimage (w.room.inc.image V)).back w.a
 
 theorem mem_push {U : X.Sub} (y : w.cell.El o) :
-    y ∈ₕ w.push U ↔ ∃ x ∈ₕ U, w.put x = y := by
+    y ∈ₕ w.push U ↔ ∃ x, x ∈ₕ U ∧ w.put x = y := by
   rw [push, Hom.mem_preimage, Hom.mem_image]
   constructor
   · rintro ⟨x, hx, e⟩

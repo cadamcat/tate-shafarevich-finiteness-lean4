@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 /- Changed for OAI.NumberTheory.EllipticRank (sparse legality / new wire or station setup). -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Routing
@@ -22,7 +23,13 @@ namespace Portal
 
 abbrev mount {U : X.Sub} (π : U.obj ⟶ₕ Y) : Portal X Y := ⟨U.obj,U.inc,π⟩
 
-@[legal] theorem legal_mount : Legal (@mount G _ C) := by unfold mount; legal
+theorem legal_mount : Legal (@mount G _ C) := by unfold mount; exact fun I => plot_fun fun J r x a => plot_fun fun J_1 r x_1 a => plot_fun fun J_2 r_1 x_2 a => plot_fun fun J_3 r_2 x_3 a => Plot.app (Plot.app (Plot.app (Plot.app (Plot.app
+                                                   (legal_mk J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))))
+                                                   (Plot.app (Plot.asLegal ‹Plot x_1› J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))) (Plot.app (Plot.app (Sub.legal_obj J_3) (Plot.app
+                                                   (Plot.asLegal ‹Plot x› J_3) (Plot.app (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app
+                                                   (Plot.asLegal ‹Plot x_2› J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3))))) (Plot.app (Plot.app (Sub.legal_inc J_3) (Plot.app (Plot.asLegal ‹Plot x› J_3) (Plot.app
+                                                   (legal_ieval_const r J_3) (Plot.app (legal_ieval_const r_1 J_3) (Plot.app (legal_ieval_const r_2 J_3) (plot_id J_3)))))) (Plot.app (Plot.asLegal ‹Plot x_2› J_3) (Plot.app
+                                                   (legal_ieval_const r_2 J_3) (plot_id J_3))))) ‹Plot x_3›
 
 theorem lattice_mount {U : X.Sub} (π : U.obj ⟶ₕ Y) :
     (mount π).lattice = U := U.inc_range

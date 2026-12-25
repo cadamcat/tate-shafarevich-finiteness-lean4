@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 public import OAI.NumberTheory.EllipticRank.Inv.Price.Exchange
@@ -64,7 +65,7 @@ variable {W : Catalog g}
     (x : Bundle W d.src) (t : r.Ω) : Block W.Sym Clock.dry :=
   (x.ctx.prod (ρ.ctx d.noise.ctx)).tap 1 (fun u j => d.test t (u.1 j, u.2 j))
 
-@[slot_simp] theorem slots_saw (d : Coupon C r) (ρ : Rename C.Sym W.Sym)
+theorem slots_saw (d : Coupon C r) (ρ : Rename C.Sym W.Sym)
     (x : Bundle W d.src) (t : r.Ω) :
     (d.saw ρ x t).slots = x.slots.prod (d.noise.slots.map ρ.slot) := rfl
 

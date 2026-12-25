@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 public import OAI.NumberTheory.RankCircuits.Rich.Plots
 
@@ -11,7 +12,6 @@ variable {g : Scale} {A : Arena g}
 
 universe u v
 
-attribute [rich_side] Pt.d_nonneg Pt.norm_nonneg Pt.owe_nonneg Pt.tail_nonneg
 
 def gates {α : Type u} {β : Type v} (dom : α → A.Obj) (t : Club β)
     (f : ∀ a, (dom a).Pt → β) : Space :=

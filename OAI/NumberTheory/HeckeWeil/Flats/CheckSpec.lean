@@ -28,7 +28,38 @@ def Checks {α : Type} [Bus α] (f : α → ℚ) (g k : ℕ) : Prop :=
 
 variable {n w : ℕ}
 
-derive_bus Call n w
+instance _root_.OAI.NumberTheory.HeckeWeil.Flats.Call.bus : Bus (Call n w) := Bus.equiv
+  (Equiv.mk (fun p : Call n w => (p.dst, (p.src, p.tgt))) (fun t : (Fin n → Fin n) × (Fin n → Bits w) × (Fin n → Bits w) => (⟨t.1, t.2.1, t.2.2⟩ : Call n w)) (fun _ => rfl) (fun _ => rfl))
+
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Call.bus_width :
+    width (Call n w) = width ((Fin n → Fin n) × (Fin n → Bits w) × (Fin n → Bits w)) := rfl
+
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Call.bus_mk :
+    Gates (fun t : (Fin n → Fin n) × (Fin n → Bits w) × (Fin n → Bits w) => (⟨t.1, t.2.1, t.2.2⟩ : Call n w)) 0 := Cost.own ((Fin n → Fin n) × (Fin n → Bits w) × (Fin n → Bits w))
+
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Call.bus_proj_dst :
+    Gates (fun p : Call n w => p.dst) 0 :=
+  let h : Cost (.own (Call n w)) (fun p : Call n w => (p.dst, (p.src, p.tgt))) 0 := Cost.own (Call n w)
+  (Cost.fst h)
+
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Call.bus_proj_src :
+    Gates (fun p : Call n w => p.src) 0 :=
+  let h : Cost (.own (Call n w)) (fun p : Call n w => (p.dst, (p.src, p.tgt))) 0 := Cost.own (Call n w)
+  (Cost.fst (Cost.snd h))
+
+lemma _root_.OAI.NumberTheory.HeckeWeil.Flats.Call.bus_proj_tgt :
+    Gates (fun p : Call n w => p.tgt) 0 :=
+  let h : Cost (.own (Call n w)) (fun p : Call n w => (p.dst, (p.src, p.tgt))) 0 := Cost.own (Call n w)
+  (Cost.snd (Cost.snd h))
+
+instance _root_.OAI.NumberTheory.HeckeWeil.Flats.Call.bus_pin : Finite (Pin (Call n w)) :=
+  inferInstanceAs (Finite (Pin ((Fin n → Fin n) × (Fin n → Bits w) × (Fin n → Bits w))))
+
+instance _root_.OAI.NumberTheory.HeckeWeil.Flats.Call.bus_finite : Finite (Call n w) := Bus.finite (Call n w)
+
+instance _root_.OAI.NumberTheory.HeckeWeil.Flats.Call.bus_ready : Ready (Call n w) :=
+  Ready.equiv
+    (Equiv.mk (fun p : Call n w => (p.dst, (p.src, p.tgt))) (fun t : (Fin n → Fin n) × (Fin n → Bits w) × (Fin n → Bits w) => (⟨t.1, t.2.1, t.2.2⟩ : Call n w)) (fun _ => rfl) (fun _ => rfl))
 
 namespace Call
 

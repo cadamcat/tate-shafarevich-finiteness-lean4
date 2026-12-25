@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 module
 
 import OAI.NumberTheory.ShaFiniteness.Direct.Contain
@@ -89,7 +90,10 @@ local notation "B" => P.specAction.blocks b
 lemma map_iris_flag {T : D.Bop} (h : e.Valid T)
     {a : ι → ℝ} {d : ℝ}
     (k : ∀ σ, ∃ A, (T σ - A).DivAt D.n (D.emb e.v.2 σ) e.precision ∧
-      ∀ x y g, A.coeff x y g ≠ 0 → ★(a (b y) ≤ a (b x) + d))
+      ∀ x y g, A.coeff x y g ≠ 0 → (Transfer.Prog.readProp ((ρ : (ρ : (ρ : (_ : PUnit.{1}) × Type) × ((delta% ρ.2) → ι)) × (delta% (delta% ρ.1).2)) × (delta% (delta% (delta% ρ.1).1).2)) (fun ρ => a ((delta% (delta% (delta% ρ.1).1).2)
+        (delta% (delta% ρ.1).2)) ≤ a ((delta% (delta% (delta% ρ.1).1).2) (delta% ρ.2)) + d) (Transfer.Prog.push ((ρ : (ρ : (_ : PUnit.{1}) × Type) × ((delta% ρ.2) → ι)) × (delta% (delta% ρ.1).2)) (fun ρ =>
+        (delta% (delta% (delta% ρ.1).1).2)) D.S (Transfer.Prog.push ((ρ : (_ : PUnit.{1}) × Type) × ((delta% ρ.2) → ι)) (fun ρ => (delta% (delta% ρ.1).2)) D.S (Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => (delta% ρ.2) → ι) (Arr D.S
+        (fixed ι)) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty (delta% D.5)) b) y) x)))
     (t) :
     (e.see T).map (cut (e.iris ((B).flag a)) t) ≤ cut (e.iris ((B).flag a)) (t-d) := by
   rw [e.cut_iris, e.cut_iris, P.specAction.cut_blocks_flag, P.specAction.cut_blocks_flag]
@@ -97,7 +101,36 @@ lemma map_iris_flag {T : D.Bop} (h : e.Valid T)
   obtain ⟨A,v,q⟩ := k σ
   refine ⟨A,v, fun x y g hx => ?_⟩
   have i := q x y g hx
-  standardize with i
+  (suffices qqq0 : ∀ (capture : Type) {b : capture → ι} (y x : capture), a (b y) ≤ a (b x) + d → (fun x => b x ∈ {i | t ≤ a i}) y → (fun x => b x ∈ {i | t - d ≤ a i}) x from (by
+      set_option backward.isDefEq.respectTransparency false in
+      let qq24 := Transfer.Prog.push ((_ : PUnit.{1}) × Type) (fun ρ => ρ.2 → ι) (Arr D.S (fixed ι)) (Transfer.Prog.push PUnit.{1} (fun ρ => Type) (GermKit.U.standard Type) Transfer.Prog.empty D.S) b
+      have qq25 := @Op.blocks._proof_1 D.S ι b ({i | t ≤ a i})
+      let qq26 := Transfer.Prog.read ((ρ : (_ : PUnit.{1}) × Type) × (ρ.2 → ι)) (fun ρ => ρ.1.2 → Prop) (fun ρ x => ρ.2 x ∈ {i | t ≤ a i}) qq24 (IPred D.S) qq25
+      have qq35 := @Op.blocks._proof_1 D.S ι b ({i | t - d ≤ a i})
+      let qq36 := Transfer.Prog.read ((ρ : (_ : PUnit.{1}) × Type) × (ρ.2 → ι)) (fun ρ => ρ.1.2 → Prop) (fun ρ x => ρ.2 x ∈ {i | t - d ≤ a i}) qq24 (IPred D.S) qq35
+      have qq55 := fun (qq1 : ShelfModel.Stage) => have qq53 := (fun (qq2 : ShelfModel.Sample → Type) (qq3 : Rep qq1 D.S qq2) => have qq4 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ D.S _ qq2
+        (@Transfer.Prog.models_empty qq1) qq3 :); have qq5 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ (fixed ι) _ (fun i => ι) qq4 (@Transfer.tr_std qq1 Type ι) :); have qq6 := (Transfer.Prog.rep_readType _
+        (fun ρ => ρ.1.2 → ρ.2) _ _ qq5 :); have qq51 := (fun (qq7 : Reidx qq1) (qq8 : (i : ShelfModel.Sample) → qq2 (qq7.run i) → ι) (qq9 : Rep qq7.stage b qq8) => have qq49 := (fun (qq10 : Reidx qq7.stage)
+        (qq11 : (i : ShelfModel.Sample) → qq2 (qq7.run (qq10.run i))) (qq12 : Rep qq10.stage y qq11) => have qq47 := (fun (qq13 : Reidx qq10.stage) (qq14 : (i : ShelfModel.Sample) → qq2 (qq7.run (qq10.run (qq13.run i))))
+        (qq15 : Rep qq13.stage x qq14) => have qq16 := (Rep.reidx (Rep.reidx (Rep.reidx qq3 qq7) qq10) qq13 :); have qq17 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ D.S _ (fun i => qq2 (qq7.run (qq10.run
+        (qq13.run i)))) (@Transfer.Prog.models_empty qq13.stage) qq16 :); have qq18 := (Transfer.Prog.models_push _ (fun ρ => ρ.2 → ι) (Arr D.S (fixed ι)) _ b _ (fun i => qq8 (qq10.run (qq13.run i))) qq17 (Rep.reidx
+        (Rep.reidx qq9 qq10) qq13) :); have qq19 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.2) D.S _ y _ (fun i => qq11 (qq13.run i)) qq18 (Rep.reidx qq12 qq13) :); have qq20 := (Transfer.Prog.models_push _ (fun ρ =>
+        ρ.1.1.2) D.S _ x _ qq14 qq19 qq15 :); have qq21 := (Transfer.Prog.tr_readProp _ (fun ρ => a (ρ.1.1.2 ρ.1.2) ≤ a (ρ.1.1.2 ρ.2) + d) _ _ qq20 :); have qq46 := (fun (qq22 : Reidx qq13.stage) (qq23 : ∀ (i : ShelfModel.Sample), a (qq8
+        (qq10.run (qq13.run (qq22.run i))) (qq11 (qq13.run (qq22.run i)))) ≤ a (qq8 (qq10.run (qq13.run (qq22.run i))) (qq14 (qq22.run i))) + d) => have qq27 := (Transfer.Prog.rep_read _ _ _ _ _ qq25 _
+        (@Transfer.Prog.models_push _ _ _ _ _ b _ _ (@Transfer.Prog.models_push _ (PUnit.{1}) _ _ _ _ _ _ (@Transfer.Prog.models_empty qq22.stage) (@Rep.reidx _ _ _ D.S _ qq16 qq22)) (@Rep.reidx _ _ _ b _ (Rep.reidx
+        (Rep.reidx qq9 qq10) qq13) qq22)) :); have qq28 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ D.S _ (fun i => qq2 (qq7.run (qq10.run (qq13.run (qq22.run i))))) (@Transfer.Prog.models_empty qq22.stage)
+        (Rep.reidx qq16 qq22) :); have qq29 := (Transfer.Prog.models_push _ (fun ρ => Type) (GermKit.U.standard Type) _ (fixed Prop) _ (fun i => Prop) qq28 (@Transfer.tr_std qq22.stage Type Prop) :);
+        have qq30 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.2 → ρ.2) (Arr D.S (fixed Prop)) _ qq26 _ (fun i x => qq8 (qq10.run (qq13.run (qq22.run i))) x ∈ {i | t ≤ a i}) qq29 qq27 :); have qq31 := (Transfer.Prog.models_push _ (fun ρ =>
+        ρ.1.1.2) D.S _ y _ (fun i => qq11 (qq13.run (qq22.run i))) qq30 (Rep.reidx (Rep.reidx qq12 qq13) qq22) :); have qq32 := (Transfer.Prog.rep_read _ _ _ _ _ (@ieval._proof_1 D.S (fixed Prop) qq26 y) _ qq31 :);
+        have qq33 := (Transfer.Prog.models_push _ (fun ρ => Prop) (fixed Prop) _ (ieval qq26 y) _ (fun i => qq8 (qq10.run (qq13.run (qq22.run i))) (qq11 (qq13.run (qq22.run i))) ∈ {i | t ≤ a i})
+        (@Transfer.Prog.models_empty qq22.stage) qq32 :); have qq34 := (Transfer.Prog.tr_readProp _ (fun ρ => ρ.2) _ _ qq33 :); have qq37 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.2 → ρ.2) (Arr D.S (fixed Prop)) _ qq36 _ (fun i x => qq8
+        (qq10.run (qq13.run (qq22.run i))) x ∈ {i | t - d ≤ a i}) qq29 (@Transfer.Prog.rep_read _ _ _ _ qq24 _ qq35 _ (@Transfer.Prog.models_push _ _ _ _ _ b _ _ qq28 (@Rep.reidx _ _ _ b _ (Rep.reidx (Rep.reidx qq9 qq10) qq13) qq22))) :);
+        have qq38 := (Transfer.Prog.models_push _ (fun ρ => ρ.1.1.2) D.S _ x _ (fun i => qq14 (qq22.run i)) qq37 (Rep.reidx qq15 qq22) :); have qq39 := (Transfer.Prog.rep_read _ _ _ _ _ (@ieval._proof_1 D.S (fixed Prop) qq36 x) _ qq38 :);
+        have qq40 := (Transfer.Prog.models_push _ (fun ρ => Prop) (fixed Prop) _ (ieval qq36 x) _ (fun i => qq8 (qq10.run (qq13.run (qq22.run i))) (qq14 (qq22.run i)) ∈ {i | t - d ≤ a i}) (@Transfer.Prog.models_empty qq22.stage) qq39 :);
+        have qq41 := (Transfer.Prog.tr_readProp _ (fun ρ => ρ.2) _ _ qq40 :); have qq42 := (Transfer.tr_arrow (y ∈ qq26) (x ∈ qq36) _ _ qq34 qq41 :); have qq44 := (fun (qq43 : ShelfModel.Sample) => qqq0 _ _ _ (qq23 qq43) :);
+        (Transfer.doneBase qq22.stage _ (Transfer.finish _ _ qq42 qq44) :) :); (Transfer.dischargeProof _ _ _ i _ qq21 qq46 :) :); (Transfer.discharge _ _ _ _ _ (Rep.reidx (Rep.reidx qq3 qq7) qq10) qq47 :) :); (Transfer.discharge _ _ _ _ _
+        (Rep.reidx qq3 qq7) qq49 :) :); (Transfer.discharge _ _ (Arr D.S (fixed ι)) _ _ qq6 qq51 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std qq1 (Type 1) Type) qq53 :)
+      exact Transfer.doneClose _ _ qq55); clear b map_iris_flag k q x y hx i; intro capture b y x i)
   exact fun hy => sub_le_iff_le_add.mpr (le_trans hy i)
 
 lemma iris_block (hx : (B).Fits x) (z) :

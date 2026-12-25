@@ -1,3 +1,4 @@
+-- Changed: calls of custom tactics and syntax are replaced by the proof terms they produced.
 /- Changed for OAI.NumberTheory.EllipticRank: fair boat, sparse, mass scaling -/
 module
 public import OAI.NumberTheory.RankCircuits.Rectangle.Vessel.Basket
@@ -76,7 +77,23 @@ lemma drain_more {q'} (hq' : z.Seat q') (l : q ≤ q') :
     Mounts (z.upright₂ s p (z.powMat z.q ((q':ℤˢ)-(q:ℤˢ)))) (Hom.id _)
       (z.drain s p q a) (z.drain s p q' a) := by
   obtain ⟨e,k⟩ : ∃ e : ℕˢ, (q':ℤˢ)-(q:ℤˢ) = e := by
-    standardize with l; exact ⟨q'-q,by omega⟩
+    (suffices qqq0 : ∀ {q q' : ℕ}, q ≤ q' → ∃ (e : ℕ), HSub.hSub (α := ℤ) (Nat.cast q') (Nat.cast q) = Nat.cast e from (by
+        set_option backward.isDefEq.respectTransparency false in
+        have qq15 := @instSubHy._proof_1 ℤ Int.instSub (hnatCast q') (hnatCast q)
+        have qq35 := fun (qq1 : ShelfModel.Stage) => have qq33 := (fun (qq2 : ShelfModel.Sample → ℕ) (qq3 : Rep qq1 q qq2) => have qq6 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ q _ qq2
+          (@Transfer.Prog.models_empty qq1) qq3 :); have qq31 := (fun (qq4 : ShelfModel.Sample → ℕ) (qq5 : Rep qq1 q' qq4) => have qq7 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ q' _ qq4 qq6 qq5 :);
+          have qq8 := (Transfer.Prog.tr_readProp _ (fun ρ => ρ.1.2 ≤ ρ.2) _ _ qq7 :); have qq30 := (fun (qq9 : Reidx qq1) (qq10 : ∀ (i : ShelfModel.Sample), qq2 (qq9.run i) ≤ qq4 (qq9.run i)) => have qq25 := (fun (qq11 : NSA.Obj.El
+          (fixed ℕ)) (qq12 : Reidx qq9.stage) (qq13 : ShelfModel.Sample → ℕ) (qq14 : Rep qq12.stage qq11 qq13) => have qq16 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ q' _ (fun i => qq4 (qq9.run (qq12.run i)))
+          (@Transfer.Prog.models_empty qq12.stage) (Rep.reidx (Rep.reidx qq5 qq9) qq12) :); have qq17 := (Transfer.Prog.rep_read _ _ _ _ _ (@hnatCast._proof_1 ℤ instNatCastInt q') _ qq16 :); have qq18 := (Transfer.Prog.models_push _
+          (fun ρ => ℤ) (fixed ℤ) _ (hnatCast q') _ (fun i => Nat.cast (qq4 (qq9.run (qq12.run i)))) (@Transfer.Prog.models_empty qq12.stage) qq17 :); have qq19 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ q _ (fun i => qq2
+          (qq9.run (qq12.run i))) (@Transfer.Prog.models_empty qq12.stage) (Rep.reidx (Rep.reidx qq3 qq9) qq12) :); have qq20 := (Transfer.Prog.rep_read _ _ _ _ _ (@hnatCast._proof_1 ℤ instNatCastInt q) _ qq19 :);
+          have qq21 := (Transfer.Prog.models_push _ (fun ρ => ℤ) (fixed ℤ) _ (hnatCast q) _ (fun i => Nat.cast (qq2 (qq9.run (qq12.run i)))) qq18 qq20 :); have qq22 := (Transfer.Prog.models_push _ (fun ρ => ℕ) (fixed ℕ) _ qq11 _ qq13
+          (@Transfer.Prog.models_empty qq12.stage) qq14 :); have qq23 := (Transfer.Prog.rep_read _ _ _ _ _ (@hnatCast._proof_1 ℤ instNatCastInt qq11) _ qq22 :); (Transfer.tr_eq _ _ _ (hnatCast qq11) _ _
+          (Transfer.Prog.rep_read _ _ _ _ _ qq15 _ qq21) qq23 :) :); have qq26 := (@Transfer.tr_ex qq9.stage (fixed ℕ) (fun i => ℕ) (fun (e : NSA.Obj.El (fixed ℕ)) => HSub.hSub (α := Hy ℤ) (hnatCast q') (hnatCast q) = hnatCast e) (fun
+          (i : ShelfModel.Sample) (e : ℕ) => HSub.hSub (α := ℤ) (Nat.cast (qq4 (qq9.run i))) (Nat.cast (qq2 (qq9.run i))) = Nat.cast e) (@Transfer.tr_std qq9.stage Type ℕ) qq25 :); have qq28 := (fun (qq27 : ShelfModel.Sample) => qqq0
+          (qq10 qq27) :); (Transfer.doneBase qq9.stage _ (Transfer.finish _ _ qq26 qq28) :) :); (Transfer.dischargeProof _ _ _ l _ qq8 qq30 :) :); (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std qq1 Type ℕ) qq31 :) :);
+          (Transfer.dischargeFixed _ _ _ _ _ (@Transfer.tr_std qq1 Type ℕ) qq33 :)
+        exact Transfer.doneClose _ _ qq35); clear q hq drain_more q' hq' l; intro q q' l); exact ⟨q'-q,by omega⟩
   rw [k]
   have u := z.cruise_upright₂ hp hs (z.ok_powMat z.q e)
   have w : z.winch (p := p) q' = z.jib z.q e * z.winch q := by

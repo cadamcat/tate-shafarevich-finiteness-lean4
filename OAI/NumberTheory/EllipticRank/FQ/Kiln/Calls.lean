@@ -1,3 +1,4 @@
+-- Changed for Lean 4.33.1 / Mathlib v4.33.1 (see BACKPORT.patch).
 module
 public import OAI.NumberTheory.EllipticRank.FQ.Kiln.Browse
 public import OAI.NumberTheory.EllipticRank.FQ.Kiln.Many
@@ -29,9 +30,9 @@ theorem Calls.mono (h : s.Calls d U) {e} (l : d ≤ e) : s.Calls e U :=
 theorem Calls.valid (h : s.Calls d U) : s.Valid d :=
   Stamp.valid h.ready h.depth
 
-@[internal] def map (s : Stamp a) (f : z.sig.Arr a b) := s.batch.sortI f
-@[internal] def ker (s : Stamp a) (f : z.sig.Arr a b) := s.batch.sortK f
-@[internal] def pair (s : Stamp a) (t : Stamp b) := (s.batch.pair t.batch).press
+def map (s : Stamp a) (f : z.sig.Arr a b) := s.batch.sortI f
+def ker (s : Stamp a) (f : z.sig.Arr a b) := s.batch.sortK f
+def pair (s : Stamp a) (t : Stamp b) := (s.batch.pair t.batch).press
 
 theorem Calls.map (h : s.Calls d U) (f : z.sig.Arr a b) :
     (s.map f).Calls (d+1) (U.image f) := by
@@ -54,17 +55,23 @@ theorem Calls.pair (h : s.Calls d U) {t : Stamp b} {V} (k : t.Calls d V) :
 
 variable {I : NSA.Obj.{0}} [z.G.Small I] {w : I → z.sig.Wire}
 
-@[internal] def many (s : ∀ i, Stamp (w i)) : Stamp (pi w) :=
+def many (s : ∀ i, Stamp (w i)) : Stamp (pi w) :=
   (Batch.many fun i => (s i).batch).press
 
 theorem calls_many {s : ∀ i, Stamp (w i)} {U : ∀ i, (C z).Zone (w i)}
     (hd : 0 ≤ d) (h : ∀ i, (s i).Calls d (U i)) (hw : Legal w) (hs : Legal s) :
     (many s).Calls (d+1) (Zone.pi U) := by
   rw [many, ← show (fun i => (s i).batch.zone (h i).ready) = U from funext fun i => (h i).eq,
-    ← Batch.zone_many hw (by legal)]
-  refine ⟨(Batch.many_ready hw (by legal) (fun i => (h i).ready)).press,?_,Batch.zone_press ..⟩
+    ← Batch.zone_many hw (by exact fun I_1 => plot_fun fun J r x a => Transfer.Prog.plot_read ((ρ : (ρ : (_ : PUnit.{1}) × Frame) × Shape ρ.2.g) × Coin ρ.1.2 ρ.2) (fun ρ => Bundle (Catalog.tokens ρ.1.1.2.C) ρ.1.2) (fun ρ => Coin.batch ρ.2)
+                               (Transfer.Prog.plot_push ((ρ : (_ : PUnit.{1}) × Frame) × Shape ρ.2.g) (fun ρ => Coin ρ.1.2 ρ.2) (Transfer.Prog.plot_push ((_ : PUnit.{1}) × Frame) (fun ρ => Shape ρ.2.g) (legal_auto
+      (Transfer.Prog.push PUnit.{1} (fun ρ => Frame) (fixed Frame) Transfer.Prog.empty z.2) J) (plot_val (Plot.app (hw J) ‹Plot x›))) (Plot.app (hs J) ‹Plot x›)))]
+  refine ⟨(Batch.many_ready hw (by exact fun I_1 => plot_fun fun J r x a => Transfer.Prog.plot_read ((ρ : (ρ : (_ : PUnit.{1}) × Frame) × Shape ρ.2.g) × Coin ρ.1.2 ρ.2) (fun ρ => Bundle (Catalog.tokens ρ.1.1.2.C) ρ.1.2) (fun ρ =>
+                                     Coin.batch ρ.2) (Transfer.Prog.plot_push ((ρ : (_ : PUnit.{1}) × Frame) × Shape ρ.2.g) (fun ρ => Coin ρ.1.2 ρ.2) (Transfer.Prog.plot_push ((_ : PUnit.{1}) × Frame) (fun ρ => Shape ρ.2.g) (legal_auto
+    (Transfer.Prog.push PUnit.{1} (fun ρ => Frame) (fixed Frame) Transfer.Prog.empty z.2) J) (plot_val (Plot.app (hw J) ‹Plot x›))) (Plot.app (hs J) ‹Plot x›))) (fun i => (h i).ready)).press,?_,Batch.zone_press ..⟩
   rw [Batch.depth_press]
-  exact add_le_add (Batch.depth_many hw (by legal) hd (fun i => (h i).depth)) le_rfl
+  exact add_le_add (Batch.depth_many hw (by exact fun I_1 => plot_fun fun J r x a => Transfer.Prog.plot_read ((ρ : (ρ : (_ : PUnit.{1}) × Frame) × Shape ρ.2.g) × Coin ρ.1.2 ρ.2) (fun ρ => Bundle (Catalog.tokens ρ.1.1.2.C) ρ.1.2) (fun ρ =>
+                                              Coin.batch ρ.2) (Transfer.Prog.plot_push ((ρ : (_ : PUnit.{1}) × Frame) × Shape ρ.2.g) (fun ρ => Coin ρ.1.2 ρ.2) (Transfer.Prog.plot_push ((_ : PUnit.{1}) × Frame) (fun ρ => Shape ρ.2.g)
+    (legal_auto (Transfer.Prog.push PUnit.{1} (fun ρ => Frame) (fixed Frame) Transfer.Prog.empty z.2) J) (plot_val (Plot.app (hw J) ‹Plot x›))) (Plot.app (hs J) ‹Plot x›))) hd (fun i => (h i).depth)) le_rfl
 
 theorem pad_calls : (pad a).Calls 0 ⊥ :=
   ⟨pad_ready _,depth_pad.le,Batch.zone_pad⟩
@@ -81,4 +88,20 @@ theorem legal_calls {P : NSA.Obj} {a : P → z.sig.Wire}
     {U : ∀ p, (C z).Zone (a p)} {s : ∀ p, Stamp (a p)} {d : P → ℝˢ}
     (ha : Legal a) (hs : Legal s) (h : ∀ p, (s p).Calls (d p) (U p)) : Legal U := by
   rw [← show (fun p => (s p).batch.zone (h p).ready) = U from funext fun p => (h p).eq]
-  legal
+  exact fun I =>
+          plot_fun fun J r x a_1 =>
+            Plot.app
+              (Plot.app (Plot.app (Batch.legal_zone J) (Plot.app (ha J) ‹Plot x›))
+                (Transfer.Prog.plot_read
+                  ((ρ : (ρ : (_ : PUnit.{1}) × Frame) × Shape ρ.2.g) × Coin ρ.1.2 ρ.2)
+                  (fun ρ => Bundle (Catalog.tokens ρ.1.1.2.C) ρ.1.2) (fun ρ => Coin.batch ρ.2)
+                  (Transfer.Prog.plot_push ((ρ : (_ : PUnit.{1}) × Frame) × Shape ρ.2.g)
+                    (fun ρ => Coin ρ.1.2 ρ.2)
+                    (Transfer.Prog.plot_push ((_ : PUnit.{1}) × Frame) (fun ρ => Shape ρ.2.g)
+                      (legal_auto
+                        (Transfer.Prog.push PUnit.{1} (fun ρ => Frame) (fixed Frame) Transfer.Prog.empty
+                          z.2)
+                        J)
+                      (plot_val (Plot.app (ha J) ‹Plot x›)))
+                    (Plot.app (hs J) ‹Plot x›))))
+              (plot_proof fun i => (h (x i)).ready)
