@@ -12,8 +12,6 @@ multiplication; users can add term hints when they want, for example, to
 transport an equality along a product.
 -/
 
-set_option autoImplicit true
-
 namespace OAI.NumberTheory.RankCircuits.Tropic.Expand
 
 public section

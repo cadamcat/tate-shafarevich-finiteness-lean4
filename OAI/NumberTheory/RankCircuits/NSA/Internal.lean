@@ -84,7 +84,7 @@ theorem arr_ext {f g : A ⟶ᵢ B} : (∀ x, f x = g x) → f = g := by
   exact fun h => funext h
 
 set_option maxHeartbeats 4000000 in
-set_option autoImplicit true in
+universe u_1 in
 def iid (A : Obj.{u_1}) : A ⟶ᵢ A := Transfer.Prog.read ((_ : PUnit.{1}) × Type u_1) (fun ρ => (delta% ρ.2) → (delta% ρ.2)) (fun ρ => id) (Transfer.Prog.push PUnit.{1} (fun ρ => Type u_1) (GermKit.U.standard
   (Type u_1)) Transfer.Prog.empty A) (Arr A A) (by
                                         (set_option backward.isDefEq.respectTransparency false in
@@ -127,7 +127,7 @@ def icomp (g : B ⟶ᵢ C) (f : A ⟶ᵢ B) : A ⟶ᵢ C := Transfer.Prog.read
                                                      exact Transfer.doneClose _ _ q36))
 
 set_option maxHeartbeats 4000000 in
-set_option autoImplicit true in
+universe u_1 in
 def iconst (A : Obj.{u_1}) (y : B) : A ⟶ᵢ B := Transfer.Prog.read ((ρ : (_ : (_ : PUnit.{1}) × Type u_1) × Type v) × (delta% ρ.2)) (fun ρ => (delta% (delta% (delta% ρ.1).1).2) → (delta% (delta% ρ.1).2)) (fun ρ x => (delta% ρ.2))
   (Transfer.Prog.push ((_ : (_ : PUnit.{1}) × Type u_1) × Type v) (fun ρ => (delta% ρ.2)) B (Transfer.Prog.push ((_ : PUnit.{1}) × Type u_1) (fun ρ => Type v) (GermKit.U.standard (Type v)) (Transfer.Prog.push PUnit.{1} (fun ρ => Type u_1)
   (GermKit.U.standard (Type u_1)) Transfer.Prog.empty A) B) y) (Arr A B) (by

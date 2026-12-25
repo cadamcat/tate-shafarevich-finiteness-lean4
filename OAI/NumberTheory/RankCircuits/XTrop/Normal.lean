@@ -15,8 +15,6 @@ use Cash's Vec polynomial representation and cached addition and
 multiplication certifiers on the actual expressions.
 -/
 
-set_option autoImplicit true
-
 namespace OAI.NumberTheory.RankCircuits.Tropic.X
 
 @[expose] public section
